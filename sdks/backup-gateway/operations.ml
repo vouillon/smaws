@@ -4,57 +4,29 @@ open Service_metadata
 module Errors = struct
   type t =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
     | `ResourceNotFoundException of resource_not_found_exception
+    | `ConflictException of conflict_exception
     | `AccessDeniedException of access_denied_exception ]
 
   let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.backupgateway#ConflictException"
     | `ResourceNotFoundException _ -> "com.amazonaws.backupgateway#ResourceNotFoundException"
+    | `ConflictException _ -> "com.amazonaws.backupgateway#ConflictException"
     | `AccessDeniedException _ -> "com.amazonaws.backupgateway#AccessDeniedException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
     let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
       | _, "ResourceNotFoundException" ->
           `ResourceNotFoundException
             (Json_deserializers.resource_not_found_exception_of_yojson tree path)
+      | _, "ConflictException" ->
+          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
       | _, "AccessDeniedException" ->
           `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
-end
-
-module AssociateGatewayToServer = struct
-  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ConflictException of conflict_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : associate_gateway_to_server_input) -> [])
-      ~input_serializer:(fun (request : associate_gateway_to_server_input) ->
-        Json_serializers.associate_gateway_to_server_input_to_yojson request)
-      ~shape_name:"BackupOnPremises_v20210101.AssociateGatewayToServer" ~service
-      ~output_deserializer:Json_deserializers.associate_gateway_to_server_output_of_yojson
-      ~error_deserializer
-
-  let request context (request : associate_gateway_to_server_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : associate_gateway_to_server_input) =
-    Smaws_Lib.Direct.call context operation request
 end
 
 module CreateGateway = struct
@@ -110,28 +82,31 @@ module DeleteGateway = struct
     Smaws_Lib.Direct.call context operation request
 end
 
-module DeleteHypervisor = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `ResourceNotFoundException of resource_not_found_exception ]
+module AssociateGatewayToServer = struct
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ConflictException of conflict_exception ]
 
   let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-  let error_deserializer tree path = Errors.error_deserializer tree path
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_hypervisor_input) -> [])
-      ~input_serializer:(fun (request : delete_hypervisor_input) ->
-        Json_serializers.delete_hypervisor_input_to_yojson request)
-      ~shape_name:"BackupOnPremises_v20210101.DeleteHypervisor" ~service
-      ~output_deserializer:Json_deserializers.delete_hypervisor_output_of_yojson ~error_deserializer
+      ~endpoint_params:(fun (_ : associate_gateway_to_server_input) -> [])
+      ~input_serializer:(fun (request : associate_gateway_to_server_input) ->
+        Json_serializers.associate_gateway_to_server_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.AssociateGatewayToServer" ~service
+      ~output_deserializer:Json_deserializers.associate_gateway_to_server_output_of_yojson
+      ~error_deserializer
 
-  let request context (request : delete_hypervisor_input) =
+  let request context (request : associate_gateway_to_server_input) =
     Smaws_Lib.Direct.request context operation request
 
-  let request_with_metadata context (request : delete_hypervisor_input) =
+  let request_with_metadata context (request : associate_gateway_to_server_input) =
     Smaws_Lib.Direct.call context operation request
 end
 
@@ -254,6 +229,31 @@ module GetHypervisor = struct
     Smaws_Lib.Direct.call context operation request
 end
 
+module DeleteHypervisor = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_hypervisor_input) -> [])
+      ~input_serializer:(fun (request : delete_hypervisor_input) ->
+        Json_serializers.delete_hypervisor_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.DeleteHypervisor" ~service
+      ~output_deserializer:Json_deserializers.delete_hypervisor_output_of_yojson ~error_deserializer
+
+  let request context (request : delete_hypervisor_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_hypervisor_input) =
+    Smaws_Lib.Direct.call context operation request
+end
+
 module GetHypervisorPropertyMappings = struct
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -281,36 +281,6 @@ module GetHypervisorPropertyMappings = struct
     Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_hypervisor_property_mappings_input) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetVirtualMachine = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_virtual_machine_input) -> [])
-      ~input_serializer:(fun (request : get_virtual_machine_input) ->
-        Json_serializers.get_virtual_machine_input_to_yojson request)
-      ~shape_name:"BackupOnPremises_v20210101.GetVirtualMachine" ~service
-      ~output_deserializer:Json_deserializers.get_virtual_machine_output_of_yojson
-      ~error_deserializer
-
-  let request context (request : get_virtual_machine_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_virtual_machine_input) =
     Smaws_Lib.Direct.call context operation request
 end
 
@@ -456,49 +426,6 @@ module ListTagsForResource = struct
 
   let request_with_metadata context (request : list_tags_for_resource_input) =
     Smaws_Lib.Direct.call context operation request
-end
-
-module ListVirtualMachines = struct
-  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    let open Smaws_Lib.Protocols.AwsJson in
-    error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_virtual_machines_input) -> [])
-      ~input_serializer:(fun (request : list_virtual_machines_input) ->
-        Json_serializers.list_virtual_machines_input_to_yojson request)
-      ~shape_name:"BackupOnPremises_v20210101.ListVirtualMachines" ~service
-      ~output_deserializer:Json_deserializers.list_virtual_machines_output_of_yojson
-      ~error_deserializer
-
-  let request context (request : list_virtual_machines_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_virtual_machines_input) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_virtual_machines_input) (output : list_virtual_machines_output) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_virtual_machines_input) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_virtual_machines_output) =
-    match output.virtual_machines with Some items -> items | None -> []
 end
 
 module PutBandwidthRateLimitSchedule = struct
@@ -792,4 +719,77 @@ module UpdateHypervisor = struct
 
   let request_with_metadata context (request : update_hypervisor_input) =
     Smaws_Lib.Direct.call context operation request
+end
+
+module GetVirtualMachine = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_virtual_machine_input) -> [])
+      ~input_serializer:(fun (request : get_virtual_machine_input) ->
+        Json_serializers.get_virtual_machine_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.GetVirtualMachine" ~service
+      ~output_deserializer:Json_deserializers.get_virtual_machine_output_of_yojson
+      ~error_deserializer
+
+  let request context (request : get_virtual_machine_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_virtual_machine_input) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListVirtualMachines = struct
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_virtual_machines_input) -> [])
+      ~input_serializer:(fun (request : list_virtual_machines_input) ->
+        Json_serializers.list_virtual_machines_input_to_yojson request)
+      ~shape_name:"BackupOnPremises_v20210101.ListVirtualMachines" ~service
+      ~output_deserializer:Json_deserializers.list_virtual_machines_output_of_yojson
+      ~error_deserializer
+
+  let request context (request : list_virtual_machines_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_virtual_machines_input) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_virtual_machines_input) (output : list_virtual_machines_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_virtual_machines_input) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_virtual_machines_output) =
+    match output.virtual_machines with Some items -> items | None -> []
 end

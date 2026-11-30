@@ -374,6 +374,60 @@ let make_queue_slurm_configuration_request
     ?slurm_custom_settings:(slurm_custom_settings_ : slurm_custom_settings option) () =
   ({ slurm_custom_settings = slurm_custom_settings_ } : queue_slurm_configuration_request)
 
+let make_list_queues_response ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ~queues:(queues_ : queue_list) () =
+  ({ next_token = next_token_; queues = queues_ } : list_queues_response)
+
+let make_list_queues_request ?max_results:(max_results_ : max_results option)
+    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ~cluster_identifier:(cluster_identifier_ : cluster_identifier) () =
+  ({
+     max_results = max_results_;
+     next_token = next_token_;
+     cluster_identifier = cluster_identifier_;
+   }
+    : list_queues_request)
+
+let make_get_queue_response ?queue:(queue_ : queue option) () =
+  ({ queue = queue_ } : get_queue_response)
+
+let make_get_queue_request ~queue_identifier:(queue_identifier_ : queue_identifier)
+    ~cluster_identifier:(cluster_identifier_ : cluster_identifier) () =
+  ({ queue_identifier = queue_identifier_; cluster_identifier = cluster_identifier_ }
+    : get_queue_request)
+
+let make_delete_queue_response () = (() : unit)
+
+let make_delete_queue_request ?client_token:(client_token_ : sb_client_token option)
+    ~queue_identifier:(queue_identifier_ : queue_identifier)
+    ~cluster_identifier:(cluster_identifier_ : cluster_identifier) () =
+  ({
+     client_token = client_token_;
+     queue_identifier = queue_identifier_;
+     cluster_identifier = cluster_identifier_;
+   }
+    : delete_queue_request)
+
+let make_create_queue_response ?queue:(queue_ : queue option) () =
+  ({ queue = queue_ } : create_queue_response)
+
+let make_create_queue_request ?tags:(tags_ : request_tag_map option)
+    ?client_token:(client_token_ : sb_client_token option)
+    ?slurm_configuration:(slurm_configuration_ : queue_slurm_configuration_request option)
+    ?compute_node_group_configurations:
+      (compute_node_group_configurations_ : compute_node_group_configuration_list option)
+    ~queue_name:(queue_name_ : queue_name)
+    ~cluster_identifier:(cluster_identifier_ : cluster_identifier) () =
+  ({
+     tags = tags_;
+     client_token = client_token_;
+     slurm_configuration = slurm_configuration_;
+     compute_node_group_configurations = compute_node_group_configurations_;
+     queue_name = queue_name_;
+     cluster_identifier = cluster_identifier_;
+   }
+    : create_queue_request)
+
 let make_networking_request ?network_type:(network_type_ : network_type option)
     ?security_group_ids:(security_group_ids_ : security_group_id_list option)
     ?subnet_ids:(subnet_ids_ : subnet_id_list option) () =
@@ -389,20 +443,6 @@ let make_list_tags_for_resource_response ?tags:(tags_ : response_tag_map option)
 
 let make_list_tags_for_resource_request ~resource_arn:(resource_arn_ : arn) () =
   ({ resource_arn = resource_arn_ } : list_tags_for_resource_request)
-
-let make_list_queues_response ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ~queues:(queues_ : queue_list) () =
-  ({ next_token = next_token_; queues = queues_ } : list_queues_response)
-
-let make_list_queues_request ?max_results:(max_results_ : max_results option)
-    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ~cluster_identifier:(cluster_identifier_ : cluster_identifier) () =
-  ({
-     max_results = max_results_;
-     next_token = next_token_;
-     cluster_identifier = cluster_identifier_;
-   }
-    : list_queues_request)
 
 let make_compute_node_group_summary ~status:(status_ : compute_node_group_status)
     ~modified_at:(modified_at_ : Smaws_Lib.Smithy_api.Types.timestamp)
@@ -461,14 +501,6 @@ let make_list_clusters_request ?max_results:(max_results_ : max_results option)
     ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
   ({ max_results = max_results_; next_token = next_token_ } : list_clusters_request)
 
-let make_get_queue_response ?queue:(queue_ : queue option) () =
-  ({ queue = queue_ } : get_queue_response)
-
-let make_get_queue_request ~queue_identifier:(queue_identifier_ : queue_identifier)
-    ~cluster_identifier:(cluster_identifier_ : cluster_identifier) () =
-  ({ queue_identifier = queue_identifier_; cluster_identifier = cluster_identifier_ }
-    : get_queue_request)
-
 let make_get_compute_node_group_response
     ?compute_node_group:(compute_node_group_ : compute_node_group option) () =
   ({ compute_node_group = compute_node_group_ } : get_compute_node_group_response)
@@ -488,18 +520,6 @@ let make_get_cluster_response ?cluster:(cluster_ : cluster option) () =
 let make_get_cluster_request ~cluster_identifier:(cluster_identifier_ : cluster_identifier) () =
   ({ cluster_identifier = cluster_identifier_ } : get_cluster_request)
 
-let make_delete_queue_response () = (() : unit)
-
-let make_delete_queue_request ?client_token:(client_token_ : sb_client_token option)
-    ~queue_identifier:(queue_identifier_ : queue_identifier)
-    ~cluster_identifier:(cluster_identifier_ : cluster_identifier) () =
-  ({
-     client_token = client_token_;
-     queue_identifier = queue_identifier_;
-     cluster_identifier = cluster_identifier_;
-   }
-    : delete_queue_request)
-
 let make_delete_compute_node_group_response () = (() : unit)
 
 let make_delete_compute_node_group_request ?client_token:(client_token_ : sb_client_token option)
@@ -518,26 +538,6 @@ let make_delete_cluster_request ?client_token:(client_token_ : sb_client_token o
     ~cluster_identifier:(cluster_identifier_ : cluster_identifier) () =
   ({ client_token = client_token_; cluster_identifier = cluster_identifier_ }
     : delete_cluster_request)
-
-let make_create_queue_response ?queue:(queue_ : queue option) () =
-  ({ queue = queue_ } : create_queue_response)
-
-let make_create_queue_request ?tags:(tags_ : request_tag_map option)
-    ?client_token:(client_token_ : sb_client_token option)
-    ?slurm_configuration:(slurm_configuration_ : queue_slurm_configuration_request option)
-    ?compute_node_group_configurations:
-      (compute_node_group_configurations_ : compute_node_group_configuration_list option)
-    ~queue_name:(queue_name_ : queue_name)
-    ~cluster_identifier:(cluster_identifier_ : cluster_identifier) () =
-  ({
-     tags = tags_;
-     client_token = client_token_;
-     slurm_configuration = slurm_configuration_;
-     compute_node_group_configurations = compute_node_group_configurations_;
-     queue_name = queue_name_;
-     cluster_identifier = cluster_identifier_;
-   }
-    : create_queue_request)
 
 let make_create_compute_node_group_response
     ?compute_node_group:(compute_node_group_ : compute_node_group option) () =

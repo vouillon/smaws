@@ -56,7 +56,7 @@ let update_queue_request_to_yojson (x : update_queue_request) =
       ( "clientToken",
         Some
           (sb_client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ( "slurmConfiguration",
         option_to_yojson update_queue_slurm_configuration_request_to_yojson x.slurm_configuration );
       ( "computeNodeGroupConfigurations",
@@ -142,7 +142,7 @@ let update_compute_node_group_request_to_yojson (x : update_compute_node_group_r
       ( "clientToken",
         Some
           (sb_client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ( "slurmConfiguration",
         option_to_yojson update_compute_node_group_slurm_configuration_request_to_yojson
           x.slurm_configuration );
@@ -241,7 +241,7 @@ let update_cluster_request_to_yojson (x : update_cluster_request) =
       ( "clientToken",
         Some
           (sb_client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("clusterIdentifier", Some (cluster_identifier_to_yojson x.cluster_identifier));
     ]
 
@@ -293,18 +293,7 @@ let queue_slurm_configuration_request_to_yojson (x : queue_slurm_configuration_r
         option_to_yojson slurm_custom_settings_to_yojson x.slurm_custom_settings );
     ]
 
-let networking_request_to_yojson (x : networking_request) =
-  assoc_to_yojson
-    [
-      ("networkType", option_to_yojson network_type_to_yojson x.network_type);
-      ("securityGroupIds", option_to_yojson security_group_id_list_to_yojson x.security_group_ids);
-      ("subnetIds", option_to_yojson subnet_id_list_to_yojson x.subnet_ids);
-    ]
-
 let max_results_to_yojson = int_to_yojson
-
-let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
-  assoc_to_yojson [ ("resourceArn", Some (arn_to_yojson x.resource_arn)) ]
 
 let list_queues_request_to_yojson (x : list_queues_request) =
   assoc_to_yojson
@@ -314,6 +303,52 @@ let list_queues_request_to_yojson (x : list_queues_request) =
         option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
       ("clusterIdentifier", Some (cluster_identifier_to_yojson x.cluster_identifier));
     ]
+
+let get_queue_request_to_yojson (x : get_queue_request) =
+  assoc_to_yojson
+    [
+      ("queueIdentifier", Some (queue_identifier_to_yojson x.queue_identifier));
+      ("clusterIdentifier", Some (cluster_identifier_to_yojson x.cluster_identifier));
+    ]
+
+let delete_queue_request_to_yojson (x : delete_queue_request) =
+  assoc_to_yojson
+    [
+      ( "clientToken",
+        Some
+          (sb_client_token_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+      ("queueIdentifier", Some (queue_identifier_to_yojson x.queue_identifier));
+      ("clusterIdentifier", Some (cluster_identifier_to_yojson x.cluster_identifier));
+    ]
+
+let create_queue_request_to_yojson (x : create_queue_request) =
+  assoc_to_yojson
+    [
+      ("tags", option_to_yojson request_tag_map_to_yojson x.tags);
+      ( "clientToken",
+        Some
+          (sb_client_token_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+      ( "slurmConfiguration",
+        option_to_yojson queue_slurm_configuration_request_to_yojson x.slurm_configuration );
+      ( "computeNodeGroupConfigurations",
+        option_to_yojson compute_node_group_configuration_list_to_yojson
+          x.compute_node_group_configurations );
+      ("queueName", Some (queue_name_to_yojson x.queue_name));
+      ("clusterIdentifier", Some (cluster_identifier_to_yojson x.cluster_identifier));
+    ]
+
+let networking_request_to_yojson (x : networking_request) =
+  assoc_to_yojson
+    [
+      ("networkType", option_to_yojson network_type_to_yojson x.network_type);
+      ("securityGroupIds", option_to_yojson security_group_id_list_to_yojson x.security_group_ids);
+      ("subnetIds", option_to_yojson subnet_id_list_to_yojson x.subnet_ids);
+    ]
+
+let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
+  assoc_to_yojson [ ("resourceArn", Some (arn_to_yojson x.resource_arn)) ]
 
 let list_compute_node_groups_request_to_yojson (x : list_compute_node_groups_request) =
   assoc_to_yojson
@@ -332,13 +367,6 @@ let list_clusters_request_to_yojson (x : list_clusters_request) =
         option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
     ]
 
-let get_queue_request_to_yojson (x : get_queue_request) =
-  assoc_to_yojson
-    [
-      ("queueIdentifier", Some (queue_identifier_to_yojson x.queue_identifier));
-      ("clusterIdentifier", Some (cluster_identifier_to_yojson x.cluster_identifier));
-    ]
-
 let get_compute_node_group_request_to_yojson (x : get_compute_node_group_request) =
   assoc_to_yojson
     [
@@ -351,24 +379,13 @@ let get_cluster_request_to_yojson (x : get_cluster_request) =
   assoc_to_yojson
     [ ("clusterIdentifier", Some (cluster_identifier_to_yojson x.cluster_identifier)) ]
 
-let delete_queue_request_to_yojson (x : delete_queue_request) =
-  assoc_to_yojson
-    [
-      ( "clientToken",
-        Some
-          (sb_client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-      ("queueIdentifier", Some (queue_identifier_to_yojson x.queue_identifier));
-      ("clusterIdentifier", Some (cluster_identifier_to_yojson x.cluster_identifier));
-    ]
-
 let delete_compute_node_group_request_to_yojson (x : delete_compute_node_group_request) =
   assoc_to_yojson
     [
       ( "clientToken",
         Some
           (sb_client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ( "computeNodeGroupIdentifier",
         Some (compute_node_group_identifier_to_yojson x.compute_node_group_identifier) );
       ("clusterIdentifier", Some (cluster_identifier_to_yojson x.cluster_identifier));
@@ -380,24 +397,7 @@ let delete_cluster_request_to_yojson (x : delete_cluster_request) =
       ( "clientToken",
         Some
           (sb_client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-      ("clusterIdentifier", Some (cluster_identifier_to_yojson x.cluster_identifier));
-    ]
-
-let create_queue_request_to_yojson (x : create_queue_request) =
-  assoc_to_yojson
-    [
-      ("tags", option_to_yojson request_tag_map_to_yojson x.tags);
-      ( "clientToken",
-        Some
-          (sb_client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-      ( "slurmConfiguration",
-        option_to_yojson queue_slurm_configuration_request_to_yojson x.slurm_configuration );
-      ( "computeNodeGroupConfigurations",
-        option_to_yojson compute_node_group_configuration_list_to_yojson
-          x.compute_node_group_configurations );
-      ("queueName", Some (queue_name_to_yojson x.queue_name));
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("clusterIdentifier", Some (cluster_identifier_to_yojson x.cluster_identifier));
     ]
 
@@ -419,7 +419,7 @@ let create_compute_node_group_request_to_yojson (x : create_compute_node_group_r
       ( "clientToken",
         Some
           (sb_client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ( "slurmConfiguration",
         option_to_yojson compute_node_group_slurm_configuration_request_to_yojson
           x.slurm_configuration );
@@ -470,7 +470,7 @@ let create_cluster_request_to_yojson (x : create_cluster_request) =
       ( "clientToken",
         Some
           (sb_client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ( "slurmConfiguration",
         option_to_yojson cluster_slurm_configuration_request_to_yojson x.slurm_configuration );
       ("networking", Some (networking_request_to_yojson x.networking));

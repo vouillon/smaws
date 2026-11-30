@@ -2310,7 +2310,7 @@ let create_thesaurus_request_to_yojson (x : create_thesaurus_request) =
       ( "ClientToken",
         Some
           (client_token_name_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("SourceS3Path", Some (s3_path_to_yojson x.source_s3_path));
       ("Tags", option_to_yojson tag_list_to_yojson x.tags);
       ("RoleArn", Some (role_arn_to_yojson x.role_arn));
@@ -2328,7 +2328,7 @@ let create_query_suggestions_block_list_request_to_yojson
       ( "ClientToken",
         Some
           (client_token_name_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("SourceS3Path", Some (s3_path_to_yojson x.source_s3_path));
       ("Description", option_to_yojson description_to_yojson x.description);
       ("Name", Some (query_suggestions_block_list_name_to_yojson x.name));
@@ -2348,7 +2348,7 @@ let create_index_request_to_yojson (x : create_index_request) =
       ( "ClientToken",
         Some
           (client_token_name_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Description", option_to_yojson description_to_yojson x.description);
       ( "ServerSideEncryptionConfiguration",
         option_to_yojson server_side_encryption_configuration_to_yojson
@@ -2379,7 +2379,7 @@ let create_faq_request_to_yojson (x : create_faq_request) =
       ( "ClientToken",
         Some
           (client_token_name_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("FileFormat", option_to_yojson faq_file_format_to_yojson x.file_format);
       ("Tags", option_to_yojson tag_list_to_yojson x.tags);
       ("RoleArn", Some (role_arn_to_yojson x.role_arn));
@@ -2395,7 +2395,7 @@ let create_experience_request_to_yojson (x : create_experience_request) =
       ( "ClientToken",
         Some
           (client_token_name_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Description", option_to_yojson description_to_yojson x.description);
       ("Configuration", option_to_yojson experience_configuration_to_yojson x.configuration);
       ("RoleArn", option_to_yojson role_arn_to_yojson x.role_arn);
@@ -2413,7 +2413,7 @@ let create_data_source_request_to_yojson (x : create_data_source_request) =
       ( "ClientToken",
         Some
           (client_token_name_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Tags", option_to_yojson tag_list_to_yojson x.tags);
       ("RoleArn", option_to_yojson role_arn_to_yojson x.role_arn);
       ("Schedule", option_to_yojson scan_schedule_to_yojson x.schedule);
@@ -2433,7 +2433,7 @@ let create_access_control_configuration_request_to_yojson
       ( "ClientToken",
         Some
           (client_token_name_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ( "HierarchicalAccessControlList",
         option_to_yojson hierarchical_principal_list_to_yojson x.hierarchical_access_control_list );
       ("AccessControlList", option_to_yojson principal_list_to_yojson x.access_control_list);

@@ -72,63 +72,6 @@ module BatchCreateBillScenarioCommitmentModification = struct
     Smaws_Lib.Direct.call context operation request
 end
 
-module BatchCreateBillScenarioUsageModification = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `DataUnavailableException of data_unavailable_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-  let error_deserializer tree path = Errors.error_deserializer tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : batch_create_bill_scenario_usage_modification_request) -> [])
-      ~input_serializer:(fun (request : batch_create_bill_scenario_usage_modification_request) ->
-        Json_serializers.batch_create_bill_scenario_usage_modification_request_to_yojson request)
-      ~shape_name:"AWSBCMPricingCalculator.BatchCreateBillScenarioUsageModification" ~service
-      ~output_deserializer:
-        Json_deserializers.batch_create_bill_scenario_usage_modification_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : batch_create_bill_scenario_usage_modification_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context
-      (request : batch_create_bill_scenario_usage_modification_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module BatchCreateWorkloadEstimateUsage = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `DataUnavailableException of data_unavailable_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-  let error_deserializer tree path = Errors.error_deserializer tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : batch_create_workload_estimate_usage_request) -> [])
-      ~input_serializer:(fun (request : batch_create_workload_estimate_usage_request) ->
-        Json_serializers.batch_create_workload_estimate_usage_request_to_yojson request)
-      ~shape_name:"AWSBCMPricingCalculator.BatchCreateWorkloadEstimateUsage" ~service
-      ~output_deserializer:
-        Json_deserializers.batch_create_workload_estimate_usage_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : batch_create_workload_estimate_usage_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : batch_create_workload_estimate_usage_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
 module BatchDeleteBillScenarioCommitmentModification = struct
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -162,68 +105,6 @@ module BatchDeleteBillScenarioCommitmentModification = struct
 
   let request_with_metadata context
       (request : batch_delete_bill_scenario_commitment_modification_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module BatchDeleteBillScenarioUsageModification = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `DataUnavailableException of data_unavailable_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-  let error_deserializer tree path = Errors.error_deserializer tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : batch_delete_bill_scenario_usage_modification_request) -> [])
-      ~input_serializer:(fun (request : batch_delete_bill_scenario_usage_modification_request) ->
-        Json_serializers.batch_delete_bill_scenario_usage_modification_request_to_yojson request)
-      ~shape_name:"AWSBCMPricingCalculator.BatchDeleteBillScenarioUsageModification" ~service
-      ~output_deserializer:
-        Json_deserializers.batch_delete_bill_scenario_usage_modification_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : batch_delete_bill_scenario_usage_modification_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context
-      (request : batch_delete_bill_scenario_usage_modification_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module BatchDeleteWorkloadEstimateUsage = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `DataUnavailableException of data_unavailable_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : batch_delete_workload_estimate_usage_request) -> [])
-      ~input_serializer:(fun (request : batch_delete_workload_estimate_usage_request) ->
-        Json_serializers.batch_delete_workload_estimate_usage_request_to_yojson request)
-      ~shape_name:"AWSBCMPricingCalculator.BatchDeleteWorkloadEstimateUsage" ~service
-      ~output_deserializer:
-        Json_deserializers.batch_delete_workload_estimate_usage_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : batch_delete_workload_estimate_usage_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : batch_delete_workload_estimate_usage_request) =
     Smaws_Lib.Direct.call context operation request
 end
 
@@ -263,6 +144,64 @@ module BatchUpdateBillScenarioCommitmentModification = struct
     Smaws_Lib.Direct.call context operation request
 end
 
+module BatchCreateBillScenarioUsageModification = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `DataUnavailableException of data_unavailable_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_create_bill_scenario_usage_modification_request) -> [])
+      ~input_serializer:(fun (request : batch_create_bill_scenario_usage_modification_request) ->
+        Json_serializers.batch_create_bill_scenario_usage_modification_request_to_yojson request)
+      ~shape_name:"AWSBCMPricingCalculator.BatchCreateBillScenarioUsageModification" ~service
+      ~output_deserializer:
+        Json_deserializers.batch_create_bill_scenario_usage_modification_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : batch_create_bill_scenario_usage_modification_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context
+      (request : batch_create_bill_scenario_usage_modification_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module BatchDeleteBillScenarioUsageModification = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `DataUnavailableException of data_unavailable_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_delete_bill_scenario_usage_modification_request) -> [])
+      ~input_serializer:(fun (request : batch_delete_bill_scenario_usage_modification_request) ->
+        Json_serializers.batch_delete_bill_scenario_usage_modification_request_to_yojson request)
+      ~shape_name:"AWSBCMPricingCalculator.BatchDeleteBillScenarioUsageModification" ~service
+      ~output_deserializer:
+        Json_deserializers.batch_delete_bill_scenario_usage_modification_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : batch_delete_bill_scenario_usage_modification_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context
+      (request : batch_delete_bill_scenario_usage_modification_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
 module BatchUpdateBillScenarioUsageModification = struct
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -289,39 +228,6 @@ module BatchUpdateBillScenarioUsageModification = struct
 
   let request_with_metadata context
       (request : batch_update_bill_scenario_usage_modification_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module BatchUpdateWorkloadEstimateUsage = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `DataUnavailableException of data_unavailable_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : batch_update_workload_estimate_usage_request) -> [])
-      ~input_serializer:(fun (request : batch_update_workload_estimate_usage_request) ->
-        Json_serializers.batch_update_workload_estimate_usage_request_to_yojson request)
-      ~shape_name:"AWSBCMPricingCalculator.BatchUpdateWorkloadEstimateUsage" ~service
-      ~output_deserializer:
-        Json_deserializers.batch_update_workload_estimate_usage_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : batch_update_workload_estimate_usage_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : batch_update_workload_estimate_usage_request) =
     Smaws_Lib.Direct.call context operation request
 end
 
@@ -389,38 +295,6 @@ module CreateBillScenario = struct
     Smaws_Lib.Direct.call context operation request
 end
 
-module CreateWorkloadEstimate = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `DataUnavailableException of data_unavailable_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_workload_estimate_request) -> [])
-      ~input_serializer:(fun (request : create_workload_estimate_request) ->
-        Json_serializers.create_workload_estimate_request_to_yojson request)
-      ~shape_name:"AWSBCMPricingCalculator.CreateWorkloadEstimate" ~service
-      ~output_deserializer:Json_deserializers.create_workload_estimate_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : create_workload_estimate_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_workload_estimate_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
 module DeleteBillEstimate = struct
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -480,35 +354,6 @@ module DeleteBillScenario = struct
     Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : delete_bill_scenario_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteWorkloadEstimate = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error | `DataUnavailableException of data_unavailable_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_workload_estimate_request) -> [])
-      ~input_serializer:(fun (request : delete_workload_estimate_request) ->
-        Json_serializers.delete_workload_estimate_request_to_yojson request)
-      ~shape_name:"AWSBCMPricingCalculator.DeleteWorkloadEstimate" ~service
-      ~output_deserializer:Json_deserializers.delete_workload_estimate_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_workload_estimate_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_workload_estimate_request) =
     Smaws_Lib.Direct.call context operation request
 end
 
@@ -599,37 +444,6 @@ module GetPreferences = struct
     Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_preferences_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetWorkloadEstimate = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `DataUnavailableException of data_unavailable_exception
-    | `ResourceNotFoundException of resource_not_found_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_workload_estimate_request) -> [])
-      ~input_serializer:(fun (request : get_workload_estimate_request) ->
-        Json_serializers.get_workload_estimate_request_to_yojson request)
-      ~shape_name:"AWSBCMPricingCalculator.GetWorkloadEstimate" ~service
-      ~output_deserializer:Json_deserializers.get_workload_estimate_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : get_workload_estimate_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_workload_estimate_request) =
     Smaws_Lib.Direct.call context operation request
 end
 
@@ -1071,106 +885,6 @@ module ListTagsForResource = struct
     Smaws_Lib.Direct.call context operation request
 end
 
-module ListWorkloadEstimateUsage = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `DataUnavailableException of data_unavailable_exception
-    | `ResourceNotFoundException of resource_not_found_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_workload_estimate_usage_request) -> [])
-      ~input_serializer:(fun (request : list_workload_estimate_usage_request) ->
-        Json_serializers.list_workload_estimate_usage_request_to_yojson request)
-      ~shape_name:"AWSBCMPricingCalculator.ListWorkloadEstimateUsage" ~service
-      ~output_deserializer:Json_deserializers.list_workload_estimate_usage_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : list_workload_estimate_usage_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_workload_estimate_usage_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_workload_estimate_usage_request)
-          (output : list_workload_estimate_usage_response)
-        ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_workload_estimate_usage_request) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_workload_estimate_usage_response) =
-    match output.items with Some items -> items | None -> []
-end
-
-module ListWorkloadEstimates = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error | `DataUnavailableException of data_unavailable_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_workload_estimates_request) -> [])
-      ~input_serializer:(fun (request : list_workload_estimates_request) ->
-        Json_serializers.list_workload_estimates_request_to_yojson request)
-      ~shape_name:"AWSBCMPricingCalculator.ListWorkloadEstimates" ~service
-      ~output_deserializer:Json_deserializers.list_workload_estimates_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : list_workload_estimates_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_workload_estimates_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_workload_estimates_request)
-          (output : list_workload_estimates_response)
-        ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_workload_estimates_request) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_workload_estimates_response) =
-    match output.items with Some items -> items | None -> []
-end
-
 module TagResource = struct
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1325,6 +1039,69 @@ module UpdatePreferences = struct
     Smaws_Lib.Direct.call context operation request
 end
 
+module CreateWorkloadEstimate = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `DataUnavailableException of data_unavailable_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_workload_estimate_request) -> [])
+      ~input_serializer:(fun (request : create_workload_estimate_request) ->
+        Json_serializers.create_workload_estimate_request_to_yojson request)
+      ~shape_name:"AWSBCMPricingCalculator.CreateWorkloadEstimate" ~service
+      ~output_deserializer:Json_deserializers.create_workload_estimate_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : create_workload_estimate_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_workload_estimate_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetWorkloadEstimate = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DataUnavailableException of data_unavailable_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_workload_estimate_request) -> [])
+      ~input_serializer:(fun (request : get_workload_estimate_request) ->
+        Json_serializers.get_workload_estimate_request_to_yojson request)
+      ~shape_name:"AWSBCMPricingCalculator.GetWorkloadEstimate" ~service
+      ~output_deserializer:Json_deserializers.get_workload_estimate_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : get_workload_estimate_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_workload_estimate_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
 module UpdateWorkloadEstimate = struct
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1354,5 +1131,228 @@ module UpdateWorkloadEstimate = struct
     Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : update_workload_estimate_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteWorkloadEstimate = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `DataUnavailableException of data_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_workload_estimate_request) -> [])
+      ~input_serializer:(fun (request : delete_workload_estimate_request) ->
+        Json_serializers.delete_workload_estimate_request_to_yojson request)
+      ~shape_name:"AWSBCMPricingCalculator.DeleteWorkloadEstimate" ~service
+      ~output_deserializer:Json_deserializers.delete_workload_estimate_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_workload_estimate_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_workload_estimate_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListWorkloadEstimates = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `DataUnavailableException of data_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_workload_estimates_request) -> [])
+      ~input_serializer:(fun (request : list_workload_estimates_request) ->
+        Json_serializers.list_workload_estimates_request_to_yojson request)
+      ~shape_name:"AWSBCMPricingCalculator.ListWorkloadEstimates" ~service
+      ~output_deserializer:Json_deserializers.list_workload_estimates_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : list_workload_estimates_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_workload_estimates_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_workload_estimates_request)
+          (output : list_workload_estimates_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_workload_estimates_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_workload_estimates_response) =
+    match output.items with Some items -> items | None -> []
+end
+
+module ListWorkloadEstimateUsage = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DataUnavailableException of data_unavailable_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_workload_estimate_usage_request) -> [])
+      ~input_serializer:(fun (request : list_workload_estimate_usage_request) ->
+        Json_serializers.list_workload_estimate_usage_request_to_yojson request)
+      ~shape_name:"AWSBCMPricingCalculator.ListWorkloadEstimateUsage" ~service
+      ~output_deserializer:Json_deserializers.list_workload_estimate_usage_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : list_workload_estimate_usage_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_workload_estimate_usage_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_workload_estimate_usage_request)
+          (output : list_workload_estimate_usage_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_workload_estimate_usage_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_workload_estimate_usage_response) =
+    match output.items with Some items -> items | None -> []
+end
+
+module BatchCreateWorkloadEstimateUsage = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `DataUnavailableException of data_unavailable_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_create_workload_estimate_usage_request) -> [])
+      ~input_serializer:(fun (request : batch_create_workload_estimate_usage_request) ->
+        Json_serializers.batch_create_workload_estimate_usage_request_to_yojson request)
+      ~shape_name:"AWSBCMPricingCalculator.BatchCreateWorkloadEstimateUsage" ~service
+      ~output_deserializer:
+        Json_deserializers.batch_create_workload_estimate_usage_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : batch_create_workload_estimate_usage_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : batch_create_workload_estimate_usage_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module BatchDeleteWorkloadEstimateUsage = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DataUnavailableException of data_unavailable_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_delete_workload_estimate_usage_request) -> [])
+      ~input_serializer:(fun (request : batch_delete_workload_estimate_usage_request) ->
+        Json_serializers.batch_delete_workload_estimate_usage_request_to_yojson request)
+      ~shape_name:"AWSBCMPricingCalculator.BatchDeleteWorkloadEstimateUsage" ~service
+      ~output_deserializer:
+        Json_deserializers.batch_delete_workload_estimate_usage_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : batch_delete_workload_estimate_usage_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : batch_delete_workload_estimate_usage_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module BatchUpdateWorkloadEstimateUsage = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `DataUnavailableException of data_unavailable_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : batch_update_workload_estimate_usage_request) -> [])
+      ~input_serializer:(fun (request : batch_update_workload_estimate_usage_request) ->
+        Json_serializers.batch_update_workload_estimate_usage_request_to_yojson request)
+      ~shape_name:"AWSBCMPricingCalculator.BatchUpdateWorkloadEstimateUsage" ~service
+      ~output_deserializer:
+        Json_deserializers.batch_update_workload_estimate_usage_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : batch_update_workload_estimate_usage_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : batch_update_workload_estimate_usage_request) =
     Smaws_Lib.Direct.call context operation request
 end

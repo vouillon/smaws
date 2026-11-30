@@ -6,10 +6,10 @@ module Errors : sig
     | `AccessDeniedException of access_denied_exception
     | `ConflictException of conflict_exception
     | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+    | `ResourceNotFoundException of resource_not_found_exception ]
 
   val error_to_string : t -> string
 end
@@ -2752,7 +2752,7 @@ end
 
 [@@@ocaml.text "{2:resource-applicationaccessscope ApplicationAccessScope}"]
 
-module DeleteApplicationAccessScope : sig
+module PutApplicationAccessScope : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
@@ -2766,7 +2766,7 @@ module DeleteApplicationAccessScope : sig
   val error_to_string : errors -> string
 
   val operation :
-    ( delete_application_access_scope_request,
+    ( put_application_access_scope_request,
       Smaws_Lib.Smithy_api.Types.unit_,
       [> errors ] )
     Smaws_Lib.Operation.t
@@ -2774,17 +2774,19 @@ module DeleteApplicationAccessScope : sig
 
   val request :
     'http_type Smaws_Lib.Context.t ->
-    delete_application_access_scope_request ->
+    put_application_access_scope_request ->
     (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
-    delete_application_access_scope_request ->
+    put_application_access_scope_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
       [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes an IAM Identity Center access scope from an application."]
+[@@ocaml.doc
+  "Adds or updates the list of authorized targets for an IAM Identity Center access scope for an \
+   application."]
 
 module GetApplicationAccessScope : sig
   type errors =
@@ -2819,6 +2821,40 @@ module GetApplicationAccessScope : sig
 end
 [@@ocaml.doc
   "Retrieves the authorized targets for an IAM Identity Center access scope for an application."]
+
+module DeleteApplicationAccessScope : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( delete_application_access_scope_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_application_access_scope_request ->
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_application_access_scope_request ->
+    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Deletes an IAM Identity Center access scope from an application."]
 
 module ListApplicationAccessScopes : sig
   type errors =
@@ -2872,7 +2908,9 @@ module ListApplicationAccessScopes : sig
 end
 [@@ocaml.doc "Lists the access scopes and authorized targets associated with an application."]
 
-module PutApplicationAccessScope : sig
+[@@@ocaml.text "{2:resource-applicationauthenticationmethod ApplicationAuthenticationMethod}"]
+
+module PutApplicationAuthenticationMethod : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
@@ -2886,7 +2924,7 @@ module PutApplicationAccessScope : sig
   val error_to_string : errors -> string
 
   val operation :
-    ( put_application_access_scope_request,
+    ( put_application_authentication_method_request,
       Smaws_Lib.Smithy_api.Types.unit_,
       [> errors ] )
     Smaws_Lib.Operation.t
@@ -2894,21 +2932,50 @@ module PutApplicationAccessScope : sig
 
   val request :
     'http_type Smaws_Lib.Context.t ->
-    put_application_access_scope_request ->
+    put_application_authentication_method_request ->
     (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
-    put_application_access_scope_request ->
+    put_application_authentication_method_request ->
     ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
       [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  "Adds or updates the list of authorized targets for an IAM Identity Center access scope for an \
-   application."]
+[@@ocaml.doc "Adds or updates an authentication method for an application."]
 
-[@@@ocaml.text "{2:resource-applicationauthenticationmethod ApplicationAuthenticationMethod}"]
+module GetApplicationAuthenticationMethod : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( get_application_authentication_method_request,
+      get_application_authentication_method_response,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_application_authentication_method_request ->
+    (get_application_authentication_method_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_application_authentication_method_request ->
+    ( get_application_authentication_method_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Retrieves details about an authentication method used by an application."]
 
 module DeleteApplicationAuthenticationMethod : sig
   type errors =
@@ -2943,39 +3010,6 @@ module DeleteApplicationAuthenticationMethod : sig
     result
 end
 [@@ocaml.doc "Deletes an authentication method from an application."]
-
-module GetApplicationAuthenticationMethod : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( get_application_authentication_method_request,
-      get_application_authentication_method_response,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_application_authentication_method_request ->
-    (get_application_authentication_method_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_application_authentication_method_request ->
-    ( get_application_authentication_method_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Retrieves details about an authentication method used by an application."]
 
 module ListApplicationAuthenticationMethods : sig
   type errors =
@@ -3029,160 +3063,7 @@ module ListApplicationAuthenticationMethods : sig
 end
 [@@ocaml.doc "Lists all of the authentication methods supported by the specified application."]
 
-module PutApplicationAuthenticationMethod : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( put_application_authentication_method_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    put_application_authentication_method_request ->
-    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    put_application_authentication_method_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Adds or updates an authentication method for an application."]
-
 [@@@ocaml.text "{2:resource-applicationgrant ApplicationGrant}"]
-
-module DeleteApplicationGrant : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( delete_application_grant_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_application_grant_request ->
-    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_application_grant_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Deletes a grant from an application."]
-
-module GetApplicationGrant : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( get_application_grant_request,
-      get_application_grant_response,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_application_grant_request ->
-    (get_application_grant_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_application_grant_request ->
-    ( get_application_grant_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Retrieves details about an application grant."]
-
-module ListApplicationGrants : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( list_application_grants_request,
-      list_application_grants_response,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_application_grants_request ->
-    (list_application_grants_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    list_application_grants_request ->
-    ( list_application_grants_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-
-  val paginator :
-    ( list_application_grants_request,
-      list_application_grants_response,
-      [> errors ] )
-    Smaws_Lib.Paginator.t
-  [@@ocaml.doc
-    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
-
-  val pages :
-    'http_type Smaws_Lib.Context.t ->
-    list_application_grants_request ->
-    (list_application_grants_response, [> errors ]) result Seq.t
-  [@@ocaml.doc
-    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
-    \        element "]
-
-  val items : list_application_grants_response -> grants
-  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
-end
-[@@ocaml.doc "List the grants associated with an application."]
 
 module PutApplicationGrant : sig
   type errors =
@@ -3251,3 +3132,122 @@ end
   \ \n\
    {ul {- Connecting to custom applications.} {- Configuring an Amazon Web Services service to \
    make calls to another Amazon Web Services services using JWT tokens.}}"]
+
+module GetApplicationGrant : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( get_application_grant_request,
+      get_application_grant_response,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_application_grant_request ->
+    (get_application_grant_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_application_grant_request ->
+    ( get_application_grant_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Retrieves details about an application grant."]
+
+module DeleteApplicationGrant : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( delete_application_grant_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_application_grant_request ->
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_application_grant_request ->
+    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Deletes a grant from an application."]
+
+module ListApplicationGrants : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( list_application_grants_request,
+      list_application_grants_response,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    list_application_grants_request ->
+    (list_application_grants_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    list_application_grants_request ->
+    ( list_application_grants_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+
+  val paginator :
+    ( list_application_grants_request,
+      list_application_grants_response,
+      [> errors ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_application_grants_request ->
+    (list_application_grants_response, [> errors ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_application_grants_response -> grants
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
+end
+[@@ocaml.doc "List the grants associated with an application."]

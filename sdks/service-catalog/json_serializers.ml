@@ -913,7 +913,7 @@ let disassociate_service_action_from_provisioning_artifact_input_to_yojson
       ( "IdempotencyToken",
         Some
           (idempotency_token_to_yojson
-             (Option.value x.idempotency_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.idempotency_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("AcceptLanguage", option_to_yojson accept_language_to_yojson x.accept_language);
       ("ServiceActionId", Some (id_to_yojson x.service_action_id));
       ("ProvisioningArtifactId", Some (id_to_yojson x.provisioning_artifact_id));
@@ -1088,7 +1088,7 @@ let delete_service_action_input_to_yojson (x : delete_service_action_input) =
       ( "IdempotencyToken",
         Some
           (idempotency_token_to_yojson
-             (Option.value x.idempotency_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.idempotency_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("AcceptLanguage", option_to_yojson accept_language_to_yojson x.accept_language);
       ("Id", Some (id_to_yojson x.id));
     ]
@@ -1290,7 +1290,7 @@ let associate_service_action_with_provisioning_artifact_input_to_yojson
       ( "IdempotencyToken",
         Some
           (idempotency_token_to_yojson
-             (Option.value x.idempotency_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.idempotency_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("AcceptLanguage", option_to_yojson accept_language_to_yojson x.accept_language);
       ("ServiceActionId", Some (id_to_yojson x.service_action_id));
       ("ProvisioningArtifactId", Some (id_to_yojson x.provisioning_artifact_id));

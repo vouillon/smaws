@@ -118,7 +118,7 @@ let query_request_to_yojson (x : query_request) =
       ( "ClientToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("QueryString", Some (query_string_to_yojson x.query_string));
     ]
 
@@ -192,7 +192,7 @@ let execute_scheduled_query_request_to_yojson (x : execute_scheduled_query_reque
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("InvocationTime", Some (time_to_yojson x.invocation_time));
       ("ScheduledQueryArn", Some (amazon_resource_name_to_yojson x.scheduled_query_arn));
     ]
@@ -318,7 +318,7 @@ let create_scheduled_query_request_to_yojson (x : create_scheduled_query_request
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("TargetConfiguration", option_to_yojson target_configuration_to_yojson x.target_configuration);
       ( "NotificationConfiguration",
         Some (notification_configuration_to_yojson x.notification_configuration) );

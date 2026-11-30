@@ -148,6 +148,37 @@ val make_relationship_summary :
   unit ->
   relationship_summary
 
+val make_list_relationships_response :
+  ?next_token:next_token -> ?items:relationship_summaries -> unit -> list_relationships_response
+
+val make_list_relationships_sort_base :
+  sort_by:list_relationships_sort_name ->
+  sort_order:sort_order ->
+  unit ->
+  list_relationships_sort_base
+
+val make_list_relationships_request :
+  ?next_token:next_token ->
+  ?sort:list_relationships_sort_base ->
+  ?program_management_account_identifiers:program_management_account_identifier_list ->
+  ?display_names:relationship_display_name_list ->
+  ?association_types:association_type_list ->
+  ?associated_account_ids:account_id_list ->
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  catalog:catalog ->
+  unit ->
+  list_relationships_request
+
+val make_delete_relationship_response : unit -> unit
+
+val make_delete_relationship_request :
+  ?client_token:client_token ->
+  program_management_account_identifier:program_management_account_identifier ->
+  identifier:relationship_identifier ->
+  catalog:catalog ->
+  unit ->
+  delete_relationship_request
+
 val make_relationship_detail :
   ?start_date:date_time ->
   ?updated_at:date_time ->
@@ -164,6 +195,36 @@ val make_relationship_detail :
   ?arn:arn ->
   unit ->
   relationship_detail
+
+val make_get_relationship_response :
+  ?relationship_detail:relationship_detail -> unit -> get_relationship_response
+
+val make_get_relationship_request :
+  identifier:relationship_identifier ->
+  program_management_account_identifier:program_management_account_identifier ->
+  catalog:catalog ->
+  unit ->
+  get_relationship_request
+
+val make_create_relationship_detail :
+  ?id:relationship_id -> ?arn:arn -> unit -> create_relationship_detail
+
+val make_create_relationship_response :
+  ?relationship_detail:create_relationship_detail -> unit -> create_relationship_response
+
+val make_create_relationship_request :
+  ?requested_support_plan:support_plan ->
+  ?tags:tag_list ->
+  ?client_token:client_token ->
+  ?resale_account_model:resale_account_model ->
+  sector:sector ->
+  display_name:relationship_display_name ->
+  associated_account_id:account_id ->
+  program_management_account_identifier:program_management_account_identifier ->
+  association_type:association_type ->
+  catalog:catalog ->
+  unit ->
+  create_relationship_request
 
 val make_reject_channel_handshake_detail :
   ?status:handshake_status ->
@@ -207,46 +268,17 @@ val make_program_management_account_summary :
   unit ->
   program_management_account_summary
 
-val make_program_management_account_handshake_detail :
-  ?program:program -> unit -> program_management_account_handshake_detail
-
-val make_list_tags_for_resource_response : ?tags:tag_list -> unit -> list_tags_for_resource_response
-
-val make_list_tags_for_resource_request :
-  resource_arn:taggable_arn -> unit -> list_tags_for_resource_request
-
-val make_list_relationships_sort_base :
-  sort_by:list_relationships_sort_name ->
-  sort_order:sort_order ->
-  unit ->
-  list_relationships_sort_base
-
-val make_list_relationships_response :
-  ?next_token:next_token -> ?items:relationship_summaries -> unit -> list_relationships_response
-
-val make_list_relationships_request :
+val make_list_program_management_accounts_response :
   ?next_token:next_token ->
-  ?sort:list_relationships_sort_base ->
-  ?program_management_account_identifiers:program_management_account_identifier_list ->
-  ?display_names:relationship_display_name_list ->
-  ?association_types:association_type_list ->
-  ?associated_account_ids:account_id_list ->
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  catalog:catalog ->
+  ?items:program_management_account_summaries ->
   unit ->
-  list_relationships_request
+  list_program_management_accounts_response
 
 val make_list_program_management_accounts_sort_base :
   sort_by:list_program_management_accounts_sort_name ->
   sort_order:sort_order ->
   unit ->
   list_program_management_accounts_sort_base
-
-val make_list_program_management_accounts_response :
-  ?next_token:next_token ->
-  ?items:program_management_account_summaries ->
-  unit ->
-  list_program_management_accounts_response
 
 val make_list_program_management_accounts_request :
   ?next_token:next_token ->
@@ -259,6 +291,72 @@ val make_list_program_management_accounts_request :
   catalog:catalog ->
   unit ->
   list_program_management_accounts_request
+
+val make_delete_program_management_account_response : unit -> unit
+
+val make_delete_program_management_account_request :
+  ?client_token:client_token ->
+  identifier:program_management_account_identifier ->
+  catalog:catalog ->
+  unit ->
+  delete_program_management_account_request
+
+val make_create_program_management_account_detail :
+  ?arn:arn -> ?id:program_management_account_id -> unit -> create_program_management_account_detail
+
+val make_create_program_management_account_response :
+  ?program_management_account_detail:create_program_management_account_detail ->
+  unit ->
+  create_program_management_account_response
+
+val make_create_program_management_account_request :
+  ?tags:tag_list ->
+  ?client_token:client_token ->
+  account_id:account_id ->
+  display_name:program_management_account_display_name ->
+  program:program ->
+  catalog:catalog ->
+  unit ->
+  create_program_management_account_request
+
+val make_program_management_account_handshake_detail :
+  ?program:program -> unit -> program_management_account_handshake_detail
+
+val make_cancel_channel_handshake_detail :
+  ?status:handshake_status ->
+  ?arn:arn ->
+  ?id:channel_handshake_id ->
+  unit ->
+  cancel_channel_handshake_detail
+
+val make_cancel_channel_handshake_response :
+  ?channel_handshake_detail:cancel_channel_handshake_detail ->
+  unit ->
+  cancel_channel_handshake_response
+
+val make_cancel_channel_handshake_request :
+  identifier:channel_handshake_identifier ->
+  catalog:catalog ->
+  unit ->
+  cancel_channel_handshake_request
+
+val make_accept_channel_handshake_detail :
+  ?status:handshake_status ->
+  ?arn:arn ->
+  ?id:channel_handshake_id ->
+  unit ->
+  accept_channel_handshake_detail
+
+val make_accept_channel_handshake_response :
+  ?channel_handshake_detail:accept_channel_handshake_detail ->
+  unit ->
+  accept_channel_handshake_response
+
+val make_accept_channel_handshake_request :
+  identifier:channel_handshake_identifier ->
+  catalog:catalog ->
+  unit ->
+  accept_channel_handshake_request
 
 val make_channel_handshake_summary :
   ?status:handshake_status ->
@@ -296,73 +394,6 @@ val make_list_channel_handshakes_request :
   unit ->
   list_channel_handshakes_request
 
-val make_get_relationship_response :
-  ?relationship_detail:relationship_detail -> unit -> get_relationship_response
-
-val make_get_relationship_request :
-  identifier:relationship_identifier ->
-  program_management_account_identifier:program_management_account_identifier ->
-  catalog:catalog ->
-  unit ->
-  get_relationship_request
-
-val make_delete_relationship_response : unit -> unit
-
-val make_delete_relationship_request :
-  ?client_token:client_token ->
-  program_management_account_identifier:program_management_account_identifier ->
-  identifier:relationship_identifier ->
-  catalog:catalog ->
-  unit ->
-  delete_relationship_request
-
-val make_delete_program_management_account_response : unit -> unit
-
-val make_delete_program_management_account_request :
-  ?client_token:client_token ->
-  identifier:program_management_account_identifier ->
-  catalog:catalog ->
-  unit ->
-  delete_program_management_account_request
-
-val make_create_relationship_detail :
-  ?id:relationship_id -> ?arn:arn -> unit -> create_relationship_detail
-
-val make_create_relationship_response :
-  ?relationship_detail:create_relationship_detail -> unit -> create_relationship_response
-
-val make_create_relationship_request :
-  ?requested_support_plan:support_plan ->
-  ?tags:tag_list ->
-  ?client_token:client_token ->
-  ?resale_account_model:resale_account_model ->
-  sector:sector ->
-  display_name:relationship_display_name ->
-  associated_account_id:account_id ->
-  program_management_account_identifier:program_management_account_identifier ->
-  association_type:association_type ->
-  catalog:catalog ->
-  unit ->
-  create_relationship_request
-
-val make_create_program_management_account_detail :
-  ?arn:arn -> ?id:program_management_account_id -> unit -> create_program_management_account_detail
-
-val make_create_program_management_account_response :
-  ?program_management_account_detail:create_program_management_account_detail ->
-  unit ->
-  create_program_management_account_response
-
-val make_create_program_management_account_request :
-  ?tags:tag_list ->
-  ?client_token:client_token ->
-  account_id:account_id ->
-  display_name:program_management_account_display_name ->
-  program:program ->
-  catalog:catalog ->
-  unit ->
-  create_program_management_account_request
-
 val make_create_channel_handshake_detail :
   ?arn:arn -> ?id:channel_handshake_id -> unit -> create_channel_handshake_detail
 
@@ -381,38 +412,7 @@ val make_create_channel_handshake_request :
   unit ->
   create_channel_handshake_request
 
-val make_cancel_channel_handshake_detail :
-  ?status:handshake_status ->
-  ?arn:arn ->
-  ?id:channel_handshake_id ->
-  unit ->
-  cancel_channel_handshake_detail
+val make_list_tags_for_resource_response : ?tags:tag_list -> unit -> list_tags_for_resource_response
 
-val make_cancel_channel_handshake_response :
-  ?channel_handshake_detail:cancel_channel_handshake_detail ->
-  unit ->
-  cancel_channel_handshake_response
-
-val make_cancel_channel_handshake_request :
-  identifier:channel_handshake_identifier ->
-  catalog:catalog ->
-  unit ->
-  cancel_channel_handshake_request
-
-val make_accept_channel_handshake_detail :
-  ?status:handshake_status ->
-  ?arn:arn ->
-  ?id:channel_handshake_id ->
-  unit ->
-  accept_channel_handshake_detail
-
-val make_accept_channel_handshake_response :
-  ?channel_handshake_detail:accept_channel_handshake_detail ->
-  unit ->
-  accept_channel_handshake_response
-
-val make_accept_channel_handshake_request :
-  identifier:channel_handshake_identifier ->
-  catalog:catalog ->
-  unit ->
-  accept_channel_handshake_request
+val make_list_tags_for_resource_request :
+  resource_arn:taggable_arn -> unit -> list_tags_for_resource_request

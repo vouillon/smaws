@@ -301,7 +301,7 @@ let redrive_execution_input_to_yojson (x : redrive_execution_input) =
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("executionArn", Some (arn_to_yojson x.execution_arn));
     ]
 

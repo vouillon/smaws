@@ -7,19 +7,19 @@ module Errors = struct
     | `AccessDeniedException of access_denied_exception
     | `ConflictException of conflict_exception
     | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+    | `ResourceNotFoundException of resource_not_found_exception ]
 
   let error_to_string = function
     | `AccessDeniedException _ -> "com.amazonaws.ssoadmin#AccessDeniedException"
     | `ConflictException _ -> "com.amazonaws.ssoadmin#ConflictException"
     | `InternalServerException _ -> "com.amazonaws.ssoadmin#InternalServerException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.ssoadmin#ResourceNotFoundException"
+    | `ServiceQuotaExceededException _ -> "com.amazonaws.ssoadmin#ServiceQuotaExceededException"
     | `ThrottlingException _ -> "com.amazonaws.ssoadmin#ThrottlingException"
     | `ValidationException _ -> "com.amazonaws.ssoadmin#ValidationException"
-    | `ServiceQuotaExceededException _ -> "com.amazonaws.ssoadmin#ServiceQuotaExceededException"
+    | `ResourceNotFoundException _ -> "com.amazonaws.ssoadmin#ResourceNotFoundException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -31,496 +31,20 @@ module Errors = struct
       | _, "InternalServerException" ->
           `InternalServerException
             (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
+      | _, "ServiceQuotaExceededException" ->
+          `ServiceQuotaExceededException
+            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
       | _, "ThrottlingException" ->
           `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
       | _, "ValidationException" ->
           `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
+      | _, "ResourceNotFoundException" ->
+          `ResourceNotFoundException
+            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
-end
-
-module DeleteApplicationAccessScope = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_application_access_scope_request) -> [])
-      ~input_serializer:(fun (request : delete_application_access_scope_request) ->
-        Json_serializers.delete_application_access_scope_request_to_yojson request)
-      ~shape_name:"SWBExternalService.DeleteApplicationAccessScope" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_application_access_scope_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_application_access_scope_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteApplicationAuthenticationMethod = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_application_authentication_method_request) -> [])
-      ~input_serializer:(fun (request : delete_application_authentication_method_request) ->
-        Json_serializers.delete_application_authentication_method_request_to_yojson request)
-      ~shape_name:"SWBExternalService.DeleteApplicationAuthenticationMethod" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_application_authentication_method_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_application_authentication_method_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteApplicationGrant = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_application_grant_request) -> [])
-      ~input_serializer:(fun (request : delete_application_grant_request) ->
-        Json_serializers.delete_application_grant_request_to_yojson request)
-      ~shape_name:"SWBExternalService.DeleteApplicationGrant" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_application_grant_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_application_grant_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetApplicationAccessScope = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_application_access_scope_request) -> [])
-      ~input_serializer:(fun (request : get_application_access_scope_request) ->
-        Json_serializers.get_application_access_scope_request_to_yojson request)
-      ~shape_name:"SWBExternalService.GetApplicationAccessScope" ~service
-      ~output_deserializer:Json_deserializers.get_application_access_scope_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : get_application_access_scope_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_application_access_scope_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetApplicationAuthenticationMethod = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_application_authentication_method_request) -> [])
-      ~input_serializer:(fun (request : get_application_authentication_method_request) ->
-        Json_serializers.get_application_authentication_method_request_to_yojson request)
-      ~shape_name:"SWBExternalService.GetApplicationAuthenticationMethod" ~service
-      ~output_deserializer:
-        Json_deserializers.get_application_authentication_method_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : get_application_authentication_method_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_application_authentication_method_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetApplicationGrant = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_application_grant_request) -> [])
-      ~input_serializer:(fun (request : get_application_grant_request) ->
-        Json_serializers.get_application_grant_request_to_yojson request)
-      ~shape_name:"SWBExternalService.GetApplicationGrant" ~service
-      ~output_deserializer:Json_deserializers.get_application_grant_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : get_application_grant_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_application_grant_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module ListApplicationAccessScopes = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_application_access_scopes_request) -> [])
-      ~input_serializer:(fun (request : list_application_access_scopes_request) ->
-        Json_serializers.list_application_access_scopes_request_to_yojson request)
-      ~shape_name:"SWBExternalService.ListApplicationAccessScopes" ~service
-      ~output_deserializer:Json_deserializers.list_application_access_scopes_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : list_application_access_scopes_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_application_access_scopes_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_application_access_scopes_request)
-          (output : list_application_access_scopes_response)
-        ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_application_access_scopes_request) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_application_access_scopes_response) =
-    match Some output.scopes with Some items -> items | None -> []
-end
-
-module ListApplicationAuthenticationMethods = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_application_authentication_methods_request) -> [])
-      ~input_serializer:(fun (request : list_application_authentication_methods_request) ->
-        Json_serializers.list_application_authentication_methods_request_to_yojson request)
-      ~shape_name:"SWBExternalService.ListApplicationAuthenticationMethods" ~service
-      ~output_deserializer:
-        Json_deserializers.list_application_authentication_methods_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : list_application_authentication_methods_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_application_authentication_methods_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_application_authentication_methods_request)
-          (output : list_application_authentication_methods_response)
-        ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_application_authentication_methods_request) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_application_authentication_methods_response) =
-    match output.authentication_methods with Some items -> items | None -> []
-end
-
-module ListApplicationGrants = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_application_grants_request) -> [])
-      ~input_serializer:(fun (request : list_application_grants_request) ->
-        Json_serializers.list_application_grants_request_to_yojson request)
-      ~shape_name:"SWBExternalService.ListApplicationGrants" ~service
-      ~output_deserializer:Json_deserializers.list_application_grants_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : list_application_grants_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_application_grants_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_application_grants_request)
-          (output : list_application_grants_response)
-        ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_application_grants_request) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_application_grants_response) =
-    match Some output.grants with Some items -> items | None -> []
-end
-
-module PutApplicationAccessScope = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : put_application_access_scope_request) -> [])
-      ~input_serializer:(fun (request : put_application_access_scope_request) ->
-        Json_serializers.put_application_access_scope_request_to_yojson request)
-      ~shape_name:"SWBExternalService.PutApplicationAccessScope" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
-
-  let request context (request : put_application_access_scope_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : put_application_access_scope_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module PutApplicationAuthenticationMethod = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : put_application_authentication_method_request) -> [])
-      ~input_serializer:(fun (request : put_application_authentication_method_request) ->
-        Json_serializers.put_application_authentication_method_request_to_yojson request)
-      ~shape_name:"SWBExternalService.PutApplicationAuthenticationMethod" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
-
-  let request context (request : put_application_authentication_method_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : put_application_authentication_method_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module PutApplicationGrant = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : put_application_grant_request) -> [])
-      ~input_serializer:(fun (request : put_application_grant_request) ->
-        Json_serializers.put_application_grant_request_to_yojson request)
-      ~shape_name:"SWBExternalService.PutApplicationGrant" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
-
-  let request context (request : put_application_grant_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : put_application_grant_request) =
-    Smaws_Lib.Direct.call context operation request
 end
 
 module AddRegion = struct
@@ -2955,6 +2479,482 @@ module RemoveRegion = struct
 
   let request_with_metadata context (request : remove_region_request) =
     Smaws_Lib.Direct.call context operation request
+end
+
+module PutApplicationAccessScope = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : put_application_access_scope_request) -> [])
+      ~input_serializer:(fun (request : put_application_access_scope_request) ->
+        Json_serializers.put_application_access_scope_request_to_yojson request)
+      ~shape_name:"SWBExternalService.PutApplicationAccessScope" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+      ~error_deserializer
+
+  let request context (request : put_application_access_scope_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : put_application_access_scope_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetApplicationAccessScope = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_application_access_scope_request) -> [])
+      ~input_serializer:(fun (request : get_application_access_scope_request) ->
+        Json_serializers.get_application_access_scope_request_to_yojson request)
+      ~shape_name:"SWBExternalService.GetApplicationAccessScope" ~service
+      ~output_deserializer:Json_deserializers.get_application_access_scope_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : get_application_access_scope_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_application_access_scope_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteApplicationAccessScope = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_application_access_scope_request) -> [])
+      ~input_serializer:(fun (request : delete_application_access_scope_request) ->
+        Json_serializers.delete_application_access_scope_request_to_yojson request)
+      ~shape_name:"SWBExternalService.DeleteApplicationAccessScope" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_application_access_scope_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_application_access_scope_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListApplicationAccessScopes = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_application_access_scopes_request) -> [])
+      ~input_serializer:(fun (request : list_application_access_scopes_request) ->
+        Json_serializers.list_application_access_scopes_request_to_yojson request)
+      ~shape_name:"SWBExternalService.ListApplicationAccessScopes" ~service
+      ~output_deserializer:Json_deserializers.list_application_access_scopes_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : list_application_access_scopes_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_application_access_scopes_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_application_access_scopes_request)
+          (output : list_application_access_scopes_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_application_access_scopes_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_application_access_scopes_response) =
+    match Some output.scopes with Some items -> items | None -> []
+end
+
+module PutApplicationAuthenticationMethod = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : put_application_authentication_method_request) -> [])
+      ~input_serializer:(fun (request : put_application_authentication_method_request) ->
+        Json_serializers.put_application_authentication_method_request_to_yojson request)
+      ~shape_name:"SWBExternalService.PutApplicationAuthenticationMethod" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+      ~error_deserializer
+
+  let request context (request : put_application_authentication_method_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : put_application_authentication_method_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetApplicationAuthenticationMethod = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_application_authentication_method_request) -> [])
+      ~input_serializer:(fun (request : get_application_authentication_method_request) ->
+        Json_serializers.get_application_authentication_method_request_to_yojson request)
+      ~shape_name:"SWBExternalService.GetApplicationAuthenticationMethod" ~service
+      ~output_deserializer:
+        Json_deserializers.get_application_authentication_method_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : get_application_authentication_method_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_application_authentication_method_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteApplicationAuthenticationMethod = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_application_authentication_method_request) -> [])
+      ~input_serializer:(fun (request : delete_application_authentication_method_request) ->
+        Json_serializers.delete_application_authentication_method_request_to_yojson request)
+      ~shape_name:"SWBExternalService.DeleteApplicationAuthenticationMethod" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_application_authentication_method_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_application_authentication_method_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListApplicationAuthenticationMethods = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_application_authentication_methods_request) -> [])
+      ~input_serializer:(fun (request : list_application_authentication_methods_request) ->
+        Json_serializers.list_application_authentication_methods_request_to_yojson request)
+      ~shape_name:"SWBExternalService.ListApplicationAuthenticationMethods" ~service
+      ~output_deserializer:
+        Json_deserializers.list_application_authentication_methods_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : list_application_authentication_methods_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_application_authentication_methods_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_application_authentication_methods_request)
+          (output : list_application_authentication_methods_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_application_authentication_methods_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_application_authentication_methods_response) =
+    match output.authentication_methods with Some items -> items | None -> []
+end
+
+module PutApplicationGrant = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : put_application_grant_request) -> [])
+      ~input_serializer:(fun (request : put_application_grant_request) ->
+        Json_serializers.put_application_grant_request_to_yojson request)
+      ~shape_name:"SWBExternalService.PutApplicationGrant" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+      ~error_deserializer
+
+  let request context (request : put_application_grant_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : put_application_grant_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetApplicationGrant = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_application_grant_request) -> [])
+      ~input_serializer:(fun (request : get_application_grant_request) ->
+        Json_serializers.get_application_grant_request_to_yojson request)
+      ~shape_name:"SWBExternalService.GetApplicationGrant" ~service
+      ~output_deserializer:Json_deserializers.get_application_grant_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : get_application_grant_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_application_grant_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteApplicationGrant = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_application_grant_request) -> [])
+      ~input_serializer:(fun (request : delete_application_grant_request) ->
+        Json_serializers.delete_application_grant_request_to_yojson request)
+      ~shape_name:"SWBExternalService.DeleteApplicationGrant" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_application_grant_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_application_grant_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListApplicationGrants = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_application_grants_request) -> [])
+      ~input_serializer:(fun (request : list_application_grants_request) ->
+        Json_serializers.list_application_grants_request_to_yojson request)
+      ~shape_name:"SWBExternalService.ListApplicationGrants" ~service
+      ~output_deserializer:Json_deserializers.list_application_grants_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : list_application_grants_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_application_grants_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_application_grants_request)
+          (output : list_application_grants_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_application_grants_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_application_grants_response) =
+    match Some output.grants with Some items -> items | None -> []
 end
 
 module TagResource = struct

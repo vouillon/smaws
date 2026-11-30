@@ -349,7 +349,8 @@ let post_comment_reply_input_to_yojson (x : post_comment_reply_input) =
       ( "clientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("inReplyTo", Some (comment_id_to_yojson x.in_reply_to));
     ]
 
@@ -370,7 +371,8 @@ let post_comment_for_pull_request_input_to_yojson (x : post_comment_for_pull_req
       ( "clientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("content", Some (content_to_yojson x.content));
       ("location", option_to_yojson location_to_yojson x.location);
       ("afterCommitId", Some (commit_id_to_yojson x.after_commit_id));
@@ -385,7 +387,8 @@ let post_comment_for_compared_commit_input_to_yojson (x : post_comment_for_compa
       ( "clientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("content", Some (content_to_yojson x.content));
       ("location", option_to_yojson location_to_yojson x.location);
       ("afterCommitId", Some (commit_id_to_yojson x.after_commit_id));
@@ -883,7 +886,8 @@ let create_pull_request_input_to_yojson (x : create_pull_request_input) =
       ( "clientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("targets", Some (target_list_to_yojson x.targets));
       ("description", option_to_yojson description_to_yojson x.description);
       ("title", Some (title_to_yojson x.title));

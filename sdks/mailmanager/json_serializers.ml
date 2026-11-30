@@ -779,6 +779,23 @@ let trust_store_response_option_to_yojson (x : trust_store_response_option) =
   | EXCLUDE -> `String "EXCLUDE"
   | Unknown_value v -> `String v
 
+let pagination_token_to_yojson = string_to_yojson
+let page_size_to_yojson = int_to_yojson
+
+let list_traffic_policies_request_to_yojson (x : list_traffic_policies_request) =
+  assoc_to_yojson
+    [
+      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
+      ("PageSize", option_to_yojson page_size_to_yojson x.page_size);
+    ]
+
+let delete_traffic_policy_request_to_yojson (x : delete_traffic_policy_request) =
+  assoc_to_yojson [ ("TrafficPolicyId", Some (traffic_policy_id_to_yojson x.traffic_policy_id)) ]
+
+let get_traffic_policy_request_to_yojson (x : get_traffic_policy_request) =
+  assoc_to_yojson [ ("TrafficPolicyId", Some (traffic_policy_id_to_yojson x.traffic_policy_id)) ]
+
+let idempotency_token_to_yojson = string_to_yojson
 let tag_value_to_yojson = string_to_yojson
 
 let tag_to_yojson (x : tag) =
@@ -786,6 +803,21 @@ let tag_to_yojson (x : tag) =
     [ ("Value", Some (tag_value_to_yojson x.value)); ("Key", Some (tag_key_to_yojson x.key)) ]
 
 let tag_list_to_yojson tree = list_to_yojson tag_to_yojson tree
+
+let create_traffic_policy_request_to_yojson (x : create_traffic_policy_request) =
+  assoc_to_yojson
+    [
+      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
+      ( "MaxMessageSizeBytes",
+        option_to_yojson max_message_size_bytes_to_yojson x.max_message_size_bytes );
+      ("DefaultAction", Some (accept_action_to_yojson x.default_action));
+      ("PolicyStatements", Some (policy_statement_list_to_yojson x.policy_statements));
+      ("TrafficPolicyName", Some (traffic_policy_name_to_yojson x.traffic_policy_name));
+      ( "ClientToken",
+        Some
+          (idempotency_token_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+    ]
 
 let tag_resource_request_to_yojson (x : tag_resource_request) =
   assoc_to_yojson
@@ -938,7 +970,62 @@ let start_address_list_import_job_request_to_yojson (x : start_address_list_impo
   assoc_to_yojson [ ("JobId", Some (job_id_to_yojson x.job_id)) ]
 
 let address_to_yojson = string_to_yojson
+
+let list_rule_sets_request_to_yojson (x : list_rule_sets_request) =
+  assoc_to_yojson
+    [
+      ("PageSize", option_to_yojson page_size_to_yojson x.page_size);
+      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
+    ]
+
+let delete_rule_set_request_to_yojson (x : delete_rule_set_request) =
+  assoc_to_yojson [ ("RuleSetId", Some (rule_set_id_to_yojson x.rule_set_id)) ]
+
+let get_rule_set_request_to_yojson (x : get_rule_set_request) =
+  assoc_to_yojson [ ("RuleSetId", Some (rule_set_id_to_yojson x.rule_set_id)) ]
+
+let create_rule_set_request_to_yojson (x : create_rule_set_request) =
+  assoc_to_yojson
+    [
+      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
+      ("Rules", Some (rules_to_yojson x.rules));
+      ("RuleSetName", Some (rule_set_name_to_yojson x.rule_set_name));
+      ( "ClientToken",
+        Some
+          (idempotency_token_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+    ]
+
 let archived_message_id_to_yojson = string_to_yojson
+
+let list_relays_request_to_yojson (x : list_relays_request) =
+  assoc_to_yojson
+    [
+      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
+      ( "PageSize",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.page_size );
+    ]
+
+let delete_relay_request_to_yojson (x : delete_relay_request) =
+  assoc_to_yojson [ ("RelayId", Some (relay_id_to_yojson x.relay_id)) ]
+
+let get_relay_request_to_yojson (x : get_relay_request) =
+  assoc_to_yojson [ ("RelayId", Some (relay_id_to_yojson x.relay_id)) ]
+
+let create_relay_request_to_yojson (x : create_relay_request) =
+  assoc_to_yojson
+    [
+      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
+      ("Authentication", Some (relay_authentication_to_yojson x.authentication));
+      ("ServerPort", Some (relay_server_port_to_yojson x.server_port));
+      ("ServerName", Some (relay_server_name_to_yojson x.server_name));
+      ("RelayName", Some (relay_name_to_yojson x.relay_name));
+      ( "ClientToken",
+        Some
+          (idempotency_token_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+    ]
+
 let address_list_id_to_yojson = string_to_yojson
 
 let register_member_to_address_list_request_to_yojson (x : register_member_to_address_list_request)
@@ -961,9 +1048,6 @@ let public_network_configuration_to_yojson (x : public_network_configuration) =
 let private_network_configuration_to_yojson (x : private_network_configuration) =
   assoc_to_yojson [ ("VpcEndpointId", Some (vpc_endpoint_id_to_yojson x.vpc_endpoint_id)) ]
 
-let pagination_token_to_yojson = string_to_yojson
-let page_size_to_yojson = int_to_yojson
-
 let network_configuration_to_yojson (x : network_configuration) =
   match x with
   | PrivateNetworkConfiguration arg ->
@@ -974,6 +1058,157 @@ let network_configuration_to_yojson (x : network_configuration) =
         [ ("PublicNetworkConfiguration", Some (public_network_configuration_to_yojson arg)) ]
   | Unknown_value _ ->
       Stdlib.invalid_arg "network_configuration: Unknown_value has no value to serialise"
+
+let ingress_point_type_to_yojson (x : ingress_point_type) =
+  match x with
+  | MTLS -> `String "MTLS"
+  | AUTH -> `String "AUTH"
+  | OPEN -> `String "OPEN"
+  | Unknown_value v -> `String v
+
+let list_ingress_points_request_to_yojson (x : list_ingress_points_request) =
+  assoc_to_yojson
+    [
+      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
+      ("PageSize", option_to_yojson page_size_to_yojson x.page_size);
+    ]
+
+let delete_ingress_point_request_to_yojson (x : delete_ingress_point_request) =
+  assoc_to_yojson [ ("IngressPointId", Some (ingress_point_id_to_yojson x.ingress_point_id)) ]
+
+let get_ingress_point_request_to_yojson (x : get_ingress_point_request) =
+  assoc_to_yojson
+    [
+      ( "IncludeTrustStoreContents",
+        option_to_yojson trust_store_response_option_to_yojson x.include_trust_store_contents );
+      ("IngressPointId", Some (ingress_point_id_to_yojson x.ingress_point_id));
+    ]
+
+let create_ingress_point_request_to_yojson (x : create_ingress_point_request) =
+  assoc_to_yojson
+    [
+      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
+      ("TlsPolicy", option_to_yojson tls_policy_to_yojson x.tls_policy);
+      ( "NetworkConfiguration",
+        option_to_yojson network_configuration_to_yojson x.network_configuration );
+      ( "IngressPointConfiguration",
+        option_to_yojson ingress_point_configuration_to_yojson x.ingress_point_configuration );
+      ("TrafficPolicyId", Some (traffic_policy_id_to_yojson x.traffic_policy_id));
+      ("RuleSetId", Some (rule_set_id_to_yojson x.rule_set_id));
+      ("Type", Some (ingress_point_type_to_yojson x.type_));
+      ("IngressPointName", Some (ingress_point_name_to_yojson x.ingress_point_name));
+      ( "ClientToken",
+        Some
+          (idempotency_token_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+    ]
+
+let list_archives_request_to_yojson (x : list_archives_request) =
+  assoc_to_yojson
+    [
+      ("PageSize", option_to_yojson page_size_to_yojson x.page_size);
+      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
+    ]
+
+let delete_archive_request_to_yojson (x : delete_archive_request) =
+  assoc_to_yojson [ ("ArchiveId", Some (archive_id_string_to_yojson x.archive_id)) ]
+
+let get_archive_request_to_yojson (x : get_archive_request) =
+  assoc_to_yojson [ ("ArchiveId", Some (archive_id_string_to_yojson x.archive_id)) ]
+
+let create_archive_request_to_yojson (x : create_archive_request) =
+  assoc_to_yojson
+    [
+      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
+      ("KmsKeyArn", option_to_yojson kms_key_arn_to_yojson x.kms_key_arn);
+      ("Retention", option_to_yojson archive_retention_to_yojson x.retention);
+      ("ArchiveName", Some (archive_name_string_to_yojson x.archive_name));
+      ( "ClientToken",
+        Some
+          (idempotency_token_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+    ]
+
+let address_list_name_to_yojson = string_to_yojson
+
+let list_address_lists_request_to_yojson (x : list_address_lists_request) =
+  assoc_to_yojson
+    [
+      ("PageSize", option_to_yojson page_size_to_yojson x.page_size);
+      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
+    ]
+
+let delete_address_list_request_to_yojson (x : delete_address_list_request) =
+  assoc_to_yojson [ ("AddressListId", Some (address_list_id_to_yojson x.address_list_id)) ]
+
+let get_address_list_request_to_yojson (x : get_address_list_request) =
+  assoc_to_yojson [ ("AddressListId", Some (address_list_id_to_yojson x.address_list_id)) ]
+
+let create_address_list_request_to_yojson (x : create_address_list_request) =
+  assoc_to_yojson
+    [
+      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
+      ("AddressListName", Some (address_list_name_to_yojson x.address_list_name));
+      ( "ClientToken",
+        Some
+          (idempotency_token_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+    ]
+
+let addon_subscription_id_to_yojson = string_to_yojson
+let addon_name_to_yojson = string_to_yojson
+
+let list_addon_subscriptions_request_to_yojson (x : list_addon_subscriptions_request) =
+  assoc_to_yojson
+    [
+      ("PageSize", option_to_yojson page_size_to_yojson x.page_size);
+      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
+    ]
+
+let delete_addon_subscription_request_to_yojson (x : delete_addon_subscription_request) =
+  assoc_to_yojson
+    [ ("AddonSubscriptionId", Some (addon_subscription_id_to_yojson x.addon_subscription_id)) ]
+
+let get_addon_subscription_request_to_yojson (x : get_addon_subscription_request) =
+  assoc_to_yojson
+    [ ("AddonSubscriptionId", Some (addon_subscription_id_to_yojson x.addon_subscription_id)) ]
+
+let create_addon_subscription_request_to_yojson (x : create_addon_subscription_request) =
+  assoc_to_yojson
+    [
+      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
+      ("AddonName", Some (addon_name_to_yojson x.addon_name));
+      ( "ClientToken",
+        Some
+          (idempotency_token_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+    ]
+
+let addon_instance_id_to_yojson = string_to_yojson
+
+let list_addon_instances_request_to_yojson (x : list_addon_instances_request) =
+  assoc_to_yojson
+    [
+      ("PageSize", option_to_yojson page_size_to_yojson x.page_size);
+      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
+    ]
+
+let delete_addon_instance_request_to_yojson (x : delete_addon_instance_request) =
+  assoc_to_yojson [ ("AddonInstanceId", Some (addon_instance_id_to_yojson x.addon_instance_id)) ]
+
+let get_addon_instance_request_to_yojson (x : get_addon_instance_request) =
+  assoc_to_yojson [ ("AddonInstanceId", Some (addon_instance_id_to_yojson x.addon_instance_id)) ]
+
+let create_addon_instance_request_to_yojson (x : create_addon_instance_request) =
+  assoc_to_yojson
+    [
+      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
+      ("AddonSubscriptionId", Some (addon_subscription_id_to_yojson x.addon_subscription_id));
+      ( "ClientToken",
+        Some
+          (idempotency_token_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+    ]
 
 let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
   assoc_to_yojson [ ("ResourceArn", Some (taggable_resource_arn_to_yojson x.resource_arn)) ]
@@ -1061,8 +1296,6 @@ let deregister_member_from_address_list_request_to_yojson
       ("AddressListId", Some (address_list_id_to_yojson x.address_list_id));
     ]
 
-let idempotency_token_to_yojson = string_to_yojson
-
 let create_address_list_import_job_request_to_yojson (x : create_address_list_import_job_request) =
   assoc_to_yojson
     [
@@ -1072,237 +1305,5 @@ let create_address_list_import_job_request_to_yojson (x : create_address_list_im
       ( "ClientToken",
         Some
           (idempotency_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-    ]
-
-let list_traffic_policies_request_to_yojson (x : list_traffic_policies_request) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-      ("PageSize", option_to_yojson page_size_to_yojson x.page_size);
-    ]
-
-let list_rule_sets_request_to_yojson (x : list_rule_sets_request) =
-  assoc_to_yojson
-    [
-      ("PageSize", option_to_yojson page_size_to_yojson x.page_size);
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-    ]
-
-let list_relays_request_to_yojson (x : list_relays_request) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-      ( "PageSize",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.page_size );
-    ]
-
-let ingress_point_type_to_yojson (x : ingress_point_type) =
-  match x with
-  | MTLS -> `String "MTLS"
-  | AUTH -> `String "AUTH"
-  | OPEN -> `String "OPEN"
-  | Unknown_value v -> `String v
-
-let list_ingress_points_request_to_yojson (x : list_ingress_points_request) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-      ("PageSize", option_to_yojson page_size_to_yojson x.page_size);
-    ]
-
-let list_archives_request_to_yojson (x : list_archives_request) =
-  assoc_to_yojson
-    [
-      ("PageSize", option_to_yojson page_size_to_yojson x.page_size);
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-    ]
-
-let address_list_name_to_yojson = string_to_yojson
-
-let list_address_lists_request_to_yojson (x : list_address_lists_request) =
-  assoc_to_yojson
-    [
-      ("PageSize", option_to_yojson page_size_to_yojson x.page_size);
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-    ]
-
-let addon_subscription_id_to_yojson = string_to_yojson
-let addon_name_to_yojson = string_to_yojson
-
-let list_addon_subscriptions_request_to_yojson (x : list_addon_subscriptions_request) =
-  assoc_to_yojson
-    [
-      ("PageSize", option_to_yojson page_size_to_yojson x.page_size);
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-    ]
-
-let addon_instance_id_to_yojson = string_to_yojson
-
-let list_addon_instances_request_to_yojson (x : list_addon_instances_request) =
-  assoc_to_yojson
-    [
-      ("PageSize", option_to_yojson page_size_to_yojson x.page_size);
-      ("NextToken", option_to_yojson pagination_token_to_yojson x.next_token);
-    ]
-
-let get_traffic_policy_request_to_yojson (x : get_traffic_policy_request) =
-  assoc_to_yojson [ ("TrafficPolicyId", Some (traffic_policy_id_to_yojson x.traffic_policy_id)) ]
-
-let get_rule_set_request_to_yojson (x : get_rule_set_request) =
-  assoc_to_yojson [ ("RuleSetId", Some (rule_set_id_to_yojson x.rule_set_id)) ]
-
-let get_relay_request_to_yojson (x : get_relay_request) =
-  assoc_to_yojson [ ("RelayId", Some (relay_id_to_yojson x.relay_id)) ]
-
-let get_ingress_point_request_to_yojson (x : get_ingress_point_request) =
-  assoc_to_yojson
-    [
-      ( "IncludeTrustStoreContents",
-        option_to_yojson trust_store_response_option_to_yojson x.include_trust_store_contents );
-      ("IngressPointId", Some (ingress_point_id_to_yojson x.ingress_point_id));
-    ]
-
-let get_archive_request_to_yojson (x : get_archive_request) =
-  assoc_to_yojson [ ("ArchiveId", Some (archive_id_string_to_yojson x.archive_id)) ]
-
-let get_address_list_request_to_yojson (x : get_address_list_request) =
-  assoc_to_yojson [ ("AddressListId", Some (address_list_id_to_yojson x.address_list_id)) ]
-
-let get_addon_subscription_request_to_yojson (x : get_addon_subscription_request) =
-  assoc_to_yojson
-    [ ("AddonSubscriptionId", Some (addon_subscription_id_to_yojson x.addon_subscription_id)) ]
-
-let get_addon_instance_request_to_yojson (x : get_addon_instance_request) =
-  assoc_to_yojson [ ("AddonInstanceId", Some (addon_instance_id_to_yojson x.addon_instance_id)) ]
-
-let delete_traffic_policy_request_to_yojson (x : delete_traffic_policy_request) =
-  assoc_to_yojson [ ("TrafficPolicyId", Some (traffic_policy_id_to_yojson x.traffic_policy_id)) ]
-
-let delete_rule_set_request_to_yojson (x : delete_rule_set_request) =
-  assoc_to_yojson [ ("RuleSetId", Some (rule_set_id_to_yojson x.rule_set_id)) ]
-
-let delete_relay_request_to_yojson (x : delete_relay_request) =
-  assoc_to_yojson [ ("RelayId", Some (relay_id_to_yojson x.relay_id)) ]
-
-let delete_ingress_point_request_to_yojson (x : delete_ingress_point_request) =
-  assoc_to_yojson [ ("IngressPointId", Some (ingress_point_id_to_yojson x.ingress_point_id)) ]
-
-let delete_archive_request_to_yojson (x : delete_archive_request) =
-  assoc_to_yojson [ ("ArchiveId", Some (archive_id_string_to_yojson x.archive_id)) ]
-
-let delete_address_list_request_to_yojson (x : delete_address_list_request) =
-  assoc_to_yojson [ ("AddressListId", Some (address_list_id_to_yojson x.address_list_id)) ]
-
-let delete_addon_subscription_request_to_yojson (x : delete_addon_subscription_request) =
-  assoc_to_yojson
-    [ ("AddonSubscriptionId", Some (addon_subscription_id_to_yojson x.addon_subscription_id)) ]
-
-let delete_addon_instance_request_to_yojson (x : delete_addon_instance_request) =
-  assoc_to_yojson [ ("AddonInstanceId", Some (addon_instance_id_to_yojson x.addon_instance_id)) ]
-
-let create_traffic_policy_request_to_yojson (x : create_traffic_policy_request) =
-  assoc_to_yojson
-    [
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ( "MaxMessageSizeBytes",
-        option_to_yojson max_message_size_bytes_to_yojson x.max_message_size_bytes );
-      ("DefaultAction", Some (accept_action_to_yojson x.default_action));
-      ("PolicyStatements", Some (policy_statement_list_to_yojson x.policy_statements));
-      ("TrafficPolicyName", Some (traffic_policy_name_to_yojson x.traffic_policy_name));
-      ( "ClientToken",
-        Some
-          (idempotency_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-    ]
-
-let create_rule_set_request_to_yojson (x : create_rule_set_request) =
-  assoc_to_yojson
-    [
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("Rules", Some (rules_to_yojson x.rules));
-      ("RuleSetName", Some (rule_set_name_to_yojson x.rule_set_name));
-      ( "ClientToken",
-        Some
-          (idempotency_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-    ]
-
-let create_relay_request_to_yojson (x : create_relay_request) =
-  assoc_to_yojson
-    [
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("Authentication", Some (relay_authentication_to_yojson x.authentication));
-      ("ServerPort", Some (relay_server_port_to_yojson x.server_port));
-      ("ServerName", Some (relay_server_name_to_yojson x.server_name));
-      ("RelayName", Some (relay_name_to_yojson x.relay_name));
-      ( "ClientToken",
-        Some
-          (idempotency_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-    ]
-
-let create_ingress_point_request_to_yojson (x : create_ingress_point_request) =
-  assoc_to_yojson
-    [
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("TlsPolicy", option_to_yojson tls_policy_to_yojson x.tls_policy);
-      ( "NetworkConfiguration",
-        option_to_yojson network_configuration_to_yojson x.network_configuration );
-      ( "IngressPointConfiguration",
-        option_to_yojson ingress_point_configuration_to_yojson x.ingress_point_configuration );
-      ("TrafficPolicyId", Some (traffic_policy_id_to_yojson x.traffic_policy_id));
-      ("RuleSetId", Some (rule_set_id_to_yojson x.rule_set_id));
-      ("Type", Some (ingress_point_type_to_yojson x.type_));
-      ("IngressPointName", Some (ingress_point_name_to_yojson x.ingress_point_name));
-      ( "ClientToken",
-        Some
-          (idempotency_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-    ]
-
-let create_archive_request_to_yojson (x : create_archive_request) =
-  assoc_to_yojson
-    [
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("KmsKeyArn", option_to_yojson kms_key_arn_to_yojson x.kms_key_arn);
-      ("Retention", option_to_yojson archive_retention_to_yojson x.retention);
-      ("ArchiveName", Some (archive_name_string_to_yojson x.archive_name));
-      ( "ClientToken",
-        Some
-          (idempotency_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-    ]
-
-let create_address_list_request_to_yojson (x : create_address_list_request) =
-  assoc_to_yojson
-    [
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("AddressListName", Some (address_list_name_to_yojson x.address_list_name));
-      ( "ClientToken",
-        Some
-          (idempotency_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-    ]
-
-let create_addon_subscription_request_to_yojson (x : create_addon_subscription_request) =
-  assoc_to_yojson
-    [
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("AddonName", Some (addon_name_to_yojson x.addon_name));
-      ( "ClientToken",
-        Some
-          (idempotency_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-    ]
-
-let create_addon_instance_request_to_yojson (x : create_addon_instance_request) =
-  assoc_to_yojson
-    [
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("AddonSubscriptionId", Some (addon_subscription_id_to_yojson x.addon_subscription_id));
-      ( "ClientToken",
-        Some
-          (idempotency_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]

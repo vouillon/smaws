@@ -18,7 +18,7 @@ let update_enrollment_configuration_request_to_yojson (x : update_enrollment_con
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("status", Some (enrollment_status_to_yojson x.status));
     ]
 
@@ -179,7 +179,7 @@ let update_automation_rule_request_to_yojson (x : update_automation_rule_request
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("status", option_to_yojson rule_status_to_yojson x.status);
       ("schedule", option_to_yojson schedule_to_yojson x.schedule);
       ("criteria", option_to_yojson criteria_to_yojson x.criteria);
@@ -205,7 +205,7 @@ let untag_resource_request_to_yojson (x : untag_resource_request) =
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("tagKeys", Some (tag_key_list_to_yojson x.tag_keys));
       ("ruleRevision", Some (Smaws_Lib.Smithy_api.Json_serializers.long_to_yojson x.rule_revision));
       ("resourceArn", Some (rule_arn_to_yojson x.resource_arn));
@@ -226,7 +226,7 @@ let tag_resource_request_to_yojson (x : tag_resource_request) =
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("tags", Some (tag_list_to_yojson x.tags));
       ("ruleRevision", Some (Smaws_Lib.Smithy_api.Json_serializers.long_to_yojson x.rule_revision));
       ("resourceArn", Some (rule_arn_to_yojson x.resource_arn));
@@ -241,7 +241,7 @@ let start_automation_event_request_to_yojson (x : start_automation_event_request
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("recommendedActionId", Some (recommended_action_id_to_yojson x.recommended_action_id));
     ]
 
@@ -251,7 +251,7 @@ let rollback_automation_event_request_to_yojson (x : rollback_automation_event_r
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("eventId", Some (event_id_to_yojson x.event_id));
     ]
 
@@ -448,7 +448,7 @@ let disassociate_accounts_request_to_yojson (x : disassociate_accounts_request) 
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("accountIds", Some (account_id_list_to_yojson x.account_ids));
     ]
 
@@ -458,7 +458,7 @@ let delete_automation_rule_request_to_yojson (x : delete_automation_rule_request
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("ruleRevision", Some (Smaws_Lib.Smithy_api.Json_serializers.long_to_yojson x.rule_revision));
       ("ruleArn", Some (rule_arn_to_yojson x.rule_arn));
     ]
@@ -469,7 +469,7 @@ let create_automation_rule_request_to_yojson (x : create_automation_rule_request
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("tags", option_to_yojson tag_list_to_yojson x.tags);
       ("status", Some (rule_status_to_yojson x.status));
       ("schedule", Some (schedule_to_yojson x.schedule));
@@ -491,6 +491,6 @@ let associate_accounts_request_to_yojson (x : associate_accounts_request) =
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("accountIds", Some (account_id_list_to_yojson x.account_ids));
     ]

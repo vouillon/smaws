@@ -126,7 +126,7 @@ let execute_statement_input_to_yojson (x : execute_statement_input) =
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("WorkgroupName", option_to_yojson workgroup_name_string_to_yojson x.workgroup_name);
       ("Parameters", option_to_yojson sql_parameters_list_to_yojson x.parameters);
       ("StatementName", option_to_yojson statement_name_string_to_yojson x.statement_name);
@@ -172,7 +172,7 @@ let batch_execute_statement_input_to_yojson (x : batch_execute_statement_input) 
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("WorkgroupName", option_to_yojson workgroup_name_string_to_yojson x.workgroup_name);
       ("Parameters", option_to_yojson sql_parameters_list_to_yojson x.parameters);
       ("StatementName", option_to_yojson statement_name_string_to_yojson x.statement_name);

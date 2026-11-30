@@ -10,9 +10,9 @@ module Errors = struct
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
     | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InvalidNextTokenException of invalid_next_token_exception ]
+    | `ConflictException of conflict_exception ]
 
   let error_to_string = function
     | `InternalServiceError _ -> "com.amazonaws.transfer#InternalServiceError"
@@ -21,9 +21,9 @@ module Errors = struct
     | `ResourceNotFoundException _ -> "com.amazonaws.transfer#ResourceNotFoundException"
     | `ServiceUnavailableException _ -> "com.amazonaws.transfer#ServiceUnavailableException"
     | `ThrottlingException _ -> "com.amazonaws.transfer#ThrottlingException"
+    | `InvalidNextTokenException _ -> "com.amazonaws.transfer#InvalidNextTokenException"
     | `AccessDeniedException _ -> "com.amazonaws.transfer#AccessDeniedException"
     | `ConflictException _ -> "com.amazonaws.transfer#ConflictException"
-    | `InvalidNextTokenException _ -> "com.amazonaws.transfer#InvalidNextTokenException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -44,1289 +44,17 @@ module Errors = struct
             (Json_deserializers.service_unavailable_exception_of_yojson tree path)
       | _, "ThrottlingException" ->
           `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
+      | _, "InvalidNextTokenException" ->
+          `InvalidNextTokenException
+            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
       | _, "AccessDeniedException" ->
           `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
       | _, "ConflictException" ->
           `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InvalidNextTokenException" ->
-          `InvalidNextTokenException
-            (Json_deserializers.invalid_next_token_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
-end
-
-module CreateAgreement = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceExistsException of resource_exists_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_agreement_request) -> [])
-      ~input_serializer:(fun (request : create_agreement_request) ->
-        Json_serializers.create_agreement_request_to_yojson request)
-      ~shape_name:"TransferService.CreateAgreement" ~service
-      ~output_deserializer:Json_deserializers.create_agreement_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : create_agreement_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_agreement_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateConnector = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceExistsException of resource_exists_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_connector_request) -> [])
-      ~input_serializer:(fun (request : create_connector_request) ->
-        Json_serializers.create_connector_request_to_yojson request)
-      ~shape_name:"TransferService.CreateConnector" ~service
-      ~output_deserializer:Json_deserializers.create_connector_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : create_connector_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_connector_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateProfile = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_profile_request) -> [])
-      ~input_serializer:(fun (request : create_profile_request) ->
-        Json_serializers.create_profile_request_to_yojson request)
-      ~shape_name:"TransferService.CreateProfile" ~service
-      ~output_deserializer:Json_deserializers.create_profile_response_of_yojson ~error_deserializer
-
-  let request context (request : create_profile_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_profile_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateServer = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceExistsException of resource_exists_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_server_request) -> [])
-      ~input_serializer:(fun (request : create_server_request) ->
-        Json_serializers.create_server_request_to_yojson request)
-      ~shape_name:"TransferService.CreateServer" ~service
-      ~output_deserializer:Json_deserializers.create_server_response_of_yojson ~error_deserializer
-
-  let request context (request : create_server_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_server_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateUser = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceExistsException of resource_exists_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_user_request) -> [])
-      ~input_serializer:(fun (request : create_user_request) ->
-        Json_serializers.create_user_request_to_yojson request)
-      ~shape_name:"TransferService.CreateUser" ~service
-      ~output_deserializer:Json_deserializers.create_user_response_of_yojson ~error_deserializer
-
-  let request context (request : create_user_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_user_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateWebApp = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_web_app_request) -> [])
-      ~input_serializer:(fun (request : create_web_app_request) ->
-        Json_serializers.create_web_app_request_to_yojson request)
-      ~shape_name:"TransferService.CreateWebApp" ~service
-      ~output_deserializer:Json_deserializers.create_web_app_response_of_yojson ~error_deserializer
-
-  let request context (request : create_web_app_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_web_app_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateWorkflow = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceExistsException of resource_exists_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_workflow_request) -> [])
-      ~input_serializer:(fun (request : create_workflow_request) ->
-        Json_serializers.create_workflow_request_to_yojson request)
-      ~shape_name:"TransferService.CreateWorkflow" ~service
-      ~output_deserializer:Json_deserializers.create_workflow_response_of_yojson ~error_deserializer
-
-  let request context (request : create_workflow_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_workflow_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteAgreement = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_agreement_request) -> [])
-      ~input_serializer:(fun (request : delete_agreement_request) ->
-        Json_serializers.delete_agreement_request_to_yojson request)
-      ~shape_name:"TransferService.DeleteAgreement" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_agreement_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_agreement_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteCertificate = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_certificate_request) -> [])
-      ~input_serializer:(fun (request : delete_certificate_request) ->
-        Json_serializers.delete_certificate_request_to_yojson request)
-      ~shape_name:"TransferService.DeleteCertificate" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_certificate_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_certificate_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteConnector = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_connector_request) -> [])
-      ~input_serializer:(fun (request : delete_connector_request) ->
-        Json_serializers.delete_connector_request_to_yojson request)
-      ~shape_name:"TransferService.DeleteConnector" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_connector_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_connector_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteProfile = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_profile_request) -> [])
-      ~input_serializer:(fun (request : delete_profile_request) ->
-        Json_serializers.delete_profile_request_to_yojson request)
-      ~shape_name:"TransferService.DeleteProfile" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_profile_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_profile_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteServer = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_server_request) -> [])
-      ~input_serializer:(fun (request : delete_server_request) ->
-        Json_serializers.delete_server_request_to_yojson request)
-      ~shape_name:"TransferService.DeleteServer" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_server_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_server_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteUser = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_user_request) -> [])
-      ~input_serializer:(fun (request : delete_user_request) ->
-        Json_serializers.delete_user_request_to_yojson request)
-      ~shape_name:"TransferService.DeleteUser" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_user_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_user_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteWebApp = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_web_app_request) -> [])
-      ~input_serializer:(fun (request : delete_web_app_request) ->
-        Json_serializers.delete_web_app_request_to_yojson request)
-      ~shape_name:"TransferService.DeleteWebApp" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_web_app_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_web_app_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteWebAppCustomization = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_web_app_customization_request) -> [])
-      ~input_serializer:(fun (request : delete_web_app_customization_request) ->
-        Json_serializers.delete_web_app_customization_request_to_yojson request)
-      ~shape_name:"TransferService.DeleteWebAppCustomization" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_web_app_customization_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_web_app_customization_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteWorkflow = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_workflow_request) -> [])
-      ~input_serializer:(fun (request : delete_workflow_request) ->
-        Json_serializers.delete_workflow_request_to_yojson request)
-      ~shape_name:"TransferService.DeleteWorkflow" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_workflow_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_workflow_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DescribeAgreement = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_agreement_request) -> [])
-      ~input_serializer:(fun (request : describe_agreement_request) ->
-        Json_serializers.describe_agreement_request_to_yojson request)
-      ~shape_name:"TransferService.DescribeAgreement" ~service
-      ~output_deserializer:Json_deserializers.describe_agreement_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : describe_agreement_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : describe_agreement_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DescribeCertificate = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_certificate_request) -> [])
-      ~input_serializer:(fun (request : describe_certificate_request) ->
-        Json_serializers.describe_certificate_request_to_yojson request)
-      ~shape_name:"TransferService.DescribeCertificate" ~service
-      ~output_deserializer:Json_deserializers.describe_certificate_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : describe_certificate_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : describe_certificate_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DescribeConnector = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_connector_request) -> [])
-      ~input_serializer:(fun (request : describe_connector_request) ->
-        Json_serializers.describe_connector_request_to_yojson request)
-      ~shape_name:"TransferService.DescribeConnector" ~service
-      ~output_deserializer:Json_deserializers.describe_connector_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : describe_connector_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : describe_connector_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DescribeProfile = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_profile_request) -> [])
-      ~input_serializer:(fun (request : describe_profile_request) ->
-        Json_serializers.describe_profile_request_to_yojson request)
-      ~shape_name:"TransferService.DescribeProfile" ~service
-      ~output_deserializer:Json_deserializers.describe_profile_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : describe_profile_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : describe_profile_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DescribeServer = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_server_request) -> [])
-      ~input_serializer:(fun (request : describe_server_request) ->
-        Json_serializers.describe_server_request_to_yojson request)
-      ~shape_name:"TransferService.DescribeServer" ~service
-      ~output_deserializer:Json_deserializers.describe_server_response_of_yojson ~error_deserializer
-
-  let request context (request : describe_server_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : describe_server_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DescribeUser = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_user_request) -> [])
-      ~input_serializer:(fun (request : describe_user_request) ->
-        Json_serializers.describe_user_request_to_yojson request)
-      ~shape_name:"TransferService.DescribeUser" ~service
-      ~output_deserializer:Json_deserializers.describe_user_response_of_yojson ~error_deserializer
-
-  let request context (request : describe_user_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : describe_user_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DescribeWebApp = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_web_app_request) -> [])
-      ~input_serializer:(fun (request : describe_web_app_request) ->
-        Json_serializers.describe_web_app_request_to_yojson request)
-      ~shape_name:"TransferService.DescribeWebApp" ~service
-      ~output_deserializer:Json_deserializers.describe_web_app_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : describe_web_app_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : describe_web_app_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DescribeWebAppCustomization = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_web_app_customization_request) -> [])
-      ~input_serializer:(fun (request : describe_web_app_customization_request) ->
-        Json_serializers.describe_web_app_customization_request_to_yojson request)
-      ~shape_name:"TransferService.DescribeWebAppCustomization" ~service
-      ~output_deserializer:Json_deserializers.describe_web_app_customization_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : describe_web_app_customization_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : describe_web_app_customization_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DescribeWorkflow = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_workflow_request) -> [])
-      ~input_serializer:(fun (request : describe_workflow_request) ->
-        Json_serializers.describe_workflow_request_to_yojson request)
-      ~shape_name:"TransferService.DescribeWorkflow" ~service
-      ~output_deserializer:Json_deserializers.describe_workflow_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : describe_workflow_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : describe_workflow_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module ImportCertificate = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : import_certificate_request) -> [])
-      ~input_serializer:(fun (request : import_certificate_request) ->
-        Json_serializers.import_certificate_request_to_yojson request)
-      ~shape_name:"TransferService.ImportCertificate" ~service
-      ~output_deserializer:Json_deserializers.import_certificate_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : import_certificate_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : import_certificate_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module ListAgreements = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidNextTokenException of invalid_next_token_exception
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_agreements_request) -> [])
-      ~input_serializer:(fun (request : list_agreements_request) ->
-        Json_serializers.list_agreements_request_to_yojson request)
-      ~shape_name:"TransferService.ListAgreements" ~service
-      ~output_deserializer:Json_deserializers.list_agreements_response_of_yojson ~error_deserializer
-
-  let request context (request : list_agreements_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_agreements_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_agreements_request) (output : list_agreements_response) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_agreements_request) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_agreements_response) =
-    match Some output.agreements with Some items -> items | None -> []
-end
-
-module ListCertificates = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidNextTokenException of invalid_next_token_exception
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_certificates_request) -> [])
-      ~input_serializer:(fun (request : list_certificates_request) ->
-        Json_serializers.list_certificates_request_to_yojson request)
-      ~shape_name:"TransferService.ListCertificates" ~service
-      ~output_deserializer:Json_deserializers.list_certificates_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : list_certificates_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_certificates_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_certificates_request) (output : list_certificates_response) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_certificates_request) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_certificates_response) =
-    match Some output.certificates with Some items -> items | None -> []
-end
-
-module ListConnectors = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidNextTokenException of invalid_next_token_exception
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_connectors_request) -> [])
-      ~input_serializer:(fun (request : list_connectors_request) ->
-        Json_serializers.list_connectors_request_to_yojson request)
-      ~shape_name:"TransferService.ListConnectors" ~service
-      ~output_deserializer:Json_deserializers.list_connectors_response_of_yojson ~error_deserializer
-
-  let request context (request : list_connectors_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_connectors_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_connectors_request) (output : list_connectors_response) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_connectors_request) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_connectors_response) =
-    match Some output.connectors with Some items -> items | None -> []
-end
-
-module ListProfiles = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidNextTokenException of invalid_next_token_exception
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_profiles_request) -> [])
-      ~input_serializer:(fun (request : list_profiles_request) ->
-        Json_serializers.list_profiles_request_to_yojson request)
-      ~shape_name:"TransferService.ListProfiles" ~service
-      ~output_deserializer:Json_deserializers.list_profiles_response_of_yojson ~error_deserializer
-
-  let request context (request : list_profiles_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_profiles_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_profiles_request) (output : list_profiles_response) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_profiles_request) = Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_profiles_response) =
-    match Some output.profiles with Some items -> items | None -> []
-end
-
-module ListServers = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidNextTokenException of invalid_next_token_exception
-    | `InvalidRequestException of invalid_request_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_servers_request) -> [])
-      ~input_serializer:(fun (request : list_servers_request) ->
-        Json_serializers.list_servers_request_to_yojson request)
-      ~shape_name:"TransferService.ListServers" ~service
-      ~output_deserializer:Json_deserializers.list_servers_response_of_yojson ~error_deserializer
-
-  let request context (request : list_servers_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_servers_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_servers_request) (output : list_servers_response) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_servers_request) = Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_servers_response) =
-    match Some output.servers with Some items -> items | None -> []
-end
-
-module ListUsers = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidNextTokenException of invalid_next_token_exception
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_users_request) -> [])
-      ~input_serializer:(fun (request : list_users_request) ->
-        Json_serializers.list_users_request_to_yojson request)
-      ~shape_name:"TransferService.ListUsers" ~service
-      ~output_deserializer:Json_deserializers.list_users_response_of_yojson ~error_deserializer
-
-  let request context (request : list_users_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_users_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_users_request) (output : list_users_response) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_users_request) = Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_users_response) =
-    match Some output.users with Some items -> items | None -> []
-end
-
-module ListWebApps = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidNextTokenException of invalid_next_token_exception
-    | `InvalidRequestException of invalid_request_exception
-    | `ThrottlingException of throttling_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_web_apps_request) -> [])
-      ~input_serializer:(fun (request : list_web_apps_request) ->
-        Json_serializers.list_web_apps_request_to_yojson request)
-      ~shape_name:"TransferService.ListWebApps" ~service
-      ~output_deserializer:Json_deserializers.list_web_apps_response_of_yojson ~error_deserializer
-
-  let request context (request : list_web_apps_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_web_apps_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_web_apps_request) (output : list_web_apps_response) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_web_apps_request) = Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_web_apps_response) =
-    match Some output.web_apps with Some items -> items | None -> []
-end
-
-module ListWorkflows = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidNextTokenException of invalid_next_token_exception
-    | `InvalidRequestException of invalid_request_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_workflows_request) -> [])
-      ~input_serializer:(fun (request : list_workflows_request) ->
-        Json_serializers.list_workflows_request_to_yojson request)
-      ~shape_name:"TransferService.ListWorkflows" ~service
-      ~output_deserializer:Json_deserializers.list_workflows_response_of_yojson ~error_deserializer
-
-  let request context (request : list_workflows_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_workflows_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_workflows_request) (output : list_workflows_response) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_workflows_request) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_workflows_response) =
-    match Some output.workflows with Some items -> items | None -> []
 end
 
 module CreateAccess = struct
@@ -2289,6 +1017,760 @@ module TestIdentityProvider = struct
     Smaws_Lib.Direct.call context operation request
 end
 
+module CreateAgreement = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceExistsException of resource_exists_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_agreement_request) -> [])
+      ~input_serializer:(fun (request : create_agreement_request) ->
+        Json_serializers.create_agreement_request_to_yojson request)
+      ~shape_name:"TransferService.CreateAgreement" ~service
+      ~output_deserializer:Json_deserializers.create_agreement_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : create_agreement_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_agreement_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DescribeAgreement = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_agreement_request) -> [])
+      ~input_serializer:(fun (request : describe_agreement_request) ->
+        Json_serializers.describe_agreement_request_to_yojson request)
+      ~shape_name:"TransferService.DescribeAgreement" ~service
+      ~output_deserializer:Json_deserializers.describe_agreement_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : describe_agreement_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : describe_agreement_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteAgreement = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_agreement_request) -> [])
+      ~input_serializer:(fun (request : delete_agreement_request) ->
+        Json_serializers.delete_agreement_request_to_yojson request)
+      ~shape_name:"TransferService.DeleteAgreement" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_agreement_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_agreement_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListAgreements = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_agreements_request) -> [])
+      ~input_serializer:(fun (request : list_agreements_request) ->
+        Json_serializers.list_agreements_request_to_yojson request)
+      ~shape_name:"TransferService.ListAgreements" ~service
+      ~output_deserializer:Json_deserializers.list_agreements_response_of_yojson ~error_deserializer
+
+  let request context (request : list_agreements_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_agreements_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_agreements_request) (output : list_agreements_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_agreements_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_agreements_response) =
+    match Some output.agreements with Some items -> items | None -> []
+end
+
+module ImportCertificate = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : import_certificate_request) -> [])
+      ~input_serializer:(fun (request : import_certificate_request) ->
+        Json_serializers.import_certificate_request_to_yojson request)
+      ~shape_name:"TransferService.ImportCertificate" ~service
+      ~output_deserializer:Json_deserializers.import_certificate_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : import_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : import_certificate_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DescribeCertificate = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_certificate_request) -> [])
+      ~input_serializer:(fun (request : describe_certificate_request) ->
+        Json_serializers.describe_certificate_request_to_yojson request)
+      ~shape_name:"TransferService.DescribeCertificate" ~service
+      ~output_deserializer:Json_deserializers.describe_certificate_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : describe_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : describe_certificate_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteCertificate = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_certificate_request) -> [])
+      ~input_serializer:(fun (request : delete_certificate_request) ->
+        Json_serializers.delete_certificate_request_to_yojson request)
+      ~shape_name:"TransferService.DeleteCertificate" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_certificate_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_certificate_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListCertificates = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_certificates_request) -> [])
+      ~input_serializer:(fun (request : list_certificates_request) ->
+        Json_serializers.list_certificates_request_to_yojson request)
+      ~shape_name:"TransferService.ListCertificates" ~service
+      ~output_deserializer:Json_deserializers.list_certificates_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : list_certificates_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_certificates_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_certificates_request) (output : list_certificates_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_certificates_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_certificates_response) =
+    match Some output.certificates with Some items -> items | None -> []
+end
+
+module CreateConnector = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceExistsException of resource_exists_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_connector_request) -> [])
+      ~input_serializer:(fun (request : create_connector_request) ->
+        Json_serializers.create_connector_request_to_yojson request)
+      ~shape_name:"TransferService.CreateConnector" ~service
+      ~output_deserializer:Json_deserializers.create_connector_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : create_connector_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_connector_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DescribeConnector = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_connector_request) -> [])
+      ~input_serializer:(fun (request : describe_connector_request) ->
+        Json_serializers.describe_connector_request_to_yojson request)
+      ~shape_name:"TransferService.DescribeConnector" ~service
+      ~output_deserializer:Json_deserializers.describe_connector_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : describe_connector_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : describe_connector_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteConnector = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_connector_request) -> [])
+      ~input_serializer:(fun (request : delete_connector_request) ->
+        Json_serializers.delete_connector_request_to_yojson request)
+      ~shape_name:"TransferService.DeleteConnector" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_connector_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_connector_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListConnectors = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_connectors_request) -> [])
+      ~input_serializer:(fun (request : list_connectors_request) ->
+        Json_serializers.list_connectors_request_to_yojson request)
+      ~shape_name:"TransferService.ListConnectors" ~service
+      ~output_deserializer:Json_deserializers.list_connectors_response_of_yojson ~error_deserializer
+
+  let request context (request : list_connectors_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_connectors_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_connectors_request) (output : list_connectors_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_connectors_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_connectors_response) =
+    match Some output.connectors with Some items -> items | None -> []
+end
+
+module CreateProfile = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_profile_request) -> [])
+      ~input_serializer:(fun (request : create_profile_request) ->
+        Json_serializers.create_profile_request_to_yojson request)
+      ~shape_name:"TransferService.CreateProfile" ~service
+      ~output_deserializer:Json_deserializers.create_profile_response_of_yojson ~error_deserializer
+
+  let request context (request : create_profile_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_profile_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DescribeProfile = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_profile_request) -> [])
+      ~input_serializer:(fun (request : describe_profile_request) ->
+        Json_serializers.describe_profile_request_to_yojson request)
+      ~shape_name:"TransferService.DescribeProfile" ~service
+      ~output_deserializer:Json_deserializers.describe_profile_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : describe_profile_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : describe_profile_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteProfile = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_profile_request) -> [])
+      ~input_serializer:(fun (request : delete_profile_request) ->
+        Json_serializers.delete_profile_request_to_yojson request)
+      ~shape_name:"TransferService.DeleteProfile" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_profile_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_profile_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListProfiles = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_profiles_request) -> [])
+      ~input_serializer:(fun (request : list_profiles_request) ->
+        Json_serializers.list_profiles_request_to_yojson request)
+      ~shape_name:"TransferService.ListProfiles" ~service
+      ~output_deserializer:Json_deserializers.list_profiles_response_of_yojson ~error_deserializer
+
+  let request context (request : list_profiles_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_profiles_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_profiles_request) (output : list_profiles_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_profiles_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_profiles_response) =
+    match Some output.profiles with Some items -> items | None -> []
+end
+
+module CreateServer = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceExistsException of resource_exists_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_server_request) -> [])
+      ~input_serializer:(fun (request : create_server_request) ->
+        Json_serializers.create_server_request_to_yojson request)
+      ~shape_name:"TransferService.CreateServer" ~service
+      ~output_deserializer:Json_deserializers.create_server_response_of_yojson ~error_deserializer
+
+  let request context (request : create_server_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_server_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DescribeServer = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_server_request) -> [])
+      ~input_serializer:(fun (request : describe_server_request) ->
+        Json_serializers.describe_server_request_to_yojson request)
+      ~shape_name:"TransferService.DescribeServer" ~service
+      ~output_deserializer:Json_deserializers.describe_server_response_of_yojson ~error_deserializer
+
+  let request context (request : describe_server_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : describe_server_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteServer = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_server_request) -> [])
+      ~input_serializer:(fun (request : delete_server_request) ->
+        Json_serializers.delete_server_request_to_yojson request)
+      ~shape_name:"TransferService.DeleteServer" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_server_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_server_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListServers = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_servers_request) -> [])
+      ~input_serializer:(fun (request : list_servers_request) ->
+        Json_serializers.list_servers_request_to_yojson request)
+      ~shape_name:"TransferService.ListServers" ~service
+      ~output_deserializer:Json_deserializers.list_servers_response_of_yojson ~error_deserializer
+
+  let request context (request : list_servers_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_servers_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_servers_request) (output : list_servers_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_servers_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_servers_response) =
+    match Some output.servers with Some items -> items | None -> []
+end
+
 module UntagResource = struct
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2562,6 +2044,71 @@ module UpdateServer = struct
     Smaws_Lib.Direct.call context operation request
 end
 
+module CreateUser = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceExistsException of resource_exists_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_user_request) -> [])
+      ~input_serializer:(fun (request : create_user_request) ->
+        Json_serializers.create_user_request_to_yojson request)
+      ~shape_name:"TransferService.CreateUser" ~service
+      ~output_deserializer:Json_deserializers.create_user_response_of_yojson ~error_deserializer
+
+  let request context (request : create_user_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_user_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DescribeUser = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_user_request) -> [])
+      ~input_serializer:(fun (request : describe_user_request) ->
+        Json_serializers.describe_user_request_to_yojson request)
+      ~shape_name:"TransferService.DescribeUser" ~service
+      ~output_deserializer:Json_deserializers.describe_user_response_of_yojson ~error_deserializer
+
+  let request context (request : describe_user_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : describe_user_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
 module UpdateUser = struct
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2595,11 +2142,93 @@ module UpdateUser = struct
     Smaws_Lib.Direct.call context operation request
 end
 
-module UpdateWebApp = struct
+module DeleteUser = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_user_request) -> [])
+      ~input_serializer:(fun (request : delete_user_request) ->
+        Json_serializers.delete_user_request_to_yojson request)
+      ~shape_name:"TransferService.DeleteUser" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_user_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_user_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListUsers = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_users_request) -> [])
+      ~input_serializer:(fun (request : list_users_request) ->
+        Json_serializers.list_users_request_to_yojson request)
+      ~shape_name:"TransferService.ListUsers" ~service
+      ~output_deserializer:Json_deserializers.list_users_response_of_yojson ~error_deserializer
+
+  let request context (request : list_users_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_users_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_users_request) (output : list_users_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_users_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_users_response) =
+    match Some output.users with Some items -> items | None -> []
+end
+
+module DescribeWebAppCustomization = struct
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
     | `InternalServiceError of internal_service_error
     | `InvalidRequestException of invalid_request_exception
     | `ResourceNotFoundException of resource_not_found_exception
@@ -2616,16 +2245,17 @@ module UpdateWebApp = struct
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_web_app_request) -> [])
-      ~input_serializer:(fun (request : update_web_app_request) ->
-        Json_serializers.update_web_app_request_to_yojson request)
-      ~shape_name:"TransferService.UpdateWebApp" ~service
-      ~output_deserializer:Json_deserializers.update_web_app_response_of_yojson ~error_deserializer
+      ~endpoint_params:(fun (_ : describe_web_app_customization_request) -> [])
+      ~input_serializer:(fun (request : describe_web_app_customization_request) ->
+        Json_serializers.describe_web_app_customization_request_to_yojson request)
+      ~shape_name:"TransferService.DescribeWebAppCustomization" ~service
+      ~output_deserializer:Json_deserializers.describe_web_app_customization_response_of_yojson
+      ~error_deserializer
 
-  let request context (request : update_web_app_request) =
+  let request context (request : describe_web_app_customization_request) =
     Smaws_Lib.Direct.request context operation request
 
-  let request_with_metadata context (request : update_web_app_request) =
+  let request_with_metadata context (request : describe_web_app_customization_request) =
     Smaws_Lib.Direct.call context operation request
 end
 
@@ -2664,85 +2294,443 @@ module UpdateWebAppCustomization = struct
     Smaws_Lib.Direct.call context operation request
 end
 
+module DeleteWebAppCustomization = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_web_app_customization_request) -> [])
+      ~input_serializer:(fun (request : delete_web_app_customization_request) ->
+        Json_serializers.delete_web_app_customization_request_to_yojson request)
+      ~shape_name:"TransferService.DeleteWebAppCustomization" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_web_app_customization_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_web_app_customization_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateWebApp = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_web_app_request) -> [])
+      ~input_serializer:(fun (request : create_web_app_request) ->
+        Json_serializers.create_web_app_request_to_yojson request)
+      ~shape_name:"TransferService.CreateWebApp" ~service
+      ~output_deserializer:Json_deserializers.create_web_app_response_of_yojson ~error_deserializer
+
+  let request context (request : create_web_app_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_web_app_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DescribeWebApp = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_web_app_request) -> [])
+      ~input_serializer:(fun (request : describe_web_app_request) ->
+        Json_serializers.describe_web_app_request_to_yojson request)
+      ~shape_name:"TransferService.DescribeWebApp" ~service
+      ~output_deserializer:Json_deserializers.describe_web_app_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : describe_web_app_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : describe_web_app_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module UpdateWebApp = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_web_app_request) -> [])
+      ~input_serializer:(fun (request : update_web_app_request) ->
+        Json_serializers.update_web_app_request_to_yojson request)
+      ~shape_name:"TransferService.UpdateWebApp" ~service
+      ~output_deserializer:Json_deserializers.update_web_app_response_of_yojson ~error_deserializer
+
+  let request context (request : update_web_app_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : update_web_app_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteWebApp = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_web_app_request) -> [])
+      ~input_serializer:(fun (request : delete_web_app_request) ->
+        Json_serializers.delete_web_app_request_to_yojson request)
+      ~shape_name:"TransferService.DeleteWebApp" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_web_app_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_web_app_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListWebApps = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_web_apps_request) -> [])
+      ~input_serializer:(fun (request : list_web_apps_request) ->
+        Json_serializers.list_web_apps_request_to_yojson request)
+      ~shape_name:"TransferService.ListWebApps" ~service
+      ~output_deserializer:Json_deserializers.list_web_apps_response_of_yojson ~error_deserializer
+
+  let request context (request : list_web_apps_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_web_apps_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_web_apps_request) (output : list_web_apps_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_web_apps_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_web_apps_response) =
+    match Some output.web_apps with Some items -> items | None -> []
+end
+
+module CreateWorkflow = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceExistsException of resource_exists_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_workflow_request) -> [])
+      ~input_serializer:(fun (request : create_workflow_request) ->
+        Json_serializers.create_workflow_request_to_yojson request)
+      ~shape_name:"TransferService.CreateWorkflow" ~service
+      ~output_deserializer:Json_deserializers.create_workflow_response_of_yojson ~error_deserializer
+
+  let request context (request : create_workflow_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_workflow_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DescribeWorkflow = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_workflow_request) -> [])
+      ~input_serializer:(fun (request : describe_workflow_request) ->
+        Json_serializers.describe_workflow_request_to_yojson request)
+      ~shape_name:"TransferService.DescribeWorkflow" ~service
+      ~output_deserializer:Json_deserializers.describe_workflow_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : describe_workflow_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : describe_workflow_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteWorkflow = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_workflow_request) -> [])
+      ~input_serializer:(fun (request : delete_workflow_request) ->
+        Json_serializers.delete_workflow_request_to_yojson request)
+      ~shape_name:"TransferService.DeleteWorkflow" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_workflow_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_workflow_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListWorkflows = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_workflows_request) -> [])
+      ~input_serializer:(fun (request : list_workflows_request) ->
+        Json_serializers.list_workflows_request_to_yojson request)
+      ~shape_name:"TransferService.ListWorkflows" ~service
+      ~output_deserializer:Json_deserializers.list_workflows_response_of_yojson ~error_deserializer
+
+  let request context (request : list_workflows_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_workflows_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_workflows_request) (output : list_workflows_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_workflows_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_workflows_response) =
+    match Some output.workflows with Some items -> items | None -> []
+end
+
 module Waiters = struct
   let rec jmespath_of_describe_server_response (x : describe_server_response) =
-    Smaws_Lib.Jmespath.Object [ ("Server", jmespath_of_described_server x.server) ]
+    Smaws_Lib.Waiter.Convert.object_
+      [ Smaws_Lib.Waiter.Convert.required "Server" (jmespath_of_described_server x.server) ]
 
   and jmespath_of_described_server (x : described_server) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "IpAddressType",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_ip_address_type v)
-            x.ip_address_type );
-        ( "As2ServiceManagedEgressIpAddresses",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_service_managed_egress_ip_addresses v)
-            x.as2_service_managed_egress_ip_addresses );
-        ( "S3StorageOptions",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_s3_storage_options v)
-            x.s3_storage_options );
-        ( "StructuredLogDestinations",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_structured_log_destinations v)
-            x.structured_log_destinations );
-        ( "WorkflowDetails",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_workflow_details v)
-            x.workflow_details );
-        ( "UserCount",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.user_count );
-        ("Tags", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_tags v) x.tags);
-        ("State", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_state v) x.state);
-        ( "ServerId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.server_id );
-        ( "SecurityPolicyName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.security_policy_name );
-        ( "Protocols",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_protocols v) x.protocols );
-        ( "PreAuthenticationLoginBanner",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.pre_authentication_login_banner );
-        ( "PostAuthenticationLoginBanner",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.post_authentication_login_banner );
-        ( "LoggingRole",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.logging_role
-        );
-        ( "IdentityProviderType",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_identity_provider_type v)
-            x.identity_provider_type );
-        ( "IdentityProviderDetails",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_identity_provider_details v)
-            x.identity_provider_details );
-        ( "HostKeyFingerprint",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.host_key_fingerprint );
-        ( "EndpointType",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_endpoint_type v) x.endpoint_type
-        );
-        ( "EndpointDetails",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_endpoint_details v)
-            x.endpoint_details );
-        ("Domain", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_domain v) x.domain);
-        ( "ProtocolDetails",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_protocol_details v)
-            x.protocol_details );
-        ( "Certificate",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.certificate );
-        ("Arn", Smaws_Lib.Jmespath.String x.arn);
+        Smaws_Lib.Waiter.Convert.optional "IpAddressType"
+          (fun v -> jmespath_of_ip_address_type v)
+          x.ip_address_type;
+        Smaws_Lib.Waiter.Convert.optional "As2ServiceManagedEgressIpAddresses"
+          (fun v -> jmespath_of_service_managed_egress_ip_addresses v)
+          x.as2_service_managed_egress_ip_addresses;
+        Smaws_Lib.Waiter.Convert.optional "S3StorageOptions"
+          (fun v -> jmespath_of_s3_storage_options v)
+          x.s3_storage_options;
+        Smaws_Lib.Waiter.Convert.optional "StructuredLogDestinations"
+          (fun v -> jmespath_of_structured_log_destinations v)
+          x.structured_log_destinations;
+        Smaws_Lib.Waiter.Convert.optional "WorkflowDetails"
+          (fun v -> jmespath_of_workflow_details v)
+          x.workflow_details;
+        Smaws_Lib.Waiter.Convert.optional "UserCount"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.user_count;
+        Smaws_Lib.Waiter.Convert.optional "Tags" (fun v -> jmespath_of_tags v) x.tags;
+        Smaws_Lib.Waiter.Convert.optional "State" (fun v -> jmespath_of_state v) x.state;
+        Smaws_Lib.Waiter.Convert.optional "ServerId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.server_id;
+        Smaws_Lib.Waiter.Convert.optional "SecurityPolicyName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.security_policy_name;
+        Smaws_Lib.Waiter.Convert.optional "Protocols" (fun v -> jmespath_of_protocols v) x.protocols;
+        Smaws_Lib.Waiter.Convert.optional "PreAuthenticationLoginBanner"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.pre_authentication_login_banner;
+        Smaws_Lib.Waiter.Convert.optional "PostAuthenticationLoginBanner"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.post_authentication_login_banner;
+        Smaws_Lib.Waiter.Convert.optional "LoggingRole"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.logging_role;
+        Smaws_Lib.Waiter.Convert.optional "IdentityProviderType"
+          (fun v -> jmespath_of_identity_provider_type v)
+          x.identity_provider_type;
+        Smaws_Lib.Waiter.Convert.optional "IdentityProviderDetails"
+          (fun v -> jmespath_of_identity_provider_details v)
+          x.identity_provider_details;
+        Smaws_Lib.Waiter.Convert.optional "HostKeyFingerprint"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.host_key_fingerprint;
+        Smaws_Lib.Waiter.Convert.optional "EndpointType"
+          (fun v -> jmespath_of_endpoint_type v)
+          x.endpoint_type;
+        Smaws_Lib.Waiter.Convert.optional "EndpointDetails"
+          (fun v -> jmespath_of_endpoint_details v)
+          x.endpoint_details;
+        Smaws_Lib.Waiter.Convert.optional "Domain" (fun v -> jmespath_of_domain v) x.domain;
+        Smaws_Lib.Waiter.Convert.optional "ProtocolDetails"
+          (fun v -> jmespath_of_protocol_details v)
+          x.protocol_details;
+        Smaws_Lib.Waiter.Convert.optional "Certificate"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.certificate;
+        Smaws_Lib.Waiter.Convert.required "Arn" (Smaws_Lib.Jmespath.String x.arn);
       ]
 
   and jmespath_of_ip_address_type (x : ip_address_type) =
@@ -2753,12 +2741,11 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> Smaws_Lib.Jmespath.String v) x)
 
   and jmespath_of_s3_storage_options (x : s3_storage_options) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "DirectoryListingOptimization",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_directory_listing_optimization v)
-            x.directory_listing_optimization );
+        Smaws_Lib.Waiter.Convert.optional "DirectoryListingOptimization"
+          (fun v -> jmespath_of_directory_listing_optimization v)
+          x.directory_listing_optimization;
       ]
 
   and jmespath_of_directory_listing_optimization (x : directory_listing_optimization) =
@@ -2769,26 +2756,25 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> Smaws_Lib.Jmespath.String v) x)
 
   and jmespath_of_workflow_details (x : workflow_details) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "OnPartialUpload",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_on_partial_upload_workflow_details v)
-            x.on_partial_upload );
-        ( "OnUpload",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_on_upload_workflow_details v)
-            x.on_upload );
+        Smaws_Lib.Waiter.Convert.optional "OnPartialUpload"
+          (fun v -> jmespath_of_on_partial_upload_workflow_details v)
+          x.on_partial_upload;
+        Smaws_Lib.Waiter.Convert.optional "OnUpload"
+          (fun v -> jmespath_of_on_upload_workflow_details v)
+          x.on_upload;
       ]
 
   and jmespath_of_on_partial_upload_workflow_details (x : on_partial_upload_workflow_details) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_workflow_detail v) x)
 
   and jmespath_of_workflow_detail (x : workflow_detail) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("ExecutionRole", Smaws_Lib.Jmespath.String x.execution_role);
-        ("WorkflowId", Smaws_Lib.Jmespath.String x.workflow_id);
+        Smaws_Lib.Waiter.Convert.required "ExecutionRole"
+          (Smaws_Lib.Jmespath.String x.execution_role);
+        Smaws_Lib.Waiter.Convert.required "WorkflowId" (Smaws_Lib.Jmespath.String x.workflow_id);
       ]
 
   and jmespath_of_on_upload_workflow_details (x : on_upload_workflow_details) =
@@ -2798,8 +2784,11 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_tag v) x)
 
   and jmespath_of_tag (x : tag) =
-    Smaws_Lib.Jmespath.Object
-      [ ("Value", Smaws_Lib.Jmespath.String x.value); ("Key", Smaws_Lib.Jmespath.String x.key) ]
+    Smaws_Lib.Waiter.Convert.object_
+      [
+        Smaws_Lib.Waiter.Convert.required "Value" (Smaws_Lib.Jmespath.String x.value);
+        Smaws_Lib.Waiter.Convert.required "Key" (Smaws_Lib.Jmespath.String x.key);
+      ]
 
   and jmespath_of_state (x : state) =
     Smaws_Lib.Jmespath.String
@@ -2834,22 +2823,21 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_identity_provider_details (x : identity_provider_details) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "SftpAuthenticationMethods",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_sftp_authentication_methods v)
-            x.sftp_authentication_methods );
-        ( "Function",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.\#function );
-        ( "DirectoryId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.directory_id
-        );
-        ( "InvocationRole",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.invocation_role );
-        ("Url", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.url);
+        Smaws_Lib.Waiter.Convert.optional "SftpAuthenticationMethods"
+          (fun v -> jmespath_of_sftp_authentication_methods v)
+          x.sftp_authentication_methods;
+        Smaws_Lib.Waiter.Convert.optional "Function"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.\#function;
+        Smaws_Lib.Waiter.Convert.optional "DirectoryId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.directory_id;
+        Smaws_Lib.Waiter.Convert.optional "InvocationRole"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.invocation_role;
+        Smaws_Lib.Waiter.Convert.optional "Url" (fun v -> Smaws_Lib.Jmespath.String v) x.url;
       ]
 
   and jmespath_of_sftp_authentication_methods (x : sftp_authentication_methods) =
@@ -2870,23 +2858,21 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_endpoint_details (x : endpoint_details) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "SecurityGroupIds",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_security_group_ids v)
-            x.security_group_ids );
-        ("VpcId", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.vpc_id);
-        ( "VpcEndpointId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.vpc_endpoint_id );
-        ( "SubnetIds",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_subnet_ids v) x.subnet_ids );
-        ( "AddressAllocationIds",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_address_allocation_ids v)
-            x.address_allocation_ids );
+        Smaws_Lib.Waiter.Convert.optional "SecurityGroupIds"
+          (fun v -> jmespath_of_security_group_ids v)
+          x.security_group_ids;
+        Smaws_Lib.Waiter.Convert.optional "VpcId" (fun v -> Smaws_Lib.Jmespath.String v) x.vpc_id;
+        Smaws_Lib.Waiter.Convert.optional "VpcEndpointId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.vpc_endpoint_id;
+        Smaws_Lib.Waiter.Convert.optional "SubnetIds"
+          (fun v -> jmespath_of_subnet_ids v)
+          x.subnet_ids;
+        Smaws_Lib.Waiter.Convert.optional "AddressAllocationIds"
+          (fun v -> jmespath_of_address_allocation_ids v)
+          x.address_allocation_ids;
       ]
 
   and jmespath_of_security_group_ids (x : security_group_ids) =
@@ -2902,22 +2888,20 @@ module Waiters = struct
     Smaws_Lib.Jmespath.String (match x with EFS -> "EFS" | S3 -> "S3" | Unknown_value v -> v)
 
   and jmespath_of_protocol_details (x : protocol_details) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "As2Transports",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_as2_transports v)
-            x.as2_transports );
-        ( "SetStatOption",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_set_stat_option v)
-            x.set_stat_option );
-        ( "TlsSessionResumptionMode",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_tls_session_resumption_mode v)
-            x.tls_session_resumption_mode );
-        ( "PassiveIp",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.passive_ip );
+        Smaws_Lib.Waiter.Convert.optional "As2Transports"
+          (fun v -> jmespath_of_as2_transports v)
+          x.as2_transports;
+        Smaws_Lib.Waiter.Convert.optional "SetStatOption"
+          (fun v -> jmespath_of_set_stat_option v)
+          x.set_stat_option;
+        Smaws_Lib.Waiter.Convert.optional "TlsSessionResumptionMode"
+          (fun v -> jmespath_of_tls_session_resumption_mode v)
+          x.tls_session_resumption_mode;
+        Smaws_Lib.Waiter.Convert.optional "PassiveIp"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.passive_ip;
       ]
 
   and jmespath_of_as2_transports (x : as2_transports) =

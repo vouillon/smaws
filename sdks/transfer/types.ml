@@ -256,9 +256,186 @@ type nonrec workflow_step = {
 
 type nonrec workflow_steps = workflow_step list [@@ocaml.doc ""]
 
-type nonrec workflow_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+type nonrec service_error_message = string [@@ocaml.doc ""]
+
+type nonrec service_unavailable_exception = {
+  message : service_error_message option; [@ocaml.doc ""]
+}
+[@@ocaml.doc
+  "The request has failed because the Amazon Web ServicesTransfer Family service is not available."]
+
+type nonrec message = string [@@ocaml.doc ""]
+
+type nonrec invalid_request_exception = { message : message [@ocaml.doc ""] }
+[@@ocaml.doc "This exception is thrown when the client submits a malformed request."]
+
+type nonrec invalid_next_token_exception = { message : message [@ocaml.doc ""] }
+[@@ocaml.doc "The {!type-next_token} parameter that was passed is invalid."]
+
+type nonrec internal_service_error = { message : message [@ocaml.doc ""] }
+[@@ocaml.doc "This exception is thrown when an error occurs in the Transfer Family service."]
+
+type nonrec next_token = string [@@ocaml.doc ""]
 
 type nonrec workflow_id = string [@@ocaml.doc ""]
+
+type nonrec workflow_description = string [@@ocaml.doc ""]
+
+type nonrec arn = string [@@ocaml.doc ""]
+
+type nonrec listed_workflow = {
+  arn : arn option; [@ocaml.doc "Specifies the unique Amazon Resource Name (ARN) for the workflow."]
+  description : workflow_description option;
+      [@ocaml.doc "Specifies the text description for the workflow."]
+  workflow_id : workflow_id option; [@ocaml.doc "A unique identifier for the workflow."]
+}
+[@@ocaml.doc
+  "Contains the identifier, text description, and Amazon Resource Name (ARN) for the workflow."]
+
+type nonrec listed_workflows = listed_workflow list [@@ocaml.doc ""]
+
+type nonrec list_workflows_response = {
+  workflows : listed_workflows;
+      [@ocaml.doc
+        "Returns the {!type-arn}, {!type-workflow_id}, and {!type-description} for each workflow."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "[ListWorkflows] returns the {!type-list_workflows_response.next_token} parameter in the \
+         output. You can then pass the {!type-list_workflows_response.next_token} parameter in a \
+         subsequent command to continue listing additional workflows."]
+}
+[@@ocaml.doc ""]
+
+type nonrec max_results = int [@@ocaml.doc ""]
+
+type nonrec list_workflows_request = {
+  next_token : next_token option;
+      [@ocaml.doc
+        "[ListWorkflows] returns the {!type-list_workflows_request.next_token} parameter in the \
+         output. You can then pass the {!type-list_workflows_request.next_token} parameter in a \
+         subsequent command to continue listing additional workflows."]
+  max_results : max_results option; [@ocaml.doc "The maximum number of items to return."]
+}
+[@@ocaml.doc ""]
+
+type nonrec resource = string [@@ocaml.doc ""]
+
+type nonrec resource_type = string [@@ocaml.doc ""]
+
+type nonrec resource_not_found_exception = {
+  resource_type : resource_type; [@ocaml.doc ""]
+  resource : resource; [@ocaml.doc ""]
+  message : message; [@ocaml.doc ""]
+}
+[@@ocaml.doc
+  "This exception is thrown when a resource is not found by the Amazon Web ServicesTransfer Family \
+   service."]
+
+type nonrec access_denied_exception = { message : service_error_message option [@ocaml.doc ""] }
+[@@ocaml.doc "You do not have sufficient access to perform this action."]
+
+type nonrec delete_workflow_request = {
+  workflow_id : workflow_id; [@ocaml.doc "A unique identifier for the workflow."]
+}
+[@@ocaml.doc ""]
+
+type nonrec tag_key = string [@@ocaml.doc ""]
+
+type nonrec tag_value = string [@@ocaml.doc ""]
+
+type nonrec tag = {
+  value : tag_value;
+      [@ocaml.doc "Contains one or more values that you assigned to the key name you create."]
+  key : tag_key; [@ocaml.doc "The name assigned to the tag that you create."]
+}
+[@@ocaml.doc
+  "Creates a key-value pair for a specific resource. Tags are metadata that you can use to search \
+   for and group a resource for various purposes. You can apply tags to servers, users, and roles. \
+   A tag key can take more than one value. For example, to group servers for accounting purposes, \
+   you might create a tag called [Group] and assign the values [Research] and [Accounting] to that \
+   group."]
+
+type nonrec tags = tag list [@@ocaml.doc ""]
+
+type nonrec described_workflow = {
+  tags : tags option;
+      [@ocaml.doc
+        "Key-value pairs that can be used to group and search for workflows. Tags are metadata \
+         attached to workflows for any purpose."]
+  workflow_id : workflow_id option; [@ocaml.doc "A unique identifier for the workflow."]
+  on_exception_steps : workflow_steps option;
+      [@ocaml.doc
+        "Specifies the steps (actions) to take if errors are encountered during execution of the \
+         workflow."]
+  steps : workflow_steps option;
+      [@ocaml.doc "Specifies the details for the steps that are in the specified workflow."]
+  description : workflow_description option;
+      [@ocaml.doc "Specifies the text description for the workflow."]
+  arn : arn; [@ocaml.doc "Specifies the unique Amazon Resource Name (ARN) for the workflow."]
+}
+[@@ocaml.doc "Describes the properties of the specified workflow"]
+
+type nonrec describe_workflow_response = {
+  workflow : described_workflow;
+      [@ocaml.doc "The structure that contains the details of the workflow."]
+}
+[@@ocaml.doc ""]
+
+type nonrec describe_workflow_request = {
+  workflow_id : workflow_id; [@ocaml.doc "A unique identifier for the workflow."]
+}
+[@@ocaml.doc ""]
+
+type nonrec retry_after_seconds = string [@@ocaml.doc ""]
+
+type nonrec throttling_exception = {
+  retry_after_seconds : retry_after_seconds option; [@ocaml.doc ""]
+}
+[@@ocaml.doc "The request was denied due to request throttling."]
+
+type nonrec resource_exists_exception = {
+  resource_type : resource_type; [@ocaml.doc ""]
+  resource : resource; [@ocaml.doc ""]
+  message : message; [@ocaml.doc ""]
+}
+[@@ocaml.doc
+  "The requested resource does not exist, or exists in a region other than the one specified for \
+   the command."]
+
+type nonrec create_workflow_response = {
+  workflow_id : workflow_id; [@ocaml.doc "A unique identifier for the workflow."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_workflow_request = {
+  tags : tags option;
+      [@ocaml.doc
+        "Key-value pairs that can be used to group and search for workflows. Tags are metadata \
+         attached to workflows for any purpose."]
+  on_exception_steps : workflow_steps option;
+      [@ocaml.doc
+        "Specifies the steps (actions) to take if errors are encountered during execution of the \
+         workflow.\n\n\
+        \  For custom steps, the Lambda function needs to send [FAILURE] to the call back API to \
+         kick off the exception steps. Additionally, if the Lambda does not send [SUCCESS] before \
+         it times out, the exception steps are executed."]
+  steps : workflow_steps;
+      [@ocaml.doc
+        "Specifies the details for the steps that are in the specified workflow.\n\n\
+        \  The [TYPE] specifies which of the following actions is being taken for this step. \n\n\
+        \ \n\
+         {ul {- {b  [COPY] } - Copy the file to another location.} {- {b  [CUSTOM] } - Perform a \
+         custom step with an Lambda function target.} {- {b  [DECRYPT] } - Decrypt a file that was \
+         encrypted before it was uploaded.} {- {b  [DELETE] } - Delete the file.} {- {b  [TAG] } - \
+         Add a tag to the file.}}\n\
+        \   Currently, copying and tagging are supported only on S3. \n\n\
+        \   For file location, you specify either the Amazon S3 bucket and key, or the Amazon EFS \
+         file system ID and path."]
+  description : workflow_description option; [@ocaml.doc "A textual description for the workflow."]
+}
+[@@ocaml.doc ""]
+
+type nonrec workflow_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec role = string [@@ocaml.doc ""]
 
@@ -303,8 +480,6 @@ type nonrec workflow_details = {
 [@@ocaml.doc
   "Container for the {!type-workflow_detail} data type. It is used by actions that trigger a \
    workflow to begin execution."]
-
-type nonrec workflow_description = string [@@ocaml.doc ""]
 
 type nonrec web_app_vpc_endpoint_ip_address_type =
   | DUALSTACK [@ocaml.doc ""]
@@ -360,34 +535,11 @@ type nonrec web_app_units =
 
 type nonrec web_app_title = string [@@ocaml.doc ""]
 
-type nonrec web_app_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec web_app_logo_file = bytes [@@ocaml.doc ""]
-
-type nonrec identity_center_instance_arn = string [@@ocaml.doc ""]
-
-type nonrec identity_center_config = {
-  role : role option; [@ocaml.doc "The IAM role in IAM Identity Center used for the web app."]
-  instance_arn : identity_center_instance_arn option;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) for the IAM Identity Center used for the web app."]
-}
-[@@ocaml.doc
-  "A structure that describes the values to use for the IAM Identity Center settings when you \
-   create or update a web app."]
-
-type nonrec web_app_identity_provider_details =
-  | IdentityCenterConfig of identity_center_config
-      [@ocaml.doc
-        "A structure that describes the values to use for the IAM Identity Center settings when \
-         you create a web app."]
-  | Unknown_value of string
-      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
-[@@ocaml.doc "A union that contains the {!type-identity_center_config} object."]
-
 type nonrec web_app_id = string [@@ocaml.doc ""]
 
-type nonrec web_app_favicon_file = bytes [@@ocaml.doc ""]
+type nonrec web_app_access_endpoint = string [@@ocaml.doc ""]
+
+type nonrec web_app_endpoint = string [@@ocaml.doc ""]
 
 type nonrec web_app_endpoint_type =
   | VPC [@ocaml.doc ""]
@@ -395,70 +547,59 @@ type nonrec web_app_endpoint_type =
   | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec web_app_endpoint_policy =
-  | STANDARD [@ocaml.doc ""]
-  | FIPS [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+type nonrec listed_web_app = {
+  endpoint_type : web_app_endpoint_type option;
+      [@ocaml.doc
+        "The type of endpoint hosting the web app. Valid values are [PUBLIC] for publicly \
+         accessible endpoints and [VPC] for VPC-hosted endpoints."]
+  web_app_endpoint : web_app_endpoint option;
+      [@ocaml.doc
+        "The {!type-listed_web_app.web_app_endpoint} is the unique URL for your Transfer Family \
+         web app. This is the value that you use when you configure {b Origins} on CloudFront."]
+  access_endpoint : web_app_access_endpoint option;
+      [@ocaml.doc
+        "The {!type-listed_web_app.access_endpoint} is the URL that you provide to your users for \
+         them to interact with the Transfer Family web app. You can specify a custom URL or use \
+         the default value."]
+  web_app_id : web_app_id; [@ocaml.doc "The unique identifier for the web app."]
+  arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) for the web app."]
+}
+[@@ocaml.doc "a structure that contains details for the web app."]
+
+type nonrec listed_web_apps = listed_web_app list [@@ocaml.doc ""]
+
+type nonrec list_web_apps_response = {
+  web_apps : listed_web_apps;
+      [@ocaml.doc
+        "Returns, for each listed web app, a structure that contains details for the web app."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "Provide this value for the {!type-list_web_apps_response.next_token} parameter in a \
+         subsequent command to continue listing additional web apps."]
+}
 [@@ocaml.doc ""]
 
-type nonrec web_app_endpoint_details =
-  | Vpc of web_app_vpc_config
-      [@ocaml.doc "The VPC configuration for hosting the web app endpoint within a VPC."]
-  | Unknown_value of string
-      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
-[@@ocaml.doc
-  "Contains the endpoint configuration for a web app, including VPC settings when the endpoint is \
-   hosted within a VPC."]
-
-type nonrec web_app_endpoint = string [@@ocaml.doc ""]
-
-type nonrec web_app_customization_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec web_app_access_endpoint = string [@@ocaml.doc ""]
-
-type nonrec vpc_lattice_resource_configuration_arn = string [@@ocaml.doc ""]
-
-type nonrec vpc_endpoint_id = string [@@ocaml.doc ""]
-
-type nonrec user_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec user_password = string [@@ocaml.doc ""]
-
-type nonrec user_name = string [@@ocaml.doc ""]
-
-type nonrec server_id = string [@@ocaml.doc ""]
-
-type nonrec session_id = string [@@ocaml.doc ""]
-
-type nonrec user_details = {
-  session_id : session_id option;
+type nonrec list_web_apps_request = {
+  next_token : next_token option;
       [@ocaml.doc
-        "The system-assigned unique identifier for a session that corresponds to the workflow."]
-  server_id : server_id;
-      [@ocaml.doc "The system-assigned unique identifier for a Transfer server instance."]
-  user_name : user_name;
-      [@ocaml.doc
-        "A unique string that identifies a Transfer Family user associated with a server."]
+        "Returns the {!type-list_web_apps_request.next_token} parameter in the output. You can \
+         then pass the {!type-list_web_apps_request.next_token} parameter in a subsequent command \
+         to continue listing additional web apps."]
+  max_results : max_results option; [@ocaml.doc "The maximum number of items to return."]
 }
-[@@ocaml.doc "Specifies the user name, server ID, and session ID for a workflow."]
+[@@ocaml.doc ""]
 
-type nonrec user_count = int [@@ocaml.doc ""]
-
-type nonrec url = string [@@ocaml.doc ""]
-
-type nonrec update_web_app_vpc_config = {
-  ip_address_type : web_app_vpc_endpoint_ip_address_type option;
-      [@ocaml.doc
-        "The IP address type for the web app's VPC endpoint. This determines whether the endpoint \
-         is accessible over IPv4 only, or over both IPv4 and IPv6."]
-  subnet_ids : subnet_ids option;
-      [@ocaml.doc
-        "The list of subnet IDs within the VPC where the web app endpoint should be deployed \
-         during the update operation."]
+type nonrec delete_web_app_request = {
+  web_app_id : web_app_id;
+      [@ocaml.doc "Provide the unique identifier for the web app that you are deleting."]
 }
+[@@ocaml.doc ""]
+
+type nonrec conflict_exception = { message : message [@ocaml.doc ""] }
 [@@ocaml.doc
-  "Contains the VPC configuration settings for updating a web app endpoint, including the subnet \
-   IDs where the endpoint should be deployed."]
+  "This exception is thrown when the [UpdateServer] is called for a file transfer protocol-enabled \
+   server that has VPC as the endpoint type and the server's [VpcEndpointID] is not in the \
+   available state."]
 
 type nonrec update_web_app_response = {
   web_app_id : web_app_id;
@@ -481,6 +622,20 @@ type nonrec update_web_app_identity_provider_details =
   | Unknown_value of string
       [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "A union that contains the {!type-update_web_app_identity_center_config} object."]
+
+type nonrec update_web_app_vpc_config = {
+  ip_address_type : web_app_vpc_endpoint_ip_address_type option;
+      [@ocaml.doc
+        "The IP address type for the web app's VPC endpoint. This determines whether the endpoint \
+         is accessible over IPv4 only, or over both IPv4 and IPv6."]
+  subnet_ids : subnet_ids option;
+      [@ocaml.doc
+        "The list of subnet IDs within the VPC where the web app endpoint should be deployed \
+         during the update operation."]
+}
+[@@ocaml.doc
+  "Contains the VPC configuration settings for updating a web app endpoint, including the subnet \
+   IDs where the endpoint should be deployed."]
 
 type nonrec update_web_app_endpoint_details =
   | Vpc of update_web_app_vpc_config
@@ -516,6 +671,201 @@ type nonrec update_web_app_request = {
 }
 [@@ocaml.doc ""]
 
+type nonrec identity_center_application_arn = string [@@ocaml.doc ""]
+
+type nonrec identity_center_instance_arn = string [@@ocaml.doc ""]
+
+type nonrec described_identity_center_config = {
+  role : role option; [@ocaml.doc "The IAM role in IAM Identity Center used for the web app."]
+  instance_arn : identity_center_instance_arn option;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) for the IAM Identity Center used for the web app."]
+  application_arn : identity_center_application_arn option;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) for the IAM Identity Center application: this value is set \
+         automatically when you create your web app."]
+}
+[@@ocaml.doc
+  "A structure that contains the details of the IAM Identity Center used for your web app. \
+   Returned during a call to [DescribeWebApp]."]
+
+type nonrec described_web_app_identity_provider_details =
+  | IdentityCenterConfig of described_identity_center_config
+      [@ocaml.doc
+        "Returns a structure for your identity provider details. This structure contains the \
+         instance ARN and role being used for the web app."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
+[@@ocaml.doc "Returns a structure that contains the identity provider details for your web app."]
+
+type nonrec web_app_endpoint_policy =
+  | STANDARD [@ocaml.doc ""]
+  | FIPS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec vpc_endpoint_id = string [@@ocaml.doc ""]
+
+type nonrec described_web_app_vpc_config = {
+  vpc_endpoint_id : vpc_endpoint_id option;
+      [@ocaml.doc "The identifier of the VPC endpoint created for the web app."]
+  vpc_id : vpc_id option;
+      [@ocaml.doc "The identifier of the VPC where the web app endpoint is hosted."]
+  subnet_ids : subnet_ids option;
+      [@ocaml.doc
+        "The list of subnet IDs within the VPC where the web app endpoint is deployed. These \
+         subnets must be in the same VPC and provide network connectivity for the endpoint."]
+}
+[@@ocaml.doc
+  "Contains the VPC configuration details for a web app endpoint, including the VPC identifier, \
+   subnet IDs, and VPC endpoint ID used for hosting the endpoint."]
+
+type nonrec described_web_app_endpoint_details =
+  | Vpc of described_web_app_vpc_config
+      [@ocaml.doc
+        "The VPC configuration details when the web app endpoint is hosted within a VPC. This \
+         includes the VPC ID, subnet IDs, and VPC endpoint ID."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
+[@@ocaml.doc
+  "Contains the endpoint configuration details for a web app, including VPC configuration when the \
+   endpoint is hosted within a VPC."]
+
+type nonrec described_web_app = {
+  described_endpoint_details : described_web_app_endpoint_details option;
+      [@ocaml.doc
+        "The endpoint configuration details for the web app, including VPC settings if the \
+         endpoint is hosted within a VPC."]
+  endpoint_type : web_app_endpoint_type option;
+      [@ocaml.doc
+        "The type of endpoint hosting the web app. Valid values are [PUBLIC] for publicly \
+         accessible endpoints and [VPC] for VPC-hosted endpoints that provide network isolation."]
+  web_app_endpoint_policy : web_app_endpoint_policy option;
+      [@ocaml.doc
+        "Setting for the type of endpoint policy for the web app. The default value is [STANDARD]. \
+         \n\n\
+        \ If your web app was created in an Amazon Web Services GovCloud (US) Region, the value of \
+         this parameter can be [FIPS], which indicates the web app endpoint is FIPS-compliant."]
+  tags : tags option;
+      [@ocaml.doc
+        "Key-value pairs that can be used to group and search for web apps. Tags are metadata \
+         attached to web apps for any purpose."]
+  web_app_units : web_app_units option;
+      [@ocaml.doc
+        "A union that contains the value for number of concurrent connections or the user sessions \
+         on your web app."]
+  web_app_endpoint : web_app_endpoint option;
+      [@ocaml.doc
+        "The {!type-described_web_app.web_app_endpoint} is the unique URL for your Transfer Family \
+         web app. This is the value that you use when you configure {b Origins} on CloudFront."]
+  access_endpoint : web_app_access_endpoint option;
+      [@ocaml.doc
+        "The {!type-described_web_app.access_endpoint} is the URL that you provide to your users \
+         for them to interact with the Transfer Family web app. You can specify a custom URL or \
+         use the default value."]
+  described_identity_provider_details : described_web_app_identity_provider_details option;
+      [@ocaml.doc
+        "A structure that contains the details for the identity provider used by the web app."]
+  web_app_id : web_app_id; [@ocaml.doc "The unique identifier for the web app."]
+  arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the web app."]
+}
+[@@ocaml.doc
+  "A structure that describes the parameters for the web app, as identified by the \
+   {!type-described_web_app.web_app_id}."]
+
+type nonrec describe_web_app_response = {
+  web_app : described_web_app;
+      [@ocaml.doc "Returns a structure that contains the details of the web app."]
+}
+[@@ocaml.doc ""]
+
+type nonrec describe_web_app_request = {
+  web_app_id : web_app_id; [@ocaml.doc "Provide the unique identifier for the web app."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_web_app_response = {
+  web_app_id : web_app_id; [@ocaml.doc "Returns a unique identifier for the web app."]
+}
+[@@ocaml.doc ""]
+
+type nonrec identity_center_config = {
+  role : role option; [@ocaml.doc "The IAM role in IAM Identity Center used for the web app."]
+  instance_arn : identity_center_instance_arn option;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) for the IAM Identity Center used for the web app."]
+}
+[@@ocaml.doc
+  "A structure that describes the values to use for the IAM Identity Center settings when you \
+   create or update a web app."]
+
+type nonrec web_app_identity_provider_details =
+  | IdentityCenterConfig of identity_center_config
+      [@ocaml.doc
+        "A structure that describes the values to use for the IAM Identity Center settings when \
+         you create a web app."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
+[@@ocaml.doc "A union that contains the {!type-identity_center_config} object."]
+
+type nonrec web_app_endpoint_details =
+  | Vpc of web_app_vpc_config
+      [@ocaml.doc "The VPC configuration for hosting the web app endpoint within a VPC."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
+[@@ocaml.doc
+  "Contains the endpoint configuration for a web app, including VPC settings when the endpoint is \
+   hosted within a VPC."]
+
+type nonrec create_web_app_request = {
+  endpoint_details : web_app_endpoint_details option;
+      [@ocaml.doc
+        "The endpoint configuration for the web app. You can specify whether the web app endpoint \
+         is publicly accessible or hosted within a VPC."]
+  web_app_endpoint_policy : web_app_endpoint_policy option;
+      [@ocaml.doc
+        "Setting for the type of endpoint policy for the web app. The default value is [STANDARD]. \
+         \n\n\
+        \ If you are creating the web app in an Amazon Web Services GovCloud (US) Region, you can \
+         set this parameter to [FIPS]."]
+  tags : tags option;
+      [@ocaml.doc "Key-value pairs that can be used to group and search for web apps."]
+  web_app_units : web_app_units option;
+      [@ocaml.doc
+        "A union that contains the value for number of concurrent connections or the user sessions \
+         on your web app."]
+  access_endpoint : web_app_access_endpoint option;
+      [@ocaml.doc
+        "The {!type-create_web_app_request.access_endpoint} is the URL that you provide to your \
+         users for them to interact with the Transfer Family web app. You can specify a custom URL \
+         or use the default value.\n\n\
+        \ Before you enter a custom URL for this parameter, follow the steps described in {{: \
+         https://docs.aws.amazon.com/transfer/latest/userguide/webapp-customize.html }Update your \
+         access endpoint with a custom URL}."]
+  identity_provider_details : web_app_identity_provider_details;
+      [@ocaml.doc
+        "You can provide a structure that contains the details for the identity provider to use \
+         with your web app.\n\n\
+        \ For more details about this parameter, see {{: \
+         https://docs.aws.amazon.com/transfer/latest/userguide/webapp-identity-center.html \
+         }Configure your identity provider for Transfer Family web apps}."]
+}
+[@@ocaml.doc ""]
+
+type nonrec web_app_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec web_app_logo_file = bytes [@@ocaml.doc ""]
+
+type nonrec web_app_favicon_file = bytes [@@ocaml.doc ""]
+
+type nonrec delete_web_app_customization_request = {
+  web_app_id : web_app_id;
+      [@ocaml.doc
+        "Provide the unique identifier for the web app that contains the customizations that you \
+         are deleting."]
+}
+[@@ocaml.doc ""]
+
 type nonrec update_web_app_customization_response = {
   web_app_id : web_app_id;
       [@ocaml.doc "Returns the unique identifier for the web app being updated."]
@@ -533,44 +883,136 @@ type nonrec update_web_app_customization_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec retry_after_seconds = string [@@ocaml.doc ""]
-
-type nonrec throttling_exception = {
-  retry_after_seconds : retry_after_seconds option; [@ocaml.doc ""]
-}
-[@@ocaml.doc "The request was denied due to request throttling."]
-
-type nonrec message = string [@@ocaml.doc ""]
-
-type nonrec resource = string [@@ocaml.doc ""]
-
-type nonrec resource_type = string [@@ocaml.doc ""]
-
-type nonrec resource_not_found_exception = {
-  resource_type : resource_type; [@ocaml.doc ""]
-  resource : resource; [@ocaml.doc ""]
-  message : message; [@ocaml.doc ""]
+type nonrec described_web_app_customization = {
+  favicon_file : web_app_favicon_file option;
+      [@ocaml.doc "Returns an icon file data string (in base64 encoding)."]
+  logo_file : web_app_logo_file option;
+      [@ocaml.doc "Returns a logo file data string (in base64 encoding)."]
+  title : web_app_title option;
+      [@ocaml.doc "Returns the page title that you defined for your web app."]
+  web_app_id : web_app_id; [@ocaml.doc "Returns the unique identifier for your web app."]
+  arn : arn; [@ocaml.doc "Returns the Amazon Resource Name (ARN) for the web app."]
 }
 [@@ocaml.doc
-  "This exception is thrown when a resource is not found by the Amazon Web ServicesTransfer Family \
-   service."]
+  "A structure that contains the customization fields for the web app. You can provide a title, \
+   logo, and icon to customize the appearance of your web app."]
 
-type nonrec invalid_request_exception = { message : message [@ocaml.doc ""] }
-[@@ocaml.doc "This exception is thrown when the client submits a malformed request."]
+type nonrec describe_web_app_customization_response = {
+  web_app_customization : described_web_app_customization;
+      [@ocaml.doc "Returns a structure that contains the details of the web app customizations."]
+}
+[@@ocaml.doc ""]
 
-type nonrec internal_service_error = { message : message [@ocaml.doc ""] }
-[@@ocaml.doc "This exception is thrown when an error occurs in the Transfer Family service."]
+type nonrec describe_web_app_customization_request = {
+  web_app_id : web_app_id; [@ocaml.doc "Provide the unique identifier for the web app."]
+}
+[@@ocaml.doc ""]
 
-type nonrec conflict_exception = { message : message [@ocaml.doc ""] }
-[@@ocaml.doc
-  "This exception is thrown when the [UpdateServer] is called for a file transfer protocol-enabled \
-   server that has VPC as the endpoint type and the server's [VpcEndpointID] is not in the \
-   available state."]
+type nonrec web_app_customization_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
-type nonrec service_error_message = string [@@ocaml.doc ""]
+type nonrec vpc_lattice_resource_configuration_arn = string [@@ocaml.doc ""]
 
-type nonrec access_denied_exception = { message : service_error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "You do not have sufficient access to perform this action."]
+type nonrec server_id = string [@@ocaml.doc ""]
+
+type nonrec home_directory = string [@@ocaml.doc ""]
+
+type nonrec home_directory_type =
+  | LOGICAL [@ocaml.doc ""]
+  | PATH [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec ssh_public_key_count = int [@@ocaml.doc ""]
+
+type nonrec user_name = string [@@ocaml.doc ""]
+
+type nonrec listed_user = {
+  user_name : user_name option;
+      [@ocaml.doc
+        "Specifies the name of the user whose ARN was specified. User names are used for \
+         authentication purposes."]
+  ssh_public_key_count : ssh_public_key_count option;
+      [@ocaml.doc "Specifies the number of SSH public keys stored for the user you specified."]
+  role : role option;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role that \
+         controls your users' access to your Amazon S3 bucket or Amazon EFS file system. The \
+         policies attached to this role determine the level of access that you want to provide \
+         your users when transferring files into and out of your Amazon S3 bucket or Amazon EFS \
+         file system. The IAM role should also contain a trust relationship that allows the server \
+         to access your resources when servicing your users' transfer requests.\n\n\
+        \  The IAM role that controls your users' access to your Amazon S3 bucket for servers with \
+         [Domain=S3], or your EFS file system for servers with [Domain=EFS]. \n\n\
+        \ The policies attached to this role determine the level of access you want to provide \
+         your users when transferring files into and out of your S3 buckets or EFS file systems."]
+  home_directory_type : home_directory_type option;
+      [@ocaml.doc
+        "The type of landing directory (folder) that you want your users' home directory to be \
+         when they log in to the server. If you set it to [PATH], the user will see the absolute \
+         Amazon S3 bucket or Amazon EFS path as is in their file transfer protocol clients. If you \
+         set it to [LOGICAL], you need to provide mappings in the {!type-home_directory_mappings} \
+         for how you want to make Amazon S3 or Amazon EFS paths visible to your users.\n\n\
+        \  If {!type-listed_user.home_directory_type} is [LOGICAL], you must provide mappings, \
+         using the {!type-home_directory_mappings} parameter. If, on the other hand, \
+         {!type-listed_user.home_directory_type} is [PATH], you provide an absolute path using the \
+         {!type-listed_user.home_directory} parameter. You cannot have both \
+         {!type-listed_user.home_directory} and {!type-home_directory_mappings} in your template."]
+  home_directory : home_directory option;
+      [@ocaml.doc
+        "The landing directory (folder) for a user when they log in to the server using the \
+         client.\n\n\
+        \ A {!type-listed_user.home_directory} example is [/bucket_name/home/mydirectory].\n\n\
+        \  You can use the {!type-listed_user.home_directory} parameter for \
+         {!type-listed_user.home_directory_type} when it is set to either [PATH] or [LOGICAL]."]
+  arn : arn;
+      [@ocaml.doc
+        "Provides the unique Amazon Resource Name (ARN) for the user that you want to learn about."]
+}
+[@@ocaml.doc "Returns properties of the user that you specify."]
+
+type nonrec listed_users = listed_user list [@@ocaml.doc ""]
+
+type nonrec list_users_response = {
+  users : listed_users;
+      [@ocaml.doc
+        "Returns the Transfer Family users and their properties for the \
+         {!type-list_users_response.server_id} value that you specify."]
+  server_id : server_id;
+      [@ocaml.doc
+        "A system-assigned unique identifier for a server that the users are assigned to."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "When you can get additional results from the [ListUsers] call, a \
+         {!type-list_users_response.next_token} parameter is returned in the output. You can then \
+         pass in a subsequent command to the {!type-list_users_response.next_token} parameter to \
+         continue listing additional users."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_users_request = {
+  server_id : server_id;
+      [@ocaml.doc "A system-assigned unique identifier for a server that has users assigned to it."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "If there are additional results from the [ListUsers] call, a \
+         {!type-list_users_request.next_token} parameter is returned in the output. You can then \
+         pass the {!type-list_users_request.next_token} to a subsequent [ListUsers] command, to \
+         continue listing additional users."]
+  max_results : max_results option;
+      [@ocaml.doc
+        "Specifies the number of users to return as a response to the [ListUsers] request."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_user_request = {
+  user_name : user_name;
+      [@ocaml.doc "A unique string that identifies a user that is being deleted from a server."]
+  server_id : server_id;
+      [@ocaml.doc
+        "A system-assigned unique identifier for a server instance that has the user assigned to \
+         it."]
+}
+[@@ocaml.doc ""]
 
 type nonrec update_user_response = {
   user_name : user_name;
@@ -585,14 +1027,6 @@ type nonrec update_user_response = {
 [@@ocaml.doc
   "{!type-update_user_response} returns the user name and identifier for the request to update a \
    user's properties."]
-
-type nonrec home_directory = string [@@ocaml.doc ""]
-
-type nonrec home_directory_type =
-  | LOGICAL [@ocaml.doc ""]
-  | PATH [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
 
 type nonrec map_entry = string [@@ocaml.doc ""]
 
@@ -731,11 +1165,260 @@ type nonrec update_user_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec service_unavailable_exception = {
-  message : service_error_message option; [@ocaml.doc ""]
+type nonrec date_imported = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
+
+type nonrec ssh_public_key_body = string [@@ocaml.doc ""]
+
+type nonrec ssh_public_key_id = string [@@ocaml.doc ""]
+
+type nonrec ssh_public_key = {
+  ssh_public_key_id : ssh_public_key_id;
+      [@ocaml.doc
+        "Specifies the {!type-ssh_public_key.ssh_public_key_id} parameter contains the identifier \
+         of the public key."]
+  ssh_public_key_body : ssh_public_key_body;
+      [@ocaml.doc
+        "Specifies the content of the SSH public key as specified by the [PublicKeyId].\n\n\
+        \ Transfer Family accepts RSA, ECDSA, and ED25519 keys."]
+  date_imported : date_imported;
+      [@ocaml.doc "Specifies the date that the public key was added to the Transfer Family user."]
 }
 [@@ocaml.doc
-  "The request has failed because the Amazon Web ServicesTransfer Family service is not available."]
+  "Provides information about the public Secure Shell (SSH) key that is associated with a Transfer \
+   Family user for the specific file transfer protocol-enabled server (as identified by \
+   {!type-server_id}). The information returned includes the date the key was imported, the public \
+   key contents, and the public key ID. A user can store more than one SSH public key associated \
+   with their user name on a specific server."]
+
+type nonrec ssh_public_keys = ssh_public_key list [@@ocaml.doc ""]
+
+type nonrec described_user = {
+  user_name : user_name option;
+      [@ocaml.doc
+        "Specifies the name of the user that was requested to be described. User names are used \
+         for authentication purposes. This is the string that will be used by your user when they \
+         log in to your server."]
+  tags : tags option;
+      [@ocaml.doc
+        "Specifies the key-value pairs for the user requested. Tag can be used to search for and \
+         group users for a variety of purposes."]
+  ssh_public_keys : ssh_public_keys option;
+      [@ocaml.doc
+        "Specifies the public key portion of the Secure Shell (SSH) keys stored for the described \
+         user.\n\n\
+        \  To delete the public key body, set its value to zero keys, as shown here:\n\n\
+        \  [SshPublicKeys: \\[\\]]"]
+  role : role option;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role that \
+         controls your users' access to your Amazon S3 bucket or Amazon EFS file system. The \
+         policies attached to this role determine the level of access that you want to provide \
+         your users when transferring files into and out of your Amazon S3 bucket or Amazon EFS \
+         file system. The IAM role should also contain a trust relationship that allows the server \
+         to access your resources when servicing your users' transfer requests."]
+  posix_profile : posix_profile option;
+      [@ocaml.doc
+        "Specifies the full POSIX identity, including user ID ([Uid]), group ID ([Gid]), and any \
+         secondary groups IDs ({!type-secondary_gids}), that controls your users' access to your \
+         Amazon Elastic File System (Amazon EFS) file systems. The POSIX permissions that are set \
+         on files and directories in your file system determine the level of access your users get \
+         when transferring files into and out of your Amazon EFS file systems."]
+  policy : policy option;
+      [@ocaml.doc
+        "A session policy for your user so that you can use the same Identity and Access \
+         Management (IAM) role across multiple users. This policy scopes down a user's access to \
+         portions of their Amazon S3 bucket. Variables that you can use inside this policy include \
+         [${Transfer:UserName}], [${Transfer:HomeDirectory}], and [${Transfer:HomeBucket}]."]
+  home_directory_type : home_directory_type option;
+      [@ocaml.doc
+        "The type of landing directory (folder) that you want your users' home directory to be \
+         when they log in to the server. If you set it to [PATH], the user will see the absolute \
+         Amazon S3 bucket or Amazon EFS path as is in their file transfer protocol clients. If you \
+         set it to [LOGICAL], you need to provide mappings in the \
+         {!type-described_user.home_directory_mappings} for how you want to make Amazon S3 or \
+         Amazon EFS paths visible to your users.\n\n\
+        \  If {!type-described_user.home_directory_type} is [LOGICAL], you must provide mappings, \
+         using the {!type-described_user.home_directory_mappings} parameter. If, on the other \
+         hand, {!type-described_user.home_directory_type} is [PATH], you provide an absolute path \
+         using the {!type-described_user.home_directory} parameter. You cannot have both \
+         {!type-described_user.home_directory} and {!type-described_user.home_directory_mappings} \
+         in your template."]
+  home_directory_mappings : home_directory_mappings option;
+      [@ocaml.doc
+        "Logical directory mappings that specify what Amazon S3 or Amazon EFS paths and keys \
+         should be visible to your user and how you want to make them visible. You must specify \
+         the [Entry] and [Target] pair, where [Entry] shows how the path is made visible and \
+         [Target] is the actual Amazon S3 or Amazon EFS path. If you only specify a target, it is \
+         displayed as is. You also must ensure that your Identity and Access Management (IAM) role \
+         provides access to paths in [Target]. This value can be set only when \
+         {!type-described_user.home_directory_type} is set to {i LOGICAL}.\n\n\
+        \ In most cases, you can use this value instead of the session policy to lock your user \
+         down to the designated home directory (\"[chroot]\"). To do this, you can set [Entry] to \
+         '/' and set [Target] to the HomeDirectory parameter value."]
+  home_directory : home_directory option;
+      [@ocaml.doc
+        "The landing directory (folder) for a user when they log in to the server using the \
+         client.\n\n\
+        \ A {!type-described_user.home_directory} example is [/bucket_name/home/mydirectory].\n\n\
+        \  You can use the {!type-described_user.home_directory} parameter for \
+         {!type-described_user.home_directory_type} when it is set to either [PATH] or [LOGICAL]."]
+  arn : arn;
+      [@ocaml.doc
+        "Specifies the unique Amazon Resource Name (ARN) for the user that was requested to be \
+         described."]
+}
+[@@ocaml.doc "Describes the properties of a user that was specified."]
+
+type nonrec describe_user_response = {
+  user : described_user;
+      [@ocaml.doc
+        "An array containing the properties of the Transfer Family user for the [ServerID] value \
+         that you specified."]
+  server_id : server_id;
+      [@ocaml.doc "A system-assigned unique identifier for a server that has this user assigned."]
+}
+[@@ocaml.doc ""]
+
+type nonrec describe_user_request = {
+  user_name : user_name;
+      [@ocaml.doc
+        "The name of the user assigned to one or more servers. User names are part of the sign-in \
+         credentials to use the Transfer Family service and perform file transfer tasks."]
+  server_id : server_id;
+      [@ocaml.doc "A system-assigned unique identifier for a server that has this user assigned."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_user_response = {
+  user_name : user_name; [@ocaml.doc "A unique string that identifies a Transfer Family user."]
+  server_id : server_id; [@ocaml.doc "The identifier of the server that the user is attached to."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_user_request = {
+  user_name : user_name;
+      [@ocaml.doc
+        "A unique string that identifies a user and is associated with a \
+         {!type-create_user_request.server_id}. This user name must be a minimum of 3 and a \
+         maximum of 100 characters long. The following are valid characters: a-z, A-Z, 0-9, \
+         underscore '_', hyphen '-', period '.', and at sign '\\@'. The user name can't start with \
+         a hyphen, period, or at sign."]
+  tags : tags option;
+      [@ocaml.doc
+        "Key-value pairs that can be used to group and search for users. Tags are metadata \
+         attached to users for any purpose."]
+  ssh_public_key_body : ssh_public_key_body option;
+      [@ocaml.doc
+        "The public portion of the Secure Shell (SSH) key used to authenticate the user to the \
+         server.\n\n\
+        \ The three standard SSH public key format elements are [<key type>], [<body base64>], and \
+         an optional [<comment>], with spaces between each element.\n\n\
+        \ Transfer Family accepts RSA, ECDSA, and ED25519 keys.\n\n\
+        \ \n\
+         {ul {- For RSA keys, the key type is [ssh-rsa].} {- For ED25519 keys, the key type is \
+         [ssh-ed25519].} {- For ECDSA keys, the key type is either [ecdsa-sha2-nistp256], \
+         [ecdsa-sha2-nistp384], or [ecdsa-sha2-nistp521], depending on the size of the key you \
+         generated.}}"]
+  server_id : server_id;
+      [@ocaml.doc
+        "A system-assigned unique identifier for a server instance. This is the specific server \
+         that you added your user to."]
+  role : role;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role that \
+         controls your users' access to your Amazon S3 bucket or Amazon EFS file system. The \
+         policies attached to this role determine the level of access that you want to provide \
+         your users when transferring files into and out of your Amazon S3 bucket or Amazon EFS \
+         file system. The IAM role should also contain a trust relationship that allows the server \
+         to access your resources when servicing your users' transfer requests."]
+  posix_profile : posix_profile option;
+      [@ocaml.doc
+        "Specifies the full POSIX identity, including user ID ([Uid]), group ID ([Gid]), and any \
+         secondary groups IDs ({!type-secondary_gids}), that controls your users' access to your \
+         Amazon EFS file systems. The POSIX permissions that are set on files and directories in \
+         Amazon EFS determine the level of access your users get when transferring files into and \
+         out of your Amazon EFS file systems."]
+  policy : policy option;
+      [@ocaml.doc
+        "A session policy for your user so that you can use the same Identity and Access \
+         Management (IAM) role across multiple users. This policy scopes down a user's access to \
+         portions of their Amazon S3 bucket. Variables that you can use inside this policy include \
+         [${Transfer:UserName}], [${Transfer:HomeDirectory}], and [${Transfer:HomeBucket}].\n\n\
+        \  This policy applies only when the domain of {!type-create_user_request.server_id} is \
+         Amazon S3. Amazon EFS does not use session policies.\n\n\
+        \ For session policies, Transfer Family stores the policy as a JSON blob, instead of the \
+         Amazon Resource Name (ARN) of the policy. You save the policy as a JSON blob and pass it \
+         in the {!type-create_user_request.policy} argument.\n\n\
+        \ For an example of a session policy, see {{: \
+         https://docs.aws.amazon.com/transfer/latest/userguide/session-policy.html }Example \
+         session policy}.\n\n\
+        \ For more information, see {{: \
+         https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html }AssumeRole} in \
+         the {i Amazon Web Services Security Token Service API Reference}."]
+  home_directory_mappings : home_directory_mappings option;
+      [@ocaml.doc
+        "Logical directory mappings that specify what Amazon S3 or Amazon EFS paths and keys \
+         should be visible to your user and how you want to make them visible. You must specify \
+         the [Entry] and [Target] pair, where [Entry] shows how the path is made visible and \
+         [Target] is the actual Amazon S3 or Amazon EFS path. If you only specify a target, it is \
+         displayed as is. You also must ensure that your Identity and Access Management (IAM) role \
+         provides access to paths in [Target]. This value can be set only when \
+         {!type-create_user_request.home_directory_type} is set to {i LOGICAL}.\n\n\
+        \ The following is an [Entry] and [Target] pair example.\n\n\
+        \  [\\[ { \"Entry\": \"/directory1\", \"Target\": \"/bucket_name/home/mydirectory\" } \\]] \
+         \n\n\
+        \ In most cases, you can use this value instead of the session policy to lock your user \
+         down to the designated home directory (\"[chroot]\"). To do this, you can set [Entry] to \
+         [/] and set [Target] to the value the user should see for their home directory when they \
+         log in.\n\n\
+        \ The following is an [Entry] and [Target] pair example for [chroot].\n\n\
+        \  [\\[ { \"Entry\": \"/\", \"Target\": \"/bucket_name/home/mydirectory\" } \\]]"]
+  home_directory_type : home_directory_type option;
+      [@ocaml.doc
+        "The type of landing directory (folder) that you want your users' home directory to be \
+         when they log in to the server. If you set it to [PATH], the user will see the absolute \
+         Amazon S3 bucket or Amazon EFS path as is in their file transfer protocol clients. If you \
+         set it to [LOGICAL], you need to provide mappings in the \
+         {!type-create_user_request.home_directory_mappings} for how you want to make Amazon S3 or \
+         Amazon EFS paths visible to your users.\n\n\
+        \  If {!type-create_user_request.home_directory_type} is [LOGICAL], you must provide \
+         mappings, using the {!type-create_user_request.home_directory_mappings} parameter. If, on \
+         the other hand, {!type-create_user_request.home_directory_type} is [PATH], you provide an \
+         absolute path using the {!type-create_user_request.home_directory} parameter. You cannot \
+         have both {!type-create_user_request.home_directory} and \
+         {!type-create_user_request.home_directory_mappings} in your template."]
+  home_directory : home_directory option;
+      [@ocaml.doc
+        "The landing directory (folder) for a user when they log in to the server using the \
+         client.\n\n\
+        \ A {!type-create_user_request.home_directory} example is [/bucket_name/home/mydirectory].\n\n\
+        \  You can use the {!type-create_user_request.home_directory} parameter for \
+         {!type-create_user_request.home_directory_type} when it is set to either [PATH] or \
+         [LOGICAL]."]
+}
+[@@ocaml.doc ""]
+
+type nonrec user_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec user_password = string [@@ocaml.doc ""]
+
+type nonrec session_id = string [@@ocaml.doc ""]
+
+type nonrec user_details = {
+  session_id : session_id option;
+      [@ocaml.doc
+        "The system-assigned unique identifier for a session that corresponds to the workflow."]
+  server_id : server_id;
+      [@ocaml.doc "The system-assigned unique identifier for a Transfer server instance."]
+  user_name : user_name;
+      [@ocaml.doc
+        "A unique string that identifies a Transfer Family user associated with a server."]
+}
+[@@ocaml.doc "Specifies the user name, server ID, and session ID for a workflow."]
+
+type nonrec user_count = int [@@ocaml.doc ""]
+
+type nonrec url = string [@@ocaml.doc ""]
 
 type nonrec update_server_response = {
   server_id : server_id;
@@ -1001,8 +1684,6 @@ type nonrec protocols = protocol list [@@ocaml.doc ""]
 
 type nonrec security_policy_name = string [@@ocaml.doc ""]
 
-type nonrec arn = string [@@ocaml.doc ""]
-
 type nonrec structured_log_destinations = arn list [@@ocaml.doc ""]
 
 type nonrec directory_listing_optimization =
@@ -1260,15 +1941,6 @@ type nonrec update_server_request = {
          address specified and information about the issuer."]
 }
 [@@ocaml.doc ""]
-
-type nonrec resource_exists_exception = {
-  resource_type : resource_type; [@ocaml.doc ""]
-  resource : resource; [@ocaml.doc ""]
-  message : message; [@ocaml.doc ""]
-}
-[@@ocaml.doc
-  "The requested resource does not exist, or exists in a region other than the one specified for \
-   the command."]
 
 type nonrec profile_id = string [@@ocaml.doc ""]
 
@@ -1860,8 +2532,6 @@ type nonrec update_access_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec tag_key = string [@@ocaml.doc ""]
-
 type nonrec tag_keys = tag_key list [@@ocaml.doc ""]
 
 type nonrec untag_resource_request = {
@@ -1884,6 +2554,1361 @@ type nonrec transfer_table_status =
   | QUEUED [@ocaml.doc ""]
   | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
+
+type nonrec domain =
+  | EFS [@ocaml.doc ""]
+  | S3 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec state =
+  | STOP_FAILED [@ocaml.doc ""]
+  | START_FAILED [@ocaml.doc ""]
+  | STOPPING [@ocaml.doc ""]
+  | STARTING [@ocaml.doc ""]
+  | ONLINE [@ocaml.doc ""]
+  | OFFLINE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc
+  "Describes the condition of a file transfer protocol-enabled server with respect to its ability \
+   to perform file operations. There are six possible states: [OFFLINE], [ONLINE], [STARTING], \
+   [STOPPING], [START_FAILED], and [STOP_FAILED].\n\n\
+  \  [OFFLINE] indicates that the server exists, but that it is not available for file operations. \
+   [ONLINE] indicates that the server is available to perform file operations. [STARTING] \
+   indicates that the server's was instantiated, but the server is not yet available to perform \
+   file operations. Under normal conditions, it can take a couple of minutes for the server to be \
+   completely operational. Both [START_FAILED] and [STOP_FAILED] are error conditions."]
+
+type nonrec listed_server = {
+  user_count : user_count option;
+      [@ocaml.doc
+        "Specifies the number of users that are assigned to a server you specified with the \
+         {!type-listed_server.server_id}."]
+  state : state option;
+      [@ocaml.doc
+        "The condition of the server that was described. A value of [ONLINE] indicates that the \
+         server can accept jobs and transfer files. A {!type-listed_server.state} value of \
+         [OFFLINE] means that the server cannot perform file transfer operations.\n\n\
+        \ The states of [STARTING] and [STOPPING] indicate that the server is in an intermediate \
+         state, either not fully able to respond, or not fully offline. The values of \
+         [START_FAILED] or [STOP_FAILED] can indicate an error condition."]
+  server_id : server_id option;
+      [@ocaml.doc
+        "Specifies the unique system assigned identifier for the servers that were listed."]
+  logging_role : role option;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role that \
+         allows a server to turn on Amazon CloudWatch logging for Amazon S3 or Amazon EFS events. \
+         When set, you can view user activity in your CloudWatch logs."]
+  endpoint_type : endpoint_type option;
+      [@ocaml.doc
+        "Specifies the type of VPC endpoint that your server is connected to. If your server is \
+         connected to a VPC endpoint, your server isn't accessible over the public internet."]
+  identity_provider_type : identity_provider_type option;
+      [@ocaml.doc
+        "The mode of authentication for a server. The default value is [SERVICE_MANAGED], which \
+         allows you to store and access user credentials within the Transfer Family service.\n\n\
+        \ Use [AWS_DIRECTORY_SERVICE] to provide access to Active Directory groups in Directory \
+         Service for Microsoft Active Directory or Microsoft Active Directory in your on-premises \
+         environment or in Amazon Web Services using AD Connector. This option also requires you \
+         to provide a Directory ID by using the {!type-identity_provider_details} parameter.\n\n\
+        \ Use the [API_GATEWAY] value to integrate with an identity provider of your choosing. The \
+         [API_GATEWAY] setting requires you to provide an Amazon API Gateway endpoint URL to call \
+         for authentication by using the {!type-identity_provider_details} parameter.\n\n\
+        \ Use the [AWS_LAMBDA] value to directly use an Lambda function as your identity provider. \
+         If you choose this value, you must specify the ARN for the Lambda function in the \
+         {!type-function} parameter for the {!type-identity_provider_details} data type."]
+  domain : domain option;
+      [@ocaml.doc
+        "Specifies the domain of the storage system that is used for file transfers. There are two \
+         domains available: Amazon Simple Storage Service (Amazon S3) and Amazon Elastic File \
+         System (Amazon EFS). The default value is S3."]
+  arn : arn;
+      [@ocaml.doc "Specifies the unique Amazon Resource Name (ARN) for a server to be listed."]
+}
+[@@ocaml.doc "Returns properties of a file transfer protocol-enabled server that was specified."]
+
+type nonrec listed_servers = listed_server list [@@ocaml.doc ""]
+
+type nonrec list_servers_response = {
+  servers : listed_servers; [@ocaml.doc "An array of servers that were listed."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "When you can get additional results from the [ListServers] operation, a \
+         {!type-list_servers_response.next_token} parameter is returned in the output. In a \
+         following command, you can pass in the {!type-list_servers_response.next_token} parameter \
+         to continue listing additional servers."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_servers_request = {
+  next_token : next_token option;
+      [@ocaml.doc
+        "When additional results are obtained from the [ListServers] command, a \
+         {!type-list_servers_request.next_token} parameter is returned in the output. You can then \
+         pass the {!type-list_servers_request.next_token} parameter in a subsequent command to \
+         continue listing additional servers."]
+  max_results : max_results option;
+      [@ocaml.doc
+        "Specifies the number of servers to return as a response to the [ListServers] query."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_server_request = {
+  server_id : server_id; [@ocaml.doc "A unique system-assigned identifier for a server instance."]
+}
+[@@ocaml.doc ""]
+
+type nonrec host_key_fingerprint = string [@@ocaml.doc ""]
+
+type nonrec service_managed_egress_ip_address = string [@@ocaml.doc ""]
+
+type nonrec service_managed_egress_ip_addresses = service_managed_egress_ip_address list
+[@@ocaml.doc ""]
+
+type nonrec described_server = {
+  ip_address_type : ip_address_type option;
+      [@ocaml.doc
+        "Specifies whether to use IPv4 only, or to use dual-stack (IPv4 and IPv6) for your \
+         Transfer Family endpoint. The default value is [IPV4].\n\n\
+        \  The {!type-described_server.ip_address_type} parameter has the following limitations:\n\n\
+        \ \n\
+         {ul {- It cannot be changed while the server is online. You must stop the server before \
+         modifying this parameter.} {- It cannot be updated to [DUALSTACK] if the server has \
+         {!type-address_allocation_ids} specified.}}\n\
+        \   When using [DUALSTACK] as the {!type-described_server.ip_address_type}, you cannot set \
+         the {!type-address_allocation_ids} parameter for the {{: \
+         https://docs.aws.amazon.com/transfer/latest/APIReference/API_EndpointDetails.html \
+         }EndpointDetails} for the server."]
+  as2_service_managed_egress_ip_addresses : service_managed_egress_ip_addresses option;
+      [@ocaml.doc
+        "The list of egress IP addresses of this server. These IP addresses are only relevant for \
+         servers that use the AS2 protocol. They are used for sending asynchronous MDNs.\n\n\
+        \ These IP addresses are assigned automatically when you create an AS2 server. \
+         Additionally, if you update an existing server and add the AS2 protocol, static IP \
+         addresses are assigned as well."]
+  s3_storage_options : s3_storage_options option;
+      [@ocaml.doc
+        "Specifies whether or not performance for your Amazon S3 directories is optimized.\n\n\
+        \ \n\
+         {ul {- If using the console, this is enabled by default.} {- If using the API or CLI, \
+         this is disabled by default.}}\n\
+        \ By default, home directory mappings have a [TYPE] of [DIRECTORY]. If you enable this \
+         option, you would then need to explicitly set the {!type-home_directory_map_entry} [Type] \
+         to [FILE] if you want a mapping to have a file target."]
+  structured_log_destinations : structured_log_destinations option;
+      [@ocaml.doc
+        "Specifies the log groups to which your server logs are sent.\n\n\
+        \ To specify a log group, you must provide the ARN for an existing log group. In this \
+         case, the format of the log group is as follows:\n\n\
+        \  [arn:aws:logs:region-name:amazon-account-id:log-group:log-group-name:*] \n\n\
+        \ For example, [arn:aws:logs:us-east-1:111122223333:log-group:mytestgroup:*] \n\n\
+        \ If you have previously specified a log group for a server, you can clear it, and in \
+         effect turn off structured logging, by providing an empty value for this parameter in an \
+         [update-server] call. For example:\n\n\
+        \  [update-server --server-id s-1234567890abcdef0 --structured-log-destinations]"]
+  workflow_details : workflow_details option;
+      [@ocaml.doc
+        "Specifies the workflow ID for the workflow to assign and the execution role that's used \
+         for executing the workflow.\n\n\
+        \ In addition to a workflow to execute when a file is uploaded completely, \
+         {!type-described_server.workflow_details} can also contain a workflow ID (and execution \
+         role) for a workflow to execute on partial upload. A partial upload occurs when the \
+         server session disconnects while the file is still being uploaded."]
+  user_count : user_count option;
+      [@ocaml.doc
+        "Specifies the number of users that are assigned to a server you specified with the \
+         {!type-described_server.server_id}."]
+  tags : tags option;
+      [@ocaml.doc
+        "Specifies the key-value pairs that you can use to search for and group servers that were \
+         assigned to the server that was described."]
+  state : state option;
+      [@ocaml.doc
+        "The condition of the server that was described. A value of [ONLINE] indicates that the \
+         server can accept jobs and transfer files. A {!type-described_server.state} value of \
+         [OFFLINE] means that the server cannot perform file transfer operations.\n\n\
+        \ The states of [STARTING] and [STOPPING] indicate that the server is in an intermediate \
+         state, either not fully able to respond, or not fully offline. The values of \
+         [START_FAILED] or [STOP_FAILED] can indicate an error condition."]
+  server_id : server_id option;
+      [@ocaml.doc
+        "Specifies the unique system-assigned identifier for a server that you instantiate."]
+  security_policy_name : security_policy_name option;
+      [@ocaml.doc "Specifies the name of the security policy for the server."]
+  protocols : protocols option;
+      [@ocaml.doc
+        "Specifies the file transfer protocol or protocols over which your file transfer protocol \
+         client can connect to your server's endpoint. The available protocols are:\n\n\
+        \ \n\
+         {ul {- [SFTP] (Secure Shell (SSH) File Transfer Protocol): File transfer over SSH} {- \
+         [FTPS] (File Transfer Protocol Secure): File transfer with TLS encryption} {- [FTP] (File \
+         Transfer Protocol): Unencrypted file transfer} {- [AS2] (Applicability Statement 2): used \
+         for transporting structured business-to-business data}}\n\
+        \  \n\
+         {ul {- If you select [FTPS], you must choose a certificate stored in Certificate Manager \
+         (ACM) which is used to identify your server when clients connect to it over FTPS.} {- If \
+         {!type-protocol} includes either [FTP] or [FTPS], then the \
+         {!type-described_server.endpoint_type} must be [VPC] and the \
+         {!type-described_server.identity_provider_type} must be either [AWS_DIRECTORY_SERVICE], \
+         [AWS_LAMBDA], or [API_GATEWAY].} {- If {!type-protocol} includes [FTP], then \
+         {!type-address_allocation_ids} cannot be associated.} {- If {!type-protocol} is set only \
+         to [SFTP], the {!type-described_server.endpoint_type} can be set to [PUBLIC] and the \
+         {!type-described_server.identity_provider_type} can be set any of the supported identity \
+         types: [SERVICE_MANAGED], [AWS_DIRECTORY_SERVICE], [AWS_LAMBDA], or [API_GATEWAY].} {- If \
+         {!type-protocol} includes [AS2], then the {!type-described_server.endpoint_type} must be \
+         [VPC], and domain must be Amazon S3.}}"]
+  pre_authentication_login_banner : pre_authentication_login_banner option;
+      [@ocaml.doc
+        "Specifies a string to display when users connect to a server. This string is displayed \
+         before the user authenticates. For example, the following banner displays details about \
+         using the system:\n\n\
+        \  [This system is for the use of authorized users only. Individuals using this computer \
+         system without authority, or in excess of their authority, are subject to having all of \
+         their activities on this system monitored and recorded by system personnel.]"]
+  post_authentication_login_banner : post_authentication_login_banner option;
+      [@ocaml.doc
+        "Specifies a string to display when users connect to a server. This string is displayed \
+         after the user authenticates.\n\n\
+        \  The SFTP protocol does not support post-authentication display banners."]
+  logging_role : nullable_role option;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role that \
+         allows a server to turn on Amazon CloudWatch logging for Amazon S3 or Amazon EFS events. \
+         When set, you can view user activity in your CloudWatch logs."]
+  identity_provider_type : identity_provider_type option;
+      [@ocaml.doc
+        "The mode of authentication for a server. The default value is [SERVICE_MANAGED], which \
+         allows you to store and access user credentials within the Transfer Family service.\n\n\
+        \ Use [AWS_DIRECTORY_SERVICE] to provide access to Active Directory groups in Directory \
+         Service for Microsoft Active Directory or Microsoft Active Directory in your on-premises \
+         environment or in Amazon Web Services using AD Connector. This option also requires you \
+         to provide a Directory ID by using the {!type-described_server.identity_provider_details} \
+         parameter.\n\n\
+        \ Use the [API_GATEWAY] value to integrate with an identity provider of your choosing. The \
+         [API_GATEWAY] setting requires you to provide an Amazon API Gateway endpoint URL to call \
+         for authentication by using the {!type-described_server.identity_provider_details} \
+         parameter.\n\n\
+        \ Use the [AWS_LAMBDA] value to directly use an Lambda function as your identity provider. \
+         If you choose this value, you must specify the ARN for the Lambda function in the \
+         {!type-function} parameter for the {!type-described_server.identity_provider_details} \
+         data type."]
+  identity_provider_details : identity_provider_details option;
+      [@ocaml.doc
+        "Specifies information to call a customer-supplied authentication API. This field is not \
+         populated when the {!type-described_server.identity_provider_type} of a server is \
+         [AWS_DIRECTORY_SERVICE] or [SERVICE_MANAGED]."]
+  host_key_fingerprint : host_key_fingerprint option;
+      [@ocaml.doc
+        "Specifies the Base64-encoded SHA256 fingerprint of the server's host key. This value is \
+         equivalent to the output of the [ssh-keygen -l -f my-new-server-key] command."]
+  endpoint_type : endpoint_type option;
+      [@ocaml.doc
+        "Defines the type of endpoint that your server is connected to. If your server is \
+         connected to a VPC endpoint, your server isn't accessible over the public internet."]
+  endpoint_details : endpoint_details option;
+      [@ocaml.doc
+        "The virtual private cloud (VPC) endpoint settings that are configured for your server. \
+         When you host your endpoint within your VPC, you can make your endpoint accessible only \
+         to resources within your VPC, or you can attach Elastic IP addresses and make your \
+         endpoint accessible to clients over the internet. Your VPC's default security groups are \
+         automatically assigned to your endpoint."]
+  domain : domain option;
+      [@ocaml.doc
+        "Specifies the domain of the storage system that is used for file transfers. There are two \
+         domains available: Amazon Simple Storage Service (Amazon S3) and Amazon Elastic File \
+         System (Amazon EFS). The default value is S3."]
+  protocol_details : protocol_details option;
+      [@ocaml.doc
+        "The protocol settings that are configured for your server.\n\n\
+        \  Avoid placing Network Load Balancers (NLBs) or NAT gateways in front of Transfer Family \
+         servers, as this increases costs and can cause performance issues, including reduced \
+         connection limits for FTPS. For more details, see {{: \
+         https://docs.aws.amazon.com/transfer/latest/userguide/infrastructure-security.html#nlb-considerations \
+         } Avoid placing NLBs and NATs in front of Transfer Family}.\n\n\
+        \  \n\
+         {ul {- To indicate passive mode (for FTP and FTPS protocols), use the {!type-passive_ip} \
+         parameter. Enter a single dotted-quad IPv4 address, such as the external IP address of a \
+         firewall, router, or load balancer.} {- To ignore the error that is generated when the \
+         client attempts to use the [SETSTAT] command on a file that you are uploading to an \
+         Amazon S3 bucket, use the {!type-set_stat_option} parameter. To have the Transfer Family \
+         server ignore the [SETSTAT] command and upload files without needing to make any changes \
+         to your SFTP client, set the value to [ENABLE_NO_OP]. If you set the \
+         {!type-set_stat_option} parameter to [ENABLE_NO_OP], Transfer Family generates a log \
+         entry to Amazon CloudWatch Logs, so that you can determine when the client is making a \
+         [SETSTAT] call.} {- To determine whether your Transfer Family server resumes recent, \
+         negotiated sessions through a unique session ID, use the \
+         {!type-tls_session_resumption_mode} parameter.} {- {!type-as2_transports} indicates the \
+         transport method for the AS2 messages. Currently, only HTTP is supported.}}"]
+  certificate : certificate option;
+      [@ocaml.doc
+        "Specifies the ARN of the Amazon Web ServicesCertificate Manager (ACM) certificate. \
+         Required when {!type-described_server.protocols} is set to [FTPS]."]
+  arn : arn; [@ocaml.doc "Specifies the unique Amazon Resource Name (ARN) of the server."]
+}
+[@@ocaml.doc
+  "Describes the properties of a file transfer protocol-enabled server that was specified."]
+
+type nonrec describe_server_response = {
+  server : described_server;
+      [@ocaml.doc
+        "An array containing the properties of a server with the [ServerID] you specified."]
+}
+[@@ocaml.doc ""]
+
+type nonrec describe_server_request = {
+  server_id : server_id; [@ocaml.doc "A system-assigned unique identifier for a server."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_server_response = {
+  server_id : server_id;
+      [@ocaml.doc "The service-assigned identifier of the server that is created."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_server_request = {
+  ip_address_type : ip_address_type option;
+      [@ocaml.doc
+        "Specifies whether to use IPv4 only, or to use dual-stack (IPv4 and IPv6) for your \
+         Transfer Family endpoint. The default value is [IPV4].\n\n\
+        \  The {!type-create_server_request.ip_address_type} parameter has the following \
+         limitations:\n\n\
+        \ \n\
+         {ul {- It cannot be changed while the server is online. You must stop the server before \
+         modifying this parameter.} {- It cannot be updated to [DUALSTACK] if the server has \
+         {!type-address_allocation_ids} specified.}}\n\
+        \   When using [DUALSTACK] as the {!type-create_server_request.ip_address_type}, you \
+         cannot set the {!type-address_allocation_ids} parameter for the {{: \
+         https://docs.aws.amazon.com/transfer/latest/APIReference/API_EndpointDetails.html \
+         }EndpointDetails} for the server."]
+  s3_storage_options : s3_storage_options option;
+      [@ocaml.doc
+        "Specifies whether or not performance for your Amazon S3 directories is optimized.\n\n\
+        \ \n\
+         {ul {- If using the console, this is enabled by default.} {- If using the API or CLI, \
+         this is disabled by default.}}\n\
+        \ By default, home directory mappings have a [TYPE] of [DIRECTORY]. If you enable this \
+         option, you would then need to explicitly set the {!type-home_directory_map_entry} [Type] \
+         to [FILE] if you want a mapping to have a file target."]
+  structured_log_destinations : structured_log_destinations option;
+      [@ocaml.doc
+        "Specifies the log groups to which your server logs are sent.\n\n\
+        \ To specify a log group, you must provide the ARN for an existing log group. In this \
+         case, the format of the log group is as follows:\n\n\
+        \  [arn:aws:logs:region-name:amazon-account-id:log-group:log-group-name:*] \n\n\
+        \ For example, [arn:aws:logs:us-east-1:111122223333:log-group:mytestgroup:*] \n\n\
+        \ If you have previously specified a log group for a server, you can clear it, and in \
+         effect turn off structured logging, by providing an empty value for this parameter in an \
+         [update-server] call. For example:\n\n\
+        \  [update-server --server-id s-1234567890abcdef0 --structured-log-destinations]"]
+  workflow_details : workflow_details option;
+      [@ocaml.doc
+        "Specifies the workflow ID for the workflow to assign and the execution role that's used \
+         for executing the workflow.\n\n\
+        \ In addition to a workflow to execute when a file is uploaded completely, \
+         {!type-create_server_request.workflow_details} can also contain a workflow ID (and \
+         execution role) for a workflow to execute on partial upload. A partial upload occurs when \
+         the server session disconnects while the file is still being uploaded."]
+  tags : tags option;
+      [@ocaml.doc "Key-value pairs that can be used to group and search for servers."]
+  security_policy_name : security_policy_name option;
+      [@ocaml.doc "Specifies the name of the security policy for the server."]
+  protocol_details : protocol_details option;
+      [@ocaml.doc
+        "The protocol settings that are configured for your server.\n\n\
+        \  Avoid placing Network Load Balancers (NLBs) or NAT gateways in front of Transfer Family \
+         servers, as this increases costs and can cause performance issues, including reduced \
+         connection limits for FTPS. For more details, see {{: \
+         https://docs.aws.amazon.com/transfer/latest/userguide/infrastructure-security.html#nlb-considerations \
+         } Avoid placing NLBs and NATs in front of Transfer Family}.\n\n\
+        \  \n\
+         {ul {- To indicate passive mode (for FTP and FTPS protocols), use the {!type-passive_ip} \
+         parameter. Enter a single dotted-quad IPv4 address, such as the external IP address of a \
+         firewall, router, or load balancer.} {- To ignore the error that is generated when the \
+         client attempts to use the [SETSTAT] command on a file that you are uploading to an \
+         Amazon S3 bucket, use the {!type-set_stat_option} parameter. To have the Transfer Family \
+         server ignore the [SETSTAT] command and upload files without needing to make any changes \
+         to your SFTP client, set the value to [ENABLE_NO_OP]. If you set the \
+         {!type-set_stat_option} parameter to [ENABLE_NO_OP], Transfer Family generates a log \
+         entry to Amazon CloudWatch Logs, so that you can determine when the client is making a \
+         [SETSTAT] call.} {- To determine whether your Transfer Family server resumes recent, \
+         negotiated sessions through a unique session ID, use the \
+         {!type-tls_session_resumption_mode} parameter.} {- {!type-as2_transports} indicates the \
+         transport method for the AS2 messages. Currently, only HTTP is supported.}}"]
+  protocols : protocols option;
+      [@ocaml.doc
+        "Specifies the file transfer protocol or protocols over which your file transfer protocol \
+         client can connect to your server's endpoint. The available protocols are:\n\n\
+        \ \n\
+         {ul {- [SFTP] (Secure Shell (SSH) File Transfer Protocol): File transfer over SSH} {- \
+         [FTPS] (File Transfer Protocol Secure): File transfer with TLS encryption} {- [FTP] (File \
+         Transfer Protocol): Unencrypted file transfer} {- [AS2] (Applicability Statement 2): used \
+         for transporting structured business-to-business data}}\n\
+        \  \n\
+         {ul {- If you select [FTPS], you must choose a certificate stored in Certificate Manager \
+         (ACM) which is used to identify your server when clients connect to it over FTPS.} {- If \
+         {!type-protocol} includes either [FTP] or [FTPS], then the \
+         {!type-create_server_request.endpoint_type} must be [VPC] and the \
+         {!type-create_server_request.identity_provider_type} must be either \
+         [AWS_DIRECTORY_SERVICE], [AWS_LAMBDA], or [API_GATEWAY].} {- If {!type-protocol} includes \
+         [FTP], then {!type-address_allocation_ids} cannot be associated.} {- If {!type-protocol} \
+         is set only to [SFTP], the {!type-create_server_request.endpoint_type} can be set to \
+         [PUBLIC] and the {!type-create_server_request.identity_provider_type} can be set any of \
+         the supported identity types: [SERVICE_MANAGED], [AWS_DIRECTORY_SERVICE], [AWS_LAMBDA], \
+         or [API_GATEWAY].} {- If {!type-protocol} includes [AS2], then the \
+         {!type-create_server_request.endpoint_type} must be [VPC], and domain must be Amazon \
+         S3.}}"]
+  pre_authentication_login_banner : pre_authentication_login_banner option;
+      [@ocaml.doc
+        "Specifies a string to display when users connect to a server. This string is displayed \
+         before the user authenticates. For example, the following banner displays details about \
+         using the system:\n\n\
+        \  [This system is for the use of authorized users only. Individuals using this computer \
+         system without authority, or in excess of their authority, are subject to having all of \
+         their activities on this system monitored and recorded by system personnel.]"]
+  post_authentication_login_banner : post_authentication_login_banner option;
+      [@ocaml.doc
+        "Specifies a string to display when users connect to a server. This string is displayed \
+         after the user authenticates.\n\n\
+        \  The SFTP protocol does not support post-authentication display banners."]
+  logging_role : nullable_role option;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role that \
+         allows a server to turn on Amazon CloudWatch logging for Amazon S3 or Amazon EFS events. \
+         When set, you can view user activity in your CloudWatch logs."]
+  identity_provider_type : identity_provider_type option;
+      [@ocaml.doc
+        "The mode of authentication for a server. The default value is [SERVICE_MANAGED], which \
+         allows you to store and access user credentials within the Transfer Family service.\n\n\
+        \ Use [AWS_DIRECTORY_SERVICE] to provide access to Active Directory groups in Directory \
+         Service for Microsoft Active Directory or Microsoft Active Directory in your on-premises \
+         environment or in Amazon Web Services using AD Connector. This option also requires you \
+         to provide a Directory ID by using the \
+         {!type-create_server_request.identity_provider_details} parameter.\n\n\
+        \ Use the [API_GATEWAY] value to integrate with an identity provider of your choosing. The \
+         [API_GATEWAY] setting requires you to provide an Amazon API Gateway endpoint URL to call \
+         for authentication by using the {!type-create_server_request.identity_provider_details} \
+         parameter.\n\n\
+        \ Use the [AWS_LAMBDA] value to directly use an Lambda function as your identity provider. \
+         If you choose this value, you must specify the ARN for the Lambda function in the \
+         {!type-function} parameter for the \
+         {!type-create_server_request.identity_provider_details} data type."]
+  identity_provider_details : identity_provider_details option;
+      [@ocaml.doc
+        "Required when {!type-create_server_request.identity_provider_type} is set to \
+         [AWS_DIRECTORY_SERVICE], [Amazon Web Services_LAMBDA] or [API_GATEWAY]. Accepts an array \
+         containing all of the information required to use a directory in [AWS_DIRECTORY_SERVICE] \
+         or invoke a customer-supplied authentication API, including the API Gateway URL. Cannot \
+         be specified when {!type-create_server_request.identity_provider_type} is set to \
+         [SERVICE_MANAGED]."]
+  host_key : host_key option;
+      [@ocaml.doc
+        "The RSA, ECDSA, or ED25519 private key to use for your SFTP-enabled server. You can add \
+         multiple host keys, in case you want to rotate keys, or have a set of active keys that \
+         use different algorithms.\n\n\
+        \ Use the following command to generate an RSA 2048 bit key with no passphrase:\n\n\
+        \  [ssh-keygen -t rsa -b 2048 -N \"\" -m PEM -f my-new-server-key].\n\n\
+        \ Use a minimum value of 2048 for the [-b] option. You can create a stronger key by using \
+         3072 or 4096.\n\n\
+        \ Use the following command to generate an ECDSA 256 bit key with no passphrase:\n\n\
+        \  [ssh-keygen -t ecdsa -b 256 -N \"\" -m PEM -f my-new-server-key].\n\n\
+        \ Valid values for the [-b] option for ECDSA are 256, 384, and 521.\n\n\
+        \ Use the following command to generate an ED25519 key with no passphrase:\n\n\
+        \  [ssh-keygen -t ed25519 -N \"\" -f my-new-server-key].\n\n\
+        \ For all of these commands, you can replace {i my-new-server-key} with a string of your \
+         choice.\n\n\
+        \  If you aren't planning to migrate existing users from an existing SFTP-enabled server \
+         to a new server, don't update the host key. Accidentally changing a server's host key can \
+         be disruptive.\n\n\
+        \  For more information, see {{: \
+         https://docs.aws.amazon.com/transfer/latest/userguide/edit-server-config.html#configuring-servers-change-host-key \
+         }Manage host keys for your SFTP-enabled server} in the {i Transfer Family User Guide}."]
+  endpoint_type : endpoint_type option;
+      [@ocaml.doc
+        "The type of endpoint that you want your server to use. You can choose to make your \
+         server's endpoint publicly accessible (PUBLIC) or host it inside your VPC. With an \
+         endpoint that is hosted in a VPC, you can restrict access to your server and resources \
+         only within your VPC or choose to make it internet facing by attaching Elastic IP \
+         addresses directly to it.\n\n\
+        \   After May 19, 2021, you won't be able to create a server using \
+         [EndpointType=VPC_ENDPOINT] in your Amazon Web Services account if your account hasn't \
+         already done so before May 19, 2021. If you have already created servers with \
+         [EndpointType=VPC_ENDPOINT] in your Amazon Web Services account on or before May 19, \
+         2021, you will not be affected. After this date, use \
+         {!type-create_server_request.endpoint_type}=[VPC].\n\n\
+        \ For more information, see \
+         https://docs.aws.amazon.com/transfer/latest/userguide/create-server-in-vpc.html#deprecate-vpc-endpoint.\n\n\
+        \ It is recommended that you use [VPC] as the {!type-create_server_request.endpoint_type}. \
+         With this endpoint type, you have the option to directly associate up to three Elastic \
+         IPv4 addresses (BYO IP included) with your server's endpoint and use VPC security groups \
+         to restrict traffic by the client's public IP address. This is not possible with \
+         {!type-create_server_request.endpoint_type} set to [VPC_ENDPOINT]."]
+  endpoint_details : endpoint_details option;
+      [@ocaml.doc
+        "The virtual private cloud (VPC) endpoint settings that are configured for your server. \
+         When you host your endpoint within your VPC, you can make your endpoint accessible only \
+         to resources within your VPC, or you can attach Elastic IP addresses and make your \
+         endpoint accessible to clients over the internet. Your VPC's default security groups are \
+         automatically assigned to your endpoint."]
+  domain : domain option;
+      [@ocaml.doc
+        "The domain of the storage system that is used for file transfers. There are two domains \
+         available: Amazon Simple Storage Service (Amazon S3) and Amazon Elastic File System \
+         (Amazon EFS). The default value is S3.\n\n\
+        \  After the server is created, the domain cannot be changed."]
+  certificate : certificate option;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the Certificate Manager (ACM) certificate. Required \
+         when {!type-create_server_request.protocols} is set to [FTPS].\n\n\
+        \ To request a new public certificate, see {{: \
+         https://docs.aws.amazon.com/acm/latest/userguide/gs-acm-request-public.html }Request a \
+         public certificate} in the {i Certificate Manager User Guide}.\n\n\
+        \ To import an existing certificate into ACM, see {{: \
+         https://docs.aws.amazon.com/acm/latest/userguide/import-certificate.html }Importing \
+         certificates into ACM} in the {i Certificate Manager User Guide}.\n\n\
+        \ To request a private certificate to use FTPS through private IP addresses, see {{: \
+         https://docs.aws.amazon.com/acm/latest/userguide/gs-acm-request-private.html }Request a \
+         private certificate} in the {i Certificate Manager User Guide}.\n\n\
+        \ Certificates with the following cryptographic algorithms and key sizes are supported:\n\n\
+        \ \n\
+         {ul {- 2048-bit RSA (RSA_2048)} {- 4096-bit RSA (RSA_4096)} {- Elliptic Prime Curve 256 \
+         bit (EC_prime256v1)} {- Elliptic Prime Curve 384 bit (EC_secp384r1)} {- Elliptic Prime \
+         Curve 521 bit (EC_secp521r1)}}\n\
+        \  The certificate must be a valid SSL/TLS X.509 version 3 certificate with FQDN or IP \
+         address specified and information about the issuer."]
+}
+[@@ocaml.doc ""]
+
+type nonrec server_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec as2_id = string [@@ocaml.doc ""]
+
+type nonrec profile_type =
+  | PARTNER [@ocaml.doc ""]
+  | LOCAL [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec listed_profile = {
+  profile_type : profile_type option;
+      [@ocaml.doc
+        "Indicates whether to list only [LOCAL] type profiles or only [PARTNER] type profiles. If \
+         not supplied in the request, the command lists all types of profiles."]
+  as2_id : as2_id option;
+      [@ocaml.doc
+        "The {!type-listed_profile.as2_id} is the {i AS2-name}, as defined in the {{: \
+         https://datatracker.ietf.org/doc/html/rfc4130 }RFC 4130}. For inbound transfers, this is \
+         the [AS2-From] header for the AS2 messages sent from the partner. For outbound \
+         connectors, this is the [AS2-To] header for the AS2 messages sent to the partner using \
+         the [StartFileTransfer] API operation. This ID cannot include spaces."]
+  profile_id : profile_id option;
+      [@ocaml.doc "A unique identifier for the local or partner AS2 profile."]
+  arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the specified profile."]
+}
+[@@ocaml.doc "Returns the properties of the profile that was specified."]
+
+type nonrec listed_profiles = listed_profile list [@@ocaml.doc ""]
+
+type nonrec list_profiles_response = {
+  profiles : listed_profiles;
+      [@ocaml.doc "Returns an array, where each item contains the details of a profile."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "Returns a token that you can use to call [ListProfiles] again and receive additional \
+         results, if there are any."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_profiles_request = {
+  profile_type : profile_type option;
+      [@ocaml.doc
+        "Indicates whether to list only [LOCAL] type profiles or only [PARTNER] type profiles. If \
+         not supplied in the request, the command lists all types of profiles."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "When there are additional results that were not returned, a \
+         {!type-list_profiles_request.next_token} parameter is returned. You can use that value \
+         for a subsequent call to [ListProfiles] to continue listing results."]
+  max_results : max_results option; [@ocaml.doc "The maximum number of items to return."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_profile_request = {
+  profile_id : profile_id; [@ocaml.doc "The identifier of the profile that you are deleting."]
+}
+[@@ocaml.doc ""]
+
+type nonrec described_profile = {
+  tags : tags option;
+      [@ocaml.doc "Key-value pairs that can be used to group and search for profiles."]
+  certificate_ids : certificate_ids option;
+      [@ocaml.doc
+        "An array of identifiers for the imported certificates. You use this identifier for \
+         working with profiles and partner profiles."]
+  as2_id : as2_id option;
+      [@ocaml.doc
+        "The {!type-described_profile.as2_id} is the {i AS2-name}, as defined in the {{: \
+         https://datatracker.ietf.org/doc/html/rfc4130 }RFC 4130}. For inbound transfers, this is \
+         the [AS2-From] header for the AS2 messages sent from the partner. For outbound \
+         connectors, this is the [AS2-To] header for the AS2 messages sent to the partner using \
+         the [StartFileTransfer] API operation. This ID cannot include spaces."]
+  profile_type : profile_type option;
+      [@ocaml.doc
+        "Indicates whether to list only [LOCAL] type profiles or only [PARTNER] type profiles. If \
+         not supplied in the request, the command lists all types of profiles."]
+  profile_id : profile_id option;
+      [@ocaml.doc "A unique identifier for the local or partner AS2 profile."]
+  arn : arn; [@ocaml.doc "The unique Amazon Resource Name (ARN) for the profile."]
+}
+[@@ocaml.doc "The details for a local or partner AS2 profile."]
+
+type nonrec describe_profile_response = {
+  profile : described_profile;
+      [@ocaml.doc "The details of the specified profile, returned as an object."]
+}
+[@@ocaml.doc ""]
+
+type nonrec describe_profile_request = {
+  profile_id : profile_id; [@ocaml.doc "The identifier of the profile that you want described."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_profile_response = {
+  profile_id : profile_id;
+      [@ocaml.doc
+        "The unique identifier for the AS2 profile, returned after the API call succeeds."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_profile_request = {
+  tags : tags option;
+      [@ocaml.doc "Key-value pairs that can be used to group and search for AS2 profiles."]
+  certificate_ids : certificate_ids option;
+      [@ocaml.doc
+        "An array of identifiers for the imported certificates. You use this identifier for \
+         working with profiles and partner profiles."]
+  profile_type : profile_type;
+      [@ocaml.doc
+        "Determines the type of profile to create:\n\n\
+        \ \n\
+         {ul {- Specify [LOCAL] to create a local profile. A local profile represents the \
+         AS2-enabled Transfer Family server organization or party.} {- Specify [PARTNER] to create \
+         a partner profile. A partner profile represents a remote organization, external to \
+         Transfer Family.}}"]
+  as2_id : as2_id;
+      [@ocaml.doc
+        "The {!type-create_profile_request.as2_id} is the {i AS2-name}, as defined in the {{: \
+         https://datatracker.ietf.org/doc/html/rfc4130 }RFC 4130}. For inbound transfers, this is \
+         the [AS2-From] header for the AS2 messages sent from the partner. For outbound \
+         connectors, this is the [AS2-To] header for the AS2 messages sent to the partner using \
+         the [StartFileTransfer] API operation. This ID cannot include spaces."]
+}
+[@@ocaml.doc ""]
+
+type nonrec profile_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec listed_connector = {
+  url : url option;
+      [@ocaml.doc
+        "The URL of the partner's AS2 or SFTP endpoint.\n\n\
+        \ When creating AS2 connectors or service-managed SFTP connectors (connectors without \
+         egress configuration), you must provide a URL to specify the remote server endpoint. For \
+         VPC Lattice type connectors, the URL must be null."]
+  connector_id : connector_id option; [@ocaml.doc "The unique identifier for the connector."]
+  arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the specified connector."]
+}
+[@@ocaml.doc "Returns details of the connector that is specified."]
+
+type nonrec listed_connectors = listed_connector list [@@ocaml.doc ""]
+
+type nonrec list_connectors_response = {
+  connectors : listed_connectors;
+      [@ocaml.doc "Returns an array, where each item contains the details of a connector."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "Returns a token that you can use to call [ListConnectors] again and receive additional \
+         results, if there are any."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_connectors_request = {
+  next_token : next_token option;
+      [@ocaml.doc
+        "When you can get additional results from the [ListConnectors] call, a \
+         {!type-list_connectors_request.next_token} parameter is returned in the output. You can \
+         then pass in a subsequent command to the {!type-list_connectors_request.next_token} \
+         parameter to continue listing additional connectors."]
+  max_results : max_results option; [@ocaml.doc "The maximum number of items to return."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_connector_request = {
+  connector_id : connector_id; [@ocaml.doc "The unique identifier for the connector."]
+}
+[@@ocaml.doc ""]
+
+type nonrec described_connector_vpc_lattice_egress_config = {
+  port_number : sftp_port option;
+      [@ocaml.doc
+        "Port number currently configured for SFTP connections through VPC_LATTICE. Shows the port \
+         on which the connector attempts to connect to the target SFTP server."]
+  resource_configuration_arn : vpc_lattice_resource_configuration_arn;
+      [@ocaml.doc
+        "ARN of the VPC_LATTICE Resource Configuration currently used by the connector. This \
+         Resource Configuration defines the network path to the SFTP server through the customer's \
+         VPC."]
+}
+[@@ocaml.doc
+  "VPC_LATTICE egress configuration details in the response, containing the Resource Configuration \
+   ARN and port number currently configured for the connector."]
+
+type nonrec described_connector_egress_config =
+  | VpcLattice of described_connector_vpc_lattice_egress_config
+      [@ocaml.doc
+        "VPC_LATTICE configuration details in the response, showing the current Resource \
+         Configuration ARN and port settings for VPC-based connectivity."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
+[@@ocaml.doc
+  "Response structure containing the current egress configuration details for the connector. Shows \
+   how traffic is currently routed from the connector to the SFTP server."]
+
+type nonrec connector_egress_type =
+  | VPC_LATTICE [@ocaml.doc ""]
+  | SERVICE_MANAGED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec connector_error_message = string [@@ocaml.doc ""]
+
+type nonrec connector_status =
+  | PENDING [@ocaml.doc ""]
+  | ERRORED [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec described_connector = {
+  ip_address_type : connectors_ip_address_type option;
+      [@ocaml.doc
+        "IP address type for the connector's network connections. When set to [IPV4], the \
+         connector uses IPv4 addresses only. When set to [DUALSTACK], the connector supports both \
+         IPv4 and IPv6 addresses, with IPv6 preferred when available."]
+  status : connector_status;
+      [@ocaml.doc
+        "Current status of the connector. PENDING indicates creation/update in progress, ACTIVE \
+         means ready for operations, and ERRORED indicates a failure requiring attention."]
+  error_message : connector_error_message option;
+      [@ocaml.doc
+        "Error message providing details when the connector is in ERRORED status. Contains \
+         information to help troubleshoot connector creation or operation failures."]
+  egress_type : connector_egress_type;
+      [@ocaml.doc
+        "Type of egress configuration for the connector. SERVICE_MANAGED uses Transfer Family \
+         managed NAT gateways, while VPC_LATTICE routes traffic through customer VPCs using VPC \
+         Lattice."]
+  egress_config : described_connector_egress_config option;
+      [@ocaml.doc
+        "Current egress configuration of the connector, showing how traffic is routed to the SFTP \
+         server. Contains VPC Lattice settings when using VPC_LATTICE egress type.\n\n\
+        \ When using the VPC_LATTICE egress type, Transfer Family uses a managed Service Network \
+         to simplify the resource sharing process."]
+  security_policy_name : connector_security_policy_name option;
+      [@ocaml.doc "The text name of the security policy for the specified connector."]
+  service_managed_egress_ip_addresses : service_managed_egress_ip_addresses option;
+      [@ocaml.doc
+        "The list of egress IP addresses of this connector. These IP addresses are assigned \
+         automatically when you create the connector."]
+  sftp_config : sftp_connector_config option;
+      [@ocaml.doc "A structure that contains the parameters for an SFTP connector object."]
+  tags : tags option;
+      [@ocaml.doc "Key-value pairs that can be used to group and search for connectors."]
+  logging_role : role option;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role that \
+         allows a connector to turn on CloudWatch logging for Amazon S3 events. When set, you can \
+         view connector activity in your CloudWatch logs."]
+  access_role : role option;
+      [@ocaml.doc
+        "Connectors are used to send files using either the AS2 or SFTP protocol. For the access \
+         role, provide the Amazon Resource Name (ARN) of the Identity and Access Management role \
+         to use.\n\n\
+        \  {b For AS2 connectors} \n\n\
+        \ With AS2, you can send files by calling [StartFileTransfer] and specifying the file \
+         paths in the request parameter, [SendFilePaths]. We use the file\226\128\153s parent \
+         directory (for example, for [--send-file-paths /bucket/dir/file.txt], parent directory is \
+         [/bucket/dir/]) to temporarily store a processed AS2 message file, store the MDN when we \
+         receive them from the partner, and write a final JSON file containing relevant metadata \
+         of the transmission. So, the {!type-described_connector.access_role} needs to provide \
+         read and write access to the parent directory of the file location used in the \
+         [StartFileTransfer] request. Additionally, you need to provide read and write access to \
+         the parent directory of the files that you intend to send with [StartFileTransfer].\n\n\
+        \ If you are using Basic authentication for your AS2 connector, the access role requires \
+         the [secretsmanager:GetSecretValue] permission for the secret. If the secret is encrypted \
+         using a customer-managed key instead of the Amazon Web Services managed key in Secrets \
+         Manager, then the role also needs the [kms:Decrypt] permission for that key.\n\n\
+        \  {b For SFTP connectors} \n\n\
+        \ Make sure that the access role provides read and write access to the parent directory of \
+         the file location that's used in the [StartFileTransfer] request. Additionally, make sure \
+         that the role provides [secretsmanager:GetSecretValue] permission to Secrets Manager."]
+  as2_config : as2_connector_config option;
+      [@ocaml.doc "A structure that contains the parameters for an AS2 connector object."]
+  url : url option;
+      [@ocaml.doc
+        "The URL of the partner's AS2 or SFTP endpoint.\n\n\
+        \ When creating AS2 connectors or service-managed SFTP connectors (connectors without \
+         egress configuration), you must provide a URL to specify the remote server endpoint. For \
+         VPC Lattice type connectors, the URL must be null."]
+  connector_id : connector_id option; [@ocaml.doc "The unique identifier for the connector."]
+  arn : arn; [@ocaml.doc "The unique Amazon Resource Name (ARN) for the connector."]
+}
+[@@ocaml.doc
+  "Describes the parameters for the connector, as identified by the \
+   {!type-described_connector.connector_id}."]
+
+type nonrec describe_connector_response = {
+  connector : described_connector;
+      [@ocaml.doc "The structure that contains the details of the connector."]
+}
+[@@ocaml.doc ""]
+
+type nonrec describe_connector_request = {
+  connector_id : connector_id; [@ocaml.doc "The unique identifier for the connector."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_connector_response = {
+  connector_id : connector_id;
+      [@ocaml.doc "The unique identifier for the connector, returned after the API call succeeds."]
+}
+[@@ocaml.doc ""]
+
+type nonrec connector_vpc_lattice_egress_config = {
+  port_number : sftp_port option;
+      [@ocaml.doc
+        "Port number for connecting to the SFTP server through VPC_LATTICE. Defaults to 22 if not \
+         specified. Must match the port on which the target SFTP server is listening."]
+  resource_configuration_arn : vpc_lattice_resource_configuration_arn;
+      [@ocaml.doc
+        "ARN of the VPC_LATTICE Resource Configuration that defines the target SFTP server \
+         location. Must point to a valid Resource Configuration in the customer's VPC with \
+         appropriate network connectivity to the SFTP server."]
+}
+[@@ocaml.doc
+  "VPC_LATTICE egress configuration that specifies the Resource Configuration ARN and port for \
+   connecting to SFTP servers through customer VPCs. Requires a valid Resource Configuration with \
+   appropriate network access."]
+
+type nonrec connector_egress_config =
+  | VpcLattice of connector_vpc_lattice_egress_config
+      [@ocaml.doc
+        "VPC_LATTICE configuration for routing connector traffic through customer VPCs. Enables \
+         private connectivity to SFTP servers without requiring public internet access or complex \
+         network configurations."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
+[@@ocaml.doc
+  "Configuration structure that defines how traffic is routed from the connector to the SFTP \
+   server. Contains VPC Lattice settings when using VPC_LATTICE egress type for private \
+   connectivity through customer VPCs."]
+
+type nonrec create_connector_request = {
+  ip_address_type : connectors_ip_address_type option;
+      [@ocaml.doc
+        "Specifies the IP address type for the connector's network connections. When set to \
+         [IPV4], the connector uses IPv4 addresses only. When set to [DUALSTACK], the connector \
+         supports both IPv4 and IPv6 addresses, with IPv6 preferred when available."]
+  egress_config : connector_egress_config option;
+      [@ocaml.doc
+        "Specifies the egress configuration for the connector, which determines how traffic is \
+         routed from the connector to the SFTP server. When set to VPC, enables routing through \
+         customer VPCs using VPC_LATTICE for private connectivity."]
+  security_policy_name : connector_security_policy_name option;
+      [@ocaml.doc "Specifies the name of the security policy for the connector."]
+  sftp_config : sftp_connector_config option;
+      [@ocaml.doc "A structure that contains the parameters for an SFTP connector object."]
+  tags : tags option;
+      [@ocaml.doc
+        "Key-value pairs that can be used to group and search for connectors. Tags are metadata \
+         attached to connectors for any purpose."]
+  logging_role : role option;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role that \
+         allows a connector to turn on CloudWatch logging for Amazon S3 events. When set, you can \
+         view connector activity in your CloudWatch logs."]
+  access_role : role;
+      [@ocaml.doc
+        "Connectors are used to send files using either the AS2 or SFTP protocol. For the access \
+         role, provide the Amazon Resource Name (ARN) of the Identity and Access Management role \
+         to use.\n\n\
+        \  {b For AS2 connectors} \n\n\
+        \ With AS2, you can send files by calling [StartFileTransfer] and specifying the file \
+         paths in the request parameter, [SendFilePaths]. We use the file\226\128\153s parent \
+         directory (for example, for [--send-file-paths /bucket/dir/file.txt], parent directory is \
+         [/bucket/dir/]) to temporarily store a processed AS2 message file, store the MDN when we \
+         receive them from the partner, and write a final JSON file containing relevant metadata \
+         of the transmission. So, the {!type-create_connector_request.access_role} needs to \
+         provide read and write access to the parent directory of the file location used in the \
+         [StartFileTransfer] request. Additionally, you need to provide read and write access to \
+         the parent directory of the files that you intend to send with [StartFileTransfer].\n\n\
+        \ If you are using Basic authentication for your AS2 connector, the access role requires \
+         the [secretsmanager:GetSecretValue] permission for the secret. If the secret is encrypted \
+         using a customer-managed key instead of the Amazon Web Services managed key in Secrets \
+         Manager, then the role also needs the [kms:Decrypt] permission for that key.\n\n\
+        \  {b For SFTP connectors} \n\n\
+        \ Make sure that the access role provides read and write access to the parent directory of \
+         the file location that's used in the [StartFileTransfer] request. Additionally, make sure \
+         that the role provides [secretsmanager:GetSecretValue] permission to Secrets Manager."]
+  as2_config : as2_connector_config option;
+      [@ocaml.doc "A structure that contains the parameters for an AS2 connector object."]
+  url : url option;
+      [@ocaml.doc
+        "The URL of the partner's AS2 or SFTP endpoint.\n\n\
+        \ When creating AS2 connectors or service-managed SFTP connectors (connectors without \
+         egress configuration), you must provide a URL to specify the remote server endpoint. For \
+         VPC Lattice type connectors, the URL must be null."]
+}
+[@@ocaml.doc ""]
+
+type nonrec connector_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec certificate_usage_type =
+  | TLS [@ocaml.doc ""]
+  | ENCRYPTION [@ocaml.doc ""]
+  | SIGNING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec certificate_status_type =
+  | INACTIVE [@ocaml.doc ""]
+  | PENDING_ROTATION [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec certificate_type =
+  | CERTIFICATE_WITH_PRIVATE_KEY [@ocaml.doc ""]
+  | CERTIFICATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec listed_certificate = {
+  description : description option;
+      [@ocaml.doc "The name or short description that's used to identify the certificate."]
+  type_ : certificate_type option;
+      [@ocaml.doc
+        "The type for the certificate. If a private key has been specified for the certificate, \
+         its type is [CERTIFICATE_WITH_PRIVATE_KEY]. If there is no private key, the type is \
+         [CERTIFICATE]."]
+  inactive_date : cert_date option;
+      [@ocaml.doc
+        "An optional date that specifies when the certificate becomes inactive. If you do not \
+         specify a value, {!type-listed_certificate.inactive_date} takes the same value as \
+         [NotAfterDate], which is specified by the CA."]
+  active_date : cert_date option;
+      [@ocaml.doc
+        "An optional date that specifies when the certificate becomes active. If you do not \
+         specify a value, {!type-listed_certificate.active_date} takes the same value as \
+         [NotBeforeDate], which is specified by the CA."]
+  status : certificate_status_type option;
+      [@ocaml.doc
+        "The certificate can be either [ACTIVE], [PENDING_ROTATION], or [INACTIVE]. \
+         [PENDING_ROTATION] means that this certificate will replace the current certificate when \
+         it expires."]
+  usage : certificate_usage_type option;
+      [@ocaml.doc
+        "Specifies how this certificate is used. It can be used in the following ways:\n\n\
+        \ \n\
+         {ul {- [SIGNING]: For signing AS2 messages} {- [ENCRYPTION]: For encrypting AS2 messages} \
+         {- [TLS]: For securing AS2 communications sent over HTTPS}}"]
+  certificate_id : certificate_id option;
+      [@ocaml.doc
+        "An array of identifiers for the imported certificates. You use this identifier for \
+         working with profiles and partner profiles."]
+  arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the specified certificate."]
+}
+[@@ocaml.doc "Describes the properties of a certificate."]
+
+type nonrec listed_certificates = listed_certificate list [@@ocaml.doc ""]
+
+type nonrec list_certificates_response = {
+  certificates : listed_certificates;
+      [@ocaml.doc
+        "Returns an array of the certificates that are specified in the [ListCertificates] call."]
+  next_token : next_token option;
+      [@ocaml.doc "Returns the next token, which you can use to list the next certificate."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_certificates_request = {
+  next_token : next_token option;
+      [@ocaml.doc
+        "When you can get additional results from the [ListCertificates] call, a \
+         {!type-list_certificates_request.next_token} parameter is returned in the output. You can \
+         then pass in a subsequent command to the {!type-list_certificates_request.next_token} \
+         parameter to continue listing additional certificates."]
+  max_results : max_results option; [@ocaml.doc "The maximum number of items to return."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_certificate_request = {
+  certificate_id : certificate_id;
+      [@ocaml.doc "The identifier of the certificate object that you are deleting."]
+}
+[@@ocaml.doc ""]
+
+type nonrec certificate_body_type = string [@@ocaml.doc ""]
+
+type nonrec certificate_chain_type = string [@@ocaml.doc ""]
+
+type nonrec cert_serial = string [@@ocaml.doc ""]
+
+type nonrec described_certificate = {
+  tags : tags option;
+      [@ocaml.doc "Key-value pairs that can be used to group and search for certificates."]
+  description : description option;
+      [@ocaml.doc "The name or description that's used to identity the certificate."]
+  type_ : certificate_type option;
+      [@ocaml.doc
+        "If a private key has been specified for the certificate, its type is \
+         [CERTIFICATE_WITH_PRIVATE_KEY]. If there is no private key, the type is [CERTIFICATE]."]
+  not_after_date : cert_date option; [@ocaml.doc "The final date that the certificate is valid."]
+  not_before_date : cert_date option;
+      [@ocaml.doc "The earliest date that the certificate is valid."]
+  serial : cert_serial option; [@ocaml.doc "The serial number for the certificate."]
+  inactive_date : cert_date option;
+      [@ocaml.doc
+        "An optional date that specifies when the certificate becomes inactive. If you do not \
+         specify a value, {!type-described_certificate.inactive_date} takes the same value as \
+         {!type-described_certificate.not_after_date}, which is specified by the CA."]
+  active_date : cert_date option;
+      [@ocaml.doc
+        "An optional date that specifies when the certificate becomes active. If you do not \
+         specify a value, {!type-described_certificate.active_date} takes the same value as \
+         {!type-described_certificate.not_before_date}, which is specified by the CA."]
+  certificate_chain : certificate_chain_type option;
+      [@ocaml.doc "The list of certificates that make up the chain for the certificate."]
+  certificate : certificate_body_type option; [@ocaml.doc "The file name for the certificate."]
+  status : certificate_status_type option;
+      [@ocaml.doc
+        "A certificate's status can be either [ACTIVE] or [INACTIVE].\n\n\
+        \ You can set {!type-described_certificate.active_date} and \
+         {!type-described_certificate.inactive_date} in the [UpdateCertificate] call. If you set \
+         values for these parameters, those values are used to determine whether the certificate \
+         has a status of [ACTIVE] or [INACTIVE].\n\n\
+        \ If you don't set values for {!type-described_certificate.active_date} and \
+         {!type-described_certificate.inactive_date}, we use the [NotBefore] and [NotAfter] date \
+         as specified on the X509 certificate to determine when a certificate is active and when \
+         it is inactive."]
+  usage : certificate_usage_type option;
+      [@ocaml.doc
+        "Specifies how this certificate is used. It can be used in the following ways:\n\n\
+        \ \n\
+         {ul {- [SIGNING]: For signing AS2 messages} {- [ENCRYPTION]: For encrypting AS2 messages} \
+         {- [TLS]: For securing AS2 communications sent over HTTPS}}"]
+  certificate_id : certificate_id option;
+      [@ocaml.doc
+        "An array of identifiers for the imported certificates. You use this identifier for \
+         working with profiles and partner profiles."]
+  arn : arn; [@ocaml.doc "The unique Amazon Resource Name (ARN) for the certificate."]
+}
+[@@ocaml.doc "Describes the properties of a certificate."]
+
+type nonrec describe_certificate_response = {
+  certificate : described_certificate;
+      [@ocaml.doc "The details for the specified certificate, returned as an object."]
+}
+[@@ocaml.doc ""]
+
+type nonrec describe_certificate_request = {
+  certificate_id : certificate_id;
+      [@ocaml.doc
+        "An array of identifiers for the imported certificates. You use this identifier for \
+         working with profiles and partner profiles."]
+}
+[@@ocaml.doc ""]
+
+type nonrec import_certificate_response = {
+  certificate_id : certificate_id;
+      [@ocaml.doc
+        "An array of identifiers for the imported certificates. You use this identifier for \
+         working with profiles and partner profiles."]
+}
+[@@ocaml.doc ""]
+
+type nonrec private_key_type = string [@@ocaml.doc ""]
+
+type nonrec import_certificate_request = {
+  tags : tags option;
+      [@ocaml.doc "Key-value pairs that can be used to group and search for certificates."]
+  description : description option;
+      [@ocaml.doc "A short description that helps identify the certificate."]
+  inactive_date : cert_date option;
+      [@ocaml.doc
+        "An optional date that specifies when the certificate becomes inactive. If you do not \
+         specify a value, {!type-import_certificate_request.inactive_date} takes the same value as \
+         [NotAfterDate], which is specified by the CA."]
+  active_date : cert_date option;
+      [@ocaml.doc
+        "An optional date that specifies when the certificate becomes active. If you do not \
+         specify a value, {!type-import_certificate_request.active_date} takes the same value as \
+         [NotBeforeDate], which is specified by the CA."]
+  private_key : private_key_type option;
+      [@ocaml.doc
+        "{ul {- For the CLI, provide a file path for a private key in URI format. For example, \
+         [--private-key file://encryption-key.pem]. Alternatively, you can provide the raw content \
+         of the private key file.} {- For the SDK, specify the raw content of a private key file. \
+         For example, [--private-key \"`cat encryption-key.pem`\"]}}"]
+  certificate_chain : certificate_chain_type option;
+      [@ocaml.doc
+        "An optional list of certificates that make up the chain for the certificate that's being \
+         imported."]
+  certificate : certificate_body_type;
+      [@ocaml.doc
+        "{ul {- For the CLI, provide a file path for a certificate in URI format. For example, \
+         [--certificate file://encryption-cert.pem]. Alternatively, you can provide the raw \
+         content.} {- For the SDK, specify the raw content of a certificate file. For example, \
+         [--certificate \"`cat encryption-cert.pem`\"].}}\n\
+        \  You can provide both the certificate and its chain in this parameter, without needing \
+         to use the {!type-import_certificate_request.certificate_chain} parameter. If you use \
+         this parameter for both the certificate and its chain, do not use the \
+         {!type-import_certificate_request.certificate_chain} parameter."]
+  usage : certificate_usage_type;
+      [@ocaml.doc
+        "Specifies how this certificate is used. It can be used in the following ways:\n\n\
+        \ \n\
+         {ul {- [SIGNING]: For signing AS2 messages} {- [ENCRYPTION]: For encrypting AS2 messages} \
+         {- [TLS]: For securing AS2 communications sent over HTTPS}}"]
+}
+[@@ocaml.doc ""]
+
+type nonrec certificate_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec listed_agreement = {
+  partner_profile_id : profile_id option;
+      [@ocaml.doc "A unique identifier for the partner profile."]
+  local_profile_id : profile_id option;
+      [@ocaml.doc "A unique identifier for the AS2 local profile."]
+  server_id : server_id option; [@ocaml.doc "The unique identifier for the agreement."]
+  status : agreement_status_type option;
+      [@ocaml.doc "The agreement can be either [ACTIVE] or [INACTIVE]."]
+  description : description option;
+      [@ocaml.doc
+        "The current description for the agreement. You can change it by calling the \
+         [UpdateAgreement] operation and providing a new description."]
+  agreement_id : agreement_id option;
+      [@ocaml.doc
+        "A unique identifier for the agreement. This identifier is returned when you create an \
+         agreement."]
+  arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the specified agreement."]
+}
+[@@ocaml.doc "Describes the properties of an agreement."]
+
+type nonrec listed_agreements = listed_agreement list [@@ocaml.doc ""]
+
+type nonrec list_agreements_response = {
+  agreements : listed_agreements;
+      [@ocaml.doc "Returns an array, where each item contains the details of an agreement."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "Returns a token that you can use to call [ListAgreements] again and receive additional \
+         results, if there are any."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_agreements_request = {
+  server_id : server_id;
+      [@ocaml.doc "The identifier of the server for which you want a list of agreements."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "When you can get additional results from the [ListAgreements] call, a \
+         {!type-list_agreements_request.next_token} parameter is returned in the output. You can \
+         then pass in a subsequent command to the {!type-list_agreements_request.next_token} \
+         parameter to continue listing additional agreements."]
+  max_results : max_results option; [@ocaml.doc "The maximum number of items to return."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_agreement_request = {
+  server_id : server_id;
+      [@ocaml.doc "The server identifier associated with the agreement that you are deleting."]
+  agreement_id : agreement_id;
+      [@ocaml.doc
+        "A unique identifier for the agreement. This identifier is returned when you create an \
+         agreement."]
+}
+[@@ocaml.doc ""]
+
+type nonrec described_agreement = {
+  custom_directories : custom_directories_type option;
+      [@ocaml.doc
+        "A {!type-custom_directories_type} structure. This structure specifies custom directories \
+         for storing various AS2 message files. You can specify directories for the following \
+         types of files.\n\n\
+        \ \n\
+         {ul {- Failed files} {- MDN files} {- Payload files} {- Status files} {- Temporary files}}"]
+  enforce_message_signing : enforce_message_signing_type option;
+      [@ocaml.doc
+        "Determines whether or not unsigned messages from your trading partners will be accepted. \n\n\
+        \ \n\
+         {ul {- [ENABLED]: Transfer Family rejects unsigned messages from your trading partner.} \
+         {- [DISABLED] (default value): Transfer Family accepts unsigned messages from your \
+         trading partner.}}"]
+  preserve_filename : preserve_filename_type option;
+      [@ocaml.doc
+        "Determines whether or not Transfer Family appends a unique string of characters to the \
+         end of the AS2 message payload filename when saving it. \n\n\
+        \ \n\
+         {ul {- [ENABLED]: the filename provided by your trading parter is preserved when the file \
+         is saved.} {- [DISABLED] (default value): when Transfer Family saves the file, the \
+         filename is adjusted, as described in {{: \
+         https://docs.aws.amazon.com/transfer/latest/userguide/send-as2-messages.html#file-names-as2 \
+         }File names and locations}.}}"]
+  tags : tags option;
+      [@ocaml.doc "Key-value pairs that can be used to group and search for agreements."]
+  access_role : role option;
+      [@ocaml.doc
+        "Connectors are used to send files using either the AS2 or SFTP protocol. For the access \
+         role, provide the Amazon Resource Name (ARN) of the Identity and Access Management role \
+         to use.\n\n\
+        \  {b For AS2 connectors} \n\n\
+        \ With AS2, you can send files by calling [StartFileTransfer] and specifying the file \
+         paths in the request parameter, [SendFilePaths]. We use the file\226\128\153s parent \
+         directory (for example, for [--send-file-paths /bucket/dir/file.txt], parent directory is \
+         [/bucket/dir/]) to temporarily store a processed AS2 message file, store the MDN when we \
+         receive them from the partner, and write a final JSON file containing relevant metadata \
+         of the transmission. So, the {!type-described_agreement.access_role} needs to provide \
+         read and write access to the parent directory of the file location used in the \
+         [StartFileTransfer] request. Additionally, you need to provide read and write access to \
+         the parent directory of the files that you intend to send with [StartFileTransfer].\n\n\
+        \ If you are using Basic authentication for your AS2 connector, the access role requires \
+         the [secretsmanager:GetSecretValue] permission for the secret. If the secret is encrypted \
+         using a customer-managed key instead of the Amazon Web Services managed key in Secrets \
+         Manager, then the role also needs the [kms:Decrypt] permission for that key.\n\n\
+        \  {b For SFTP connectors} \n\n\
+        \ Make sure that the access role provides read and write access to the parent directory of \
+         the file location that's used in the [StartFileTransfer] request. Additionally, make sure \
+         that the role provides [secretsmanager:GetSecretValue] permission to Secrets Manager."]
+  base_directory : home_directory option;
+      [@ocaml.doc
+        "The landing directory (folder) for files that are transferred by using the AS2 protocol."]
+  partner_profile_id : profile_id option;
+      [@ocaml.doc "A unique identifier for the partner profile used in the agreement."]
+  local_profile_id : profile_id option;
+      [@ocaml.doc "A unique identifier for the AS2 local profile."]
+  server_id : server_id option;
+      [@ocaml.doc
+        "A system-assigned unique identifier for a server instance. This identifier indicates the \
+         specific server that the agreement uses."]
+  status : agreement_status_type option;
+      [@ocaml.doc "The current status of the agreement, either [ACTIVE] or [INACTIVE]."]
+  description : description option;
+      [@ocaml.doc "The name or short description that's used to identify the agreement."]
+  agreement_id : agreement_id option;
+      [@ocaml.doc
+        "A unique identifier for the agreement. This identifier is returned when you create an \
+         agreement."]
+  arn : arn; [@ocaml.doc "The unique Amazon Resource Name (ARN) for the agreement."]
+}
+[@@ocaml.doc "Describes the properties of an agreement."]
+
+type nonrec describe_agreement_response = {
+  agreement : described_agreement;
+      [@ocaml.doc
+        "The details for the specified agreement, returned as a {!type-described_agreement} object."]
+}
+[@@ocaml.doc ""]
+
+type nonrec describe_agreement_request = {
+  server_id : server_id; [@ocaml.doc "The server identifier that's associated with the agreement."]
+  agreement_id : agreement_id;
+      [@ocaml.doc
+        "A unique identifier for the agreement. This identifier is returned when you create an \
+         agreement."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_agreement_response = {
+  agreement_id : agreement_id;
+      [@ocaml.doc
+        "The unique identifier for the agreement. Use this ID for deleting, or updating an \
+         agreement, as well as in any other API calls that require that you specify the agreement \
+         ID."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_agreement_request = {
+  custom_directories : custom_directories_type option;
+      [@ocaml.doc
+        "A {!type-custom_directories_type} structure. This structure specifies custom directories \
+         for storing various AS2 message files. You can specify directories for the following \
+         types of files.\n\n\
+        \ \n\
+         {ul {- Failed files} {- MDN files} {- Payload files} {- Status files} {- Temporary files}}"]
+  enforce_message_signing : enforce_message_signing_type option;
+      [@ocaml.doc
+        "Determines whether or not unsigned messages from your trading partners will be accepted. \n\n\
+        \ \n\
+         {ul {- [ENABLED]: Transfer Family rejects unsigned messages from your trading partner.} \
+         {- [DISABLED] (default value): Transfer Family accepts unsigned messages from your \
+         trading partner.}}"]
+  preserve_filename : preserve_filename_type option;
+      [@ocaml.doc
+        "Determines whether or not Transfer Family appends a unique string of characters to the \
+         end of the AS2 message payload filename when saving it. \n\n\
+        \ \n\
+         {ul {- [ENABLED]: the filename provided by your trading parter is preserved when the file \
+         is saved.} {- [DISABLED] (default value): when Transfer Family saves the file, the \
+         filename is adjusted, as described in {{: \
+         https://docs.aws.amazon.com/transfer/latest/userguide/send-as2-messages.html#file-names-as2 \
+         }File names and locations}.}}"]
+  tags : tags option;
+      [@ocaml.doc "Key-value pairs that can be used to group and search for agreements."]
+  status : agreement_status_type option;
+      [@ocaml.doc
+        "The status of the agreement. The agreement can be either [ACTIVE] or [INACTIVE]."]
+  access_role : role;
+      [@ocaml.doc
+        "Connectors are used to send files using either the AS2 or SFTP protocol. For the access \
+         role, provide the Amazon Resource Name (ARN) of the Identity and Access Management role \
+         to use.\n\n\
+        \  {b For AS2 connectors} \n\n\
+        \ With AS2, you can send files by calling [StartFileTransfer] and specifying the file \
+         paths in the request parameter, [SendFilePaths]. We use the file\226\128\153s parent \
+         directory (for example, for [--send-file-paths /bucket/dir/file.txt], parent directory is \
+         [/bucket/dir/]) to temporarily store a processed AS2 message file, store the MDN when we \
+         receive them from the partner, and write a final JSON file containing relevant metadata \
+         of the transmission. So, the {!type-create_agreement_request.access_role} needs to \
+         provide read and write access to the parent directory of the file location used in the \
+         [StartFileTransfer] request. Additionally, you need to provide read and write access to \
+         the parent directory of the files that you intend to send with [StartFileTransfer].\n\n\
+        \ If you are using Basic authentication for your AS2 connector, the access role requires \
+         the [secretsmanager:GetSecretValue] permission for the secret. If the secret is encrypted \
+         using a customer-managed key instead of the Amazon Web Services managed key in Secrets \
+         Manager, then the role also needs the [kms:Decrypt] permission for that key.\n\n\
+        \  {b For SFTP connectors} \n\n\
+        \ Make sure that the access role provides read and write access to the parent directory of \
+         the file location that's used in the [StartFileTransfer] request. Additionally, make sure \
+         that the role provides [secretsmanager:GetSecretValue] permission to Secrets Manager."]
+  base_directory : home_directory option;
+      [@ocaml.doc
+        "The landing directory (folder) for files transferred by using the AS2 protocol.\n\n\
+        \ A {!type-create_agreement_request.base_directory} example is \
+         [/amzn-s3-demo-bucket/home/mydirectory]."]
+  partner_profile_id : profile_id;
+      [@ocaml.doc "A unique identifier for the partner profile used in the agreement."]
+  local_profile_id : profile_id; [@ocaml.doc "A unique identifier for the AS2 local profile."]
+  server_id : server_id;
+      [@ocaml.doc
+        "A system-assigned unique identifier for a server instance. This is the specific server \
+         that the agreement uses."]
+  description : description option;
+      [@ocaml.doc "A name or short description to identify the agreement."]
+}
+[@@ocaml.doc ""]
+
+type nonrec agreement_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec response = string [@@ocaml.doc ""]
 
@@ -1962,22 +3987,6 @@ type nonrec test_connection_request = {
   connector_id : connector_id; [@ocaml.doc "The unique identifier for the connector."]
 }
 [@@ocaml.doc ""]
-
-type nonrec tag_value = string [@@ocaml.doc ""]
-
-type nonrec tag = {
-  value : tag_value;
-      [@ocaml.doc "Contains one or more values that you assigned to the key name you create."]
-  key : tag_key; [@ocaml.doc "The name assigned to the tag that you create."]
-}
-[@@ocaml.doc
-  "Creates a key-value pair for a specific resource. Tags are metadata that you can use to search \
-   for and group a resource for various purposes. You can apply tags to servers, users, and roles. \
-   A tag key can take more than one value. For example, to group servers for accounting purposes, \
-   you might create a tag called [Group] and assign the values [Research] and [Accounting] to that \
-   group."]
-
-type nonrec tags = tag list [@@ocaml.doc ""]
 
 type nonrec tag_resource_request = {
   tags : tags;
@@ -2148,11 +4157,6 @@ type nonrec send_workflow_step_state_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec invalid_next_token_exception = { message : message [@ocaml.doc ""] }
-[@@ocaml.doc "The {!type-next_token} parameter that was passed is invalid."]
-
-type nonrec next_token = string [@@ocaml.doc ""]
-
 type nonrec list_tags_for_resource_response = {
   tags : tags option;
       [@ocaml.doc
@@ -2168,8 +4172,6 @@ type nonrec list_tags_for_resource_response = {
   arn : arn option; [@ocaml.doc "The ARN you specified to list the tags of."]
 }
 [@@ocaml.doc ""]
-
-type nonrec max_results = int [@@ocaml.doc ""]
 
 type nonrec list_tags_for_resource_request = {
   next_token : next_token option;
@@ -2218,11 +4220,7 @@ type nonrec list_security_policies_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec host_key_fingerprint = string [@@ocaml.doc ""]
-
 type nonrec host_key_type = string [@@ocaml.doc ""]
-
-type nonrec date_imported = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 
 type nonrec listed_host_key = {
   date_imported : date_imported option;
@@ -2509,8 +4507,6 @@ type nonrec list_accesses_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec ssh_public_key_id = string [@@ocaml.doc ""]
-
 type nonrec import_ssh_public_key_response = {
   user_name : user_name;
       [@ocaml.doc "A user name assigned to the [ServerID] value that you specified."]
@@ -2522,8 +4518,6 @@ type nonrec import_ssh_public_key_response = {
   "Identifies the user, the server they belong to, and the identifier of the SSH public key \
    associated with that user. A user can have more than one key on each server that they are \
    associated with."]
-
-type nonrec ssh_public_key_body = string [@@ocaml.doc ""]
 
 type nonrec import_ssh_public_key_request = {
   user_name : user_name;
@@ -3024,1997 +5018,3 @@ type nonrec create_access_request = {
          [LOGICAL]."]
 }
 [@@ocaml.doc ""]
-
-type nonrec state =
-  | STOP_FAILED [@ocaml.doc ""]
-  | START_FAILED [@ocaml.doc ""]
-  | STOPPING [@ocaml.doc ""]
-  | STARTING [@ocaml.doc ""]
-  | ONLINE [@ocaml.doc ""]
-  | OFFLINE [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc
-  "Describes the condition of a file transfer protocol-enabled server with respect to its ability \
-   to perform file operations. There are six possible states: [OFFLINE], [ONLINE], [STARTING], \
-   [STOPPING], [START_FAILED], and [STOP_FAILED].\n\n\
-  \  [OFFLINE] indicates that the server exists, but that it is not available for file operations. \
-   [ONLINE] indicates that the server is available to perform file operations. [STARTING] \
-   indicates that the server's was instantiated, but the server is not yet available to perform \
-   file operations. Under normal conditions, it can take a couple of minutes for the server to be \
-   completely operational. Both [START_FAILED] and [STOP_FAILED] are error conditions."]
-
-type nonrec ssh_public_key = {
-  ssh_public_key_id : ssh_public_key_id;
-      [@ocaml.doc
-        "Specifies the {!type-ssh_public_key.ssh_public_key_id} parameter contains the identifier \
-         of the public key."]
-  ssh_public_key_body : ssh_public_key_body;
-      [@ocaml.doc
-        "Specifies the content of the SSH public key as specified by the [PublicKeyId].\n\n\
-        \ Transfer Family accepts RSA, ECDSA, and ED25519 keys."]
-  date_imported : date_imported;
-      [@ocaml.doc "Specifies the date that the public key was added to the Transfer Family user."]
-}
-[@@ocaml.doc
-  "Provides information about the public Secure Shell (SSH) key that is associated with a Transfer \
-   Family user for the specific file transfer protocol-enabled server (as identified by \
-   {!type-server_id}). The information returned includes the date the key was imported, the public \
-   key contents, and the public key ID. A user can store more than one SSH public key associated \
-   with their user name on a specific server."]
-
-type nonrec ssh_public_keys = ssh_public_key list [@@ocaml.doc ""]
-
-type nonrec ssh_public_key_count = int [@@ocaml.doc ""]
-
-type nonrec service_managed_egress_ip_address = string [@@ocaml.doc ""]
-
-type nonrec service_managed_egress_ip_addresses = service_managed_egress_ip_address list
-[@@ocaml.doc ""]
-
-type nonrec server_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec profile_type =
-  | PARTNER [@ocaml.doc ""]
-  | LOCAL [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec profile_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec private_key_type = string [@@ocaml.doc ""]
-
-type nonrec listed_workflow = {
-  arn : arn option; [@ocaml.doc "Specifies the unique Amazon Resource Name (ARN) for the workflow."]
-  description : workflow_description option;
-      [@ocaml.doc "Specifies the text description for the workflow."]
-  workflow_id : workflow_id option; [@ocaml.doc "A unique identifier for the workflow."]
-}
-[@@ocaml.doc
-  "Contains the identifier, text description, and Amazon Resource Name (ARN) for the workflow."]
-
-type nonrec listed_workflows = listed_workflow list [@@ocaml.doc ""]
-
-type nonrec listed_web_app = {
-  endpoint_type : web_app_endpoint_type option;
-      [@ocaml.doc
-        "The type of endpoint hosting the web app. Valid values are [PUBLIC] for publicly \
-         accessible endpoints and [VPC] for VPC-hosted endpoints."]
-  web_app_endpoint : web_app_endpoint option;
-      [@ocaml.doc
-        "The {!type-listed_web_app.web_app_endpoint} is the unique URL for your Transfer Family \
-         web app. This is the value that you use when you configure {b Origins} on CloudFront."]
-  access_endpoint : web_app_access_endpoint option;
-      [@ocaml.doc
-        "The {!type-listed_web_app.access_endpoint} is the URL that you provide to your users for \
-         them to interact with the Transfer Family web app. You can specify a custom URL or use \
-         the default value."]
-  web_app_id : web_app_id; [@ocaml.doc "The unique identifier for the web app."]
-  arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) for the web app."]
-}
-[@@ocaml.doc "a structure that contains details for the web app."]
-
-type nonrec listed_web_apps = listed_web_app list [@@ocaml.doc ""]
-
-type nonrec listed_user = {
-  user_name : user_name option;
-      [@ocaml.doc
-        "Specifies the name of the user whose ARN was specified. User names are used for \
-         authentication purposes."]
-  ssh_public_key_count : ssh_public_key_count option;
-      [@ocaml.doc "Specifies the number of SSH public keys stored for the user you specified."]
-  role : role option;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role that \
-         controls your users' access to your Amazon S3 bucket or Amazon EFS file system. The \
-         policies attached to this role determine the level of access that you want to provide \
-         your users when transferring files into and out of your Amazon S3 bucket or Amazon EFS \
-         file system. The IAM role should also contain a trust relationship that allows the server \
-         to access your resources when servicing your users' transfer requests.\n\n\
-        \  The IAM role that controls your users' access to your Amazon S3 bucket for servers with \
-         [Domain=S3], or your EFS file system for servers with [Domain=EFS]. \n\n\
-        \ The policies attached to this role determine the level of access you want to provide \
-         your users when transferring files into and out of your S3 buckets or EFS file systems."]
-  home_directory_type : home_directory_type option;
-      [@ocaml.doc
-        "The type of landing directory (folder) that you want your users' home directory to be \
-         when they log in to the server. If you set it to [PATH], the user will see the absolute \
-         Amazon S3 bucket or Amazon EFS path as is in their file transfer protocol clients. If you \
-         set it to [LOGICAL], you need to provide mappings in the {!type-home_directory_mappings} \
-         for how you want to make Amazon S3 or Amazon EFS paths visible to your users.\n\n\
-        \  If {!type-listed_user.home_directory_type} is [LOGICAL], you must provide mappings, \
-         using the {!type-home_directory_mappings} parameter. If, on the other hand, \
-         {!type-listed_user.home_directory_type} is [PATH], you provide an absolute path using the \
-         {!type-listed_user.home_directory} parameter. You cannot have both \
-         {!type-listed_user.home_directory} and {!type-home_directory_mappings} in your template."]
-  home_directory : home_directory option;
-      [@ocaml.doc
-        "The landing directory (folder) for a user when they log in to the server using the \
-         client.\n\n\
-        \ A {!type-listed_user.home_directory} example is [/bucket_name/home/mydirectory].\n\n\
-        \  You can use the {!type-listed_user.home_directory} parameter for \
-         {!type-listed_user.home_directory_type} when it is set to either [PATH] or [LOGICAL]."]
-  arn : arn;
-      [@ocaml.doc
-        "Provides the unique Amazon Resource Name (ARN) for the user that you want to learn about."]
-}
-[@@ocaml.doc "Returns properties of the user that you specify."]
-
-type nonrec listed_users = listed_user list [@@ocaml.doc ""]
-
-type nonrec domain =
-  | EFS [@ocaml.doc ""]
-  | S3 [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec listed_server = {
-  user_count : user_count option;
-      [@ocaml.doc
-        "Specifies the number of users that are assigned to a server you specified with the \
-         {!type-listed_server.server_id}."]
-  state : state option;
-      [@ocaml.doc
-        "The condition of the server that was described. A value of [ONLINE] indicates that the \
-         server can accept jobs and transfer files. A {!type-listed_server.state} value of \
-         [OFFLINE] means that the server cannot perform file transfer operations.\n\n\
-        \ The states of [STARTING] and [STOPPING] indicate that the server is in an intermediate \
-         state, either not fully able to respond, or not fully offline. The values of \
-         [START_FAILED] or [STOP_FAILED] can indicate an error condition."]
-  server_id : server_id option;
-      [@ocaml.doc
-        "Specifies the unique system assigned identifier for the servers that were listed."]
-  logging_role : role option;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role that \
-         allows a server to turn on Amazon CloudWatch logging for Amazon S3 or Amazon EFS events. \
-         When set, you can view user activity in your CloudWatch logs."]
-  endpoint_type : endpoint_type option;
-      [@ocaml.doc
-        "Specifies the type of VPC endpoint that your server is connected to. If your server is \
-         connected to a VPC endpoint, your server isn't accessible over the public internet."]
-  identity_provider_type : identity_provider_type option;
-      [@ocaml.doc
-        "The mode of authentication for a server. The default value is [SERVICE_MANAGED], which \
-         allows you to store and access user credentials within the Transfer Family service.\n\n\
-        \ Use [AWS_DIRECTORY_SERVICE] to provide access to Active Directory groups in Directory \
-         Service for Microsoft Active Directory or Microsoft Active Directory in your on-premises \
-         environment or in Amazon Web Services using AD Connector. This option also requires you \
-         to provide a Directory ID by using the {!type-identity_provider_details} parameter.\n\n\
-        \ Use the [API_GATEWAY] value to integrate with an identity provider of your choosing. The \
-         [API_GATEWAY] setting requires you to provide an Amazon API Gateway endpoint URL to call \
-         for authentication by using the {!type-identity_provider_details} parameter.\n\n\
-        \ Use the [AWS_LAMBDA] value to directly use an Lambda function as your identity provider. \
-         If you choose this value, you must specify the ARN for the Lambda function in the \
-         {!type-function} parameter for the {!type-identity_provider_details} data type."]
-  domain : domain option;
-      [@ocaml.doc
-        "Specifies the domain of the storage system that is used for file transfers. There are two \
-         domains available: Amazon Simple Storage Service (Amazon S3) and Amazon Elastic File \
-         System (Amazon EFS). The default value is S3."]
-  arn : arn;
-      [@ocaml.doc "Specifies the unique Amazon Resource Name (ARN) for a server to be listed."]
-}
-[@@ocaml.doc "Returns properties of a file transfer protocol-enabled server that was specified."]
-
-type nonrec listed_servers = listed_server list [@@ocaml.doc ""]
-
-type nonrec as2_id = string [@@ocaml.doc ""]
-
-type nonrec listed_profile = {
-  profile_type : profile_type option;
-      [@ocaml.doc
-        "Indicates whether to list only [LOCAL] type profiles or only [PARTNER] type profiles. If \
-         not supplied in the request, the command lists all types of profiles."]
-  as2_id : as2_id option;
-      [@ocaml.doc
-        "The {!type-listed_profile.as2_id} is the {i AS2-name}, as defined in the {{: \
-         https://datatracker.ietf.org/doc/html/rfc4130 }RFC 4130}. For inbound transfers, this is \
-         the [AS2-From] header for the AS2 messages sent from the partner. For outbound \
-         connectors, this is the [AS2-To] header for the AS2 messages sent to the partner using \
-         the [StartFileTransfer] API operation. This ID cannot include spaces."]
-  profile_id : profile_id option;
-      [@ocaml.doc "A unique identifier for the local or partner AS2 profile."]
-  arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the specified profile."]
-}
-[@@ocaml.doc "Returns the properties of the profile that was specified."]
-
-type nonrec listed_profiles = listed_profile list [@@ocaml.doc ""]
-
-type nonrec listed_connector = {
-  url : url option;
-      [@ocaml.doc
-        "The URL of the partner's AS2 or SFTP endpoint.\n\n\
-        \ When creating AS2 connectors or service-managed SFTP connectors (connectors without \
-         egress configuration), you must provide a URL to specify the remote server endpoint. For \
-         VPC Lattice type connectors, the URL must be null."]
-  connector_id : connector_id option; [@ocaml.doc "The unique identifier for the connector."]
-  arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the specified connector."]
-}
-[@@ocaml.doc "Returns details of the connector that is specified."]
-
-type nonrec listed_connectors = listed_connector list [@@ocaml.doc ""]
-
-type nonrec certificate_usage_type =
-  | TLS [@ocaml.doc ""]
-  | ENCRYPTION [@ocaml.doc ""]
-  | SIGNING [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec certificate_status_type =
-  | INACTIVE [@ocaml.doc ""]
-  | PENDING_ROTATION [@ocaml.doc ""]
-  | ACTIVE [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec certificate_type =
-  | CERTIFICATE_WITH_PRIVATE_KEY [@ocaml.doc ""]
-  | CERTIFICATE [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec listed_certificate = {
-  description : description option;
-      [@ocaml.doc "The name or short description that's used to identify the certificate."]
-  type_ : certificate_type option;
-      [@ocaml.doc
-        "The type for the certificate. If a private key has been specified for the certificate, \
-         its type is [CERTIFICATE_WITH_PRIVATE_KEY]. If there is no private key, the type is \
-         [CERTIFICATE]."]
-  inactive_date : cert_date option;
-      [@ocaml.doc
-        "An optional date that specifies when the certificate becomes inactive. If you do not \
-         specify a value, {!type-listed_certificate.inactive_date} takes the same value as \
-         [NotAfterDate], which is specified by the CA."]
-  active_date : cert_date option;
-      [@ocaml.doc
-        "An optional date that specifies when the certificate becomes active. If you do not \
-         specify a value, {!type-listed_certificate.active_date} takes the same value as \
-         [NotBeforeDate], which is specified by the CA."]
-  status : certificate_status_type option;
-      [@ocaml.doc
-        "The certificate can be either [ACTIVE], [PENDING_ROTATION], or [INACTIVE]. \
-         [PENDING_ROTATION] means that this certificate will replace the current certificate when \
-         it expires."]
-  usage : certificate_usage_type option;
-      [@ocaml.doc
-        "Specifies how this certificate is used. It can be used in the following ways:\n\n\
-        \ \n\
-         {ul {- [SIGNING]: For signing AS2 messages} {- [ENCRYPTION]: For encrypting AS2 messages} \
-         {- [TLS]: For securing AS2 communications sent over HTTPS}}"]
-  certificate_id : certificate_id option;
-      [@ocaml.doc
-        "An array of identifiers for the imported certificates. You use this identifier for \
-         working with profiles and partner profiles."]
-  arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the specified certificate."]
-}
-[@@ocaml.doc "Describes the properties of a certificate."]
-
-type nonrec listed_certificates = listed_certificate list [@@ocaml.doc ""]
-
-type nonrec listed_agreement = {
-  partner_profile_id : profile_id option;
-      [@ocaml.doc "A unique identifier for the partner profile."]
-  local_profile_id : profile_id option;
-      [@ocaml.doc "A unique identifier for the AS2 local profile."]
-  server_id : server_id option; [@ocaml.doc "The unique identifier for the agreement."]
-  status : agreement_status_type option;
-      [@ocaml.doc "The agreement can be either [ACTIVE] or [INACTIVE]."]
-  description : description option;
-      [@ocaml.doc
-        "The current description for the agreement. You can change it by calling the \
-         [UpdateAgreement] operation and providing a new description."]
-  agreement_id : agreement_id option;
-      [@ocaml.doc
-        "A unique identifier for the agreement. This identifier is returned when you create an \
-         agreement."]
-  arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the specified agreement."]
-}
-[@@ocaml.doc "Describes the properties of an agreement."]
-
-type nonrec listed_agreements = listed_agreement list [@@ocaml.doc ""]
-
-type nonrec list_workflows_response = {
-  workflows : listed_workflows;
-      [@ocaml.doc
-        "Returns the {!type-arn}, {!type-workflow_id}, and {!type-description} for each workflow."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "[ListWorkflows] returns the {!type-list_workflows_response.next_token} parameter in the \
-         output. You can then pass the {!type-list_workflows_response.next_token} parameter in a \
-         subsequent command to continue listing additional workflows."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_workflows_request = {
-  next_token : next_token option;
-      [@ocaml.doc
-        "[ListWorkflows] returns the {!type-list_workflows_request.next_token} parameter in the \
-         output. You can then pass the {!type-list_workflows_request.next_token} parameter in a \
-         subsequent command to continue listing additional workflows."]
-  max_results : max_results option; [@ocaml.doc "The maximum number of items to return."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_web_apps_response = {
-  web_apps : listed_web_apps;
-      [@ocaml.doc
-        "Returns, for each listed web app, a structure that contains details for the web app."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "Provide this value for the {!type-list_web_apps_response.next_token} parameter in a \
-         subsequent command to continue listing additional web apps."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_web_apps_request = {
-  next_token : next_token option;
-      [@ocaml.doc
-        "Returns the {!type-list_web_apps_request.next_token} parameter in the output. You can \
-         then pass the {!type-list_web_apps_request.next_token} parameter in a subsequent command \
-         to continue listing additional web apps."]
-  max_results : max_results option; [@ocaml.doc "The maximum number of items to return."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_users_response = {
-  users : listed_users;
-      [@ocaml.doc
-        "Returns the Transfer Family users and their properties for the \
-         {!type-list_users_response.server_id} value that you specify."]
-  server_id : server_id;
-      [@ocaml.doc
-        "A system-assigned unique identifier for a server that the users are assigned to."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "When you can get additional results from the [ListUsers] call, a \
-         {!type-list_users_response.next_token} parameter is returned in the output. You can then \
-         pass in a subsequent command to the {!type-list_users_response.next_token} parameter to \
-         continue listing additional users."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_users_request = {
-  server_id : server_id;
-      [@ocaml.doc "A system-assigned unique identifier for a server that has users assigned to it."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "If there are additional results from the [ListUsers] call, a \
-         {!type-list_users_request.next_token} parameter is returned in the output. You can then \
-         pass the {!type-list_users_request.next_token} to a subsequent [ListUsers] command, to \
-         continue listing additional users."]
-  max_results : max_results option;
-      [@ocaml.doc
-        "Specifies the number of users to return as a response to the [ListUsers] request."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_servers_response = {
-  servers : listed_servers; [@ocaml.doc "An array of servers that were listed."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "When you can get additional results from the [ListServers] operation, a \
-         {!type-list_servers_response.next_token} parameter is returned in the output. In a \
-         following command, you can pass in the {!type-list_servers_response.next_token} parameter \
-         to continue listing additional servers."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_servers_request = {
-  next_token : next_token option;
-      [@ocaml.doc
-        "When additional results are obtained from the [ListServers] command, a \
-         {!type-list_servers_request.next_token} parameter is returned in the output. You can then \
-         pass the {!type-list_servers_request.next_token} parameter in a subsequent command to \
-         continue listing additional servers."]
-  max_results : max_results option;
-      [@ocaml.doc
-        "Specifies the number of servers to return as a response to the [ListServers] query."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_profiles_response = {
-  profiles : listed_profiles;
-      [@ocaml.doc "Returns an array, where each item contains the details of a profile."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "Returns a token that you can use to call [ListProfiles] again and receive additional \
-         results, if there are any."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_profiles_request = {
-  profile_type : profile_type option;
-      [@ocaml.doc
-        "Indicates whether to list only [LOCAL] type profiles or only [PARTNER] type profiles. If \
-         not supplied in the request, the command lists all types of profiles."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "When there are additional results that were not returned, a \
-         {!type-list_profiles_request.next_token} parameter is returned. You can use that value \
-         for a subsequent call to [ListProfiles] to continue listing results."]
-  max_results : max_results option; [@ocaml.doc "The maximum number of items to return."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_connectors_response = {
-  connectors : listed_connectors;
-      [@ocaml.doc "Returns an array, where each item contains the details of a connector."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "Returns a token that you can use to call [ListConnectors] again and receive additional \
-         results, if there are any."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_connectors_request = {
-  next_token : next_token option;
-      [@ocaml.doc
-        "When you can get additional results from the [ListConnectors] call, a \
-         {!type-list_connectors_request.next_token} parameter is returned in the output. You can \
-         then pass in a subsequent command to the {!type-list_connectors_request.next_token} \
-         parameter to continue listing additional connectors."]
-  max_results : max_results option; [@ocaml.doc "The maximum number of items to return."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_certificates_response = {
-  certificates : listed_certificates;
-      [@ocaml.doc
-        "Returns an array of the certificates that are specified in the [ListCertificates] call."]
-  next_token : next_token option;
-      [@ocaml.doc "Returns the next token, which you can use to list the next certificate."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_certificates_request = {
-  next_token : next_token option;
-      [@ocaml.doc
-        "When you can get additional results from the [ListCertificates] call, a \
-         {!type-list_certificates_request.next_token} parameter is returned in the output. You can \
-         then pass in a subsequent command to the {!type-list_certificates_request.next_token} \
-         parameter to continue listing additional certificates."]
-  max_results : max_results option; [@ocaml.doc "The maximum number of items to return."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_agreements_response = {
-  agreements : listed_agreements;
-      [@ocaml.doc "Returns an array, where each item contains the details of an agreement."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "Returns a token that you can use to call [ListAgreements] again and receive additional \
-         results, if there are any."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_agreements_request = {
-  server_id : server_id;
-      [@ocaml.doc "The identifier of the server for which you want a list of agreements."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "When you can get additional results from the [ListAgreements] call, a \
-         {!type-list_agreements_request.next_token} parameter is returned in the output. You can \
-         then pass in a subsequent command to the {!type-list_agreements_request.next_token} \
-         parameter to continue listing additional agreements."]
-  max_results : max_results option; [@ocaml.doc "The maximum number of items to return."]
-}
-[@@ocaml.doc ""]
-
-type nonrec import_certificate_response = {
-  certificate_id : certificate_id;
-      [@ocaml.doc
-        "An array of identifiers for the imported certificates. You use this identifier for \
-         working with profiles and partner profiles."]
-}
-[@@ocaml.doc ""]
-
-type nonrec certificate_body_type = string [@@ocaml.doc ""]
-
-type nonrec certificate_chain_type = string [@@ocaml.doc ""]
-
-type nonrec import_certificate_request = {
-  tags : tags option;
-      [@ocaml.doc "Key-value pairs that can be used to group and search for certificates."]
-  description : description option;
-      [@ocaml.doc "A short description that helps identify the certificate."]
-  inactive_date : cert_date option;
-      [@ocaml.doc
-        "An optional date that specifies when the certificate becomes inactive. If you do not \
-         specify a value, {!type-import_certificate_request.inactive_date} takes the same value as \
-         [NotAfterDate], which is specified by the CA."]
-  active_date : cert_date option;
-      [@ocaml.doc
-        "An optional date that specifies when the certificate becomes active. If you do not \
-         specify a value, {!type-import_certificate_request.active_date} takes the same value as \
-         [NotBeforeDate], which is specified by the CA."]
-  private_key : private_key_type option;
-      [@ocaml.doc
-        "{ul {- For the CLI, provide a file path for a private key in URI format. For example, \
-         [--private-key file://encryption-key.pem]. Alternatively, you can provide the raw content \
-         of the private key file.} {- For the SDK, specify the raw content of a private key file. \
-         For example, [--private-key \"`cat encryption-key.pem`\"]}}"]
-  certificate_chain : certificate_chain_type option;
-      [@ocaml.doc
-        "An optional list of certificates that make up the chain for the certificate that's being \
-         imported."]
-  certificate : certificate_body_type;
-      [@ocaml.doc
-        "{ul {- For the CLI, provide a file path for a certificate in URI format. For example, \
-         [--certificate file://encryption-cert.pem]. Alternatively, you can provide the raw \
-         content.} {- For the SDK, specify the raw content of a certificate file. For example, \
-         [--certificate \"`cat encryption-cert.pem`\"].}}\n\
-        \  You can provide both the certificate and its chain in this parameter, without needing \
-         to use the {!type-import_certificate_request.certificate_chain} parameter. If you use \
-         this parameter for both the certificate and its chain, do not use the \
-         {!type-import_certificate_request.certificate_chain} parameter."]
-  usage : certificate_usage_type;
-      [@ocaml.doc
-        "Specifies how this certificate is used. It can be used in the following ways:\n\n\
-        \ \n\
-         {ul {- [SIGNING]: For signing AS2 messages} {- [ENCRYPTION]: For encrypting AS2 messages} \
-         {- [TLS]: For securing AS2 communications sent over HTTPS}}"]
-}
-[@@ocaml.doc ""]
-
-type nonrec identity_center_application_arn = string [@@ocaml.doc ""]
-
-type nonrec described_workflow = {
-  tags : tags option;
-      [@ocaml.doc
-        "Key-value pairs that can be used to group and search for workflows. Tags are metadata \
-         attached to workflows for any purpose."]
-  workflow_id : workflow_id option; [@ocaml.doc "A unique identifier for the workflow."]
-  on_exception_steps : workflow_steps option;
-      [@ocaml.doc
-        "Specifies the steps (actions) to take if errors are encountered during execution of the \
-         workflow."]
-  steps : workflow_steps option;
-      [@ocaml.doc "Specifies the details for the steps that are in the specified workflow."]
-  description : workflow_description option;
-      [@ocaml.doc "Specifies the text description for the workflow."]
-  arn : arn; [@ocaml.doc "Specifies the unique Amazon Resource Name (ARN) for the workflow."]
-}
-[@@ocaml.doc "Describes the properties of the specified workflow"]
-
-type nonrec described_web_app_vpc_config = {
-  vpc_endpoint_id : vpc_endpoint_id option;
-      [@ocaml.doc "The identifier of the VPC endpoint created for the web app."]
-  vpc_id : vpc_id option;
-      [@ocaml.doc "The identifier of the VPC where the web app endpoint is hosted."]
-  subnet_ids : subnet_ids option;
-      [@ocaml.doc
-        "The list of subnet IDs within the VPC where the web app endpoint is deployed. These \
-         subnets must be in the same VPC and provide network connectivity for the endpoint."]
-}
-[@@ocaml.doc
-  "Contains the VPC configuration details for a web app endpoint, including the VPC identifier, \
-   subnet IDs, and VPC endpoint ID used for hosting the endpoint."]
-
-type nonrec described_identity_center_config = {
-  role : role option; [@ocaml.doc "The IAM role in IAM Identity Center used for the web app."]
-  instance_arn : identity_center_instance_arn option;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) for the IAM Identity Center used for the web app."]
-  application_arn : identity_center_application_arn option;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) for the IAM Identity Center application: this value is set \
-         automatically when you create your web app."]
-}
-[@@ocaml.doc
-  "A structure that contains the details of the IAM Identity Center used for your web app. \
-   Returned during a call to [DescribeWebApp]."]
-
-type nonrec described_web_app_identity_provider_details =
-  | IdentityCenterConfig of described_identity_center_config
-      [@ocaml.doc
-        "Returns a structure for your identity provider details. This structure contains the \
-         instance ARN and role being used for the web app."]
-  | Unknown_value of string
-      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
-[@@ocaml.doc "Returns a structure that contains the identity provider details for your web app."]
-
-type nonrec described_web_app_endpoint_details =
-  | Vpc of described_web_app_vpc_config
-      [@ocaml.doc
-        "The VPC configuration details when the web app endpoint is hosted within a VPC. This \
-         includes the VPC ID, subnet IDs, and VPC endpoint ID."]
-  | Unknown_value of string
-      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
-[@@ocaml.doc
-  "Contains the endpoint configuration details for a web app, including VPC configuration when the \
-   endpoint is hosted within a VPC."]
-
-type nonrec described_web_app_customization = {
-  favicon_file : web_app_favicon_file option;
-      [@ocaml.doc "Returns an icon file data string (in base64 encoding)."]
-  logo_file : web_app_logo_file option;
-      [@ocaml.doc "Returns a logo file data string (in base64 encoding)."]
-  title : web_app_title option;
-      [@ocaml.doc "Returns the page title that you defined for your web app."]
-  web_app_id : web_app_id; [@ocaml.doc "Returns the unique identifier for your web app."]
-  arn : arn; [@ocaml.doc "Returns the Amazon Resource Name (ARN) for the web app."]
-}
-[@@ocaml.doc
-  "A structure that contains the customization fields for the web app. You can provide a title, \
-   logo, and icon to customize the appearance of your web app."]
-
-type nonrec described_web_app = {
-  described_endpoint_details : described_web_app_endpoint_details option;
-      [@ocaml.doc
-        "The endpoint configuration details for the web app, including VPC settings if the \
-         endpoint is hosted within a VPC."]
-  endpoint_type : web_app_endpoint_type option;
-      [@ocaml.doc
-        "The type of endpoint hosting the web app. Valid values are [PUBLIC] for publicly \
-         accessible endpoints and [VPC] for VPC-hosted endpoints that provide network isolation."]
-  web_app_endpoint_policy : web_app_endpoint_policy option;
-      [@ocaml.doc
-        "Setting for the type of endpoint policy for the web app. The default value is [STANDARD]. \
-         \n\n\
-        \ If your web app was created in an Amazon Web Services GovCloud (US) Region, the value of \
-         this parameter can be [FIPS], which indicates the web app endpoint is FIPS-compliant."]
-  tags : tags option;
-      [@ocaml.doc
-        "Key-value pairs that can be used to group and search for web apps. Tags are metadata \
-         attached to web apps for any purpose."]
-  web_app_units : web_app_units option;
-      [@ocaml.doc
-        "A union that contains the value for number of concurrent connections or the user sessions \
-         on your web app."]
-  web_app_endpoint : web_app_endpoint option;
-      [@ocaml.doc
-        "The {!type-described_web_app.web_app_endpoint} is the unique URL for your Transfer Family \
-         web app. This is the value that you use when you configure {b Origins} on CloudFront."]
-  access_endpoint : web_app_access_endpoint option;
-      [@ocaml.doc
-        "The {!type-described_web_app.access_endpoint} is the URL that you provide to your users \
-         for them to interact with the Transfer Family web app. You can specify a custom URL or \
-         use the default value."]
-  described_identity_provider_details : described_web_app_identity_provider_details option;
-      [@ocaml.doc
-        "A structure that contains the details for the identity provider used by the web app."]
-  web_app_id : web_app_id; [@ocaml.doc "The unique identifier for the web app."]
-  arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the web app."]
-}
-[@@ocaml.doc
-  "A structure that describes the parameters for the web app, as identified by the \
-   {!type-described_web_app.web_app_id}."]
-
-type nonrec described_user = {
-  user_name : user_name option;
-      [@ocaml.doc
-        "Specifies the name of the user that was requested to be described. User names are used \
-         for authentication purposes. This is the string that will be used by your user when they \
-         log in to your server."]
-  tags : tags option;
-      [@ocaml.doc
-        "Specifies the key-value pairs for the user requested. Tag can be used to search for and \
-         group users for a variety of purposes."]
-  ssh_public_keys : ssh_public_keys option;
-      [@ocaml.doc
-        "Specifies the public key portion of the Secure Shell (SSH) keys stored for the described \
-         user.\n\n\
-        \  To delete the public key body, set its value to zero keys, as shown here:\n\n\
-        \  [SshPublicKeys: \\[\\]]"]
-  role : role option;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role that \
-         controls your users' access to your Amazon S3 bucket or Amazon EFS file system. The \
-         policies attached to this role determine the level of access that you want to provide \
-         your users when transferring files into and out of your Amazon S3 bucket or Amazon EFS \
-         file system. The IAM role should also contain a trust relationship that allows the server \
-         to access your resources when servicing your users' transfer requests."]
-  posix_profile : posix_profile option;
-      [@ocaml.doc
-        "Specifies the full POSIX identity, including user ID ([Uid]), group ID ([Gid]), and any \
-         secondary groups IDs ({!type-secondary_gids}), that controls your users' access to your \
-         Amazon Elastic File System (Amazon EFS) file systems. The POSIX permissions that are set \
-         on files and directories in your file system determine the level of access your users get \
-         when transferring files into and out of your Amazon EFS file systems."]
-  policy : policy option;
-      [@ocaml.doc
-        "A session policy for your user so that you can use the same Identity and Access \
-         Management (IAM) role across multiple users. This policy scopes down a user's access to \
-         portions of their Amazon S3 bucket. Variables that you can use inside this policy include \
-         [${Transfer:UserName}], [${Transfer:HomeDirectory}], and [${Transfer:HomeBucket}]."]
-  home_directory_type : home_directory_type option;
-      [@ocaml.doc
-        "The type of landing directory (folder) that you want your users' home directory to be \
-         when they log in to the server. If you set it to [PATH], the user will see the absolute \
-         Amazon S3 bucket or Amazon EFS path as is in their file transfer protocol clients. If you \
-         set it to [LOGICAL], you need to provide mappings in the \
-         {!type-described_user.home_directory_mappings} for how you want to make Amazon S3 or \
-         Amazon EFS paths visible to your users.\n\n\
-        \  If {!type-described_user.home_directory_type} is [LOGICAL], you must provide mappings, \
-         using the {!type-described_user.home_directory_mappings} parameter. If, on the other \
-         hand, {!type-described_user.home_directory_type} is [PATH], you provide an absolute path \
-         using the {!type-described_user.home_directory} parameter. You cannot have both \
-         {!type-described_user.home_directory} and {!type-described_user.home_directory_mappings} \
-         in your template."]
-  home_directory_mappings : home_directory_mappings option;
-      [@ocaml.doc
-        "Logical directory mappings that specify what Amazon S3 or Amazon EFS paths and keys \
-         should be visible to your user and how you want to make them visible. You must specify \
-         the [Entry] and [Target] pair, where [Entry] shows how the path is made visible and \
-         [Target] is the actual Amazon S3 or Amazon EFS path. If you only specify a target, it is \
-         displayed as is. You also must ensure that your Identity and Access Management (IAM) role \
-         provides access to paths in [Target]. This value can be set only when \
-         {!type-described_user.home_directory_type} is set to {i LOGICAL}.\n\n\
-        \ In most cases, you can use this value instead of the session policy to lock your user \
-         down to the designated home directory (\"[chroot]\"). To do this, you can set [Entry] to \
-         '/' and set [Target] to the HomeDirectory parameter value."]
-  home_directory : home_directory option;
-      [@ocaml.doc
-        "The landing directory (folder) for a user when they log in to the server using the \
-         client.\n\n\
-        \ A {!type-described_user.home_directory} example is [/bucket_name/home/mydirectory].\n\n\
-        \  You can use the {!type-described_user.home_directory} parameter for \
-         {!type-described_user.home_directory_type} when it is set to either [PATH] or [LOGICAL]."]
-  arn : arn;
-      [@ocaml.doc
-        "Specifies the unique Amazon Resource Name (ARN) for the user that was requested to be \
-         described."]
-}
-[@@ocaml.doc "Describes the properties of a user that was specified."]
-
-type nonrec described_server = {
-  ip_address_type : ip_address_type option;
-      [@ocaml.doc
-        "Specifies whether to use IPv4 only, or to use dual-stack (IPv4 and IPv6) for your \
-         Transfer Family endpoint. The default value is [IPV4].\n\n\
-        \  The {!type-described_server.ip_address_type} parameter has the following limitations:\n\n\
-        \ \n\
-         {ul {- It cannot be changed while the server is online. You must stop the server before \
-         modifying this parameter.} {- It cannot be updated to [DUALSTACK] if the server has \
-         {!type-address_allocation_ids} specified.}}\n\
-        \   When using [DUALSTACK] as the {!type-described_server.ip_address_type}, you cannot set \
-         the {!type-address_allocation_ids} parameter for the {{: \
-         https://docs.aws.amazon.com/transfer/latest/APIReference/API_EndpointDetails.html \
-         }EndpointDetails} for the server."]
-  as2_service_managed_egress_ip_addresses : service_managed_egress_ip_addresses option;
-      [@ocaml.doc
-        "The list of egress IP addresses of this server. These IP addresses are only relevant for \
-         servers that use the AS2 protocol. They are used for sending asynchronous MDNs.\n\n\
-        \ These IP addresses are assigned automatically when you create an AS2 server. \
-         Additionally, if you update an existing server and add the AS2 protocol, static IP \
-         addresses are assigned as well."]
-  s3_storage_options : s3_storage_options option;
-      [@ocaml.doc
-        "Specifies whether or not performance for your Amazon S3 directories is optimized.\n\n\
-        \ \n\
-         {ul {- If using the console, this is enabled by default.} {- If using the API or CLI, \
-         this is disabled by default.}}\n\
-        \ By default, home directory mappings have a [TYPE] of [DIRECTORY]. If you enable this \
-         option, you would then need to explicitly set the {!type-home_directory_map_entry} [Type] \
-         to [FILE] if you want a mapping to have a file target."]
-  structured_log_destinations : structured_log_destinations option;
-      [@ocaml.doc
-        "Specifies the log groups to which your server logs are sent.\n\n\
-        \ To specify a log group, you must provide the ARN for an existing log group. In this \
-         case, the format of the log group is as follows:\n\n\
-        \  [arn:aws:logs:region-name:amazon-account-id:log-group:log-group-name:*] \n\n\
-        \ For example, [arn:aws:logs:us-east-1:111122223333:log-group:mytestgroup:*] \n\n\
-        \ If you have previously specified a log group for a server, you can clear it, and in \
-         effect turn off structured logging, by providing an empty value for this parameter in an \
-         [update-server] call. For example:\n\n\
-        \  [update-server --server-id s-1234567890abcdef0 --structured-log-destinations]"]
-  workflow_details : workflow_details option;
-      [@ocaml.doc
-        "Specifies the workflow ID for the workflow to assign and the execution role that's used \
-         for executing the workflow.\n\n\
-        \ In addition to a workflow to execute when a file is uploaded completely, \
-         {!type-described_server.workflow_details} can also contain a workflow ID (and execution \
-         role) for a workflow to execute on partial upload. A partial upload occurs when the \
-         server session disconnects while the file is still being uploaded."]
-  user_count : user_count option;
-      [@ocaml.doc
-        "Specifies the number of users that are assigned to a server you specified with the \
-         {!type-described_server.server_id}."]
-  tags : tags option;
-      [@ocaml.doc
-        "Specifies the key-value pairs that you can use to search for and group servers that were \
-         assigned to the server that was described."]
-  state : state option;
-      [@ocaml.doc
-        "The condition of the server that was described. A value of [ONLINE] indicates that the \
-         server can accept jobs and transfer files. A {!type-described_server.state} value of \
-         [OFFLINE] means that the server cannot perform file transfer operations.\n\n\
-        \ The states of [STARTING] and [STOPPING] indicate that the server is in an intermediate \
-         state, either not fully able to respond, or not fully offline. The values of \
-         [START_FAILED] or [STOP_FAILED] can indicate an error condition."]
-  server_id : server_id option;
-      [@ocaml.doc
-        "Specifies the unique system-assigned identifier for a server that you instantiate."]
-  security_policy_name : security_policy_name option;
-      [@ocaml.doc "Specifies the name of the security policy for the server."]
-  protocols : protocols option;
-      [@ocaml.doc
-        "Specifies the file transfer protocol or protocols over which your file transfer protocol \
-         client can connect to your server's endpoint. The available protocols are:\n\n\
-        \ \n\
-         {ul {- [SFTP] (Secure Shell (SSH) File Transfer Protocol): File transfer over SSH} {- \
-         [FTPS] (File Transfer Protocol Secure): File transfer with TLS encryption} {- [FTP] (File \
-         Transfer Protocol): Unencrypted file transfer} {- [AS2] (Applicability Statement 2): used \
-         for transporting structured business-to-business data}}\n\
-        \  \n\
-         {ul {- If you select [FTPS], you must choose a certificate stored in Certificate Manager \
-         (ACM) which is used to identify your server when clients connect to it over FTPS.} {- If \
-         {!type-protocol} includes either [FTP] or [FTPS], then the \
-         {!type-described_server.endpoint_type} must be [VPC] and the \
-         {!type-described_server.identity_provider_type} must be either [AWS_DIRECTORY_SERVICE], \
-         [AWS_LAMBDA], or [API_GATEWAY].} {- If {!type-protocol} includes [FTP], then \
-         {!type-address_allocation_ids} cannot be associated.} {- If {!type-protocol} is set only \
-         to [SFTP], the {!type-described_server.endpoint_type} can be set to [PUBLIC] and the \
-         {!type-described_server.identity_provider_type} can be set any of the supported identity \
-         types: [SERVICE_MANAGED], [AWS_DIRECTORY_SERVICE], [AWS_LAMBDA], or [API_GATEWAY].} {- If \
-         {!type-protocol} includes [AS2], then the {!type-described_server.endpoint_type} must be \
-         [VPC], and domain must be Amazon S3.}}"]
-  pre_authentication_login_banner : pre_authentication_login_banner option;
-      [@ocaml.doc
-        "Specifies a string to display when users connect to a server. This string is displayed \
-         before the user authenticates. For example, the following banner displays details about \
-         using the system:\n\n\
-        \  [This system is for the use of authorized users only. Individuals using this computer \
-         system without authority, or in excess of their authority, are subject to having all of \
-         their activities on this system monitored and recorded by system personnel.]"]
-  post_authentication_login_banner : post_authentication_login_banner option;
-      [@ocaml.doc
-        "Specifies a string to display when users connect to a server. This string is displayed \
-         after the user authenticates.\n\n\
-        \  The SFTP protocol does not support post-authentication display banners."]
-  logging_role : nullable_role option;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role that \
-         allows a server to turn on Amazon CloudWatch logging for Amazon S3 or Amazon EFS events. \
-         When set, you can view user activity in your CloudWatch logs."]
-  identity_provider_type : identity_provider_type option;
-      [@ocaml.doc
-        "The mode of authentication for a server. The default value is [SERVICE_MANAGED], which \
-         allows you to store and access user credentials within the Transfer Family service.\n\n\
-        \ Use [AWS_DIRECTORY_SERVICE] to provide access to Active Directory groups in Directory \
-         Service for Microsoft Active Directory or Microsoft Active Directory in your on-premises \
-         environment or in Amazon Web Services using AD Connector. This option also requires you \
-         to provide a Directory ID by using the {!type-described_server.identity_provider_details} \
-         parameter.\n\n\
-        \ Use the [API_GATEWAY] value to integrate with an identity provider of your choosing. The \
-         [API_GATEWAY] setting requires you to provide an Amazon API Gateway endpoint URL to call \
-         for authentication by using the {!type-described_server.identity_provider_details} \
-         parameter.\n\n\
-        \ Use the [AWS_LAMBDA] value to directly use an Lambda function as your identity provider. \
-         If you choose this value, you must specify the ARN for the Lambda function in the \
-         {!type-function} parameter for the {!type-described_server.identity_provider_details} \
-         data type."]
-  identity_provider_details : identity_provider_details option;
-      [@ocaml.doc
-        "Specifies information to call a customer-supplied authentication API. This field is not \
-         populated when the {!type-described_server.identity_provider_type} of a server is \
-         [AWS_DIRECTORY_SERVICE] or [SERVICE_MANAGED]."]
-  host_key_fingerprint : host_key_fingerprint option;
-      [@ocaml.doc
-        "Specifies the Base64-encoded SHA256 fingerprint of the server's host key. This value is \
-         equivalent to the output of the [ssh-keygen -l -f my-new-server-key] command."]
-  endpoint_type : endpoint_type option;
-      [@ocaml.doc
-        "Defines the type of endpoint that your server is connected to. If your server is \
-         connected to a VPC endpoint, your server isn't accessible over the public internet."]
-  endpoint_details : endpoint_details option;
-      [@ocaml.doc
-        "The virtual private cloud (VPC) endpoint settings that are configured for your server. \
-         When you host your endpoint within your VPC, you can make your endpoint accessible only \
-         to resources within your VPC, or you can attach Elastic IP addresses and make your \
-         endpoint accessible to clients over the internet. Your VPC's default security groups are \
-         automatically assigned to your endpoint."]
-  domain : domain option;
-      [@ocaml.doc
-        "Specifies the domain of the storage system that is used for file transfers. There are two \
-         domains available: Amazon Simple Storage Service (Amazon S3) and Amazon Elastic File \
-         System (Amazon EFS). The default value is S3."]
-  protocol_details : protocol_details option;
-      [@ocaml.doc
-        "The protocol settings that are configured for your server.\n\n\
-        \  Avoid placing Network Load Balancers (NLBs) or NAT gateways in front of Transfer Family \
-         servers, as this increases costs and can cause performance issues, including reduced \
-         connection limits for FTPS. For more details, see {{: \
-         https://docs.aws.amazon.com/transfer/latest/userguide/infrastructure-security.html#nlb-considerations \
-         } Avoid placing NLBs and NATs in front of Transfer Family}.\n\n\
-        \  \n\
-         {ul {- To indicate passive mode (for FTP and FTPS protocols), use the {!type-passive_ip} \
-         parameter. Enter a single dotted-quad IPv4 address, such as the external IP address of a \
-         firewall, router, or load balancer.} {- To ignore the error that is generated when the \
-         client attempts to use the [SETSTAT] command on a file that you are uploading to an \
-         Amazon S3 bucket, use the {!type-set_stat_option} parameter. To have the Transfer Family \
-         server ignore the [SETSTAT] command and upload files without needing to make any changes \
-         to your SFTP client, set the value to [ENABLE_NO_OP]. If you set the \
-         {!type-set_stat_option} parameter to [ENABLE_NO_OP], Transfer Family generates a log \
-         entry to Amazon CloudWatch Logs, so that you can determine when the client is making a \
-         [SETSTAT] call.} {- To determine whether your Transfer Family server resumes recent, \
-         negotiated sessions through a unique session ID, use the \
-         {!type-tls_session_resumption_mode} parameter.} {- {!type-as2_transports} indicates the \
-         transport method for the AS2 messages. Currently, only HTTP is supported.}}"]
-  certificate : certificate option;
-      [@ocaml.doc
-        "Specifies the ARN of the Amazon Web ServicesCertificate Manager (ACM) certificate. \
-         Required when {!type-described_server.protocols} is set to [FTPS]."]
-  arn : arn; [@ocaml.doc "Specifies the unique Amazon Resource Name (ARN) of the server."]
-}
-[@@ocaml.doc
-  "Describes the properties of a file transfer protocol-enabled server that was specified."]
-
-type nonrec described_profile = {
-  tags : tags option;
-      [@ocaml.doc "Key-value pairs that can be used to group and search for profiles."]
-  certificate_ids : certificate_ids option;
-      [@ocaml.doc
-        "An array of identifiers for the imported certificates. You use this identifier for \
-         working with profiles and partner profiles."]
-  as2_id : as2_id option;
-      [@ocaml.doc
-        "The {!type-described_profile.as2_id} is the {i AS2-name}, as defined in the {{: \
-         https://datatracker.ietf.org/doc/html/rfc4130 }RFC 4130}. For inbound transfers, this is \
-         the [AS2-From] header for the AS2 messages sent from the partner. For outbound \
-         connectors, this is the [AS2-To] header for the AS2 messages sent to the partner using \
-         the [StartFileTransfer] API operation. This ID cannot include spaces."]
-  profile_type : profile_type option;
-      [@ocaml.doc
-        "Indicates whether to list only [LOCAL] type profiles or only [PARTNER] type profiles. If \
-         not supplied in the request, the command lists all types of profiles."]
-  profile_id : profile_id option;
-      [@ocaml.doc "A unique identifier for the local or partner AS2 profile."]
-  arn : arn; [@ocaml.doc "The unique Amazon Resource Name (ARN) for the profile."]
-}
-[@@ocaml.doc "The details for a local or partner AS2 profile."]
-
-type nonrec described_connector_vpc_lattice_egress_config = {
-  port_number : sftp_port option;
-      [@ocaml.doc
-        "Port number currently configured for SFTP connections through VPC_LATTICE. Shows the port \
-         on which the connector attempts to connect to the target SFTP server."]
-  resource_configuration_arn : vpc_lattice_resource_configuration_arn;
-      [@ocaml.doc
-        "ARN of the VPC_LATTICE Resource Configuration currently used by the connector. This \
-         Resource Configuration defines the network path to the SFTP server through the customer's \
-         VPC."]
-}
-[@@ocaml.doc
-  "VPC_LATTICE egress configuration details in the response, containing the Resource Configuration \
-   ARN and port number currently configured for the connector."]
-
-type nonrec described_connector_egress_config =
-  | VpcLattice of described_connector_vpc_lattice_egress_config
-      [@ocaml.doc
-        "VPC_LATTICE configuration details in the response, showing the current Resource \
-         Configuration ARN and port settings for VPC-based connectivity."]
-  | Unknown_value of string
-      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
-[@@ocaml.doc
-  "Response structure containing the current egress configuration details for the connector. Shows \
-   how traffic is currently routed from the connector to the SFTP server."]
-
-type nonrec connector_egress_type =
-  | VPC_LATTICE [@ocaml.doc ""]
-  | SERVICE_MANAGED [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec connector_error_message = string [@@ocaml.doc ""]
-
-type nonrec connector_status =
-  | PENDING [@ocaml.doc ""]
-  | ERRORED [@ocaml.doc ""]
-  | ACTIVE [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec described_connector = {
-  ip_address_type : connectors_ip_address_type option;
-      [@ocaml.doc
-        "IP address type for the connector's network connections. When set to [IPV4], the \
-         connector uses IPv4 addresses only. When set to [DUALSTACK], the connector supports both \
-         IPv4 and IPv6 addresses, with IPv6 preferred when available."]
-  status : connector_status;
-      [@ocaml.doc
-        "Current status of the connector. PENDING indicates creation/update in progress, ACTIVE \
-         means ready for operations, and ERRORED indicates a failure requiring attention."]
-  error_message : connector_error_message option;
-      [@ocaml.doc
-        "Error message providing details when the connector is in ERRORED status. Contains \
-         information to help troubleshoot connector creation or operation failures."]
-  egress_type : connector_egress_type;
-      [@ocaml.doc
-        "Type of egress configuration for the connector. SERVICE_MANAGED uses Transfer Family \
-         managed NAT gateways, while VPC_LATTICE routes traffic through customer VPCs using VPC \
-         Lattice."]
-  egress_config : described_connector_egress_config option;
-      [@ocaml.doc
-        "Current egress configuration of the connector, showing how traffic is routed to the SFTP \
-         server. Contains VPC Lattice settings when using VPC_LATTICE egress type.\n\n\
-        \ When using the VPC_LATTICE egress type, Transfer Family uses a managed Service Network \
-         to simplify the resource sharing process."]
-  security_policy_name : connector_security_policy_name option;
-      [@ocaml.doc "The text name of the security policy for the specified connector."]
-  service_managed_egress_ip_addresses : service_managed_egress_ip_addresses option;
-      [@ocaml.doc
-        "The list of egress IP addresses of this connector. These IP addresses are assigned \
-         automatically when you create the connector."]
-  sftp_config : sftp_connector_config option;
-      [@ocaml.doc "A structure that contains the parameters for an SFTP connector object."]
-  tags : tags option;
-      [@ocaml.doc "Key-value pairs that can be used to group and search for connectors."]
-  logging_role : role option;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role that \
-         allows a connector to turn on CloudWatch logging for Amazon S3 events. When set, you can \
-         view connector activity in your CloudWatch logs."]
-  access_role : role option;
-      [@ocaml.doc
-        "Connectors are used to send files using either the AS2 or SFTP protocol. For the access \
-         role, provide the Amazon Resource Name (ARN) of the Identity and Access Management role \
-         to use.\n\n\
-        \  {b For AS2 connectors} \n\n\
-        \ With AS2, you can send files by calling [StartFileTransfer] and specifying the file \
-         paths in the request parameter, [SendFilePaths]. We use the file\226\128\153s parent \
-         directory (for example, for [--send-file-paths /bucket/dir/file.txt], parent directory is \
-         [/bucket/dir/]) to temporarily store a processed AS2 message file, store the MDN when we \
-         receive them from the partner, and write a final JSON file containing relevant metadata \
-         of the transmission. So, the {!type-described_connector.access_role} needs to provide \
-         read and write access to the parent directory of the file location used in the \
-         [StartFileTransfer] request. Additionally, you need to provide read and write access to \
-         the parent directory of the files that you intend to send with [StartFileTransfer].\n\n\
-        \ If you are using Basic authentication for your AS2 connector, the access role requires \
-         the [secretsmanager:GetSecretValue] permission for the secret. If the secret is encrypted \
-         using a customer-managed key instead of the Amazon Web Services managed key in Secrets \
-         Manager, then the role also needs the [kms:Decrypt] permission for that key.\n\n\
-        \  {b For SFTP connectors} \n\n\
-        \ Make sure that the access role provides read and write access to the parent directory of \
-         the file location that's used in the [StartFileTransfer] request. Additionally, make sure \
-         that the role provides [secretsmanager:GetSecretValue] permission to Secrets Manager."]
-  as2_config : as2_connector_config option;
-      [@ocaml.doc "A structure that contains the parameters for an AS2 connector object."]
-  url : url option;
-      [@ocaml.doc
-        "The URL of the partner's AS2 or SFTP endpoint.\n\n\
-        \ When creating AS2 connectors or service-managed SFTP connectors (connectors without \
-         egress configuration), you must provide a URL to specify the remote server endpoint. For \
-         VPC Lattice type connectors, the URL must be null."]
-  connector_id : connector_id option; [@ocaml.doc "The unique identifier for the connector."]
-  arn : arn; [@ocaml.doc "The unique Amazon Resource Name (ARN) for the connector."]
-}
-[@@ocaml.doc
-  "Describes the parameters for the connector, as identified by the \
-   {!type-described_connector.connector_id}."]
-
-type nonrec cert_serial = string [@@ocaml.doc ""]
-
-type nonrec described_certificate = {
-  tags : tags option;
-      [@ocaml.doc "Key-value pairs that can be used to group and search for certificates."]
-  description : description option;
-      [@ocaml.doc "The name or description that's used to identity the certificate."]
-  type_ : certificate_type option;
-      [@ocaml.doc
-        "If a private key has been specified for the certificate, its type is \
-         [CERTIFICATE_WITH_PRIVATE_KEY]. If there is no private key, the type is [CERTIFICATE]."]
-  not_after_date : cert_date option; [@ocaml.doc "The final date that the certificate is valid."]
-  not_before_date : cert_date option;
-      [@ocaml.doc "The earliest date that the certificate is valid."]
-  serial : cert_serial option; [@ocaml.doc "The serial number for the certificate."]
-  inactive_date : cert_date option;
-      [@ocaml.doc
-        "An optional date that specifies when the certificate becomes inactive. If you do not \
-         specify a value, {!type-described_certificate.inactive_date} takes the same value as \
-         {!type-described_certificate.not_after_date}, which is specified by the CA."]
-  active_date : cert_date option;
-      [@ocaml.doc
-        "An optional date that specifies when the certificate becomes active. If you do not \
-         specify a value, {!type-described_certificate.active_date} takes the same value as \
-         {!type-described_certificate.not_before_date}, which is specified by the CA."]
-  certificate_chain : certificate_chain_type option;
-      [@ocaml.doc "The list of certificates that make up the chain for the certificate."]
-  certificate : certificate_body_type option; [@ocaml.doc "The file name for the certificate."]
-  status : certificate_status_type option;
-      [@ocaml.doc
-        "A certificate's status can be either [ACTIVE] or [INACTIVE].\n\n\
-        \ You can set {!type-described_certificate.active_date} and \
-         {!type-described_certificate.inactive_date} in the [UpdateCertificate] call. If you set \
-         values for these parameters, those values are used to determine whether the certificate \
-         has a status of [ACTIVE] or [INACTIVE].\n\n\
-        \ If you don't set values for {!type-described_certificate.active_date} and \
-         {!type-described_certificate.inactive_date}, we use the [NotBefore] and [NotAfter] date \
-         as specified on the X509 certificate to determine when a certificate is active and when \
-         it is inactive."]
-  usage : certificate_usage_type option;
-      [@ocaml.doc
-        "Specifies how this certificate is used. It can be used in the following ways:\n\n\
-        \ \n\
-         {ul {- [SIGNING]: For signing AS2 messages} {- [ENCRYPTION]: For encrypting AS2 messages} \
-         {- [TLS]: For securing AS2 communications sent over HTTPS}}"]
-  certificate_id : certificate_id option;
-      [@ocaml.doc
-        "An array of identifiers for the imported certificates. You use this identifier for \
-         working with profiles and partner profiles."]
-  arn : arn; [@ocaml.doc "The unique Amazon Resource Name (ARN) for the certificate."]
-}
-[@@ocaml.doc "Describes the properties of a certificate."]
-
-type nonrec described_agreement = {
-  custom_directories : custom_directories_type option;
-      [@ocaml.doc
-        "A {!type-custom_directories_type} structure. This structure specifies custom directories \
-         for storing various AS2 message files. You can specify directories for the following \
-         types of files.\n\n\
-        \ \n\
-         {ul {- Failed files} {- MDN files} {- Payload files} {- Status files} {- Temporary files}}"]
-  enforce_message_signing : enforce_message_signing_type option;
-      [@ocaml.doc
-        "Determines whether or not unsigned messages from your trading partners will be accepted. \n\n\
-        \ \n\
-         {ul {- [ENABLED]: Transfer Family rejects unsigned messages from your trading partner.} \
-         {- [DISABLED] (default value): Transfer Family accepts unsigned messages from your \
-         trading partner.}}"]
-  preserve_filename : preserve_filename_type option;
-      [@ocaml.doc
-        "Determines whether or not Transfer Family appends a unique string of characters to the \
-         end of the AS2 message payload filename when saving it. \n\n\
-        \ \n\
-         {ul {- [ENABLED]: the filename provided by your trading parter is preserved when the file \
-         is saved.} {- [DISABLED] (default value): when Transfer Family saves the file, the \
-         filename is adjusted, as described in {{: \
-         https://docs.aws.amazon.com/transfer/latest/userguide/send-as2-messages.html#file-names-as2 \
-         }File names and locations}.}}"]
-  tags : tags option;
-      [@ocaml.doc "Key-value pairs that can be used to group and search for agreements."]
-  access_role : role option;
-      [@ocaml.doc
-        "Connectors are used to send files using either the AS2 or SFTP protocol. For the access \
-         role, provide the Amazon Resource Name (ARN) of the Identity and Access Management role \
-         to use.\n\n\
-        \  {b For AS2 connectors} \n\n\
-        \ With AS2, you can send files by calling [StartFileTransfer] and specifying the file \
-         paths in the request parameter, [SendFilePaths]. We use the file\226\128\153s parent \
-         directory (for example, for [--send-file-paths /bucket/dir/file.txt], parent directory is \
-         [/bucket/dir/]) to temporarily store a processed AS2 message file, store the MDN when we \
-         receive them from the partner, and write a final JSON file containing relevant metadata \
-         of the transmission. So, the {!type-described_agreement.access_role} needs to provide \
-         read and write access to the parent directory of the file location used in the \
-         [StartFileTransfer] request. Additionally, you need to provide read and write access to \
-         the parent directory of the files that you intend to send with [StartFileTransfer].\n\n\
-        \ If you are using Basic authentication for your AS2 connector, the access role requires \
-         the [secretsmanager:GetSecretValue] permission for the secret. If the secret is encrypted \
-         using a customer-managed key instead of the Amazon Web Services managed key in Secrets \
-         Manager, then the role also needs the [kms:Decrypt] permission for that key.\n\n\
-        \  {b For SFTP connectors} \n\n\
-        \ Make sure that the access role provides read and write access to the parent directory of \
-         the file location that's used in the [StartFileTransfer] request. Additionally, make sure \
-         that the role provides [secretsmanager:GetSecretValue] permission to Secrets Manager."]
-  base_directory : home_directory option;
-      [@ocaml.doc
-        "The landing directory (folder) for files that are transferred by using the AS2 protocol."]
-  partner_profile_id : profile_id option;
-      [@ocaml.doc "A unique identifier for the partner profile used in the agreement."]
-  local_profile_id : profile_id option;
-      [@ocaml.doc "A unique identifier for the AS2 local profile."]
-  server_id : server_id option;
-      [@ocaml.doc
-        "A system-assigned unique identifier for a server instance. This identifier indicates the \
-         specific server that the agreement uses."]
-  status : agreement_status_type option;
-      [@ocaml.doc "The current status of the agreement, either [ACTIVE] or [INACTIVE]."]
-  description : description option;
-      [@ocaml.doc "The name or short description that's used to identify the agreement."]
-  agreement_id : agreement_id option;
-      [@ocaml.doc
-        "A unique identifier for the agreement. This identifier is returned when you create an \
-         agreement."]
-  arn : arn; [@ocaml.doc "The unique Amazon Resource Name (ARN) for the agreement."]
-}
-[@@ocaml.doc "Describes the properties of an agreement."]
-
-type nonrec describe_workflow_response = {
-  workflow : described_workflow;
-      [@ocaml.doc "The structure that contains the details of the workflow."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_workflow_request = {
-  workflow_id : workflow_id; [@ocaml.doc "A unique identifier for the workflow."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_web_app_response = {
-  web_app : described_web_app;
-      [@ocaml.doc "Returns a structure that contains the details of the web app."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_web_app_request = {
-  web_app_id : web_app_id; [@ocaml.doc "Provide the unique identifier for the web app."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_web_app_customization_response = {
-  web_app_customization : described_web_app_customization;
-      [@ocaml.doc "Returns a structure that contains the details of the web app customizations."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_web_app_customization_request = {
-  web_app_id : web_app_id; [@ocaml.doc "Provide the unique identifier for the web app."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_user_response = {
-  user : described_user;
-      [@ocaml.doc
-        "An array containing the properties of the Transfer Family user for the [ServerID] value \
-         that you specified."]
-  server_id : server_id;
-      [@ocaml.doc "A system-assigned unique identifier for a server that has this user assigned."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_user_request = {
-  user_name : user_name;
-      [@ocaml.doc
-        "The name of the user assigned to one or more servers. User names are part of the sign-in \
-         credentials to use the Transfer Family service and perform file transfer tasks."]
-  server_id : server_id;
-      [@ocaml.doc "A system-assigned unique identifier for a server that has this user assigned."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_server_response = {
-  server : described_server;
-      [@ocaml.doc
-        "An array containing the properties of a server with the [ServerID] you specified."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_server_request = {
-  server_id : server_id; [@ocaml.doc "A system-assigned unique identifier for a server."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_profile_response = {
-  profile : described_profile;
-      [@ocaml.doc "The details of the specified profile, returned as an object."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_profile_request = {
-  profile_id : profile_id; [@ocaml.doc "The identifier of the profile that you want described."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_connector_response = {
-  connector : described_connector;
-      [@ocaml.doc "The structure that contains the details of the connector."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_connector_request = {
-  connector_id : connector_id; [@ocaml.doc "The unique identifier for the connector."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_certificate_response = {
-  certificate : described_certificate;
-      [@ocaml.doc "The details for the specified certificate, returned as an object."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_certificate_request = {
-  certificate_id : certificate_id;
-      [@ocaml.doc
-        "An array of identifiers for the imported certificates. You use this identifier for \
-         working with profiles and partner profiles."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_agreement_response = {
-  agreement : described_agreement;
-      [@ocaml.doc
-        "The details for the specified agreement, returned as a {!type-described_agreement} object."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_agreement_request = {
-  server_id : server_id; [@ocaml.doc "The server identifier that's associated with the agreement."]
-  agreement_id : agreement_id;
-      [@ocaml.doc
-        "A unique identifier for the agreement. This identifier is returned when you create an \
-         agreement."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_workflow_request = {
-  workflow_id : workflow_id; [@ocaml.doc "A unique identifier for the workflow."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_web_app_request = {
-  web_app_id : web_app_id;
-      [@ocaml.doc "Provide the unique identifier for the web app that you are deleting."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_web_app_customization_request = {
-  web_app_id : web_app_id;
-      [@ocaml.doc
-        "Provide the unique identifier for the web app that contains the customizations that you \
-         are deleting."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_user_request = {
-  user_name : user_name;
-      [@ocaml.doc "A unique string that identifies a user that is being deleted from a server."]
-  server_id : server_id;
-      [@ocaml.doc
-        "A system-assigned unique identifier for a server instance that has the user assigned to \
-         it."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_server_request = {
-  server_id : server_id; [@ocaml.doc "A unique system-assigned identifier for a server instance."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_profile_request = {
-  profile_id : profile_id; [@ocaml.doc "The identifier of the profile that you are deleting."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_connector_request = {
-  connector_id : connector_id; [@ocaml.doc "The unique identifier for the connector."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_certificate_request = {
-  certificate_id : certificate_id;
-      [@ocaml.doc "The identifier of the certificate object that you are deleting."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_agreement_request = {
-  server_id : server_id;
-      [@ocaml.doc "The server identifier associated with the agreement that you are deleting."]
-  agreement_id : agreement_id;
-      [@ocaml.doc
-        "A unique identifier for the agreement. This identifier is returned when you create an \
-         agreement."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_workflow_response = {
-  workflow_id : workflow_id; [@ocaml.doc "A unique identifier for the workflow."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_workflow_request = {
-  tags : tags option;
-      [@ocaml.doc
-        "Key-value pairs that can be used to group and search for workflows. Tags are metadata \
-         attached to workflows for any purpose."]
-  on_exception_steps : workflow_steps option;
-      [@ocaml.doc
-        "Specifies the steps (actions) to take if errors are encountered during execution of the \
-         workflow.\n\n\
-        \  For custom steps, the Lambda function needs to send [FAILURE] to the call back API to \
-         kick off the exception steps. Additionally, if the Lambda does not send [SUCCESS] before \
-         it times out, the exception steps are executed."]
-  steps : workflow_steps;
-      [@ocaml.doc
-        "Specifies the details for the steps that are in the specified workflow.\n\n\
-        \  The [TYPE] specifies which of the following actions is being taken for this step. \n\n\
-        \ \n\
-         {ul {- {b  [COPY] } - Copy the file to another location.} {- {b  [CUSTOM] } - Perform a \
-         custom step with an Lambda function target.} {- {b  [DECRYPT] } - Decrypt a file that was \
-         encrypted before it was uploaded.} {- {b  [DELETE] } - Delete the file.} {- {b  [TAG] } - \
-         Add a tag to the file.}}\n\
-        \   Currently, copying and tagging are supported only on S3. \n\n\
-        \   For file location, you specify either the Amazon S3 bucket and key, or the Amazon EFS \
-         file system ID and path."]
-  description : workflow_description option; [@ocaml.doc "A textual description for the workflow."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_web_app_response = {
-  web_app_id : web_app_id; [@ocaml.doc "Returns a unique identifier for the web app."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_web_app_request = {
-  endpoint_details : web_app_endpoint_details option;
-      [@ocaml.doc
-        "The endpoint configuration for the web app. You can specify whether the web app endpoint \
-         is publicly accessible or hosted within a VPC."]
-  web_app_endpoint_policy : web_app_endpoint_policy option;
-      [@ocaml.doc
-        "Setting for the type of endpoint policy for the web app. The default value is [STANDARD]. \
-         \n\n\
-        \ If you are creating the web app in an Amazon Web Services GovCloud (US) Region, you can \
-         set this parameter to [FIPS]."]
-  tags : tags option;
-      [@ocaml.doc "Key-value pairs that can be used to group and search for web apps."]
-  web_app_units : web_app_units option;
-      [@ocaml.doc
-        "A union that contains the value for number of concurrent connections or the user sessions \
-         on your web app."]
-  access_endpoint : web_app_access_endpoint option;
-      [@ocaml.doc
-        "The {!type-create_web_app_request.access_endpoint} is the URL that you provide to your \
-         users for them to interact with the Transfer Family web app. You can specify a custom URL \
-         or use the default value.\n\n\
-        \ Before you enter a custom URL for this parameter, follow the steps described in {{: \
-         https://docs.aws.amazon.com/transfer/latest/userguide/webapp-customize.html }Update your \
-         access endpoint with a custom URL}."]
-  identity_provider_details : web_app_identity_provider_details;
-      [@ocaml.doc
-        "You can provide a structure that contains the details for the identity provider to use \
-         with your web app.\n\n\
-        \ For more details about this parameter, see {{: \
-         https://docs.aws.amazon.com/transfer/latest/userguide/webapp-identity-center.html \
-         }Configure your identity provider for Transfer Family web apps}."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_user_response = {
-  user_name : user_name; [@ocaml.doc "A unique string that identifies a Transfer Family user."]
-  server_id : server_id; [@ocaml.doc "The identifier of the server that the user is attached to."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_user_request = {
-  user_name : user_name;
-      [@ocaml.doc
-        "A unique string that identifies a user and is associated with a \
-         {!type-create_user_request.server_id}. This user name must be a minimum of 3 and a \
-         maximum of 100 characters long. The following are valid characters: a-z, A-Z, 0-9, \
-         underscore '_', hyphen '-', period '.', and at sign '\\@'. The user name can't start with \
-         a hyphen, period, or at sign."]
-  tags : tags option;
-      [@ocaml.doc
-        "Key-value pairs that can be used to group and search for users. Tags are metadata \
-         attached to users for any purpose."]
-  ssh_public_key_body : ssh_public_key_body option;
-      [@ocaml.doc
-        "The public portion of the Secure Shell (SSH) key used to authenticate the user to the \
-         server.\n\n\
-        \ The three standard SSH public key format elements are [<key type>], [<body base64>], and \
-         an optional [<comment>], with spaces between each element.\n\n\
-        \ Transfer Family accepts RSA, ECDSA, and ED25519 keys.\n\n\
-        \ \n\
-         {ul {- For RSA keys, the key type is [ssh-rsa].} {- For ED25519 keys, the key type is \
-         [ssh-ed25519].} {- For ECDSA keys, the key type is either [ecdsa-sha2-nistp256], \
-         [ecdsa-sha2-nistp384], or [ecdsa-sha2-nistp521], depending on the size of the key you \
-         generated.}}"]
-  server_id : server_id;
-      [@ocaml.doc
-        "A system-assigned unique identifier for a server instance. This is the specific server \
-         that you added your user to."]
-  role : role;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role that \
-         controls your users' access to your Amazon S3 bucket or Amazon EFS file system. The \
-         policies attached to this role determine the level of access that you want to provide \
-         your users when transferring files into and out of your Amazon S3 bucket or Amazon EFS \
-         file system. The IAM role should also contain a trust relationship that allows the server \
-         to access your resources when servicing your users' transfer requests."]
-  posix_profile : posix_profile option;
-      [@ocaml.doc
-        "Specifies the full POSIX identity, including user ID ([Uid]), group ID ([Gid]), and any \
-         secondary groups IDs ({!type-secondary_gids}), that controls your users' access to your \
-         Amazon EFS file systems. The POSIX permissions that are set on files and directories in \
-         Amazon EFS determine the level of access your users get when transferring files into and \
-         out of your Amazon EFS file systems."]
-  policy : policy option;
-      [@ocaml.doc
-        "A session policy for your user so that you can use the same Identity and Access \
-         Management (IAM) role across multiple users. This policy scopes down a user's access to \
-         portions of their Amazon S3 bucket. Variables that you can use inside this policy include \
-         [${Transfer:UserName}], [${Transfer:HomeDirectory}], and [${Transfer:HomeBucket}].\n\n\
-        \  This policy applies only when the domain of {!type-create_user_request.server_id} is \
-         Amazon S3. Amazon EFS does not use session policies.\n\n\
-        \ For session policies, Transfer Family stores the policy as a JSON blob, instead of the \
-         Amazon Resource Name (ARN) of the policy. You save the policy as a JSON blob and pass it \
-         in the {!type-create_user_request.policy} argument.\n\n\
-        \ For an example of a session policy, see {{: \
-         https://docs.aws.amazon.com/transfer/latest/userguide/session-policy.html }Example \
-         session policy}.\n\n\
-        \ For more information, see {{: \
-         https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html }AssumeRole} in \
-         the {i Amazon Web Services Security Token Service API Reference}."]
-  home_directory_mappings : home_directory_mappings option;
-      [@ocaml.doc
-        "Logical directory mappings that specify what Amazon S3 or Amazon EFS paths and keys \
-         should be visible to your user and how you want to make them visible. You must specify \
-         the [Entry] and [Target] pair, where [Entry] shows how the path is made visible and \
-         [Target] is the actual Amazon S3 or Amazon EFS path. If you only specify a target, it is \
-         displayed as is. You also must ensure that your Identity and Access Management (IAM) role \
-         provides access to paths in [Target]. This value can be set only when \
-         {!type-create_user_request.home_directory_type} is set to {i LOGICAL}.\n\n\
-        \ The following is an [Entry] and [Target] pair example.\n\n\
-        \  [\\[ { \"Entry\": \"/directory1\", \"Target\": \"/bucket_name/home/mydirectory\" } \\]] \
-         \n\n\
-        \ In most cases, you can use this value instead of the session policy to lock your user \
-         down to the designated home directory (\"[chroot]\"). To do this, you can set [Entry] to \
-         [/] and set [Target] to the value the user should see for their home directory when they \
-         log in.\n\n\
-        \ The following is an [Entry] and [Target] pair example for [chroot].\n\n\
-        \  [\\[ { \"Entry\": \"/\", \"Target\": \"/bucket_name/home/mydirectory\" } \\]]"]
-  home_directory_type : home_directory_type option;
-      [@ocaml.doc
-        "The type of landing directory (folder) that you want your users' home directory to be \
-         when they log in to the server. If you set it to [PATH], the user will see the absolute \
-         Amazon S3 bucket or Amazon EFS path as is in their file transfer protocol clients. If you \
-         set it to [LOGICAL], you need to provide mappings in the \
-         {!type-create_user_request.home_directory_mappings} for how you want to make Amazon S3 or \
-         Amazon EFS paths visible to your users.\n\n\
-        \  If {!type-create_user_request.home_directory_type} is [LOGICAL], you must provide \
-         mappings, using the {!type-create_user_request.home_directory_mappings} parameter. If, on \
-         the other hand, {!type-create_user_request.home_directory_type} is [PATH], you provide an \
-         absolute path using the {!type-create_user_request.home_directory} parameter. You cannot \
-         have both {!type-create_user_request.home_directory} and \
-         {!type-create_user_request.home_directory_mappings} in your template."]
-  home_directory : home_directory option;
-      [@ocaml.doc
-        "The landing directory (folder) for a user when they log in to the server using the \
-         client.\n\n\
-        \ A {!type-create_user_request.home_directory} example is [/bucket_name/home/mydirectory].\n\n\
-        \  You can use the {!type-create_user_request.home_directory} parameter for \
-         {!type-create_user_request.home_directory_type} when it is set to either [PATH] or \
-         [LOGICAL]."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_server_response = {
-  server_id : server_id;
-      [@ocaml.doc "The service-assigned identifier of the server that is created."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_server_request = {
-  ip_address_type : ip_address_type option;
-      [@ocaml.doc
-        "Specifies whether to use IPv4 only, or to use dual-stack (IPv4 and IPv6) for your \
-         Transfer Family endpoint. The default value is [IPV4].\n\n\
-        \  The {!type-create_server_request.ip_address_type} parameter has the following \
-         limitations:\n\n\
-        \ \n\
-         {ul {- It cannot be changed while the server is online. You must stop the server before \
-         modifying this parameter.} {- It cannot be updated to [DUALSTACK] if the server has \
-         {!type-address_allocation_ids} specified.}}\n\
-        \   When using [DUALSTACK] as the {!type-create_server_request.ip_address_type}, you \
-         cannot set the {!type-address_allocation_ids} parameter for the {{: \
-         https://docs.aws.amazon.com/transfer/latest/APIReference/API_EndpointDetails.html \
-         }EndpointDetails} for the server."]
-  s3_storage_options : s3_storage_options option;
-      [@ocaml.doc
-        "Specifies whether or not performance for your Amazon S3 directories is optimized.\n\n\
-        \ \n\
-         {ul {- If using the console, this is enabled by default.} {- If using the API or CLI, \
-         this is disabled by default.}}\n\
-        \ By default, home directory mappings have a [TYPE] of [DIRECTORY]. If you enable this \
-         option, you would then need to explicitly set the {!type-home_directory_map_entry} [Type] \
-         to [FILE] if you want a mapping to have a file target."]
-  structured_log_destinations : structured_log_destinations option;
-      [@ocaml.doc
-        "Specifies the log groups to which your server logs are sent.\n\n\
-        \ To specify a log group, you must provide the ARN for an existing log group. In this \
-         case, the format of the log group is as follows:\n\n\
-        \  [arn:aws:logs:region-name:amazon-account-id:log-group:log-group-name:*] \n\n\
-        \ For example, [arn:aws:logs:us-east-1:111122223333:log-group:mytestgroup:*] \n\n\
-        \ If you have previously specified a log group for a server, you can clear it, and in \
-         effect turn off structured logging, by providing an empty value for this parameter in an \
-         [update-server] call. For example:\n\n\
-        \  [update-server --server-id s-1234567890abcdef0 --structured-log-destinations]"]
-  workflow_details : workflow_details option;
-      [@ocaml.doc
-        "Specifies the workflow ID for the workflow to assign and the execution role that's used \
-         for executing the workflow.\n\n\
-        \ In addition to a workflow to execute when a file is uploaded completely, \
-         {!type-create_server_request.workflow_details} can also contain a workflow ID (and \
-         execution role) for a workflow to execute on partial upload. A partial upload occurs when \
-         the server session disconnects while the file is still being uploaded."]
-  tags : tags option;
-      [@ocaml.doc "Key-value pairs that can be used to group and search for servers."]
-  security_policy_name : security_policy_name option;
-      [@ocaml.doc "Specifies the name of the security policy for the server."]
-  protocol_details : protocol_details option;
-      [@ocaml.doc
-        "The protocol settings that are configured for your server.\n\n\
-        \  Avoid placing Network Load Balancers (NLBs) or NAT gateways in front of Transfer Family \
-         servers, as this increases costs and can cause performance issues, including reduced \
-         connection limits for FTPS. For more details, see {{: \
-         https://docs.aws.amazon.com/transfer/latest/userguide/infrastructure-security.html#nlb-considerations \
-         } Avoid placing NLBs and NATs in front of Transfer Family}.\n\n\
-        \  \n\
-         {ul {- To indicate passive mode (for FTP and FTPS protocols), use the {!type-passive_ip} \
-         parameter. Enter a single dotted-quad IPv4 address, such as the external IP address of a \
-         firewall, router, or load balancer.} {- To ignore the error that is generated when the \
-         client attempts to use the [SETSTAT] command on a file that you are uploading to an \
-         Amazon S3 bucket, use the {!type-set_stat_option} parameter. To have the Transfer Family \
-         server ignore the [SETSTAT] command and upload files without needing to make any changes \
-         to your SFTP client, set the value to [ENABLE_NO_OP]. If you set the \
-         {!type-set_stat_option} parameter to [ENABLE_NO_OP], Transfer Family generates a log \
-         entry to Amazon CloudWatch Logs, so that you can determine when the client is making a \
-         [SETSTAT] call.} {- To determine whether your Transfer Family server resumes recent, \
-         negotiated sessions through a unique session ID, use the \
-         {!type-tls_session_resumption_mode} parameter.} {- {!type-as2_transports} indicates the \
-         transport method for the AS2 messages. Currently, only HTTP is supported.}}"]
-  protocols : protocols option;
-      [@ocaml.doc
-        "Specifies the file transfer protocol or protocols over which your file transfer protocol \
-         client can connect to your server's endpoint. The available protocols are:\n\n\
-        \ \n\
-         {ul {- [SFTP] (Secure Shell (SSH) File Transfer Protocol): File transfer over SSH} {- \
-         [FTPS] (File Transfer Protocol Secure): File transfer with TLS encryption} {- [FTP] (File \
-         Transfer Protocol): Unencrypted file transfer} {- [AS2] (Applicability Statement 2): used \
-         for transporting structured business-to-business data}}\n\
-        \  \n\
-         {ul {- If you select [FTPS], you must choose a certificate stored in Certificate Manager \
-         (ACM) which is used to identify your server when clients connect to it over FTPS.} {- If \
-         {!type-protocol} includes either [FTP] or [FTPS], then the \
-         {!type-create_server_request.endpoint_type} must be [VPC] and the \
-         {!type-create_server_request.identity_provider_type} must be either \
-         [AWS_DIRECTORY_SERVICE], [AWS_LAMBDA], or [API_GATEWAY].} {- If {!type-protocol} includes \
-         [FTP], then {!type-address_allocation_ids} cannot be associated.} {- If {!type-protocol} \
-         is set only to [SFTP], the {!type-create_server_request.endpoint_type} can be set to \
-         [PUBLIC] and the {!type-create_server_request.identity_provider_type} can be set any of \
-         the supported identity types: [SERVICE_MANAGED], [AWS_DIRECTORY_SERVICE], [AWS_LAMBDA], \
-         or [API_GATEWAY].} {- If {!type-protocol} includes [AS2], then the \
-         {!type-create_server_request.endpoint_type} must be [VPC], and domain must be Amazon \
-         S3.}}"]
-  pre_authentication_login_banner : pre_authentication_login_banner option;
-      [@ocaml.doc
-        "Specifies a string to display when users connect to a server. This string is displayed \
-         before the user authenticates. For example, the following banner displays details about \
-         using the system:\n\n\
-        \  [This system is for the use of authorized users only. Individuals using this computer \
-         system without authority, or in excess of their authority, are subject to having all of \
-         their activities on this system monitored and recorded by system personnel.]"]
-  post_authentication_login_banner : post_authentication_login_banner option;
-      [@ocaml.doc
-        "Specifies a string to display when users connect to a server. This string is displayed \
-         after the user authenticates.\n\n\
-        \  The SFTP protocol does not support post-authentication display banners."]
-  logging_role : nullable_role option;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role that \
-         allows a server to turn on Amazon CloudWatch logging for Amazon S3 or Amazon EFS events. \
-         When set, you can view user activity in your CloudWatch logs."]
-  identity_provider_type : identity_provider_type option;
-      [@ocaml.doc
-        "The mode of authentication for a server. The default value is [SERVICE_MANAGED], which \
-         allows you to store and access user credentials within the Transfer Family service.\n\n\
-        \ Use [AWS_DIRECTORY_SERVICE] to provide access to Active Directory groups in Directory \
-         Service for Microsoft Active Directory or Microsoft Active Directory in your on-premises \
-         environment or in Amazon Web Services using AD Connector. This option also requires you \
-         to provide a Directory ID by using the \
-         {!type-create_server_request.identity_provider_details} parameter.\n\n\
-        \ Use the [API_GATEWAY] value to integrate with an identity provider of your choosing. The \
-         [API_GATEWAY] setting requires you to provide an Amazon API Gateway endpoint URL to call \
-         for authentication by using the {!type-create_server_request.identity_provider_details} \
-         parameter.\n\n\
-        \ Use the [AWS_LAMBDA] value to directly use an Lambda function as your identity provider. \
-         If you choose this value, you must specify the ARN for the Lambda function in the \
-         {!type-function} parameter for the \
-         {!type-create_server_request.identity_provider_details} data type."]
-  identity_provider_details : identity_provider_details option;
-      [@ocaml.doc
-        "Required when {!type-create_server_request.identity_provider_type} is set to \
-         [AWS_DIRECTORY_SERVICE], [Amazon Web Services_LAMBDA] or [API_GATEWAY]. Accepts an array \
-         containing all of the information required to use a directory in [AWS_DIRECTORY_SERVICE] \
-         or invoke a customer-supplied authentication API, including the API Gateway URL. Cannot \
-         be specified when {!type-create_server_request.identity_provider_type} is set to \
-         [SERVICE_MANAGED]."]
-  host_key : host_key option;
-      [@ocaml.doc
-        "The RSA, ECDSA, or ED25519 private key to use for your SFTP-enabled server. You can add \
-         multiple host keys, in case you want to rotate keys, or have a set of active keys that \
-         use different algorithms.\n\n\
-        \ Use the following command to generate an RSA 2048 bit key with no passphrase:\n\n\
-        \  [ssh-keygen -t rsa -b 2048 -N \"\" -m PEM -f my-new-server-key].\n\n\
-        \ Use a minimum value of 2048 for the [-b] option. You can create a stronger key by using \
-         3072 or 4096.\n\n\
-        \ Use the following command to generate an ECDSA 256 bit key with no passphrase:\n\n\
-        \  [ssh-keygen -t ecdsa -b 256 -N \"\" -m PEM -f my-new-server-key].\n\n\
-        \ Valid values for the [-b] option for ECDSA are 256, 384, and 521.\n\n\
-        \ Use the following command to generate an ED25519 key with no passphrase:\n\n\
-        \  [ssh-keygen -t ed25519 -N \"\" -f my-new-server-key].\n\n\
-        \ For all of these commands, you can replace {i my-new-server-key} with a string of your \
-         choice.\n\n\
-        \  If you aren't planning to migrate existing users from an existing SFTP-enabled server \
-         to a new server, don't update the host key. Accidentally changing a server's host key can \
-         be disruptive.\n\n\
-        \  For more information, see {{: \
-         https://docs.aws.amazon.com/transfer/latest/userguide/edit-server-config.html#configuring-servers-change-host-key \
-         }Manage host keys for your SFTP-enabled server} in the {i Transfer Family User Guide}."]
-  endpoint_type : endpoint_type option;
-      [@ocaml.doc
-        "The type of endpoint that you want your server to use. You can choose to make your \
-         server's endpoint publicly accessible (PUBLIC) or host it inside your VPC. With an \
-         endpoint that is hosted in a VPC, you can restrict access to your server and resources \
-         only within your VPC or choose to make it internet facing by attaching Elastic IP \
-         addresses directly to it.\n\n\
-        \   After May 19, 2021, you won't be able to create a server using \
-         [EndpointType=VPC_ENDPOINT] in your Amazon Web Services account if your account hasn't \
-         already done so before May 19, 2021. If you have already created servers with \
-         [EndpointType=VPC_ENDPOINT] in your Amazon Web Services account on or before May 19, \
-         2021, you will not be affected. After this date, use \
-         {!type-create_server_request.endpoint_type}=[VPC].\n\n\
-        \ For more information, see \
-         https://docs.aws.amazon.com/transfer/latest/userguide/create-server-in-vpc.html#deprecate-vpc-endpoint.\n\n\
-        \ It is recommended that you use [VPC] as the {!type-create_server_request.endpoint_type}. \
-         With this endpoint type, you have the option to directly associate up to three Elastic \
-         IPv4 addresses (BYO IP included) with your server's endpoint and use VPC security groups \
-         to restrict traffic by the client's public IP address. This is not possible with \
-         {!type-create_server_request.endpoint_type} set to [VPC_ENDPOINT]."]
-  endpoint_details : endpoint_details option;
-      [@ocaml.doc
-        "The virtual private cloud (VPC) endpoint settings that are configured for your server. \
-         When you host your endpoint within your VPC, you can make your endpoint accessible only \
-         to resources within your VPC, or you can attach Elastic IP addresses and make your \
-         endpoint accessible to clients over the internet. Your VPC's default security groups are \
-         automatically assigned to your endpoint."]
-  domain : domain option;
-      [@ocaml.doc
-        "The domain of the storage system that is used for file transfers. There are two domains \
-         available: Amazon Simple Storage Service (Amazon S3) and Amazon Elastic File System \
-         (Amazon EFS). The default value is S3.\n\n\
-        \  After the server is created, the domain cannot be changed."]
-  certificate : certificate option;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the Certificate Manager (ACM) certificate. Required \
-         when {!type-create_server_request.protocols} is set to [FTPS].\n\n\
-        \ To request a new public certificate, see {{: \
-         https://docs.aws.amazon.com/acm/latest/userguide/gs-acm-request-public.html }Request a \
-         public certificate} in the {i Certificate Manager User Guide}.\n\n\
-        \ To import an existing certificate into ACM, see {{: \
-         https://docs.aws.amazon.com/acm/latest/userguide/import-certificate.html }Importing \
-         certificates into ACM} in the {i Certificate Manager User Guide}.\n\n\
-        \ To request a private certificate to use FTPS through private IP addresses, see {{: \
-         https://docs.aws.amazon.com/acm/latest/userguide/gs-acm-request-private.html }Request a \
-         private certificate} in the {i Certificate Manager User Guide}.\n\n\
-        \ Certificates with the following cryptographic algorithms and key sizes are supported:\n\n\
-        \ \n\
-         {ul {- 2048-bit RSA (RSA_2048)} {- 4096-bit RSA (RSA_4096)} {- Elliptic Prime Curve 256 \
-         bit (EC_prime256v1)} {- Elliptic Prime Curve 384 bit (EC_secp384r1)} {- Elliptic Prime \
-         Curve 521 bit (EC_secp521r1)}}\n\
-        \  The certificate must be a valid SSL/TLS X.509 version 3 certificate with FQDN or IP \
-         address specified and information about the issuer."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_profile_response = {
-  profile_id : profile_id;
-      [@ocaml.doc
-        "The unique identifier for the AS2 profile, returned after the API call succeeds."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_profile_request = {
-  tags : tags option;
-      [@ocaml.doc "Key-value pairs that can be used to group and search for AS2 profiles."]
-  certificate_ids : certificate_ids option;
-      [@ocaml.doc
-        "An array of identifiers for the imported certificates. You use this identifier for \
-         working with profiles and partner profiles."]
-  profile_type : profile_type;
-      [@ocaml.doc
-        "Determines the type of profile to create:\n\n\
-        \ \n\
-         {ul {- Specify [LOCAL] to create a local profile. A local profile represents the \
-         AS2-enabled Transfer Family server organization or party.} {- Specify [PARTNER] to create \
-         a partner profile. A partner profile represents a remote organization, external to \
-         Transfer Family.}}"]
-  as2_id : as2_id;
-      [@ocaml.doc
-        "The {!type-create_profile_request.as2_id} is the {i AS2-name}, as defined in the {{: \
-         https://datatracker.ietf.org/doc/html/rfc4130 }RFC 4130}. For inbound transfers, this is \
-         the [AS2-From] header for the AS2 messages sent from the partner. For outbound \
-         connectors, this is the [AS2-To] header for the AS2 messages sent to the partner using \
-         the [StartFileTransfer] API operation. This ID cannot include spaces."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_connector_response = {
-  connector_id : connector_id;
-      [@ocaml.doc "The unique identifier for the connector, returned after the API call succeeds."]
-}
-[@@ocaml.doc ""]
-
-type nonrec connector_vpc_lattice_egress_config = {
-  port_number : sftp_port option;
-      [@ocaml.doc
-        "Port number for connecting to the SFTP server through VPC_LATTICE. Defaults to 22 if not \
-         specified. Must match the port on which the target SFTP server is listening."]
-  resource_configuration_arn : vpc_lattice_resource_configuration_arn;
-      [@ocaml.doc
-        "ARN of the VPC_LATTICE Resource Configuration that defines the target SFTP server \
-         location. Must point to a valid Resource Configuration in the customer's VPC with \
-         appropriate network connectivity to the SFTP server."]
-}
-[@@ocaml.doc
-  "VPC_LATTICE egress configuration that specifies the Resource Configuration ARN and port for \
-   connecting to SFTP servers through customer VPCs. Requires a valid Resource Configuration with \
-   appropriate network access."]
-
-type nonrec connector_egress_config =
-  | VpcLattice of connector_vpc_lattice_egress_config
-      [@ocaml.doc
-        "VPC_LATTICE configuration for routing connector traffic through customer VPCs. Enables \
-         private connectivity to SFTP servers without requiring public internet access or complex \
-         network configurations."]
-  | Unknown_value of string
-      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
-[@@ocaml.doc
-  "Configuration structure that defines how traffic is routed from the connector to the SFTP \
-   server. Contains VPC Lattice settings when using VPC_LATTICE egress type for private \
-   connectivity through customer VPCs."]
-
-type nonrec create_connector_request = {
-  ip_address_type : connectors_ip_address_type option;
-      [@ocaml.doc
-        "Specifies the IP address type for the connector's network connections. When set to \
-         [IPV4], the connector uses IPv4 addresses only. When set to [DUALSTACK], the connector \
-         supports both IPv4 and IPv6 addresses, with IPv6 preferred when available."]
-  egress_config : connector_egress_config option;
-      [@ocaml.doc
-        "Specifies the egress configuration for the connector, which determines how traffic is \
-         routed from the connector to the SFTP server. When set to VPC, enables routing through \
-         customer VPCs using VPC_LATTICE for private connectivity."]
-  security_policy_name : connector_security_policy_name option;
-      [@ocaml.doc "Specifies the name of the security policy for the connector."]
-  sftp_config : sftp_connector_config option;
-      [@ocaml.doc "A structure that contains the parameters for an SFTP connector object."]
-  tags : tags option;
-      [@ocaml.doc
-        "Key-value pairs that can be used to group and search for connectors. Tags are metadata \
-         attached to connectors for any purpose."]
-  logging_role : role option;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role that \
-         allows a connector to turn on CloudWatch logging for Amazon S3 events. When set, you can \
-         view connector activity in your CloudWatch logs."]
-  access_role : role;
-      [@ocaml.doc
-        "Connectors are used to send files using either the AS2 or SFTP protocol. For the access \
-         role, provide the Amazon Resource Name (ARN) of the Identity and Access Management role \
-         to use.\n\n\
-        \  {b For AS2 connectors} \n\n\
-        \ With AS2, you can send files by calling [StartFileTransfer] and specifying the file \
-         paths in the request parameter, [SendFilePaths]. We use the file\226\128\153s parent \
-         directory (for example, for [--send-file-paths /bucket/dir/file.txt], parent directory is \
-         [/bucket/dir/]) to temporarily store a processed AS2 message file, store the MDN when we \
-         receive them from the partner, and write a final JSON file containing relevant metadata \
-         of the transmission. So, the {!type-create_connector_request.access_role} needs to \
-         provide read and write access to the parent directory of the file location used in the \
-         [StartFileTransfer] request. Additionally, you need to provide read and write access to \
-         the parent directory of the files that you intend to send with [StartFileTransfer].\n\n\
-        \ If you are using Basic authentication for your AS2 connector, the access role requires \
-         the [secretsmanager:GetSecretValue] permission for the secret. If the secret is encrypted \
-         using a customer-managed key instead of the Amazon Web Services managed key in Secrets \
-         Manager, then the role also needs the [kms:Decrypt] permission for that key.\n\n\
-        \  {b For SFTP connectors} \n\n\
-        \ Make sure that the access role provides read and write access to the parent directory of \
-         the file location that's used in the [StartFileTransfer] request. Additionally, make sure \
-         that the role provides [secretsmanager:GetSecretValue] permission to Secrets Manager."]
-  as2_config : as2_connector_config option;
-      [@ocaml.doc "A structure that contains the parameters for an AS2 connector object."]
-  url : url option;
-      [@ocaml.doc
-        "The URL of the partner's AS2 or SFTP endpoint.\n\n\
-        \ When creating AS2 connectors or service-managed SFTP connectors (connectors without \
-         egress configuration), you must provide a URL to specify the remote server endpoint. For \
-         VPC Lattice type connectors, the URL must be null."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_agreement_response = {
-  agreement_id : agreement_id;
-      [@ocaml.doc
-        "The unique identifier for the agreement. Use this ID for deleting, or updating an \
-         agreement, as well as in any other API calls that require that you specify the agreement \
-         ID."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_agreement_request = {
-  custom_directories : custom_directories_type option;
-      [@ocaml.doc
-        "A {!type-custom_directories_type} structure. This structure specifies custom directories \
-         for storing various AS2 message files. You can specify directories for the following \
-         types of files.\n\n\
-        \ \n\
-         {ul {- Failed files} {- MDN files} {- Payload files} {- Status files} {- Temporary files}}"]
-  enforce_message_signing : enforce_message_signing_type option;
-      [@ocaml.doc
-        "Determines whether or not unsigned messages from your trading partners will be accepted. \n\n\
-        \ \n\
-         {ul {- [ENABLED]: Transfer Family rejects unsigned messages from your trading partner.} \
-         {- [DISABLED] (default value): Transfer Family accepts unsigned messages from your \
-         trading partner.}}"]
-  preserve_filename : preserve_filename_type option;
-      [@ocaml.doc
-        "Determines whether or not Transfer Family appends a unique string of characters to the \
-         end of the AS2 message payload filename when saving it. \n\n\
-        \ \n\
-         {ul {- [ENABLED]: the filename provided by your trading parter is preserved when the file \
-         is saved.} {- [DISABLED] (default value): when Transfer Family saves the file, the \
-         filename is adjusted, as described in {{: \
-         https://docs.aws.amazon.com/transfer/latest/userguide/send-as2-messages.html#file-names-as2 \
-         }File names and locations}.}}"]
-  tags : tags option;
-      [@ocaml.doc "Key-value pairs that can be used to group and search for agreements."]
-  status : agreement_status_type option;
-      [@ocaml.doc
-        "The status of the agreement. The agreement can be either [ACTIVE] or [INACTIVE]."]
-  access_role : role;
-      [@ocaml.doc
-        "Connectors are used to send files using either the AS2 or SFTP protocol. For the access \
-         role, provide the Amazon Resource Name (ARN) of the Identity and Access Management role \
-         to use.\n\n\
-        \  {b For AS2 connectors} \n\n\
-        \ With AS2, you can send files by calling [StartFileTransfer] and specifying the file \
-         paths in the request parameter, [SendFilePaths]. We use the file\226\128\153s parent \
-         directory (for example, for [--send-file-paths /bucket/dir/file.txt], parent directory is \
-         [/bucket/dir/]) to temporarily store a processed AS2 message file, store the MDN when we \
-         receive them from the partner, and write a final JSON file containing relevant metadata \
-         of the transmission. So, the {!type-create_agreement_request.access_role} needs to \
-         provide read and write access to the parent directory of the file location used in the \
-         [StartFileTransfer] request. Additionally, you need to provide read and write access to \
-         the parent directory of the files that you intend to send with [StartFileTransfer].\n\n\
-        \ If you are using Basic authentication for your AS2 connector, the access role requires \
-         the [secretsmanager:GetSecretValue] permission for the secret. If the secret is encrypted \
-         using a customer-managed key instead of the Amazon Web Services managed key in Secrets \
-         Manager, then the role also needs the [kms:Decrypt] permission for that key.\n\n\
-        \  {b For SFTP connectors} \n\n\
-        \ Make sure that the access role provides read and write access to the parent directory of \
-         the file location that's used in the [StartFileTransfer] request. Additionally, make sure \
-         that the role provides [secretsmanager:GetSecretValue] permission to Secrets Manager."]
-  base_directory : home_directory option;
-      [@ocaml.doc
-        "The landing directory (folder) for files transferred by using the AS2 protocol.\n\n\
-        \ A {!type-create_agreement_request.base_directory} example is \
-         [/amzn-s3-demo-bucket/home/mydirectory]."]
-  partner_profile_id : profile_id;
-      [@ocaml.doc "A unique identifier for the partner profile used in the agreement."]
-  local_profile_id : profile_id; [@ocaml.doc "A unique identifier for the AS2 local profile."]
-  server_id : server_id;
-      [@ocaml.doc
-        "A system-assigned unique identifier for a server instance. This is the specific server \
-         that the agreement uses."]
-  description : description option;
-      [@ocaml.doc "A name or short description to identify the agreement."]
-}
-[@@ocaml.doc ""]
-
-type nonrec connector_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec certificate_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec agreement_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]

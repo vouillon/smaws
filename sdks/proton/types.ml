@@ -1089,6 +1089,50 @@ type nonrec template_version_source_input =
       [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "Template version source data."]
 
+type nonrec delete_template_sync_config_output = {
+  template_sync_config : template_sync_config option;
+      [@ocaml.doc "The template sync configuration detail data that's returned by Proton."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_template_sync_config_input = {
+  template_type : template_type; [@ocaml.doc "The template type."]
+  template_name : resource_name; [@ocaml.doc "The template name."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_template_sync_config_output = {
+  template_sync_config : template_sync_config option;
+      [@ocaml.doc "The template sync configuration detail data that's returned by Proton."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_template_sync_config_input = {
+  template_type : template_type; [@ocaml.doc "The template type."]
+  template_name : resource_name; [@ocaml.doc "The template name."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_template_sync_config_output = {
+  template_sync_config : template_sync_config option;
+      [@ocaml.doc "The template sync configuration detail data that's returned by Proton."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_template_sync_config_input = {
+  subdirectory : subdirectory option;
+      [@ocaml.doc
+        "A repository subdirectory path to your template bundle directory. When included, Proton \
+         limits the template bundle search to this repository directory."]
+  branch : git_branch_name; [@ocaml.doc "The repository branch for your template."]
+  repository_name : repository_name;
+      [@ocaml.doc "The repository name (for example, [myrepos/myrepo])."]
+  repository_provider : repository_provider; [@ocaml.doc "The provider type for your repository."]
+  template_type : template_type; [@ocaml.doc "The type of the registered template."]
+  template_name : resource_name; [@ocaml.doc "The name of your registered template."]
+}
+[@@ocaml.doc ""]
+
 type nonrec template_sync_config_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec template_manifest_contents = string [@@ocaml.doc ""]
@@ -1150,6 +1194,117 @@ type nonrec service_template_version_summary = {
 type nonrec service_template_version_summary_list = service_template_version_summary list
 [@@ocaml.doc ""]
 
+type nonrec next_token = string [@@ocaml.doc ""]
+
+type nonrec list_service_template_versions_output = {
+  template_versions : service_template_version_summary_list;
+      [@ocaml.doc "An array of major or minor versions of a service template with detail data."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "A token that indicates the location of the next major or minor version in the array of \
+         major or minor versions of a service template, after the current requested list of \
+         service major or minor versions."]
+}
+[@@ocaml.doc ""]
+
+type nonrec max_page_results = int [@@ocaml.doc ""]
+
+type nonrec list_service_template_versions_input = {
+  major_version : template_version_part option;
+      [@ocaml.doc
+        "To view a list of minor of versions under a major version of a service template, include \
+         [major Version].\n\n\
+        \ To view a list of major versions of a service template, {i exclude} [major Version]."]
+  template_name : resource_name; [@ocaml.doc "The name of the service template."]
+  max_results : max_page_results option;
+      [@ocaml.doc "The maximum number of major or minor versions of a service template to list."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "A token that indicates the location of the next major or minor version in the array of \
+         major or minor versions of a service template, after the list of major or minor versions \
+         that was previously requested."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_service_template_version_output = {
+  service_template_version : service_template_version option;
+      [@ocaml.doc "The detailed data of the service template version being deleted."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_service_template_version_input = {
+  minor_version : template_version_part;
+      [@ocaml.doc "The service template minor version to delete."]
+  major_version : template_version_part;
+      [@ocaml.doc "The service template major version to delete."]
+  template_name : resource_name; [@ocaml.doc "The name of the service template."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_service_template_version_output = {
+  service_template_version : service_template_version;
+      [@ocaml.doc "The detailed data of the requested service template version."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_service_template_version_input = {
+  minor_version : template_version_part;
+      [@ocaml.doc
+        "To get service template minor version detail data, include \
+         {!type-get_service_template_version_input.minor_version}."]
+  major_version : template_version_part;
+      [@ocaml.doc "To get service template major version detail data, include [major Version]."]
+  template_name : resource_name;
+      [@ocaml.doc
+        "The name of the service template a version of which you want to get detailed data for."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_service_template_version_output = {
+  service_template_version : service_template_version;
+      [@ocaml.doc "The service template version summary of detail data that's returned by Proton."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_service_template_version_input = {
+  supported_component_sources : service_template_supported_component_source_input_list option;
+      [@ocaml.doc
+        "An array of supported component sources. Components with supported sources can be \
+         attached to service instances based on this service template version.\n\n\
+        \ For more information about components, see {{: \
+         https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html }Proton \
+         components} in the {i Proton User Guide}."]
+  tags : tag_list option;
+      [@ocaml.doc
+        "An optional list of metadata items that you can associate with the Proton service \
+         template version. A tag is a key-value pair.\n\n\
+        \ For more information, see {{: \
+         https://docs.aws.amazon.com/proton/latest/userguide/resources.html }Proton resources and \
+         tagging} in the {i Proton User Guide}."]
+  compatible_environment_templates : compatible_environment_template_input_list;
+      [@ocaml.doc
+        "An array of environment template objects that are compatible with the new service \
+         template version. A service instance based on this service template version can run in \
+         environments based on compatible templates."]
+  source : template_version_source_input;
+      [@ocaml.doc
+        "An object that includes the template bundle S3 bucket path and name for the new version \
+         of a service template."]
+  major_version : template_version_part option;
+      [@ocaml.doc
+        "To create a new minor version of the service template, include a [major Version].\n\n\
+        \ To create a new major and minor version of the service template, {i exclude} [major \
+         Version]."]
+  description : description option;
+      [@ocaml.doc "A description of the new version of a service template."]
+  template_name : resource_name; [@ocaml.doc "The name of the service template."]
+  client_token : client_token option;
+      [@ocaml.doc
+        "When included, if two identical requests are made with the same client token, Proton \
+         returns the service template version that the first request created."]
+}
+[@@ocaml.doc ""]
+
 type nonrec service_template_version_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec service_template_summary = {
@@ -1174,7 +1329,121 @@ type nonrec service_template_summary = {
 
 type nonrec service_template_summary_list = service_template_summary list [@@ocaml.doc ""]
 
+type nonrec list_service_templates_output = {
+  templates : service_template_summary_list;
+      [@ocaml.doc "An array of service templates with detail data."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "A token that indicates the location of the next service template in the array of service \
+         templates, after the current requested list of service templates."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_service_templates_input = {
+  max_results : max_page_results option;
+      [@ocaml.doc "The maximum number of service templates to list."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "A token that indicates the location of the next service template in the array of service \
+         templates, after the list of service templates previously requested."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_service_template_output = {
+  service_template : service_template option;
+      [@ocaml.doc "The detailed data of the service template being deleted."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_service_template_input = {
+  name : resource_name; [@ocaml.doc "The name of the service template to delete."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_service_template_output = {
+  service_template : service_template;
+      [@ocaml.doc "The detailed data of the requested service template."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_service_template_input = {
+  name : resource_name;
+      [@ocaml.doc "The name of the service template that you want to get detailed data for."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_service_template_output = {
+  service_template : service_template;
+      [@ocaml.doc "The service template detail data that's returned by Proton."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_service_template_input = {
+  tags : tag_list option;
+      [@ocaml.doc
+        "An optional list of metadata items that you can associate with the Proton service \
+         template. A tag is a key-value pair.\n\n\
+        \ For more information, see {{: \
+         https://docs.aws.amazon.com/proton/latest/userguide/resources.html }Proton resources and \
+         tagging} in the {i Proton User Guide}."]
+  pipeline_provisioning : provisioning option;
+      [@ocaml.doc
+        "By default, Proton provides a service pipeline for your service. When this parameter is \
+         included, it indicates that an Proton service pipeline {i isn't} provided for your \
+         service. After it's included, it {i can't} be changed. For more information, see {{: \
+         https://docs.aws.amazon.com/proton/latest/userguide/ag-template-authoring.html#ag-template-bundles \
+         }Template bundles} in the {i Proton User Guide}."]
+  encryption_key : arn option;
+      [@ocaml.doc "A customer provided encryption key that's used to encrypt data."]
+  description : description option; [@ocaml.doc "A description of the service template."]
+  display_name : display_name option;
+      [@ocaml.doc "The name of the service template as displayed in the developer interface."]
+  name : resource_name; [@ocaml.doc "The name of the service template."]
+}
+[@@ocaml.doc ""]
+
 type nonrec service_template_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec delete_service_sync_config_output = {
+  service_sync_config : service_sync_config option;
+      [@ocaml.doc "The detailed data for the service sync config."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_service_sync_config_input = {
+  service_name : resource_name;
+      [@ocaml.doc
+        "The name of the service that you want to delete the service sync configuration for."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_service_sync_config_output = {
+  service_sync_config : service_sync_config option;
+      [@ocaml.doc "The detailed data of the requested service sync configuration."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_service_sync_config_input = {
+  service_name : resource_name;
+      [@ocaml.doc
+        "The name of the service that you want to get the service sync configuration for."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_service_sync_config_output = {
+  service_sync_config : service_sync_config option;
+      [@ocaml.doc "The detailed data of the Proton Ops file."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_service_sync_config_input = {
+  file_path : ops_file_path; [@ocaml.doc "The path to the Proton Ops file."]
+  branch : git_branch_name; [@ocaml.doc "The repository branch for your Proton Ops file."]
+  repository_name : repository_name; [@ocaml.doc "The repository name."]
+  repository_provider : repository_provider; [@ocaml.doc "The provider type for your repository."]
+  service_name : resource_name; [@ocaml.doc "The name of the service the Proton Ops file is for."]
+}
+[@@ocaml.doc ""]
 
 type nonrec service_sync_config_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
@@ -1202,6 +1471,24 @@ type nonrec service_sync_blocker_summary = {
   \ A blocker is created because of the manual update or deletion of a service instance. The \
    summary describes the blocker as being active or resolved."]
 
+type nonrec get_service_sync_blocker_summary_output = {
+  service_sync_blocker_summary : service_sync_blocker_summary option;
+      [@ocaml.doc "The detailed data of the requested service sync blocker summary."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_service_sync_blocker_summary_input = {
+  service_instance_name : resource_name option;
+      [@ocaml.doc
+        "The name of the service instance that you want to get the service sync blocker summary \
+         for. If given bothe the instance name and the service name, only the instance is blocked."]
+  service_name : resource_name;
+      [@ocaml.doc
+        "The name of the service that you want to get the service sync blocker summary for. If \
+         given only the service name, all instances are blocked."]
+}
+[@@ocaml.doc ""]
+
 type nonrec service_sync_blocker_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec service_summary = {
@@ -1219,6 +1506,94 @@ type nonrec service_summary = {
 [@@ocaml.doc "Summary data of an Proton service resource."]
 
 type nonrec service_summary_list = service_summary list [@@ocaml.doc ""]
+
+type nonrec list_services_output = {
+  services : service_summary_list;
+      [@ocaml.doc "An array of services with summaries of detail data."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "A token that indicates the location of the next service in the array of services, after \
+         the current requested list of services."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_services_input = {
+  max_results : max_page_results option; [@ocaml.doc "The maximum number of services to list."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "A token that indicates the location of the next service in the array of services, after \
+         the list of services that was previously requested."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_service_output = {
+  service : service option; [@ocaml.doc "The detailed data of the service being deleted."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_service_input = {
+  name : resource_name; [@ocaml.doc "The name of the service to delete."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_service_output = {
+  service : service option; [@ocaml.doc "The detailed data of the requested service."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_service_input = {
+  name : resource_name;
+      [@ocaml.doc "The name of the service that you want to get the detailed data for."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_service_output = {
+  service : service; [@ocaml.doc "The service detail data that's returned by Proton."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_service_input = {
+  tags : tag_list option;
+      [@ocaml.doc
+        "An optional list of metadata items that you can associate with the Proton service. A tag \
+         is a key-value pair.\n\n\
+        \ For more information, see {{: \
+         https://docs.aws.amazon.com/proton/latest/userguide/resources.html }Proton resources and \
+         tagging} in the {i Proton User Guide}."]
+  branch_name : git_branch_name option;
+      [@ocaml.doc
+        "The name of the code repository branch that holds the code that's deployed in Proton. {i \
+         Don't} include this parameter if your service template {i doesn't} include a service \
+         pipeline."]
+  repository_id : repository_id option;
+      [@ocaml.doc
+        "The ID of the code repository. {i Don't} include this parameter if your service template \
+         {i doesn't} include a service pipeline."]
+  repository_connection_arn : arn option;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the repository connection. For more information, see \
+         {{: \
+         https://docs.aws.amazon.com/proton/latest/userguide/setting-up-for-service.html#setting-up-vcontrol \
+         }Setting up an AWS CodeStar connection} in the {i Proton User Guide}. {i Don't} include \
+         this parameter if your service template {i doesn't} include a service pipeline."]
+  spec : spec_contents;
+      [@ocaml.doc
+        "A link to a spec file that provides inputs as defined in the service template bundle \
+         schema file. The spec file is in YAML format. {i Don\226\128\153t} include pipeline \
+         inputs in the spec if your service template {i doesn\226\128\153t} include a service \
+         pipeline. For more information, see {{: \
+         https://docs.aws.amazon.com/proton/latest/userguide/ag-create-svc.html }Create a service} \
+         in the {i Proton User Guide}."]
+  template_minor_version : template_version_part option;
+      [@ocaml.doc "The minor version of the service template that was used to create the service."]
+  template_major_version : template_version_part;
+      [@ocaml.doc "The major version of the service template that was used to create the service."]
+  template_name : resource_name;
+      [@ocaml.doc "The name of the service template that's used to create the service."]
+  description : description option; [@ocaml.doc "A description of the Proton service."]
+  name : resource_name; [@ocaml.doc "The service name."]
+}
+[@@ocaml.doc ""]
 
 type nonrec service_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
@@ -1238,7 +1613,91 @@ type nonrec service_pipeline_state = {
 
 type nonrec service_pipeline_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
+type nonrec empty_next_token = string [@@ocaml.doc ""]
+
+type nonrec provisioned_resource_name = string [@@ocaml.doc ""]
+
+type nonrec provisioned_resource_identifier = string [@@ocaml.doc ""]
+
+type nonrec provisioned_resource_engine =
+  | CLOUDFORMATION [@ocaml.doc ""]
+  | TERRAFORM [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec provisioned_resource = {
+  provisioning_engine : provisioned_resource_engine option;
+      [@ocaml.doc
+        "The resource provisioning engine. At this time, [CLOUDFORMATION] can be used for Amazon \
+         Web Services-managed provisioning, and [TERRAFORM] can be used for self-managed \
+         provisioning.\n\n\
+        \ For more information, see {{: \
+         https://docs.aws.amazon.com/proton/latest/userguide/ag-works-prov-methods.html#ag-works-prov-methods-self \
+         }Self-managed provisioning} in the {i Proton User Guide}."]
+  identifier : provisioned_resource_identifier option;
+      [@ocaml.doc "The provisioned resource identifier."]
+  name : provisioned_resource_name option; [@ocaml.doc "The provisioned resource name."]
+}
+[@@ocaml.doc "Detail data for a provisioned resource."]
+
+type nonrec provisioned_resource_list = provisioned_resource list [@@ocaml.doc ""]
+
+type nonrec list_service_pipeline_provisioned_resources_output = {
+  provisioned_resources : provisioned_resource_list;
+      [@ocaml.doc "An array of provisioned resources for a service and pipeline."]
+  next_token : empty_next_token option;
+      [@ocaml.doc
+        "A token that indicates the location of the next provisioned resource in the array of \
+         provisioned resources, after the current requested list of provisioned resources."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_service_pipeline_provisioned_resources_input = {
+  next_token : empty_next_token option;
+      [@ocaml.doc
+        "A token that indicates the location of the next provisioned resource in the array of \
+         provisioned resources, after the list of provisioned resources that was previously \
+         requested."]
+  service_name : resource_name;
+      [@ocaml.doc "The name of the service whose pipeline's provisioned resources you want."]
+}
+[@@ocaml.doc ""]
+
 type nonrec service_pipeline_provisioned_resource_resource = Smaws_Lib.CoreTypes.Resource.t
+[@@ocaml.doc ""]
+
+type nonrec output_key = string [@@ocaml.doc ""]
+
+type nonrec output_value_string = string [@@ocaml.doc ""]
+
+type nonrec output = {
+  value_string : output_value_string option; [@ocaml.doc "The output value."]
+  key : output_key option; [@ocaml.doc "The output key."]
+}
+[@@ocaml.doc "An infrastructure as code defined resource output."]
+
+type nonrec outputs_list = output list [@@ocaml.doc ""]
+
+type nonrec list_service_pipeline_outputs_output = {
+  outputs : outputs_list;
+      [@ocaml.doc "An array of service pipeline Infrastructure as Code (IaC) outputs."]
+  next_token : empty_next_token option;
+      [@ocaml.doc
+        "A token that indicates the location of the next output in the array of outputs, after the \
+         current requested list of outputs."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_service_pipeline_outputs_input = {
+  deployment_id : deployment_id option;
+      [@ocaml.doc "The ID of the deployment you want the outputs for."]
+  next_token : empty_next_token option;
+      [@ocaml.doc
+        "A token that indicates the location of the next output in the array of outputs, after the \
+         list of outputs that was previously requested."]
+  service_name : resource_name;
+      [@ocaml.doc "The name of the service whose pipeline's outputs you want."]
+}
 [@@ocaml.doc ""]
 
 type nonrec service_pipeline_output_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
@@ -1295,9 +1754,179 @@ type nonrec service_instance_state = {
 }
 [@@ocaml.doc "The detailed data about the current state of this service instance."]
 
+type nonrec list_service_instances_output = {
+  service_instances : service_instance_summary_list;
+      [@ocaml.doc "An array of service instances with summary data."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "A token that indicates the location of the next service instance in the array of service \
+         instances, after the current requested list of service instances."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_service_instances_filter_by =
+  | NAME [@ocaml.doc ""]
+  | DEPLOYMENT_STATUS [@ocaml.doc ""]
+  | TEMPLATE_NAME [@ocaml.doc ""]
+  | SERVICE_NAME [@ocaml.doc ""]
+  | DEPLOYED_TEMPLATE_VERSION_STATUS [@ocaml.doc ""]
+  | ENVIRONMENT_NAME [@ocaml.doc ""]
+  | LAST_DEPLOYMENT_ATTEMPTED_AT_BEFORE [@ocaml.doc ""]
+  | LAST_DEPLOYMENT_ATTEMPTED_AT_AFTER [@ocaml.doc ""]
+  | CREATED_AT_BEFORE [@ocaml.doc ""]
+  | CREATED_AT_AFTER [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec list_service_instances_filter_value = string [@@ocaml.doc ""]
+
+type nonrec list_service_instances_filter = {
+  value : list_service_instances_filter_value option;
+      [@ocaml.doc
+        "A value to filter by.\n\n\
+        \ With the date/time keys ([*At{Before,After}]), the value is a valid {{: \
+         https://datatracker.ietf.org/doc/html/rfc3339.html }RFC 3339} string with no UTC offset \
+         and with an optional fractional precision (for example, [1985-04-12T23:20:50.52Z])."]
+  key : list_service_instances_filter_by option; [@ocaml.doc "The name of a filtering criterion."]
+}
+[@@ocaml.doc
+  "A filtering criterion to scope down the result list of the [ListServiceInstances] action."]
+
+type nonrec list_service_instances_filter_list = list_service_instances_filter list [@@ocaml.doc ""]
+
+type nonrec list_service_instances_sort_by =
+  | NAME [@ocaml.doc ""]
+  | DEPLOYMENT_STATUS [@ocaml.doc ""]
+  | TEMPLATE_NAME [@ocaml.doc ""]
+  | SERVICE_NAME [@ocaml.doc ""]
+  | ENVIRONMENT_NAME [@ocaml.doc ""]
+  | LAST_DEPLOYMENT_ATTEMPTED_AT [@ocaml.doc ""]
+  | CREATED_AT [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec list_service_instances_input = {
+  sort_order : sort_order option; [@ocaml.doc "Result list sort order.\n\n Default: [ASCENDING]"]
+  sort_by : list_service_instances_sort_by option;
+      [@ocaml.doc
+        "The field that the result list is sorted by.\n\n\
+        \ When you choose to sort by {!type-list_service_instances_input.service_name}, service \
+         instances within each service are sorted by service instance name.\n\n\
+        \ Default: {!type-list_service_instances_input.service_name}"]
+  filters : list_service_instances_filter_list option;
+      [@ocaml.doc
+        "An array of filtering criteria that scope down the result list. By default, all service \
+         instances in the Amazon Web Services account are returned."]
+  max_results : max_page_results option;
+      [@ocaml.doc "The maximum number of service instances to list."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "A token that indicates the location of the next service in the array of service \
+         instances, after the list of service instances that was previously requested."]
+  service_name : resource_name option;
+      [@ocaml.doc "The name of the service that the service instance belongs to."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_service_instance_output = {
+  service_instance : service_instance;
+      [@ocaml.doc "The detailed data of the requested service instance."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_service_instance_input = {
+  service_name : resource_name;
+      [@ocaml.doc "The name of the service that you want the service instance input for."]
+  name : resource_name;
+      [@ocaml.doc "The name of a service instance that you want to get the detailed data for."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_service_instance_output = {
+  service_instance : service_instance;
+      [@ocaml.doc "The detailed data of the service instance being created."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_service_instance_input = {
+  client_token : client_token option;
+      [@ocaml.doc "The client token of the service instance to create."]
+  tags : tag_list option;
+      [@ocaml.doc
+        "An optional list of metadata items that you can associate with the Proton service \
+         instance. A tag is a key-value pair.\n\n\
+        \ For more information, see {{: \
+         https://docs.aws.amazon.com/proton/latest/userguide/resources.html }Proton resources and \
+         tagging} in the {i Proton User Guide}."]
+  template_minor_version : template_version_part option;
+      [@ocaml.doc
+        "To create a new minor version of the service template, include a [major Version]."]
+  template_major_version : template_version_part option;
+      [@ocaml.doc
+        "To create a new major and minor version of the service template, {i exclude} [major \
+         Version]."]
+  spec : spec_contents; [@ocaml.doc "The spec for the service instance you want to create."]
+  service_name : resource_name;
+      [@ocaml.doc "The name of the service the service instance is added to."]
+  name : resource_name; [@ocaml.doc "The name of the service instance to create."]
+}
+[@@ocaml.doc ""]
+
 type nonrec service_instance_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
+type nonrec list_service_instance_provisioned_resources_output = {
+  provisioned_resources : provisioned_resource_list;
+      [@ocaml.doc "An array of provisioned resources for a service instance."]
+  next_token : empty_next_token option;
+      [@ocaml.doc
+        "A token that indicates the location of the next provisioned resource in the array of \
+         provisioned resources, after the current requested list of provisioned resources."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_service_instance_provisioned_resources_input = {
+  next_token : empty_next_token option;
+      [@ocaml.doc
+        "A token that indicates the location of the next provisioned resource in the array of \
+         provisioned resources, after the list of provisioned resources that was previously \
+         requested."]
+  service_instance_name : resource_name;
+      [@ocaml.doc "The name of the service instance whose provisioned resources you want."]
+  service_name : resource_name;
+      [@ocaml.doc
+        "The name of the service that \
+         {!type-list_service_instance_provisioned_resources_input.service_instance_name} is \
+         associated to."]
+}
+[@@ocaml.doc ""]
+
 type nonrec service_instance_provisioned_resource_resource = Smaws_Lib.CoreTypes.Resource.t
+[@@ocaml.doc ""]
+
+type nonrec list_service_instance_outputs_output = {
+  outputs : outputs_list;
+      [@ocaml.doc "An array of service instance Infrastructure as Code (IaC) outputs."]
+  next_token : empty_next_token option;
+      [@ocaml.doc
+        "A token that indicates the location of the next output in the array of outputs, after the \
+         current requested list of outputs."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_service_instance_outputs_input = {
+  deployment_id : deployment_id option;
+      [@ocaml.doc "The ID of the deployment whose outputs you want."]
+  next_token : empty_next_token option;
+      [@ocaml.doc
+        "A token that indicates the location of the next output in the array of outputs, after the \
+         list of outputs that was previously requested."]
+  service_name : resource_name;
+      [@ocaml.doc
+        "The name of the service that \
+         {!type-list_service_instance_outputs_input.service_instance_name} is associated to."]
+  service_instance_name : resource_name;
+      [@ocaml.doc "The name of the service instance whose outputs you want."]
+}
 [@@ocaml.doc ""]
 
 type nonrec service_instance_output_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
@@ -1429,7 +2058,23 @@ type nonrec repository_summary = {
 
 type nonrec repository_summary_list = repository_summary list [@@ocaml.doc ""]
 
-type nonrec repository_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+type nonrec list_repositories_output = {
+  repositories : repository_summary_list; [@ocaml.doc "An array of repository links."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "A token that indicates the location of the next repository in the array of repositories, \
+         after the current requested list of repositories."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_repositories_input = {
+  max_results : max_page_results option; [@ocaml.doc "The maximum number of repositories to list."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "A token that indicates the location of the next repository in the array of repositories, \
+         after the list of repositories previously requested."]
+}
+[@@ocaml.doc ""]
 
 type nonrec repository = {
   encryption_key : arn option; [@ocaml.doc "Your customer Amazon Web Services KMS encryption key."]
@@ -1445,6 +2090,61 @@ type nonrec repository = {
   "Detailed data of a linked repository\226\128\148a repository that has been registered with \
    Proton."]
 
+type nonrec delete_repository_output = {
+  repository : repository option;
+      [@ocaml.doc "The deleted repository link's detail data that's returned by Proton."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_repository_input = {
+  name : repository_name; [@ocaml.doc "The repository name."]
+  provider : repository_provider; [@ocaml.doc "The repository provider."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_repository_output = {
+  repository : repository;
+      [@ocaml.doc "The repository link's detail data that's returned by Proton."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_repository_input = {
+  name : repository_name; [@ocaml.doc "The repository name, for example [myrepos/myrepo]."]
+  provider : repository_provider; [@ocaml.doc "The repository provider."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_repository_output = {
+  repository : repository;
+      [@ocaml.doc "The repository link's detail data that's returned by Proton."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_repository_input = {
+  tags : tag_list option;
+      [@ocaml.doc
+        "An optional list of metadata items that you can associate with the Proton repository. A \
+         tag is a key-value pair.\n\n\
+        \ For more information, see {{: \
+         https://docs.aws.amazon.com/proton/latest/userguide/resources.html }Proton resources and \
+         tagging} in the {i Proton User Guide}."]
+  encryption_key : arn option;
+      [@ocaml.doc
+        "The ARN of your customer Amazon Web Services Key Management Service (Amazon Web Services \
+         KMS) key."]
+  connection_arn : arn;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of your AWS CodeStar connection that connects Proton to \
+         your repository provider account. For more information, see {{: \
+         https://docs.aws.amazon.com/proton/latest/userguide/setting-up-for-service.html }Setting \
+         up for Proton} in the {i Proton User Guide}."]
+  name : repository_name; [@ocaml.doc "The repository name (for example, [myrepos/myrepo])."]
+  provider : repository_provider; [@ocaml.doc "The repository provider."]
+}
+[@@ocaml.doc ""]
+
+type nonrec repository_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
 type nonrec reject_environment_account_connection_output = {
   environment_account_connection : environment_account_connection;
       [@ocaml.doc "The environment connection account detail data that's returned by Proton."]
@@ -1456,45 +2156,6 @@ type nonrec reject_environment_account_connection_input = {
       [@ocaml.doc "The ID of the environment account connection to reject."]
 }
 [@@ocaml.doc ""]
-
-type nonrec provisioned_resource_name = string [@@ocaml.doc ""]
-
-type nonrec provisioned_resource_identifier = string [@@ocaml.doc ""]
-
-type nonrec provisioned_resource_engine =
-  | CLOUDFORMATION [@ocaml.doc ""]
-  | TERRAFORM [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec provisioned_resource = {
-  provisioning_engine : provisioned_resource_engine option;
-      [@ocaml.doc
-        "The resource provisioning engine. At this time, [CLOUDFORMATION] can be used for Amazon \
-         Web Services-managed provisioning, and [TERRAFORM] can be used for self-managed \
-         provisioning.\n\n\
-        \ For more information, see {{: \
-         https://docs.aws.amazon.com/proton/latest/userguide/ag-works-prov-methods.html#ag-works-prov-methods-self \
-         }Self-managed provisioning} in the {i Proton User Guide}."]
-  identifier : provisioned_resource_identifier option;
-      [@ocaml.doc "The provisioned resource identifier."]
-  name : provisioned_resource_name option; [@ocaml.doc "The provisioned resource name."]
-}
-[@@ocaml.doc "Detail data for a provisioned resource."]
-
-type nonrec provisioned_resource_list = provisioned_resource list [@@ocaml.doc ""]
-
-type nonrec output_key = string [@@ocaml.doc ""]
-
-type nonrec output_value_string = string [@@ocaml.doc ""]
-
-type nonrec output = {
-  value_string : output_value_string option; [@ocaml.doc "The output value."]
-  key : output_key option; [@ocaml.doc "The output key."]
-}
-[@@ocaml.doc "An infrastructure as code defined resource output."]
-
-type nonrec outputs_list = output list [@@ocaml.doc ""]
 
 type nonrec notify_resource_deployment_status_change_output = unit [@@ocaml.doc ""]
 
@@ -1510,10 +2171,6 @@ type nonrec notify_resource_deployment_status_change_input = {
   resource_arn : arn; [@ocaml.doc "The provisioned resource Amazon Resource Name (ARN)."]
 }
 [@@ocaml.doc ""]
-
-type nonrec next_token = string [@@ocaml.doc ""]
-
-type nonrec max_page_results = int [@@ocaml.doc ""]
 
 type nonrec list_tags_for_resource_output = {
   next_token : Smaws_Lib.Smithy_api.Types.string_ option;
@@ -1532,244 +2189,6 @@ type nonrec list_tags_for_resource_input = {
          tags, after the list of resource tags that was previously requested."]
   resource_arn : arn;
       [@ocaml.doc "The Amazon Resource Name (ARN) of the resource for the listed tags."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_services_output = {
-  services : service_summary_list;
-      [@ocaml.doc "An array of services with summaries of detail data."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "A token that indicates the location of the next service in the array of services, after \
-         the current requested list of services."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_services_input = {
-  max_results : max_page_results option; [@ocaml.doc "The maximum number of services to list."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "A token that indicates the location of the next service in the array of services, after \
-         the list of services that was previously requested."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_service_templates_output = {
-  templates : service_template_summary_list;
-      [@ocaml.doc "An array of service templates with detail data."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "A token that indicates the location of the next service template in the array of service \
-         templates, after the current requested list of service templates."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_service_templates_input = {
-  max_results : max_page_results option;
-      [@ocaml.doc "The maximum number of service templates to list."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "A token that indicates the location of the next service template in the array of service \
-         templates, after the list of service templates previously requested."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_service_template_versions_output = {
-  template_versions : service_template_version_summary_list;
-      [@ocaml.doc "An array of major or minor versions of a service template with detail data."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "A token that indicates the location of the next major or minor version in the array of \
-         major or minor versions of a service template, after the current requested list of \
-         service major or minor versions."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_service_template_versions_input = {
-  major_version : template_version_part option;
-      [@ocaml.doc
-        "To view a list of minor of versions under a major version of a service template, include \
-         [major Version].\n\n\
-        \ To view a list of major versions of a service template, {i exclude} [major Version]."]
-  template_name : resource_name; [@ocaml.doc "The name of the service template."]
-  max_results : max_page_results option;
-      [@ocaml.doc "The maximum number of major or minor versions of a service template to list."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "A token that indicates the location of the next major or minor version in the array of \
-         major or minor versions of a service template, after the list of major or minor versions \
-         that was previously requested."]
-}
-[@@ocaml.doc ""]
-
-type nonrec empty_next_token = string [@@ocaml.doc ""]
-
-type nonrec list_service_pipeline_provisioned_resources_output = {
-  provisioned_resources : provisioned_resource_list;
-      [@ocaml.doc "An array of provisioned resources for a service and pipeline."]
-  next_token : empty_next_token option;
-      [@ocaml.doc
-        "A token that indicates the location of the next provisioned resource in the array of \
-         provisioned resources, after the current requested list of provisioned resources."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_service_pipeline_provisioned_resources_input = {
-  next_token : empty_next_token option;
-      [@ocaml.doc
-        "A token that indicates the location of the next provisioned resource in the array of \
-         provisioned resources, after the list of provisioned resources that was previously \
-         requested."]
-  service_name : resource_name;
-      [@ocaml.doc "The name of the service whose pipeline's provisioned resources you want."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_service_pipeline_outputs_output = {
-  outputs : outputs_list;
-      [@ocaml.doc "An array of service pipeline Infrastructure as Code (IaC) outputs."]
-  next_token : empty_next_token option;
-      [@ocaml.doc
-        "A token that indicates the location of the next output in the array of outputs, after the \
-         current requested list of outputs."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_service_pipeline_outputs_input = {
-  deployment_id : deployment_id option;
-      [@ocaml.doc "The ID of the deployment you want the outputs for."]
-  next_token : empty_next_token option;
-      [@ocaml.doc
-        "A token that indicates the location of the next output in the array of outputs, after the \
-         list of outputs that was previously requested."]
-  service_name : resource_name;
-      [@ocaml.doc "The name of the service whose pipeline's outputs you want."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_service_instances_sort_by =
-  | NAME [@ocaml.doc ""]
-  | DEPLOYMENT_STATUS [@ocaml.doc ""]
-  | TEMPLATE_NAME [@ocaml.doc ""]
-  | SERVICE_NAME [@ocaml.doc ""]
-  | ENVIRONMENT_NAME [@ocaml.doc ""]
-  | LAST_DEPLOYMENT_ATTEMPTED_AT [@ocaml.doc ""]
-  | CREATED_AT [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec list_service_instances_output = {
-  service_instances : service_instance_summary_list;
-      [@ocaml.doc "An array of service instances with summary data."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "A token that indicates the location of the next service instance in the array of service \
-         instances, after the current requested list of service instances."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_service_instances_filter_by =
-  | NAME [@ocaml.doc ""]
-  | DEPLOYMENT_STATUS [@ocaml.doc ""]
-  | TEMPLATE_NAME [@ocaml.doc ""]
-  | SERVICE_NAME [@ocaml.doc ""]
-  | DEPLOYED_TEMPLATE_VERSION_STATUS [@ocaml.doc ""]
-  | ENVIRONMENT_NAME [@ocaml.doc ""]
-  | LAST_DEPLOYMENT_ATTEMPTED_AT_BEFORE [@ocaml.doc ""]
-  | LAST_DEPLOYMENT_ATTEMPTED_AT_AFTER [@ocaml.doc ""]
-  | CREATED_AT_BEFORE [@ocaml.doc ""]
-  | CREATED_AT_AFTER [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec list_service_instances_filter_value = string [@@ocaml.doc ""]
-
-type nonrec list_service_instances_filter = {
-  value : list_service_instances_filter_value option;
-      [@ocaml.doc
-        "A value to filter by.\n\n\
-        \ With the date/time keys ([*At{Before,After}]), the value is a valid {{: \
-         https://datatracker.ietf.org/doc/html/rfc3339.html }RFC 3339} string with no UTC offset \
-         and with an optional fractional precision (for example, [1985-04-12T23:20:50.52Z])."]
-  key : list_service_instances_filter_by option; [@ocaml.doc "The name of a filtering criterion."]
-}
-[@@ocaml.doc
-  "A filtering criterion to scope down the result list of the [ListServiceInstances] action."]
-
-type nonrec list_service_instances_filter_list = list_service_instances_filter list [@@ocaml.doc ""]
-
-type nonrec list_service_instances_input = {
-  sort_order : sort_order option; [@ocaml.doc "Result list sort order.\n\n Default: [ASCENDING]"]
-  sort_by : list_service_instances_sort_by option;
-      [@ocaml.doc
-        "The field that the result list is sorted by.\n\n\
-        \ When you choose to sort by {!type-list_service_instances_input.service_name}, service \
-         instances within each service are sorted by service instance name.\n\n\
-        \ Default: {!type-list_service_instances_input.service_name}"]
-  filters : list_service_instances_filter_list option;
-      [@ocaml.doc
-        "An array of filtering criteria that scope down the result list. By default, all service \
-         instances in the Amazon Web Services account are returned."]
-  max_results : max_page_results option;
-      [@ocaml.doc "The maximum number of service instances to list."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "A token that indicates the location of the next service in the array of service \
-         instances, after the list of service instances that was previously requested."]
-  service_name : resource_name option;
-      [@ocaml.doc "The name of the service that the service instance belongs to."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_service_instance_provisioned_resources_output = {
-  provisioned_resources : provisioned_resource_list;
-      [@ocaml.doc "An array of provisioned resources for a service instance."]
-  next_token : empty_next_token option;
-      [@ocaml.doc
-        "A token that indicates the location of the next provisioned resource in the array of \
-         provisioned resources, after the current requested list of provisioned resources."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_service_instance_provisioned_resources_input = {
-  next_token : empty_next_token option;
-      [@ocaml.doc
-        "A token that indicates the location of the next provisioned resource in the array of \
-         provisioned resources, after the list of provisioned resources that was previously \
-         requested."]
-  service_instance_name : resource_name;
-      [@ocaml.doc "The name of the service instance whose provisioned resources you want."]
-  service_name : resource_name;
-      [@ocaml.doc
-        "The name of the service that \
-         {!type-list_service_instance_provisioned_resources_input.service_instance_name} is \
-         associated to."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_service_instance_outputs_output = {
-  outputs : outputs_list;
-      [@ocaml.doc "An array of service instance Infrastructure as Code (IaC) outputs."]
-  next_token : empty_next_token option;
-      [@ocaml.doc
-        "A token that indicates the location of the next output in the array of outputs, after the \
-         current requested list of outputs."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_service_instance_outputs_input = {
-  deployment_id : deployment_id option;
-      [@ocaml.doc "The ID of the deployment whose outputs you want."]
-  next_token : empty_next_token option;
-      [@ocaml.doc
-        "A token that indicates the location of the next output in the array of outputs, after the \
-         list of outputs that was previously requested."]
-  service_name : resource_name;
-      [@ocaml.doc
-        "The name of the service that \
-         {!type-list_service_instance_outputs_input.service_instance_name} is associated to."]
-  service_instance_name : resource_name;
-      [@ocaml.doc "The name of the service instance whose outputs you want."]
 }
 [@@ocaml.doc ""]
 
@@ -1793,24 +2212,6 @@ type nonrec list_repository_sync_definitions_input = {
   sync_type : sync_type; [@ocaml.doc "The sync type. The only supported value is [TEMPLATE_SYNC]."]
   repository_provider : repository_provider; [@ocaml.doc "The repository provider."]
   repository_name : repository_name; [@ocaml.doc "The repository name."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_repositories_output = {
-  repositories : repository_summary_list; [@ocaml.doc "An array of repository links."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "A token that indicates the location of the next repository in the array of repositories, \
-         after the current requested list of repositories."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_repositories_input = {
-  max_results : max_page_results option; [@ocaml.doc "The maximum number of repositories to list."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "A token that indicates the location of the next repository in the array of repositories, \
-         after the list of repositories previously requested."]
 }
 [@@ocaml.doc ""]
 
@@ -2324,85 +2725,6 @@ type nonrec get_template_sync_status_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec get_template_sync_config_output = {
-  template_sync_config : template_sync_config option;
-      [@ocaml.doc "The template sync configuration detail data that's returned by Proton."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_template_sync_config_input = {
-  template_type : template_type; [@ocaml.doc "The template type."]
-  template_name : resource_name; [@ocaml.doc "The template name."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_service_template_version_output = {
-  service_template_version : service_template_version;
-      [@ocaml.doc "The detailed data of the requested service template version."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_service_template_version_input = {
-  minor_version : template_version_part;
-      [@ocaml.doc
-        "To get service template minor version detail data, include \
-         {!type-get_service_template_version_input.minor_version}."]
-  major_version : template_version_part;
-      [@ocaml.doc "To get service template major version detail data, include [major Version]."]
-  template_name : resource_name;
-      [@ocaml.doc
-        "The name of the service template a version of which you want to get detailed data for."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_service_template_output = {
-  service_template : service_template;
-      [@ocaml.doc "The detailed data of the requested service template."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_service_template_input = {
-  name : resource_name;
-      [@ocaml.doc "The name of the service template that you want to get detailed data for."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_service_sync_config_output = {
-  service_sync_config : service_sync_config option;
-      [@ocaml.doc "The detailed data of the requested service sync configuration."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_service_sync_config_input = {
-  service_name : resource_name;
-      [@ocaml.doc
-        "The name of the service that you want to get the service sync configuration for."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_service_sync_blocker_summary_output = {
-  service_sync_blocker_summary : service_sync_blocker_summary option;
-      [@ocaml.doc "The detailed data of the requested service sync blocker summary."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_service_sync_blocker_summary_input = {
-  service_instance_name : resource_name option;
-      [@ocaml.doc
-        "The name of the service instance that you want to get the service sync blocker summary \
-         for. If given bothe the instance name and the service name, only the instance is blocked."]
-  service_name : resource_name;
-      [@ocaml.doc
-        "The name of the service that you want to get the service sync blocker summary for. If \
-         given only the service name, all instances are blocked."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_service_output = {
-  service : service option; [@ocaml.doc "The detailed data of the requested service."]
-}
-[@@ocaml.doc ""]
-
 type nonrec get_service_instance_sync_status_output = {
   desired_state : revision option;
       [@ocaml.doc "The service instance sync desired state that's returned by Proton"]
@@ -2418,26 +2740,6 @@ type nonrec get_service_instance_sync_status_input = {
       [@ocaml.doc "The name of the service instance that you want the sync status input for."]
   service_name : resource_name;
       [@ocaml.doc "The name of the service that the service instance belongs to."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_service_instance_output = {
-  service_instance : service_instance;
-      [@ocaml.doc "The detailed data of the requested service instance."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_service_instance_input = {
-  service_name : resource_name;
-      [@ocaml.doc "The name of the service that you want the service instance input for."]
-  name : resource_name;
-      [@ocaml.doc "The name of a service instance that you want to get the detailed data for."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_service_input = {
-  name : resource_name;
-      [@ocaml.doc "The name of the service that you want to get the detailed data for."]
 }
 [@@ocaml.doc ""]
 
@@ -2490,18 +2792,6 @@ type nonrec get_repository_sync_status_input = {
   branch : git_branch_name; [@ocaml.doc "The repository branch."]
   repository_provider : repository_provider; [@ocaml.doc "The repository provider."]
   repository_name : repository_name; [@ocaml.doc "The repository name."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_repository_output = {
-  repository : repository;
-      [@ocaml.doc "The repository link's detail data that's returned by Proton."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_repository_input = {
-  name : repository_name; [@ocaml.doc "The repository name, for example [myrepos/myrepo]."]
-  provider : repository_provider; [@ocaml.doc "The repository provider."]
 }
 [@@ocaml.doc ""]
 
@@ -2682,95 +2972,6 @@ type nonrec get_account_settings_output = {
 
 type nonrec get_account_settings_input = unit [@@ocaml.doc ""]
 
-type nonrec environment_template_version_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec environment_template_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec environment_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec environment_provisioned_resource_resource = Smaws_Lib.CoreTypes.Resource.t
-[@@ocaml.doc ""]
-
-type nonrec environment_output_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec environment_account_connection_resource = Smaws_Lib.CoreTypes.Resource.t
-[@@ocaml.doc ""]
-
-type nonrec deployment_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec delete_template_sync_config_output = {
-  template_sync_config : template_sync_config option;
-      [@ocaml.doc "The template sync configuration detail data that's returned by Proton."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_template_sync_config_input = {
-  template_type : template_type; [@ocaml.doc "The template type."]
-  template_name : resource_name; [@ocaml.doc "The template name."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_service_template_version_output = {
-  service_template_version : service_template_version option;
-      [@ocaml.doc "The detailed data of the service template version being deleted."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_service_template_version_input = {
-  minor_version : template_version_part;
-      [@ocaml.doc "The service template minor version to delete."]
-  major_version : template_version_part;
-      [@ocaml.doc "The service template major version to delete."]
-  template_name : resource_name; [@ocaml.doc "The name of the service template."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_service_template_output = {
-  service_template : service_template option;
-      [@ocaml.doc "The detailed data of the service template being deleted."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_service_template_input = {
-  name : resource_name; [@ocaml.doc "The name of the service template to delete."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_service_sync_config_output = {
-  service_sync_config : service_sync_config option;
-      [@ocaml.doc "The detailed data for the service sync config."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_service_sync_config_input = {
-  service_name : resource_name;
-      [@ocaml.doc
-        "The name of the service that you want to delete the service sync configuration for."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_service_output = {
-  service : service option; [@ocaml.doc "The detailed data of the service being deleted."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_service_input = {
-  name : resource_name; [@ocaml.doc "The name of the service to delete."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_repository_output = {
-  repository : repository option;
-      [@ocaml.doc "The deleted repository link's detail data that's returned by Proton."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_repository_input = {
-  name : repository_name; [@ocaml.doc "The repository name."]
-  provider : repository_provider; [@ocaml.doc "The repository provider."]
-}
-[@@ocaml.doc ""]
-
 type nonrec delete_environment_template_version_output = {
   environment_template_version : environment_template_version option;
       [@ocaml.doc "The detailed data of the environment template version being deleted."]
@@ -2783,277 +2984,6 @@ type nonrec delete_environment_template_version_input = {
   major_version : template_version_part;
       [@ocaml.doc "The environment template major version to delete."]
   template_name : resource_name; [@ocaml.doc "The name of the environment template."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_environment_template_output = {
-  environment_template : environment_template option;
-      [@ocaml.doc "The detailed data of the environment template being deleted."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_environment_template_input = {
-  name : resource_name; [@ocaml.doc "The name of the environment template to delete."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_environment_output = {
-  environment : environment option;
-      [@ocaml.doc "The detailed data of the environment being deleted."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_environment_input = {
-  name : resource_name; [@ocaml.doc "The name of the environment to delete."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_environment_account_connection_output = {
-  environment_account_connection : environment_account_connection option;
-      [@ocaml.doc "The detailed data of the environment account connection being deleted."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_environment_account_connection_input = {
-  id : environment_account_connection_id;
-      [@ocaml.doc "The ID of the environment account connection to delete."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_deployment_output = {
-  deployment : deployment option; [@ocaml.doc "The detailed data of the deployment being deleted."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_deployment_input = {
-  id : deployment_id; [@ocaml.doc "The ID of the deployment to delete."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_component_output = {
-  component : component option; [@ocaml.doc "The detailed data of the component being deleted."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_component_input = {
-  name : resource_name; [@ocaml.doc "The name of the component to delete."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_template_sync_config_output = {
-  template_sync_config : template_sync_config option;
-      [@ocaml.doc "The template sync configuration detail data that's returned by Proton."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_template_sync_config_input = {
-  subdirectory : subdirectory option;
-      [@ocaml.doc
-        "A repository subdirectory path to your template bundle directory. When included, Proton \
-         limits the template bundle search to this repository directory."]
-  branch : git_branch_name; [@ocaml.doc "The repository branch for your template."]
-  repository_name : repository_name;
-      [@ocaml.doc "The repository name (for example, [myrepos/myrepo])."]
-  repository_provider : repository_provider; [@ocaml.doc "The provider type for your repository."]
-  template_type : template_type; [@ocaml.doc "The type of the registered template."]
-  template_name : resource_name; [@ocaml.doc "The name of your registered template."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_service_template_version_output = {
-  service_template_version : service_template_version;
-      [@ocaml.doc "The service template version summary of detail data that's returned by Proton."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_service_template_version_input = {
-  supported_component_sources : service_template_supported_component_source_input_list option;
-      [@ocaml.doc
-        "An array of supported component sources. Components with supported sources can be \
-         attached to service instances based on this service template version.\n\n\
-        \ For more information about components, see {{: \
-         https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html }Proton \
-         components} in the {i Proton User Guide}."]
-  tags : tag_list option;
-      [@ocaml.doc
-        "An optional list of metadata items that you can associate with the Proton service \
-         template version. A tag is a key-value pair.\n\n\
-        \ For more information, see {{: \
-         https://docs.aws.amazon.com/proton/latest/userguide/resources.html }Proton resources and \
-         tagging} in the {i Proton User Guide}."]
-  compatible_environment_templates : compatible_environment_template_input_list;
-      [@ocaml.doc
-        "An array of environment template objects that are compatible with the new service \
-         template version. A service instance based on this service template version can run in \
-         environments based on compatible templates."]
-  source : template_version_source_input;
-      [@ocaml.doc
-        "An object that includes the template bundle S3 bucket path and name for the new version \
-         of a service template."]
-  major_version : template_version_part option;
-      [@ocaml.doc
-        "To create a new minor version of the service template, include a [major Version].\n\n\
-        \ To create a new major and minor version of the service template, {i exclude} [major \
-         Version]."]
-  description : description option;
-      [@ocaml.doc "A description of the new version of a service template."]
-  template_name : resource_name; [@ocaml.doc "The name of the service template."]
-  client_token : client_token option;
-      [@ocaml.doc
-        "When included, if two identical requests are made with the same client token, Proton \
-         returns the service template version that the first request created."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_service_template_output = {
-  service_template : service_template;
-      [@ocaml.doc "The service template detail data that's returned by Proton."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_service_template_input = {
-  tags : tag_list option;
-      [@ocaml.doc
-        "An optional list of metadata items that you can associate with the Proton service \
-         template. A tag is a key-value pair.\n\n\
-        \ For more information, see {{: \
-         https://docs.aws.amazon.com/proton/latest/userguide/resources.html }Proton resources and \
-         tagging} in the {i Proton User Guide}."]
-  pipeline_provisioning : provisioning option;
-      [@ocaml.doc
-        "By default, Proton provides a service pipeline for your service. When this parameter is \
-         included, it indicates that an Proton service pipeline {i isn't} provided for your \
-         service. After it's included, it {i can't} be changed. For more information, see {{: \
-         https://docs.aws.amazon.com/proton/latest/userguide/ag-template-authoring.html#ag-template-bundles \
-         }Template bundles} in the {i Proton User Guide}."]
-  encryption_key : arn option;
-      [@ocaml.doc "A customer provided encryption key that's used to encrypt data."]
-  description : description option; [@ocaml.doc "A description of the service template."]
-  display_name : display_name option;
-      [@ocaml.doc "The name of the service template as displayed in the developer interface."]
-  name : resource_name; [@ocaml.doc "The name of the service template."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_service_sync_config_output = {
-  service_sync_config : service_sync_config option;
-      [@ocaml.doc "The detailed data of the Proton Ops file."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_service_sync_config_input = {
-  file_path : ops_file_path; [@ocaml.doc "The path to the Proton Ops file."]
-  branch : git_branch_name; [@ocaml.doc "The repository branch for your Proton Ops file."]
-  repository_name : repository_name; [@ocaml.doc "The repository name."]
-  repository_provider : repository_provider; [@ocaml.doc "The provider type for your repository."]
-  service_name : resource_name; [@ocaml.doc "The name of the service the Proton Ops file is for."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_service_output = {
-  service : service; [@ocaml.doc "The service detail data that's returned by Proton."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_service_instance_output = {
-  service_instance : service_instance;
-      [@ocaml.doc "The detailed data of the service instance being created."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_service_instance_input = {
-  client_token : client_token option;
-      [@ocaml.doc "The client token of the service instance to create."]
-  tags : tag_list option;
-      [@ocaml.doc
-        "An optional list of metadata items that you can associate with the Proton service \
-         instance. A tag is a key-value pair.\n\n\
-        \ For more information, see {{: \
-         https://docs.aws.amazon.com/proton/latest/userguide/resources.html }Proton resources and \
-         tagging} in the {i Proton User Guide}."]
-  template_minor_version : template_version_part option;
-      [@ocaml.doc
-        "To create a new minor version of the service template, include a [major Version]."]
-  template_major_version : template_version_part option;
-      [@ocaml.doc
-        "To create a new major and minor version of the service template, {i exclude} [major \
-         Version]."]
-  spec : spec_contents; [@ocaml.doc "The spec for the service instance you want to create."]
-  service_name : resource_name;
-      [@ocaml.doc "The name of the service the service instance is added to."]
-  name : resource_name; [@ocaml.doc "The name of the service instance to create."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_service_input = {
-  tags : tag_list option;
-      [@ocaml.doc
-        "An optional list of metadata items that you can associate with the Proton service. A tag \
-         is a key-value pair.\n\n\
-        \ For more information, see {{: \
-         https://docs.aws.amazon.com/proton/latest/userguide/resources.html }Proton resources and \
-         tagging} in the {i Proton User Guide}."]
-  branch_name : git_branch_name option;
-      [@ocaml.doc
-        "The name of the code repository branch that holds the code that's deployed in Proton. {i \
-         Don't} include this parameter if your service template {i doesn't} include a service \
-         pipeline."]
-  repository_id : repository_id option;
-      [@ocaml.doc
-        "The ID of the code repository. {i Don't} include this parameter if your service template \
-         {i doesn't} include a service pipeline."]
-  repository_connection_arn : arn option;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the repository connection. For more information, see \
-         {{: \
-         https://docs.aws.amazon.com/proton/latest/userguide/setting-up-for-service.html#setting-up-vcontrol \
-         }Setting up an AWS CodeStar connection} in the {i Proton User Guide}. {i Don't} include \
-         this parameter if your service template {i doesn't} include a service pipeline."]
-  spec : spec_contents;
-      [@ocaml.doc
-        "A link to a spec file that provides inputs as defined in the service template bundle \
-         schema file. The spec file is in YAML format. {i Don\226\128\153t} include pipeline \
-         inputs in the spec if your service template {i doesn\226\128\153t} include a service \
-         pipeline. For more information, see {{: \
-         https://docs.aws.amazon.com/proton/latest/userguide/ag-create-svc.html }Create a service} \
-         in the {i Proton User Guide}."]
-  template_minor_version : template_version_part option;
-      [@ocaml.doc "The minor version of the service template that was used to create the service."]
-  template_major_version : template_version_part;
-      [@ocaml.doc "The major version of the service template that was used to create the service."]
-  template_name : resource_name;
-      [@ocaml.doc "The name of the service template that's used to create the service."]
-  description : description option; [@ocaml.doc "A description of the Proton service."]
-  name : resource_name; [@ocaml.doc "The service name."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_repository_output = {
-  repository : repository;
-      [@ocaml.doc "The repository link's detail data that's returned by Proton."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_repository_input = {
-  tags : tag_list option;
-      [@ocaml.doc
-        "An optional list of metadata items that you can associate with the Proton repository. A \
-         tag is a key-value pair.\n\n\
-        \ For more information, see {{: \
-         https://docs.aws.amazon.com/proton/latest/userguide/resources.html }Proton resources and \
-         tagging} in the {i Proton User Guide}."]
-  encryption_key : arn option;
-      [@ocaml.doc
-        "The ARN of your customer Amazon Web Services Key Management Service (Amazon Web Services \
-         KMS) key."]
-  connection_arn : arn;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of your AWS CodeStar connection that connects Proton to \
-         your repository provider account. For more information, see {{: \
-         https://docs.aws.amazon.com/proton/latest/userguide/setting-up-for-service.html }Setting \
-         up for Proton} in the {i Proton User Guide}."]
-  name : repository_name; [@ocaml.doc "The repository name (for example, [myrepos/myrepo])."]
-  provider : repository_provider; [@ocaml.doc "The repository provider."]
 }
 [@@ocaml.doc ""]
 
@@ -3090,6 +3020,19 @@ type nonrec create_environment_template_version_input = {
 }
 [@@ocaml.doc ""]
 
+type nonrec environment_template_version_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec delete_environment_template_output = {
+  environment_template : environment_template option;
+      [@ocaml.doc "The detailed data of the environment template being deleted."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_environment_template_input = {
+  name : resource_name; [@ocaml.doc "The name of the environment template to delete."]
+}
+[@@ocaml.doc ""]
+
 type nonrec create_environment_template_output = {
   environment_template : environment_template;
       [@ocaml.doc "The environment template detail data that's returned by Proton."]
@@ -3114,6 +3057,19 @@ type nonrec create_environment_template_input = {
   display_name : display_name option;
       [@ocaml.doc "The environment template name as displayed in the developer interface."]
   name : resource_name; [@ocaml.doc "The name of the environment template."]
+}
+[@@ocaml.doc ""]
+
+type nonrec environment_template_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec delete_environment_output = {
+  environment : environment option;
+      [@ocaml.doc "The detailed data of the environment being deleted."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_environment_input = {
+  name : resource_name; [@ocaml.doc "The name of the environment to delete."]
 }
 [@@ocaml.doc ""]
 
@@ -3195,6 +3151,37 @@ type nonrec create_environment_input = {
 }
 [@@ocaml.doc ""]
 
+type nonrec environment_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec environment_provisioned_resource_resource = Smaws_Lib.CoreTypes.Resource.t
+[@@ocaml.doc ""]
+
+type nonrec environment_output_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec accept_environment_account_connection_output = {
+  environment_account_connection : environment_account_connection;
+      [@ocaml.doc "The environment account connection data that's returned by Proton."]
+}
+[@@ocaml.doc ""]
+
+type nonrec accept_environment_account_connection_input = {
+  id : environment_account_connection_id;
+      [@ocaml.doc "The ID of the environment account connection."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_environment_account_connection_output = {
+  environment_account_connection : environment_account_connection option;
+      [@ocaml.doc "The detailed data of the environment account connection being deleted."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_environment_account_connection_input = {
+  id : environment_account_connection_id;
+      [@ocaml.doc "The ID of the environment account connection to delete."]
+}
+[@@ocaml.doc ""]
+
 type nonrec create_environment_account_connection_output = {
   environment_account_connection : environment_account_connection;
       [@ocaml.doc "The environment account connection detail data that's returned by Proton."]
@@ -3244,6 +3231,31 @@ type nonrec create_environment_account_connection_input = {
       [@ocaml.doc
         "When included, if two identical requests are made with the same client token, Proton \
          returns the environment account connection that the first request created."]
+}
+[@@ocaml.doc ""]
+
+type nonrec environment_account_connection_resource = Smaws_Lib.CoreTypes.Resource.t
+[@@ocaml.doc ""]
+
+type nonrec delete_deployment_output = {
+  deployment : deployment option; [@ocaml.doc "The detailed data of the deployment being deleted."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_deployment_input = {
+  id : deployment_id; [@ocaml.doc "The ID of the deployment to delete."]
+}
+[@@ocaml.doc ""]
+
+type nonrec deployment_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec delete_component_output = {
+  component : component option; [@ocaml.doc "The detailed data of the component being deleted."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_component_input = {
+  name : resource_name; [@ocaml.doc "The name of the component to delete."]
 }
 [@@ocaml.doc ""]
 
@@ -3356,15 +3368,3 @@ type nonrec cancel_component_deployment_input = {
 [@@ocaml.doc ""]
 
 type nonrec account_settings_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec accept_environment_account_connection_output = {
-  environment_account_connection : environment_account_connection;
-      [@ocaml.doc "The environment account connection data that's returned by Proton."]
-}
-[@@ocaml.doc ""]
-
-type nonrec accept_environment_account_connection_input = {
-  id : environment_account_connection_id;
-      [@ocaml.doc "The ID of the environment account connection."]
-}
-[@@ocaml.doc ""]

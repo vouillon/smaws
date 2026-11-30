@@ -1476,12 +1476,6 @@ type nonrec delete_db_cluster_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec db_parameter_group_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec db_instance_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec db_cluster_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
 type nonrec create_db_parameter_group_output = {
   parameters : parameters option;
       [@ocaml.doc "A list of the parameters that comprise the DB parameter group."]
@@ -1508,6 +1502,8 @@ type nonrec create_db_parameter_group_input = {
         "The name of the DB parameter group. The name must be unique per customer and per region."]
 }
 [@@ocaml.doc ""]
+
+type nonrec db_parameter_group_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec create_db_instance_output = {
   next_maintenance_time : Smaws_Lib.Smithy_api.Types.timestamp option;
@@ -1654,6 +1650,8 @@ type nonrec create_db_instance_input = {
 }
 [@@ocaml.doc ""]
 
+type nonrec db_instance_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
 type nonrec create_db_cluster_output = {
   db_cluster_status : cluster_status option; [@ocaml.doc "The status of the DB cluster."]
   db_cluster_id : db_cluster_id option; [@ocaml.doc "A service-generated unique identifier."]
@@ -1742,3 +1740,5 @@ type nonrec create_db_cluster_input = {
          the endpoint. DB cluster names must be unique per customer and per region."]
 }
 [@@ocaml.doc ""]
+
+type nonrec db_cluster_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]

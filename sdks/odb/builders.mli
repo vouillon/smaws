@@ -412,6 +412,24 @@ val make_odb_peering_connection_summary :
   unit ->
   odb_peering_connection_summary
 
+val make_list_odb_peering_connections_output :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  odb_peering_connections:odb_peering_connection_list ->
+  unit ->
+  list_odb_peering_connections_output
+
+val make_list_odb_peering_connections_input :
+  ?odb_network_id:resource_id_or_arn ->
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  unit ->
+  list_odb_peering_connections_input
+
+val make_delete_odb_peering_connection_output : unit -> unit
+
+val make_delete_odb_peering_connection_input :
+  odb_peering_connection_id:resource_id_or_arn -> unit -> delete_odb_peering_connection_input
+
 val make_odb_peering_connection :
   ?percent_progress:Smaws_Lib.Smithy_api.Types.float_ ->
   ?created_at:Smaws_Lib.Smithy_api.Types.timestamp ->
@@ -426,6 +444,31 @@ val make_odb_peering_connection :
   odb_peering_connection_id:resource_id_or_arn ->
   unit ->
   odb_peering_connection
+
+val make_get_odb_peering_connection_output :
+  ?odb_peering_connection:odb_peering_connection -> unit -> get_odb_peering_connection_output
+
+val make_get_odb_peering_connection_input :
+  odb_peering_connection_id:resource_id_or_arn -> unit -> get_odb_peering_connection_input
+
+val make_create_odb_peering_connection_output :
+  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status:resource_status ->
+  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  odb_peering_connection_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  create_odb_peering_connection_output
+
+val make_create_odb_peering_connection_input :
+  ?tags:request_tag_map ->
+  ?client_token:general_input_string ->
+  ?peer_network_route_table_ids:peer_network_route_table_id_list ->
+  ?peer_network_cidrs_to_be_added:peered_cidr_list ->
+  ?display_name:resource_display_name ->
+  peer_network_id:resource_id_or_arn ->
+  odb_network_id:resource_id_or_arn ->
+  unit ->
+  create_odb_peering_connection_input
 
 val make_oci_dns_forwarding_config :
   ?oci_dns_listener_ip:Smaws_Lib.Smithy_api.Types.string_ ->
@@ -491,6 +534,26 @@ val make_odb_network_summary :
   unit ->
   odb_network_summary
 
+val make_list_odb_networks_output :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  odb_networks:odb_network_list ->
+  unit ->
+  list_odb_networks_output
+
+val make_list_odb_networks_input :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  unit ->
+  list_odb_networks_input
+
+val make_delete_odb_network_output : unit -> unit
+
+val make_delete_odb_network_input :
+  delete_associated_resources:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  odb_network_id:resource_id_or_arn ->
+  unit ->
+  delete_odb_network_input
+
 val make_odb_network :
   ?ec2_placement_group_ids:resource_id_list ->
   ?managed_services:managed_services ->
@@ -516,6 +579,1267 @@ val make_odb_network :
   odb_network_id:resource_id_or_arn ->
   unit ->
   odb_network
+
+val make_get_odb_network_output : ?odb_network:odb_network -> unit -> get_odb_network_output
+val make_get_odb_network_input : odb_network_id:resource_id_or_arn -> unit -> get_odb_network_input
+
+val make_create_odb_network_output :
+  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status:resource_status ->
+  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  odb_network_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  create_odb_network_output
+
+val make_create_odb_network_input :
+  ?tags:request_tag_map ->
+  ?cross_region_s3_restore_sources_to_enable:string_list ->
+  ?kms_policy_document:policy_document ->
+  ?sts_policy_document:policy_document ->
+  ?s3_policy_document:policy_document ->
+  ?kms_access:access ->
+  ?sts_access:access ->
+  ?zero_etl_access:access ->
+  ?s3_access:access ->
+  ?client_token:general_input_string ->
+  ?default_dns_prefix:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?custom_domain_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?backup_subnet_cidr:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?availability_zone_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?availability_zone:Smaws_Lib.Smithy_api.Types.string_ ->
+  client_subnet_cidr:Smaws_Lib.Smithy_api.Types.string_ ->
+  display_name:resource_display_name ->
+  unit ->
+  create_odb_network_input
+
+val make_db_node_summary :
+  ?vnic_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?vnic2_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?total_cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?time_maintenance_window_start:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?time_maintenance_window_end:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?created_at:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?software_storage_size_in_g_b:Smaws_Lib.Smithy_api.Types.integer ->
+  ?memory_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?maintenance_type:db_node_maintenance_type ->
+  ?oci_resource_anchor_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?hostname:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?host_ip_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?fault_domain:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?db_system_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?db_server_id:resource_id ->
+  ?db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?backup_vnic_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?backup_vnic2_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?backup_ip_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?additional_details:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status:db_node_resource_status ->
+  ?db_node_arn:resource_arn ->
+  ?db_node_id:resource_id ->
+  unit ->
+  db_node_summary
+
+val make_list_db_nodes_output :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  db_nodes:db_node_list ->
+  unit ->
+  list_db_nodes_output
+
+val make_list_db_nodes_input :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  cloud_vm_cluster_id:resource_id ->
+  unit ->
+  list_db_nodes_input
+
+val make_db_node :
+  ?floating_ip_address:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?private_ip_address:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?vnic_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?vnic2_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?total_cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?time_maintenance_window_start:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?time_maintenance_window_end:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?created_at:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?software_storage_size_in_g_b:Smaws_Lib.Smithy_api.Types.integer ->
+  ?memory_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?maintenance_type:db_node_maintenance_type ->
+  ?oci_resource_anchor_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?hostname:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?host_ip_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?fault_domain:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?db_system_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?db_server_id:resource_id ->
+  ?db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?backup_vnic_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?backup_vnic2_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?backup_ip_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?additional_details:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status:db_node_resource_status ->
+  ?db_node_arn:resource_arn ->
+  ?db_node_id:resource_id ->
+  unit ->
+  db_node
+
+val make_get_db_node_output : ?db_node:db_node -> unit -> get_db_node_output
+
+val make_get_db_node_input :
+  db_node_id:resource_id -> cloud_vm_cluster_id:resource_id -> unit -> get_db_node_input
+
+val make_data_collection_options :
+  ?is_incident_logs_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?is_health_monitoring_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?is_diagnostics_events_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  unit ->
+  data_collection_options
+
+val make_db_iorm_config :
+  ?share:Smaws_Lib.Smithy_api.Types.integer ->
+  ?flash_cache_limit:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?db_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  db_iorm_config
+
+val make_exadata_iorm_config :
+  ?objective:objective ->
+  ?lifecycle_state:iorm_lifecycle_state ->
+  ?lifecycle_details:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?db_plans:db_iorm_config_list ->
+  unit ->
+  exadata_iorm_config
+
+val make_iam_role :
+  ?aws_integration:supported_aws_integration ->
+  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status:iam_role_status ->
+  ?iam_role_arn:role_arn ->
+  unit ->
+  iam_role
+
+val make_cloud_vm_cluster_summary :
+  ?iam_roles:iam_role_list ->
+  ?compute_model:compute_model ->
+  ?percent_progress:Smaws_Lib.Smithy_api.Types.float_ ->
+  ?odb_network_arn:resource_arn ->
+  ?odb_network_id:resource_id_or_arn ->
+  ?vip_ids:string_list ->
+  ?time_zone:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?created_at:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?system_version:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?ssh_public_keys:sensitive_string_list ->
+  ?shape:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?scan_ip_ids:string_list ->
+  ?scan_dns_record_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?scan_dns_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?domain:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?oci_url:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?oci_resource_anchor_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?node_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?memory_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?listener_port:Smaws_Lib.Smithy_api.Types.integer ->
+  ?license_model:license_model ->
+  ?last_update_history_entry_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?is_sparse_diskgroup_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?is_local_backup_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?iorm_config_cache:exadata_iorm_config ->
+  ?hostname:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?gi_version:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?disk_redundancy:disk_redundancy ->
+  ?db_servers:string_list ->
+  ?db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?data_collection_options:data_collection_options ->
+  ?cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?cluster_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?cloud_exadata_infrastructure_arn:resource_arn ->
+  ?cloud_exadata_infrastructure_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?cloud_vm_cluster_arn:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status:resource_status ->
+  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  cloud_vm_cluster_id:resource_id ->
+  unit ->
+  cloud_vm_cluster_summary
+
+val make_list_cloud_vm_clusters_output :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  cloud_vm_clusters:cloud_vm_cluster_list ->
+  unit ->
+  list_cloud_vm_clusters_output
+
+val make_list_cloud_vm_clusters_input :
+  ?cloud_exadata_infrastructure_id:resource_id_or_arn ->
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  unit ->
+  list_cloud_vm_clusters_input
+
+val make_delete_cloud_vm_cluster_output : unit -> unit
+
+val make_delete_cloud_vm_cluster_input :
+  cloud_vm_cluster_id:resource_id -> unit -> delete_cloud_vm_cluster_input
+
+val make_cloud_vm_cluster :
+  ?iam_roles:iam_role_list ->
+  ?compute_model:compute_model ->
+  ?percent_progress:Smaws_Lib.Smithy_api.Types.float_ ->
+  ?odb_network_arn:resource_arn ->
+  ?odb_network_id:resource_id_or_arn ->
+  ?vip_ids:string_list ->
+  ?time_zone:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?created_at:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?system_version:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?ssh_public_keys:sensitive_string_list ->
+  ?shape:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?scan_ip_ids:string_list ->
+  ?scan_dns_record_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?scan_dns_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?domain:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?oci_url:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?oci_resource_anchor_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?node_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?memory_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?listener_port:Smaws_Lib.Smithy_api.Types.integer ->
+  ?license_model:license_model ->
+  ?last_update_history_entry_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?is_sparse_diskgroup_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?is_local_backup_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?iorm_config_cache:exadata_iorm_config ->
+  ?hostname:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?gi_version:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?disk_redundancy:disk_redundancy ->
+  ?db_servers:string_list ->
+  ?db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?data_collection_options:data_collection_options ->
+  ?cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?cluster_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?cloud_exadata_infrastructure_arn:resource_arn ->
+  ?cloud_exadata_infrastructure_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?cloud_vm_cluster_arn:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status:resource_status ->
+  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  cloud_vm_cluster_id:resource_id ->
+  unit ->
+  cloud_vm_cluster
+
+val make_get_cloud_vm_cluster_output :
+  ?cloud_vm_cluster:cloud_vm_cluster -> unit -> get_cloud_vm_cluster_output
+
+val make_get_cloud_vm_cluster_input :
+  cloud_vm_cluster_id:resource_id -> unit -> get_cloud_vm_cluster_input
+
+val make_create_cloud_vm_cluster_output :
+  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status:resource_status ->
+  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  cloud_vm_cluster_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  create_cloud_vm_cluster_output
+
+val make_create_cloud_vm_cluster_input :
+  ?scan_listener_port_tcp:Smaws_Lib.Smithy_api.Types.integer ->
+  ?client_token:general_input_string ->
+  ?time_zone:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?system_version:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?memory_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?license_model:license_model ->
+  ?is_sparse_diskgroup_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?is_local_backup_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?tags:request_tag_map ->
+  ?db_servers:string_list ->
+  ?db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?data_collection_options:data_collection_options ->
+  ?cluster_name:cluster_name ->
+  odb_network_id:resource_id_or_arn ->
+  ssh_public_keys:string_list ->
+  hostname:hostname ->
+  gi_version:Smaws_Lib.Smithy_api.Types.string_ ->
+  display_name:resource_display_name ->
+  cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
+  cloud_exadata_infrastructure_id:resource_id_or_arn ->
+  unit ->
+  create_cloud_vm_cluster_input
+
+val make_db_server_patching_details :
+  ?time_patching_started:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?time_patching_ended:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?patching_status:db_server_patching_status ->
+  ?estimated_patch_duration:Smaws_Lib.Smithy_api.Types.integer ->
+  unit ->
+  db_server_patching_details
+
+val make_db_server_summary :
+  ?autonomous_virtual_machine_ids:string_list ->
+  ?autonomous_vm_cluster_ids:string_list ->
+  ?compute_model:compute_model ->
+  ?vm_cluster_ids:string_list ->
+  ?created_at:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?shape:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?memory_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?max_memory_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?max_db_node_storage_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?max_cpu_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?oci_resource_anchor_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?exadata_infrastructure_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?db_server_patching_details:db_server_patching_details ->
+  ?db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status:resource_status ->
+  ?db_server_id:resource_id ->
+  unit ->
+  db_server_summary
+
+val make_list_db_servers_output :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  db_servers:db_server_list ->
+  unit ->
+  list_db_servers_output
+
+val make_list_db_servers_input :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  cloud_exadata_infrastructure_id:resource_id_or_arn ->
+  unit ->
+  list_db_servers_input
+
+val make_db_server :
+  ?autonomous_virtual_machine_ids:string_list ->
+  ?autonomous_vm_cluster_ids:string_list ->
+  ?compute_model:compute_model ->
+  ?vm_cluster_ids:string_list ->
+  ?created_at:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?shape:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?memory_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?max_memory_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?max_db_node_storage_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?max_cpu_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?oci_resource_anchor_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?exadata_infrastructure_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?db_server_patching_details:db_server_patching_details ->
+  ?db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status:resource_status ->
+  ?db_server_id:resource_id ->
+  unit ->
+  db_server
+
+val make_get_db_server_output : ?db_server:db_server -> unit -> get_db_server_output
+
+val make_get_db_server_input :
+  db_server_id:resource_id ->
+  cloud_exadata_infrastructure_id:resource_id_or_arn ->
+  unit ->
+  get_db_server_input
+
+val make_cloud_autonomous_vm_cluster_resource_details :
+  ?unallocated_adb_storage_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?cloud_autonomous_vm_cluster_id:resource_id ->
+  unit ->
+  cloud_autonomous_vm_cluster_resource_details
+
+val make_cloud_exadata_infrastructure_unallocated_resources :
+  ?ocpus:Smaws_Lib.Smithy_api.Types.integer ->
+  ?memory_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?local_storage_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?cloud_exadata_infrastructure_id:resource_id_or_arn ->
+  ?exadata_storage_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?cloud_exadata_infrastructure_display_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?cloud_autonomous_vm_clusters:cloud_autonomous_vm_cluster_resource_details_list ->
+  unit ->
+  cloud_exadata_infrastructure_unallocated_resources
+
+val make_get_cloud_exadata_infrastructure_unallocated_resources_output :
+  ?cloud_exadata_infrastructure_unallocated_resources:
+    cloud_exadata_infrastructure_unallocated_resources ->
+  unit ->
+  get_cloud_exadata_infrastructure_unallocated_resources_output
+
+val make_get_cloud_exadata_infrastructure_unallocated_resources_input :
+  ?db_servers:string_list ->
+  cloud_exadata_infrastructure_id:resource_id_or_arn ->
+  unit ->
+  get_cloud_exadata_infrastructure_unallocated_resources_input
+
+val make_cloud_exadata_infrastructure_summary :
+  ?compute_model:compute_model ->
+  ?storage_server_type:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?database_server_type:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?percent_progress:Smaws_Lib.Smithy_api.Types.float_ ->
+  ?total_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?created_at:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?storage_server_version:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?storage_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?shape:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?oci_url:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?oci_resource_anchor_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?next_maintenance_run_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?monthly_storage_server_version:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?monthly_db_server_version:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?memory_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?max_memory_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?max_db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?max_data_storage_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?max_cpu_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?maintenance_window:maintenance_window ->
+  ?last_maintenance_run_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?db_server_version:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?customer_contacts_to_send_to_oc_i:customer_contacts ->
+  ?cpu_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?compute_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?availability_zone_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?availability_zone:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?available_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?additional_storage_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?activated_storage_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?cloud_exadata_infrastructure_arn:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status:resource_status ->
+  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  cloud_exadata_infrastructure_id:resource_id_or_arn ->
+  unit ->
+  cloud_exadata_infrastructure_summary
+
+val make_list_cloud_exadata_infrastructures_output :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  cloud_exadata_infrastructures:cloud_exadata_infrastructure_list ->
+  unit ->
+  list_cloud_exadata_infrastructures_output
+
+val make_list_cloud_exadata_infrastructures_input :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  unit ->
+  list_cloud_exadata_infrastructures_input
+
+val make_delete_cloud_exadata_infrastructure_output : unit -> unit
+
+val make_delete_cloud_exadata_infrastructure_input :
+  cloud_exadata_infrastructure_id:resource_id_or_arn ->
+  unit ->
+  delete_cloud_exadata_infrastructure_input
+
+val make_cloud_exadata_infrastructure :
+  ?compute_model:compute_model ->
+  ?storage_server_type:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?database_server_type:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?percent_progress:Smaws_Lib.Smithy_api.Types.float_ ->
+  ?total_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?created_at:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?storage_server_version:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?storage_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?shape:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?oci_url:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?oci_resource_anchor_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?next_maintenance_run_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?monthly_storage_server_version:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?monthly_db_server_version:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?memory_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?max_memory_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?max_db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?max_data_storage_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?max_cpu_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?maintenance_window:maintenance_window ->
+  ?last_maintenance_run_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?db_server_version:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?customer_contacts_to_send_to_oc_i:customer_contacts ->
+  ?cpu_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?compute_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?availability_zone_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?availability_zone:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?available_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?additional_storage_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?activated_storage_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?cloud_exadata_infrastructure_arn:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status:resource_status ->
+  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  cloud_exadata_infrastructure_id:resource_id_or_arn ->
+  unit ->
+  cloud_exadata_infrastructure
+
+val make_get_cloud_exadata_infrastructure_output :
+  ?cloud_exadata_infrastructure:cloud_exadata_infrastructure ->
+  unit ->
+  get_cloud_exadata_infrastructure_output
+
+val make_get_cloud_exadata_infrastructure_input :
+  cloud_exadata_infrastructure_id:resource_id_or_arn ->
+  unit ->
+  get_cloud_exadata_infrastructure_input
+
+val make_create_cloud_exadata_infrastructure_output :
+  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status:resource_status ->
+  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  cloud_exadata_infrastructure_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  create_cloud_exadata_infrastructure_output
+
+val make_create_cloud_exadata_infrastructure_input :
+  ?storage_server_type:general_input_string ->
+  ?database_server_type:general_input_string ->
+  ?client_token:general_input_string ->
+  ?maintenance_window:maintenance_window ->
+  ?customer_contacts_to_send_to_oc_i:customer_contacts ->
+  ?tags:request_tag_map ->
+  ?availability_zone_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?availability_zone:Smaws_Lib.Smithy_api.Types.string_ ->
+  storage_count:Smaws_Lib.Smithy_api.Types.integer ->
+  compute_count:Smaws_Lib.Smithy_api.Types.integer ->
+  shape:general_input_string ->
+  display_name:resource_display_name ->
+  unit ->
+  create_cloud_exadata_infrastructure_input
+
+val make_autonomous_virtual_machine_summary :
+  ?oci_resource_anchor_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?cloud_autonomous_vm_cluster_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?client_ip_address:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?memory_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?db_server_display_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?db_server_id:resource_id ->
+  ?vm_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status:resource_status ->
+  ?autonomous_virtual_machine_id:resource_id ->
+  unit ->
+  autonomous_virtual_machine_summary
+
+val make_list_autonomous_virtual_machines_output :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  autonomous_virtual_machines:autonomous_virtual_machine_list ->
+  unit ->
+  list_autonomous_virtual_machines_output
+
+val make_list_autonomous_virtual_machines_input :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  cloud_autonomous_vm_cluster_id:resource_id ->
+  unit ->
+  list_autonomous_virtual_machines_input
+
+val make_cloud_autonomous_vm_cluster_summary :
+  ?iam_roles:iam_role_list ->
+  ?total_container_databases:Smaws_Lib.Smithy_api.Types.integer ->
+  ?time_zone:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?time_ords_certificate_expires:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_database_ssl_certificate_expires:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?created_at:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?shape:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?scan_listener_port_tls:Smaws_Lib.Smithy_api.Types.integer ->
+  ?scan_listener_port_non_tls:Smaws_Lib.Smithy_api.Types.integer ->
+  ?reserved_cpus:Smaws_Lib.Smithy_api.Types.float_ ->
+  ?reclaimable_cpus:Smaws_Lib.Smithy_api.Types.float_ ->
+  ?provisioned_cpus:Smaws_Lib.Smithy_api.Types.float_ ->
+  ?provisioned_autonomous_container_databases:Smaws_Lib.Smithy_api.Types.integer ->
+  ?provisionable_autonomous_container_databases:Smaws_Lib.Smithy_api.Types.integer ->
+  ?non_provisionable_autonomous_container_databases:Smaws_Lib.Smithy_api.Types.integer ->
+  ?node_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?memory_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?memory_per_oracle_compute_unit_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?max_acds_lowest_scaled_value:Smaws_Lib.Smithy_api.Types.integer ->
+  ?maintenance_window:maintenance_window ->
+  ?license_model:license_model ->
+  ?is_mtls_enabled_vm_cluster:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?oci_url:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?hostname:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?exadata_storage_in_t_bs_lowest_scaled_value:Smaws_Lib.Smithy_api.Types.double ->
+  ?domain:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?description:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?db_servers:string_list ->
+  ?db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?data_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?cpu_percentage:Smaws_Lib.Smithy_api.Types.float_ ->
+  ?cpu_core_count_per_node:Smaws_Lib.Smithy_api.Types.integer ->
+  ?cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?compute_model:compute_model ->
+  ?available_cpus:Smaws_Lib.Smithy_api.Types.float_ ->
+  ?available_container_databases:Smaws_Lib.Smithy_api.Types.integer ->
+  ?available_autonomous_data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?autonomous_data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?autonomous_data_storage_percentage:Smaws_Lib.Smithy_api.Types.float_ ->
+  ?cloud_exadata_infrastructure_arn:resource_arn ->
+  ?cloud_exadata_infrastructure_id:resource_id_or_arn ->
+  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status:resource_status ->
+  ?display_name:resource_display_name ->
+  ?percent_progress:Smaws_Lib.Smithy_api.Types.float_ ->
+  ?oci_resource_anchor_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?odb_network_arn:resource_arn ->
+  ?odb_network_id:resource_id_or_arn ->
+  ?cloud_autonomous_vm_cluster_arn:Smaws_Lib.Smithy_api.Types.string_ ->
+  cloud_autonomous_vm_cluster_id:resource_id ->
+  unit ->
+  cloud_autonomous_vm_cluster_summary
+
+val make_list_cloud_autonomous_vm_clusters_output :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  cloud_autonomous_vm_clusters:cloud_autonomous_vm_cluster_list ->
+  unit ->
+  list_cloud_autonomous_vm_clusters_output
+
+val make_list_cloud_autonomous_vm_clusters_input :
+  ?cloud_exadata_infrastructure_id:resource_id_or_arn ->
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  unit ->
+  list_cloud_autonomous_vm_clusters_input
+
+val make_delete_cloud_autonomous_vm_cluster_output : unit -> unit
+
+val make_delete_cloud_autonomous_vm_cluster_input :
+  cloud_autonomous_vm_cluster_id:resource_id -> unit -> delete_cloud_autonomous_vm_cluster_input
+
+val make_cloud_autonomous_vm_cluster :
+  ?iam_roles:iam_role_list ->
+  ?total_container_databases:Smaws_Lib.Smithy_api.Types.integer ->
+  ?time_zone:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?time_ords_certificate_expires:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_database_ssl_certificate_expires:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?created_at:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?shape:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?scan_listener_port_tls:Smaws_Lib.Smithy_api.Types.integer ->
+  ?scan_listener_port_non_tls:Smaws_Lib.Smithy_api.Types.integer ->
+  ?reserved_cpus:Smaws_Lib.Smithy_api.Types.float_ ->
+  ?reclaimable_cpus:Smaws_Lib.Smithy_api.Types.float_ ->
+  ?provisioned_cpus:Smaws_Lib.Smithy_api.Types.float_ ->
+  ?provisioned_autonomous_container_databases:Smaws_Lib.Smithy_api.Types.integer ->
+  ?provisionable_autonomous_container_databases:Smaws_Lib.Smithy_api.Types.integer ->
+  ?non_provisionable_autonomous_container_databases:Smaws_Lib.Smithy_api.Types.integer ->
+  ?node_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?memory_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?memory_per_oracle_compute_unit_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?max_acds_lowest_scaled_value:Smaws_Lib.Smithy_api.Types.integer ->
+  ?maintenance_window:maintenance_window ->
+  ?license_model:license_model ->
+  ?is_mtls_enabled_vm_cluster:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?oci_url:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?hostname:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?exadata_storage_in_t_bs_lowest_scaled_value:Smaws_Lib.Smithy_api.Types.double ->
+  ?domain:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?description:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?db_servers:string_list ->
+  ?db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?data_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?cpu_percentage:Smaws_Lib.Smithy_api.Types.float_ ->
+  ?cpu_core_count_per_node:Smaws_Lib.Smithy_api.Types.integer ->
+  ?cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?compute_model:compute_model ->
+  ?available_cpus:Smaws_Lib.Smithy_api.Types.float_ ->
+  ?available_container_databases:Smaws_Lib.Smithy_api.Types.integer ->
+  ?available_autonomous_data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?autonomous_data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?autonomous_data_storage_percentage:Smaws_Lib.Smithy_api.Types.float_ ->
+  ?cloud_exadata_infrastructure_arn:resource_arn ->
+  ?cloud_exadata_infrastructure_id:resource_id_or_arn ->
+  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status:resource_status ->
+  ?display_name:resource_display_name ->
+  ?percent_progress:Smaws_Lib.Smithy_api.Types.float_ ->
+  ?oci_resource_anchor_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?odb_network_arn:resource_arn ->
+  ?odb_network_id:resource_id_or_arn ->
+  ?cloud_autonomous_vm_cluster_arn:Smaws_Lib.Smithy_api.Types.string_ ->
+  cloud_autonomous_vm_cluster_id:resource_id ->
+  unit ->
+  cloud_autonomous_vm_cluster
+
+val make_get_cloud_autonomous_vm_cluster_output :
+  ?cloud_autonomous_vm_cluster:cloud_autonomous_vm_cluster ->
+  unit ->
+  get_cloud_autonomous_vm_cluster_output
+
+val make_get_cloud_autonomous_vm_cluster_input :
+  cloud_autonomous_vm_cluster_id:resource_id -> unit -> get_cloud_autonomous_vm_cluster_input
+
+val make_create_cloud_autonomous_vm_cluster_output :
+  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status:resource_status ->
+  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  cloud_autonomous_vm_cluster_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  create_cloud_autonomous_vm_cluster_output
+
+val make_create_cloud_autonomous_vm_cluster_input :
+  ?time_zone:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?tags:request_tag_map ->
+  ?scan_listener_port_tls:Smaws_Lib.Smithy_api.Types.integer ->
+  ?scan_listener_port_non_tls:Smaws_Lib.Smithy_api.Types.integer ->
+  ?maintenance_window:maintenance_window ->
+  ?license_model:license_model ->
+  ?is_mtls_enabled_vm_cluster:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?description:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?db_servers:string_list ->
+  ?client_token:general_input_string ->
+  total_container_databases:Smaws_Lib.Smithy_api.Types.integer ->
+  memory_per_oracle_compute_unit_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  cpu_core_count_per_node:Smaws_Lib.Smithy_api.Types.integer ->
+  autonomous_data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
+  display_name:resource_display_name ->
+  odb_network_id:resource_id_or_arn ->
+  cloud_exadata_infrastructure_id:resource_id_or_arn ->
+  unit ->
+  create_cloud_autonomous_vm_cluster_input
+
+val make_autonomous_database_peer_summary :
+  ?region:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?autonomous_database_arn:resource_arn ->
+  ?autonomous_database_id:resource_id ->
+  unit ->
+  autonomous_database_peer_summary
+
+val make_list_autonomous_database_peers_output :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  autonomous_database_peers:autonomous_database_peer_list ->
+  unit ->
+  list_autonomous_database_peers_output
+
+val make_list_autonomous_database_peers_input :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  autonomous_database_id:resource_id_or_arn ->
+  unit ->
+  list_autonomous_database_peers_input
+
+val make_database_connection_string_profile :
+  ?value:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?tls_authentication:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?syntax_format:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?session_mode:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?protocol:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?is_regional:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?host_format:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?consumer_group:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  database_connection_string_profile
+
+val make_autonomous_database_connection_strings :
+  ?profiles:database_connection_string_profile_list ->
+  ?low:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?medium:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?high:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?dedicated:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?all_connection_strings:database_connection_string_map ->
+  unit ->
+  autonomous_database_connection_strings
+
+val make_autonomous_database_apex :
+  ?ords_version:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?apex_version:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  autonomous_database_apex
+
+val make_database_standby_summary :
+  ?time_maintenance_end:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_maintenance_begin:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_disaster_recovery_role_changed:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_data_guard_role_changed:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?maintenance_target_component:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status:autonomous_database_resource_status ->
+  ?lag_time_in_seconds:Smaws_Lib.Smithy_api.Types.integer ->
+  ?availability_domain:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  database_standby_summary
+
+val make_autonomous_database_connection_urls :
+  ?sql_dev_web_url:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?spatial_studio_url:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?ords_url:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?mongo_db_url:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?machine_learning_user_management_url:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?machine_learning_notebook_url:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?graph_studio_url:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?database_transforms_url:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?apex_url:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  autonomous_database_connection_urls
+
+val make_disaster_recovery_configuration :
+  ?time_snapshot_standby_enabled_till:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?is_snapshot_standby:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?is_replicate_automatic_backups:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?disaster_recovery_type:disaster_recovery_type ->
+  unit ->
+  disaster_recovery_configuration
+
+val make_aws_encryption_key_configuration :
+  ?kms_key_id:kms_key_id_or_arn ->
+  ?external_id_type:external_id_type ->
+  ?iam_role_arn:role_arn ->
+  unit ->
+  aws_encryption_key_configuration
+
+val make_oci_encryption_key_configuration :
+  vault_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  kms_key_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  oci_encryption_key_configuration
+
+val make_encryption_summary :
+  ?encryption_key_configuration:encryption_key_configuration ->
+  ?encryption_key_provider:encryption_key_provider ->
+  unit ->
+  encryption_summary
+
+val make_autonomous_database_summary :
+  ?time_undeleted:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?next_long_term_backup_time_stamp:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_until_reconnect_clone_enabled:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_disaster_recovery_role_changed:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_reclamation_of_free_autonomous_database:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_deletion_of_free_autonomous_database:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_of_auto_refresh_start:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_of_next_refresh:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_of_last_refresh_point:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_of_last_refresh:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_of_last_failover:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_of_last_switchover:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_data_guard_role_changed:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_local_data_guard_enabled:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_maintenance_end:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_maintenance_begin:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_of_last_backup:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?created_at:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?encryption_summary:encryption_summary ->
+  ?resource_pool_summary:resource_pool_summary ->
+  ?total_backup_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?is_backup_retention_locked:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?long_term_backup_schedule:long_term_backup_schedule ->
+  ?backup_retention_period_in_days:Smaws_Lib.Smithy_api.Types.integer ->
+  ?clone_table_space_list:integer_list ->
+  ?is_reconnect_clone_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?auto_refresh_point_lag_in_seconds:Smaws_Lib.Smithy_api.Types.integer ->
+  ?auto_refresh_frequency_in_seconds:Smaws_Lib.Smithy_api.Types.integer ->
+  ?refreshable_status:refreshable_status ->
+  ?refreshable_mode:refreshable_mode ->
+  ?is_refreshable_clone:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?remote_disaster_recovery_configuration:disaster_recovery_configuration ->
+  ?local_adg_auto_failover_max_data_loss_limit:Smaws_Lib.Smithy_api.Types.integer ->
+  ?failed_data_recovery_in_seconds:Smaws_Lib.Smithy_api.Types.integer ->
+  ?peer_db_ids:string_list ->
+  ?role:data_guard_role ->
+  ?local_disaster_recovery_type:disaster_recovery_type ->
+  ?is_remote_data_guard_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?is_local_data_guard_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?standby_allowlisted_ips_source:standby_allowlisted_ips_source ->
+  ?standby_allowlisted_ips:string_list ->
+  ?allowlisted_ips:string_list ->
+  ?private_endpoint_label:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?private_endpoint_ip:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?private_endpoint:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?odb_network_arn:resource_arn ->
+  ?odb_network_id:resource_id ->
+  ?is_auto_scaling_for_storage_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?in_memory_area_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?allocated_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?actual_used_data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?used_data_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?used_data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?data_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?is_auto_scaling_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?provisionable_cpus:integer_list ->
+  ?memory_per_oracle_compute_unit_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?compute_model:compute_model ->
+  ?compute_count:Smaws_Lib.Smithy_api.Types.float_ ->
+  ?resource_pool_leader_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?scheduled_operations:scheduled_operation_details_list ->
+  ?db_tools_details:database_tool_list ->
+  ?connection_urls:autonomous_database_connection_urls ->
+  ?maintenance_target_component:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?availability_zone_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?availability_zone:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?operations_insights_status:operations_insights_status ->
+  ?database_management_status:database_management_status ->
+  ?data_safe_status:data_safe_status ->
+  ?local_standby_db:database_standby_summary ->
+  ?standby_db:database_standby_summary ->
+  ?apex_details:autonomous_database_apex ->
+  ?customer_contacts:customer_contacts ->
+  ?sql_web_developer_url:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?service_console_url:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?connection_string_details:autonomous_database_connection_strings ->
+  ?byol_compute_count_limit:Smaws_Lib.Smithy_api.Types.integer ->
+  ?available_upgrade_versions:string_list ->
+  ?net_services_architecture:net_services_architecture ->
+  ?autonomous_maintenance_schedule_type:autonomous_maintenance_schedule_type ->
+  ?is_mtls_connection_required:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?permission_level:permission_level ->
+  ?open_mode:open_mode ->
+  ?license_model:license_model ->
+  ?database_edition:database_edition ->
+  ?ncharacter_set:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?character_set:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?db_workload:db_workload ->
+  ?db_version:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?database_type:database_type ->
+  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status:autonomous_database_resource_status ->
+  ?source_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?db_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?oci_url:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?percent_progress:Smaws_Lib.Smithy_api.Types.float_ ->
+  ?oci_resource_anchor_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?autonomous_database_arn:resource_arn ->
+  ?autonomous_database_id:resource_id_or_arn ->
+  unit ->
+  autonomous_database_summary
+
+val make_list_autonomous_database_clones_output :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  autonomous_database_clones:autonomous_database_list ->
+  unit ->
+  list_autonomous_database_clones_output
+
+val make_list_autonomous_database_clones_input :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  autonomous_database_id:resource_id_or_arn ->
+  unit ->
+  list_autonomous_database_clones_input
+
+val make_autonomous_database_wallet_details :
+  ?time_rotated:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?status:autonomous_database_wallet_status ->
+  unit ->
+  autonomous_database_wallet_details
+
+val make_get_autonomous_database_wallet_details_output :
+  autonomous_database_wallet_details:autonomous_database_wallet_details ->
+  unit ->
+  get_autonomous_database_wallet_details_output
+
+val make_get_autonomous_database_wallet_details_input :
+  autonomous_database_id:resource_id_or_arn -> unit -> get_autonomous_database_wallet_details_input
+
+val make_failover_autonomous_database_output :
+  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status:autonomous_database_resource_status ->
+  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  autonomous_database_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  failover_autonomous_database_output
+
+val make_failover_autonomous_database_input :
+  ?peer_db_arn:resource_arn ->
+  autonomous_database_id:resource_id_or_arn ->
+  unit ->
+  failover_autonomous_database_input
+
+val make_create_autonomous_database_wallet_output :
+  autonomous_database_wallet_file:autonomous_database_wallet_file ->
+  unit ->
+  create_autonomous_database_wallet_output
+
+val make_create_autonomous_database_wallet_input :
+  ?client_token:general_input_string ->
+  ?wallet_type:wallet_type ->
+  password:sensitive_string ->
+  autonomous_database_id:resource_id_or_arn ->
+  unit ->
+  create_autonomous_database_wallet_input
+
+val make_list_autonomous_databases_output :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  autonomous_databases:autonomous_database_list ->
+  unit ->
+  list_autonomous_databases_output
+
+val make_list_autonomous_databases_input :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  unit ->
+  list_autonomous_databases_input
+
+val make_delete_autonomous_database_output : unit -> unit
+
+val make_delete_autonomous_database_input :
+  autonomous_database_id:resource_id_or_arn -> unit -> delete_autonomous_database_input
+
+val make_autonomous_database :
+  ?time_undeleted:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?next_long_term_backup_time_stamp:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_until_reconnect_clone_enabled:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_disaster_recovery_role_changed:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_reclamation_of_free_autonomous_database:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_deletion_of_free_autonomous_database:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_of_auto_refresh_start:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_of_next_refresh:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_of_last_refresh_point:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_of_last_refresh:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_of_last_failover:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_of_last_switchover:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_data_guard_role_changed:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_local_data_guard_enabled:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_maintenance_end:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_maintenance_begin:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_of_last_backup:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?created_at:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?encryption_summary:encryption_summary ->
+  ?resource_pool_summary:resource_pool_summary ->
+  ?total_backup_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?is_backup_retention_locked:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?long_term_backup_schedule:long_term_backup_schedule ->
+  ?backup_retention_period_in_days:Smaws_Lib.Smithy_api.Types.integer ->
+  ?clone_table_space_list:integer_list ->
+  ?is_reconnect_clone_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?auto_refresh_point_lag_in_seconds:Smaws_Lib.Smithy_api.Types.integer ->
+  ?auto_refresh_frequency_in_seconds:Smaws_Lib.Smithy_api.Types.integer ->
+  ?refreshable_status:refreshable_status ->
+  ?refreshable_mode:refreshable_mode ->
+  ?is_refreshable_clone:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?remote_disaster_recovery_configuration:disaster_recovery_configuration ->
+  ?local_adg_auto_failover_max_data_loss_limit:Smaws_Lib.Smithy_api.Types.integer ->
+  ?failed_data_recovery_in_seconds:Smaws_Lib.Smithy_api.Types.integer ->
+  ?peer_db_ids:string_list ->
+  ?role:data_guard_role ->
+  ?local_disaster_recovery_type:disaster_recovery_type ->
+  ?is_remote_data_guard_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?is_local_data_guard_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?standby_allowlisted_ips_source:standby_allowlisted_ips_source ->
+  ?standby_allowlisted_ips:string_list ->
+  ?allowlisted_ips:string_list ->
+  ?private_endpoint_label:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?private_endpoint_ip:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?private_endpoint:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?odb_network_arn:resource_arn ->
+  ?odb_network_id:resource_id ->
+  ?is_auto_scaling_for_storage_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?in_memory_area_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?allocated_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?actual_used_data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?used_data_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?used_data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?data_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?is_auto_scaling_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?provisionable_cpus:integer_list ->
+  ?memory_per_oracle_compute_unit_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?compute_model:compute_model ->
+  ?compute_count:Smaws_Lib.Smithy_api.Types.float_ ->
+  ?resource_pool_leader_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?scheduled_operations:scheduled_operation_details_list ->
+  ?db_tools_details:database_tool_list ->
+  ?connection_urls:autonomous_database_connection_urls ->
+  ?maintenance_target_component:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?availability_zone_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?availability_zone:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?operations_insights_status:operations_insights_status ->
+  ?database_management_status:database_management_status ->
+  ?data_safe_status:data_safe_status ->
+  ?local_standby_db:database_standby_summary ->
+  ?standby_db:database_standby_summary ->
+  ?apex_details:autonomous_database_apex ->
+  ?customer_contacts:customer_contacts ->
+  ?sql_web_developer_url:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?service_console_url:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?connection_string_details:autonomous_database_connection_strings ->
+  ?byol_compute_count_limit:Smaws_Lib.Smithy_api.Types.integer ->
+  ?available_upgrade_versions:string_list ->
+  ?net_services_architecture:net_services_architecture ->
+  ?autonomous_maintenance_schedule_type:autonomous_maintenance_schedule_type ->
+  ?is_mtls_connection_required:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?permission_level:permission_level ->
+  ?open_mode:open_mode ->
+  ?license_model:license_model ->
+  ?database_edition:database_edition ->
+  ?ncharacter_set:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?character_set:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?db_workload:db_workload ->
+  ?db_version:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?database_type:database_type ->
+  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status:autonomous_database_resource_status ->
+  ?source_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?db_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?oci_url:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?percent_progress:Smaws_Lib.Smithy_api.Types.float_ ->
+  ?oci_resource_anchor_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?autonomous_database_arn:resource_arn ->
+  ?autonomous_database_id:resource_id_or_arn ->
+  unit ->
+  autonomous_database
+
+val make_get_autonomous_database_output :
+  autonomous_database:autonomous_database -> unit -> get_autonomous_database_output
+
+val make_get_autonomous_database_input :
+  autonomous_database_id:resource_id_or_arn -> unit -> get_autonomous_database_input
+
+val make_create_autonomous_database_output :
+  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status:autonomous_database_resource_status ->
+  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  autonomous_database_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  create_autonomous_database_output
+
+val make_create_autonomous_database_input :
+  ?tags:request_tag_map ->
+  ?client_token:general_input_string ->
+  ?encryption_key_configuration:encryption_key_configuration_input ->
+  ?encryption_key_provider:encryption_key_provider_input ->
+  ?source_configuration:source_configuration ->
+  ?source:source_type ->
+  ?db_tools_details:database_tool_list ->
+  ?is_mtls_connection_required:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?is_local_data_guard_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?is_backup_retention_locked:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?transportable_tablespace:transportable_tablespace ->
+  ?allowlisted_ips:string_list ->
+  ?standby_allowlisted_ips:string_list ->
+  ?scheduled_operations:scheduled_operation_details_list ->
+  ?resource_pool_summary:resource_pool_summary ->
+  ?resource_pool_leader_id:resource_id_or_arn ->
+  ?private_endpoint_label:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?private_endpoint_ip:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?customer_contacts_to_send_to_oc_i:customer_contacts ->
+  ?cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
+  ?byol_compute_count_limit:Smaws_Lib.Smithy_api.Types.double ->
+  ?backup_retention_period_in_days:Smaws_Lib.Smithy_api.Types.integer ->
+  ?autonomous_maintenance_schedule_type:autonomous_maintenance_schedule_type ->
+  ?standby_allowlisted_ips_source:standby_allowlisted_ips_source ->
+  ?database_edition:database_edition ->
+  ?db_version:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?ncharacter_set:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?character_set:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?license_model:license_model ->
+  ?is_auto_scaling_for_storage_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?is_auto_scaling_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?db_workload:db_workload ->
+  ?data_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.integer ->
+  ?compute_count:Smaws_Lib.Smithy_api.Types.double ->
+  ?admin_password:sensitive_string ->
+  ?db_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?display_name:resource_display_name ->
+  ?odb_network_id:resource_id_or_arn ->
+  unit ->
+  create_autonomous_database_input
+
+val make_autonomous_database_backup_summary :
+  ?type_:autonomous_database_backup_type ->
+  ?time_ended:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_started:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_available_till:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?retention_period_in_days:Smaws_Lib.Smithy_api.Types.integer ->
+  ?is_automatic:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status:autonomous_database_backup_status ->
+  ?db_version:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?autonomous_database_id:resource_id ->
+  ?autonomous_database_backup_arn:resource_arn ->
+  ?autonomous_database_backup_id:resource_id ->
+  unit ->
+  autonomous_database_backup_summary
+
+val make_list_autonomous_database_backups_output :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  autonomous_database_backups:autonomous_database_backup_list ->
+  unit ->
+  list_autonomous_database_backups_output
+
+val make_list_autonomous_database_backups_input :
+  ?type_:autonomous_database_backup_type ->
+  ?status:autonomous_database_backup_status ->
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  autonomous_database_id:resource_id ->
+  unit ->
+  list_autonomous_database_backups_input
+
+val make_delete_autonomous_database_backup_output : unit -> unit
+
+val make_delete_autonomous_database_backup_input :
+  autonomous_database_backup_id:resource_id -> unit -> delete_autonomous_database_backup_input
+
+val make_autonomous_database_backup :
+  ?type_:autonomous_database_backup_type ->
+  ?time_ended:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_started:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?time_available_till:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
+  ?retention_period_in_days:Smaws_Lib.Smithy_api.Types.integer ->
+  ?is_automatic:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status:autonomous_database_backup_status ->
+  ?db_version:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?autonomous_database_id:resource_id ->
+  ?autonomous_database_backup_arn:resource_arn ->
+  ?autonomous_database_backup_id:resource_id ->
+  unit ->
+  autonomous_database_backup
+
+val make_get_autonomous_database_backup_output :
+  ?autonomous_database_backup:autonomous_database_backup ->
+  unit ->
+  get_autonomous_database_backup_output
+
+val make_get_autonomous_database_backup_input :
+  autonomous_database_backup_id:resource_id -> unit -> get_autonomous_database_backup_input
+
+val make_create_autonomous_database_backup_output :
+  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status:resource_status ->
+  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  autonomous_database_backup_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  create_autonomous_database_backup_output
+
+val make_create_autonomous_database_backup_input :
+  ?tags:request_tag_map ->
+  ?client_token:general_input_string ->
+  ?retention_period_in_days:Smaws_Lib.Smithy_api.Types.integer ->
+  ?display_name:resource_display_name ->
+  autonomous_database_id:resource_id_or_arn ->
+  unit ->
+  create_autonomous_database_backup_input
 
 val make_list_tags_for_resource_response :
   ?tags:response_tag_map -> unit -> list_tags_for_resource_response
@@ -688,1327 +2012,3 @@ val make_accept_marketplace_registration_input :
   marketplace_registration_token:Smaws_Lib.Smithy_api.Types.string_ ->
   unit ->
   accept_marketplace_registration_input
-
-val make_oci_encryption_key_configuration :
-  vault_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  kms_key_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  oci_encryption_key_configuration
-
-val make_list_odb_peering_connections_output :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  odb_peering_connections:odb_peering_connection_list ->
-  unit ->
-  list_odb_peering_connections_output
-
-val make_list_odb_peering_connections_input :
-  ?odb_network_id:resource_id_or_arn ->
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  unit ->
-  list_odb_peering_connections_input
-
-val make_list_odb_networks_output :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  odb_networks:odb_network_list ->
-  unit ->
-  list_odb_networks_output
-
-val make_list_odb_networks_input :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  unit ->
-  list_odb_networks_input
-
-val make_db_server_patching_details :
-  ?time_patching_started:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?time_patching_ended:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?patching_status:db_server_patching_status ->
-  ?estimated_patch_duration:Smaws_Lib.Smithy_api.Types.integer ->
-  unit ->
-  db_server_patching_details
-
-val make_db_server_summary :
-  ?autonomous_virtual_machine_ids:string_list ->
-  ?autonomous_vm_cluster_ids:string_list ->
-  ?compute_model:compute_model ->
-  ?vm_cluster_ids:string_list ->
-  ?created_at:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?shape:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?memory_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?max_memory_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?max_db_node_storage_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?max_cpu_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?oci_resource_anchor_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?exadata_infrastructure_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?db_server_patching_details:db_server_patching_details ->
-  ?db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status:resource_status ->
-  ?db_server_id:resource_id ->
-  unit ->
-  db_server_summary
-
-val make_list_db_servers_output :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  db_servers:db_server_list ->
-  unit ->
-  list_db_servers_output
-
-val make_list_db_servers_input :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  cloud_exadata_infrastructure_id:resource_id_or_arn ->
-  unit ->
-  list_db_servers_input
-
-val make_db_node_summary :
-  ?vnic_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?vnic2_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?total_cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?time_maintenance_window_start:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?time_maintenance_window_end:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?created_at:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?software_storage_size_in_g_b:Smaws_Lib.Smithy_api.Types.integer ->
-  ?memory_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?maintenance_type:db_node_maintenance_type ->
-  ?oci_resource_anchor_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?hostname:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?host_ip_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?fault_domain:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?db_system_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?db_server_id:resource_id ->
-  ?db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?backup_vnic_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?backup_vnic2_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?backup_ip_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?additional_details:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status:db_node_resource_status ->
-  ?db_node_arn:resource_arn ->
-  ?db_node_id:resource_id ->
-  unit ->
-  db_node_summary
-
-val make_list_db_nodes_output :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  db_nodes:db_node_list ->
-  unit ->
-  list_db_nodes_output
-
-val make_list_db_nodes_input :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  cloud_vm_cluster_id:resource_id ->
-  unit ->
-  list_db_nodes_input
-
-val make_data_collection_options :
-  ?is_incident_logs_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?is_health_monitoring_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?is_diagnostics_events_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  unit ->
-  data_collection_options
-
-val make_db_iorm_config :
-  ?share:Smaws_Lib.Smithy_api.Types.integer ->
-  ?flash_cache_limit:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?db_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  db_iorm_config
-
-val make_exadata_iorm_config :
-  ?objective:objective ->
-  ?lifecycle_state:iorm_lifecycle_state ->
-  ?lifecycle_details:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?db_plans:db_iorm_config_list ->
-  unit ->
-  exadata_iorm_config
-
-val make_iam_role :
-  ?aws_integration:supported_aws_integration ->
-  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status:iam_role_status ->
-  ?iam_role_arn:role_arn ->
-  unit ->
-  iam_role
-
-val make_cloud_vm_cluster_summary :
-  ?iam_roles:iam_role_list ->
-  ?compute_model:compute_model ->
-  ?percent_progress:Smaws_Lib.Smithy_api.Types.float_ ->
-  ?odb_network_arn:resource_arn ->
-  ?odb_network_id:resource_id_or_arn ->
-  ?vip_ids:string_list ->
-  ?time_zone:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?created_at:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?system_version:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?ssh_public_keys:sensitive_string_list ->
-  ?shape:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?scan_ip_ids:string_list ->
-  ?scan_dns_record_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?scan_dns_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?domain:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?oci_url:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?oci_resource_anchor_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?node_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?memory_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?listener_port:Smaws_Lib.Smithy_api.Types.integer ->
-  ?license_model:license_model ->
-  ?last_update_history_entry_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?is_sparse_diskgroup_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?is_local_backup_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?iorm_config_cache:exadata_iorm_config ->
-  ?hostname:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?gi_version:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?disk_redundancy:disk_redundancy ->
-  ?db_servers:string_list ->
-  ?db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?data_collection_options:data_collection_options ->
-  ?cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?cluster_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?cloud_exadata_infrastructure_arn:resource_arn ->
-  ?cloud_exadata_infrastructure_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?cloud_vm_cluster_arn:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status:resource_status ->
-  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  cloud_vm_cluster_id:resource_id ->
-  unit ->
-  cloud_vm_cluster_summary
-
-val make_list_cloud_vm_clusters_output :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  cloud_vm_clusters:cloud_vm_cluster_list ->
-  unit ->
-  list_cloud_vm_clusters_output
-
-val make_list_cloud_vm_clusters_input :
-  ?cloud_exadata_infrastructure_id:resource_id_or_arn ->
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  unit ->
-  list_cloud_vm_clusters_input
-
-val make_cloud_exadata_infrastructure_summary :
-  ?compute_model:compute_model ->
-  ?storage_server_type:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?database_server_type:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?percent_progress:Smaws_Lib.Smithy_api.Types.float_ ->
-  ?total_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?created_at:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?storage_server_version:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?storage_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?shape:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?oci_url:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?oci_resource_anchor_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?next_maintenance_run_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?monthly_storage_server_version:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?monthly_db_server_version:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?memory_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?max_memory_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?max_db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?max_data_storage_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?max_cpu_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?maintenance_window:maintenance_window ->
-  ?last_maintenance_run_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?db_server_version:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?customer_contacts_to_send_to_oc_i:customer_contacts ->
-  ?cpu_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?compute_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?availability_zone_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?availability_zone:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?available_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?additional_storage_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?activated_storage_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?cloud_exadata_infrastructure_arn:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status:resource_status ->
-  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  cloud_exadata_infrastructure_id:resource_id_or_arn ->
-  unit ->
-  cloud_exadata_infrastructure_summary
-
-val make_list_cloud_exadata_infrastructures_output :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  cloud_exadata_infrastructures:cloud_exadata_infrastructure_list ->
-  unit ->
-  list_cloud_exadata_infrastructures_output
-
-val make_list_cloud_exadata_infrastructures_input :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  unit ->
-  list_cloud_exadata_infrastructures_input
-
-val make_cloud_autonomous_vm_cluster_summary :
-  ?iam_roles:iam_role_list ->
-  ?total_container_databases:Smaws_Lib.Smithy_api.Types.integer ->
-  ?time_zone:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?time_ords_certificate_expires:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_database_ssl_certificate_expires:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?created_at:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?shape:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?scan_listener_port_tls:Smaws_Lib.Smithy_api.Types.integer ->
-  ?scan_listener_port_non_tls:Smaws_Lib.Smithy_api.Types.integer ->
-  ?reserved_cpus:Smaws_Lib.Smithy_api.Types.float_ ->
-  ?reclaimable_cpus:Smaws_Lib.Smithy_api.Types.float_ ->
-  ?provisioned_cpus:Smaws_Lib.Smithy_api.Types.float_ ->
-  ?provisioned_autonomous_container_databases:Smaws_Lib.Smithy_api.Types.integer ->
-  ?provisionable_autonomous_container_databases:Smaws_Lib.Smithy_api.Types.integer ->
-  ?non_provisionable_autonomous_container_databases:Smaws_Lib.Smithy_api.Types.integer ->
-  ?node_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?memory_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?memory_per_oracle_compute_unit_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?max_acds_lowest_scaled_value:Smaws_Lib.Smithy_api.Types.integer ->
-  ?maintenance_window:maintenance_window ->
-  ?license_model:license_model ->
-  ?is_mtls_enabled_vm_cluster:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?oci_url:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?hostname:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?exadata_storage_in_t_bs_lowest_scaled_value:Smaws_Lib.Smithy_api.Types.double ->
-  ?domain:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?description:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?db_servers:string_list ->
-  ?db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?data_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?cpu_percentage:Smaws_Lib.Smithy_api.Types.float_ ->
-  ?cpu_core_count_per_node:Smaws_Lib.Smithy_api.Types.integer ->
-  ?cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?compute_model:compute_model ->
-  ?available_cpus:Smaws_Lib.Smithy_api.Types.float_ ->
-  ?available_container_databases:Smaws_Lib.Smithy_api.Types.integer ->
-  ?available_autonomous_data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?autonomous_data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?autonomous_data_storage_percentage:Smaws_Lib.Smithy_api.Types.float_ ->
-  ?cloud_exadata_infrastructure_arn:resource_arn ->
-  ?cloud_exadata_infrastructure_id:resource_id_or_arn ->
-  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status:resource_status ->
-  ?display_name:resource_display_name ->
-  ?percent_progress:Smaws_Lib.Smithy_api.Types.float_ ->
-  ?oci_resource_anchor_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?odb_network_arn:resource_arn ->
-  ?odb_network_id:resource_id_or_arn ->
-  ?cloud_autonomous_vm_cluster_arn:Smaws_Lib.Smithy_api.Types.string_ ->
-  cloud_autonomous_vm_cluster_id:resource_id ->
-  unit ->
-  cloud_autonomous_vm_cluster_summary
-
-val make_list_cloud_autonomous_vm_clusters_output :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  cloud_autonomous_vm_clusters:cloud_autonomous_vm_cluster_list ->
-  unit ->
-  list_cloud_autonomous_vm_clusters_output
-
-val make_list_cloud_autonomous_vm_clusters_input :
-  ?cloud_exadata_infrastructure_id:resource_id_or_arn ->
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  unit ->
-  list_cloud_autonomous_vm_clusters_input
-
-val make_autonomous_virtual_machine_summary :
-  ?oci_resource_anchor_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?cloud_autonomous_vm_cluster_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?client_ip_address:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?memory_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?db_server_display_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?db_server_id:resource_id ->
-  ?vm_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status:resource_status ->
-  ?autonomous_virtual_machine_id:resource_id ->
-  unit ->
-  autonomous_virtual_machine_summary
-
-val make_list_autonomous_virtual_machines_output :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  autonomous_virtual_machines:autonomous_virtual_machine_list ->
-  unit ->
-  list_autonomous_virtual_machines_output
-
-val make_list_autonomous_virtual_machines_input :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  cloud_autonomous_vm_cluster_id:resource_id ->
-  unit ->
-  list_autonomous_virtual_machines_input
-
-val make_database_connection_string_profile :
-  ?value:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?tls_authentication:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?syntax_format:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?session_mode:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?protocol:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?is_regional:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?host_format:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?consumer_group:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  database_connection_string_profile
-
-val make_autonomous_database_connection_strings :
-  ?profiles:database_connection_string_profile_list ->
-  ?low:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?medium:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?high:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?dedicated:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?all_connection_strings:database_connection_string_map ->
-  unit ->
-  autonomous_database_connection_strings
-
-val make_autonomous_database_apex :
-  ?ords_version:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?apex_version:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  autonomous_database_apex
-
-val make_database_standby_summary :
-  ?time_maintenance_end:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_maintenance_begin:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_disaster_recovery_role_changed:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_data_guard_role_changed:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?maintenance_target_component:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status:autonomous_database_resource_status ->
-  ?lag_time_in_seconds:Smaws_Lib.Smithy_api.Types.integer ->
-  ?availability_domain:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  database_standby_summary
-
-val make_autonomous_database_connection_urls :
-  ?sql_dev_web_url:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?spatial_studio_url:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?ords_url:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?mongo_db_url:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?machine_learning_user_management_url:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?machine_learning_notebook_url:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?graph_studio_url:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?database_transforms_url:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?apex_url:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  autonomous_database_connection_urls
-
-val make_disaster_recovery_configuration :
-  ?time_snapshot_standby_enabled_till:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?is_snapshot_standby:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?is_replicate_automatic_backups:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?disaster_recovery_type:disaster_recovery_type ->
-  unit ->
-  disaster_recovery_configuration
-
-val make_aws_encryption_key_configuration :
-  ?kms_key_id:kms_key_id_or_arn ->
-  ?external_id_type:external_id_type ->
-  ?iam_role_arn:role_arn ->
-  unit ->
-  aws_encryption_key_configuration
-
-val make_encryption_summary :
-  ?encryption_key_configuration:encryption_key_configuration ->
-  ?encryption_key_provider:encryption_key_provider ->
-  unit ->
-  encryption_summary
-
-val make_autonomous_database_summary :
-  ?time_undeleted:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?next_long_term_backup_time_stamp:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_until_reconnect_clone_enabled:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_disaster_recovery_role_changed:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_reclamation_of_free_autonomous_database:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_deletion_of_free_autonomous_database:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_of_auto_refresh_start:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_of_next_refresh:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_of_last_refresh_point:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_of_last_refresh:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_of_last_failover:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_of_last_switchover:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_data_guard_role_changed:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_local_data_guard_enabled:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_maintenance_end:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_maintenance_begin:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_of_last_backup:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?created_at:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?encryption_summary:encryption_summary ->
-  ?resource_pool_summary:resource_pool_summary ->
-  ?total_backup_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?is_backup_retention_locked:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?long_term_backup_schedule:long_term_backup_schedule ->
-  ?backup_retention_period_in_days:Smaws_Lib.Smithy_api.Types.integer ->
-  ?clone_table_space_list:integer_list ->
-  ?is_reconnect_clone_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?auto_refresh_point_lag_in_seconds:Smaws_Lib.Smithy_api.Types.integer ->
-  ?auto_refresh_frequency_in_seconds:Smaws_Lib.Smithy_api.Types.integer ->
-  ?refreshable_status:refreshable_status ->
-  ?refreshable_mode:refreshable_mode ->
-  ?is_refreshable_clone:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?remote_disaster_recovery_configuration:disaster_recovery_configuration ->
-  ?local_adg_auto_failover_max_data_loss_limit:Smaws_Lib.Smithy_api.Types.integer ->
-  ?failed_data_recovery_in_seconds:Smaws_Lib.Smithy_api.Types.integer ->
-  ?peer_db_ids:string_list ->
-  ?role:data_guard_role ->
-  ?local_disaster_recovery_type:disaster_recovery_type ->
-  ?is_remote_data_guard_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?is_local_data_guard_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?standby_allowlisted_ips_source:standby_allowlisted_ips_source ->
-  ?standby_allowlisted_ips:string_list ->
-  ?allowlisted_ips:string_list ->
-  ?private_endpoint_label:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?private_endpoint_ip:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?private_endpoint:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?odb_network_arn:resource_arn ->
-  ?odb_network_id:resource_id ->
-  ?is_auto_scaling_for_storage_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?in_memory_area_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?allocated_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?actual_used_data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?used_data_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?used_data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?data_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?is_auto_scaling_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?provisionable_cpus:integer_list ->
-  ?memory_per_oracle_compute_unit_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?compute_model:compute_model ->
-  ?compute_count:Smaws_Lib.Smithy_api.Types.float_ ->
-  ?resource_pool_leader_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?scheduled_operations:scheduled_operation_details_list ->
-  ?db_tools_details:database_tool_list ->
-  ?connection_urls:autonomous_database_connection_urls ->
-  ?maintenance_target_component:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?availability_zone_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?availability_zone:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?operations_insights_status:operations_insights_status ->
-  ?database_management_status:database_management_status ->
-  ?data_safe_status:data_safe_status ->
-  ?local_standby_db:database_standby_summary ->
-  ?standby_db:database_standby_summary ->
-  ?apex_details:autonomous_database_apex ->
-  ?customer_contacts:customer_contacts ->
-  ?sql_web_developer_url:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?service_console_url:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?connection_string_details:autonomous_database_connection_strings ->
-  ?byol_compute_count_limit:Smaws_Lib.Smithy_api.Types.integer ->
-  ?available_upgrade_versions:string_list ->
-  ?net_services_architecture:net_services_architecture ->
-  ?autonomous_maintenance_schedule_type:autonomous_maintenance_schedule_type ->
-  ?is_mtls_connection_required:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?permission_level:permission_level ->
-  ?open_mode:open_mode ->
-  ?license_model:license_model ->
-  ?database_edition:database_edition ->
-  ?ncharacter_set:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?character_set:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?db_workload:db_workload ->
-  ?db_version:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?database_type:database_type ->
-  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status:autonomous_database_resource_status ->
-  ?source_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?db_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?oci_url:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?percent_progress:Smaws_Lib.Smithy_api.Types.float_ ->
-  ?oci_resource_anchor_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?autonomous_database_arn:resource_arn ->
-  ?autonomous_database_id:resource_id_or_arn ->
-  unit ->
-  autonomous_database_summary
-
-val make_list_autonomous_databases_output :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  autonomous_databases:autonomous_database_list ->
-  unit ->
-  list_autonomous_databases_output
-
-val make_list_autonomous_databases_input :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  unit ->
-  list_autonomous_databases_input
-
-val make_autonomous_database_peer_summary :
-  ?region:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?autonomous_database_arn:resource_arn ->
-  ?autonomous_database_id:resource_id ->
-  unit ->
-  autonomous_database_peer_summary
-
-val make_list_autonomous_database_peers_output :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  autonomous_database_peers:autonomous_database_peer_list ->
-  unit ->
-  list_autonomous_database_peers_output
-
-val make_list_autonomous_database_peers_input :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  autonomous_database_id:resource_id_or_arn ->
-  unit ->
-  list_autonomous_database_peers_input
-
-val make_list_autonomous_database_clones_output :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  autonomous_database_clones:autonomous_database_list ->
-  unit ->
-  list_autonomous_database_clones_output
-
-val make_list_autonomous_database_clones_input :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  autonomous_database_id:resource_id_or_arn ->
-  unit ->
-  list_autonomous_database_clones_input
-
-val make_autonomous_database_backup_summary :
-  ?type_:autonomous_database_backup_type ->
-  ?time_ended:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_started:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_available_till:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?retention_period_in_days:Smaws_Lib.Smithy_api.Types.integer ->
-  ?is_automatic:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status:autonomous_database_backup_status ->
-  ?db_version:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?autonomous_database_id:resource_id ->
-  ?autonomous_database_backup_arn:resource_arn ->
-  ?autonomous_database_backup_id:resource_id ->
-  unit ->
-  autonomous_database_backup_summary
-
-val make_list_autonomous_database_backups_output :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  autonomous_database_backups:autonomous_database_backup_list ->
-  unit ->
-  list_autonomous_database_backups_output
-
-val make_list_autonomous_database_backups_input :
-  ?type_:autonomous_database_backup_type ->
-  ?status:autonomous_database_backup_status ->
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  autonomous_database_id:resource_id ->
-  unit ->
-  list_autonomous_database_backups_input
-
-val make_get_odb_peering_connection_output :
-  ?odb_peering_connection:odb_peering_connection -> unit -> get_odb_peering_connection_output
-
-val make_get_odb_peering_connection_input :
-  odb_peering_connection_id:resource_id_or_arn -> unit -> get_odb_peering_connection_input
-
-val make_get_odb_network_output : ?odb_network:odb_network -> unit -> get_odb_network_output
-val make_get_odb_network_input : odb_network_id:resource_id_or_arn -> unit -> get_odb_network_input
-
-val make_db_server :
-  ?autonomous_virtual_machine_ids:string_list ->
-  ?autonomous_vm_cluster_ids:string_list ->
-  ?compute_model:compute_model ->
-  ?vm_cluster_ids:string_list ->
-  ?created_at:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?shape:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?memory_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?max_memory_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?max_db_node_storage_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?max_cpu_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?oci_resource_anchor_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?exadata_infrastructure_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?db_server_patching_details:db_server_patching_details ->
-  ?db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status:resource_status ->
-  ?db_server_id:resource_id ->
-  unit ->
-  db_server
-
-val make_get_db_server_output : ?db_server:db_server -> unit -> get_db_server_output
-
-val make_get_db_server_input :
-  db_server_id:resource_id ->
-  cloud_exadata_infrastructure_id:resource_id_or_arn ->
-  unit ->
-  get_db_server_input
-
-val make_db_node :
-  ?floating_ip_address:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?private_ip_address:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?vnic_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?vnic2_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?total_cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?time_maintenance_window_start:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?time_maintenance_window_end:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?created_at:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?software_storage_size_in_g_b:Smaws_Lib.Smithy_api.Types.integer ->
-  ?memory_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?maintenance_type:db_node_maintenance_type ->
-  ?oci_resource_anchor_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?hostname:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?host_ip_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?fault_domain:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?db_system_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?db_server_id:resource_id ->
-  ?db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?backup_vnic_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?backup_vnic2_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?backup_ip_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?additional_details:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status:db_node_resource_status ->
-  ?db_node_arn:resource_arn ->
-  ?db_node_id:resource_id ->
-  unit ->
-  db_node
-
-val make_get_db_node_output : ?db_node:db_node -> unit -> get_db_node_output
-
-val make_get_db_node_input :
-  db_node_id:resource_id -> cloud_vm_cluster_id:resource_id -> unit -> get_db_node_input
-
-val make_cloud_vm_cluster :
-  ?iam_roles:iam_role_list ->
-  ?compute_model:compute_model ->
-  ?percent_progress:Smaws_Lib.Smithy_api.Types.float_ ->
-  ?odb_network_arn:resource_arn ->
-  ?odb_network_id:resource_id_or_arn ->
-  ?vip_ids:string_list ->
-  ?time_zone:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?created_at:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?system_version:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?ssh_public_keys:sensitive_string_list ->
-  ?shape:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?scan_ip_ids:string_list ->
-  ?scan_dns_record_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?scan_dns_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?domain:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?oci_url:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?oci_resource_anchor_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?node_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?memory_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?listener_port:Smaws_Lib.Smithy_api.Types.integer ->
-  ?license_model:license_model ->
-  ?last_update_history_entry_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?is_sparse_diskgroup_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?is_local_backup_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?iorm_config_cache:exadata_iorm_config ->
-  ?hostname:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?gi_version:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?disk_redundancy:disk_redundancy ->
-  ?db_servers:string_list ->
-  ?db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?data_collection_options:data_collection_options ->
-  ?cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?cluster_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?cloud_exadata_infrastructure_arn:resource_arn ->
-  ?cloud_exadata_infrastructure_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?cloud_vm_cluster_arn:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status:resource_status ->
-  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  cloud_vm_cluster_id:resource_id ->
-  unit ->
-  cloud_vm_cluster
-
-val make_get_cloud_vm_cluster_output :
-  ?cloud_vm_cluster:cloud_vm_cluster -> unit -> get_cloud_vm_cluster_output
-
-val make_get_cloud_vm_cluster_input :
-  cloud_vm_cluster_id:resource_id -> unit -> get_cloud_vm_cluster_input
-
-val make_cloud_autonomous_vm_cluster_resource_details :
-  ?unallocated_adb_storage_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?cloud_autonomous_vm_cluster_id:resource_id ->
-  unit ->
-  cloud_autonomous_vm_cluster_resource_details
-
-val make_cloud_exadata_infrastructure_unallocated_resources :
-  ?ocpus:Smaws_Lib.Smithy_api.Types.integer ->
-  ?memory_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?local_storage_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?cloud_exadata_infrastructure_id:resource_id_or_arn ->
-  ?exadata_storage_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?cloud_exadata_infrastructure_display_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?cloud_autonomous_vm_clusters:cloud_autonomous_vm_cluster_resource_details_list ->
-  unit ->
-  cloud_exadata_infrastructure_unallocated_resources
-
-val make_get_cloud_exadata_infrastructure_unallocated_resources_output :
-  ?cloud_exadata_infrastructure_unallocated_resources:
-    cloud_exadata_infrastructure_unallocated_resources ->
-  unit ->
-  get_cloud_exadata_infrastructure_unallocated_resources_output
-
-val make_get_cloud_exadata_infrastructure_unallocated_resources_input :
-  ?db_servers:string_list ->
-  cloud_exadata_infrastructure_id:resource_id_or_arn ->
-  unit ->
-  get_cloud_exadata_infrastructure_unallocated_resources_input
-
-val make_cloud_exadata_infrastructure :
-  ?compute_model:compute_model ->
-  ?storage_server_type:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?database_server_type:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?percent_progress:Smaws_Lib.Smithy_api.Types.float_ ->
-  ?total_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?created_at:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?storage_server_version:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?storage_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?shape:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?oci_url:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?oci_resource_anchor_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?next_maintenance_run_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?monthly_storage_server_version:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?monthly_db_server_version:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?memory_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?max_memory_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?max_db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?max_data_storage_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?max_cpu_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?maintenance_window:maintenance_window ->
-  ?last_maintenance_run_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?db_server_version:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?customer_contacts_to_send_to_oc_i:customer_contacts ->
-  ?cpu_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?compute_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?availability_zone_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?availability_zone:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?available_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?additional_storage_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?activated_storage_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?cloud_exadata_infrastructure_arn:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status:resource_status ->
-  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  cloud_exadata_infrastructure_id:resource_id_or_arn ->
-  unit ->
-  cloud_exadata_infrastructure
-
-val make_get_cloud_exadata_infrastructure_output :
-  ?cloud_exadata_infrastructure:cloud_exadata_infrastructure ->
-  unit ->
-  get_cloud_exadata_infrastructure_output
-
-val make_get_cloud_exadata_infrastructure_input :
-  cloud_exadata_infrastructure_id:resource_id_or_arn ->
-  unit ->
-  get_cloud_exadata_infrastructure_input
-
-val make_cloud_autonomous_vm_cluster :
-  ?iam_roles:iam_role_list ->
-  ?total_container_databases:Smaws_Lib.Smithy_api.Types.integer ->
-  ?time_zone:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?time_ords_certificate_expires:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_database_ssl_certificate_expires:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?created_at:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?shape:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?scan_listener_port_tls:Smaws_Lib.Smithy_api.Types.integer ->
-  ?scan_listener_port_non_tls:Smaws_Lib.Smithy_api.Types.integer ->
-  ?reserved_cpus:Smaws_Lib.Smithy_api.Types.float_ ->
-  ?reclaimable_cpus:Smaws_Lib.Smithy_api.Types.float_ ->
-  ?provisioned_cpus:Smaws_Lib.Smithy_api.Types.float_ ->
-  ?provisioned_autonomous_container_databases:Smaws_Lib.Smithy_api.Types.integer ->
-  ?provisionable_autonomous_container_databases:Smaws_Lib.Smithy_api.Types.integer ->
-  ?non_provisionable_autonomous_container_databases:Smaws_Lib.Smithy_api.Types.integer ->
-  ?node_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?memory_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?memory_per_oracle_compute_unit_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?max_acds_lowest_scaled_value:Smaws_Lib.Smithy_api.Types.integer ->
-  ?maintenance_window:maintenance_window ->
-  ?license_model:license_model ->
-  ?is_mtls_enabled_vm_cluster:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?oci_url:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?hostname:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?exadata_storage_in_t_bs_lowest_scaled_value:Smaws_Lib.Smithy_api.Types.double ->
-  ?domain:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?description:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?db_servers:string_list ->
-  ?db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?data_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?cpu_percentage:Smaws_Lib.Smithy_api.Types.float_ ->
-  ?cpu_core_count_per_node:Smaws_Lib.Smithy_api.Types.integer ->
-  ?cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?compute_model:compute_model ->
-  ?available_cpus:Smaws_Lib.Smithy_api.Types.float_ ->
-  ?available_container_databases:Smaws_Lib.Smithy_api.Types.integer ->
-  ?available_autonomous_data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?autonomous_data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?autonomous_data_storage_percentage:Smaws_Lib.Smithy_api.Types.float_ ->
-  ?cloud_exadata_infrastructure_arn:resource_arn ->
-  ?cloud_exadata_infrastructure_id:resource_id_or_arn ->
-  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status:resource_status ->
-  ?display_name:resource_display_name ->
-  ?percent_progress:Smaws_Lib.Smithy_api.Types.float_ ->
-  ?oci_resource_anchor_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?odb_network_arn:resource_arn ->
-  ?odb_network_id:resource_id_or_arn ->
-  ?cloud_autonomous_vm_cluster_arn:Smaws_Lib.Smithy_api.Types.string_ ->
-  cloud_autonomous_vm_cluster_id:resource_id ->
-  unit ->
-  cloud_autonomous_vm_cluster
-
-val make_get_cloud_autonomous_vm_cluster_output :
-  ?cloud_autonomous_vm_cluster:cloud_autonomous_vm_cluster ->
-  unit ->
-  get_cloud_autonomous_vm_cluster_output
-
-val make_get_cloud_autonomous_vm_cluster_input :
-  cloud_autonomous_vm_cluster_id:resource_id -> unit -> get_cloud_autonomous_vm_cluster_input
-
-val make_autonomous_database_wallet_details :
-  ?time_rotated:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?status:autonomous_database_wallet_status ->
-  unit ->
-  autonomous_database_wallet_details
-
-val make_get_autonomous_database_wallet_details_output :
-  autonomous_database_wallet_details:autonomous_database_wallet_details ->
-  unit ->
-  get_autonomous_database_wallet_details_output
-
-val make_get_autonomous_database_wallet_details_input :
-  autonomous_database_id:resource_id_or_arn -> unit -> get_autonomous_database_wallet_details_input
-
-val make_autonomous_database :
-  ?time_undeleted:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?next_long_term_backup_time_stamp:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_until_reconnect_clone_enabled:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_disaster_recovery_role_changed:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_reclamation_of_free_autonomous_database:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_deletion_of_free_autonomous_database:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_of_auto_refresh_start:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_of_next_refresh:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_of_last_refresh_point:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_of_last_refresh:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_of_last_failover:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_of_last_switchover:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_data_guard_role_changed:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_local_data_guard_enabled:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_maintenance_end:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_maintenance_begin:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_of_last_backup:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?created_at:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?encryption_summary:encryption_summary ->
-  ?resource_pool_summary:resource_pool_summary ->
-  ?total_backup_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?is_backup_retention_locked:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?long_term_backup_schedule:long_term_backup_schedule ->
-  ?backup_retention_period_in_days:Smaws_Lib.Smithy_api.Types.integer ->
-  ?clone_table_space_list:integer_list ->
-  ?is_reconnect_clone_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?auto_refresh_point_lag_in_seconds:Smaws_Lib.Smithy_api.Types.integer ->
-  ?auto_refresh_frequency_in_seconds:Smaws_Lib.Smithy_api.Types.integer ->
-  ?refreshable_status:refreshable_status ->
-  ?refreshable_mode:refreshable_mode ->
-  ?is_refreshable_clone:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?remote_disaster_recovery_configuration:disaster_recovery_configuration ->
-  ?local_adg_auto_failover_max_data_loss_limit:Smaws_Lib.Smithy_api.Types.integer ->
-  ?failed_data_recovery_in_seconds:Smaws_Lib.Smithy_api.Types.integer ->
-  ?peer_db_ids:string_list ->
-  ?role:data_guard_role ->
-  ?local_disaster_recovery_type:disaster_recovery_type ->
-  ?is_remote_data_guard_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?is_local_data_guard_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?standby_allowlisted_ips_source:standby_allowlisted_ips_source ->
-  ?standby_allowlisted_ips:string_list ->
-  ?allowlisted_ips:string_list ->
-  ?private_endpoint_label:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?private_endpoint_ip:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?private_endpoint:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?odb_network_arn:resource_arn ->
-  ?odb_network_id:resource_id ->
-  ?is_auto_scaling_for_storage_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?in_memory_area_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?allocated_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?actual_used_data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?used_data_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?used_data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?data_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?is_auto_scaling_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?provisionable_cpus:integer_list ->
-  ?memory_per_oracle_compute_unit_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?compute_model:compute_model ->
-  ?compute_count:Smaws_Lib.Smithy_api.Types.float_ ->
-  ?resource_pool_leader_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?scheduled_operations:scheduled_operation_details_list ->
-  ?db_tools_details:database_tool_list ->
-  ?connection_urls:autonomous_database_connection_urls ->
-  ?maintenance_target_component:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?availability_zone_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?availability_zone:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?operations_insights_status:operations_insights_status ->
-  ?database_management_status:database_management_status ->
-  ?data_safe_status:data_safe_status ->
-  ?local_standby_db:database_standby_summary ->
-  ?standby_db:database_standby_summary ->
-  ?apex_details:autonomous_database_apex ->
-  ?customer_contacts:customer_contacts ->
-  ?sql_web_developer_url:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?service_console_url:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?connection_string_details:autonomous_database_connection_strings ->
-  ?byol_compute_count_limit:Smaws_Lib.Smithy_api.Types.integer ->
-  ?available_upgrade_versions:string_list ->
-  ?net_services_architecture:net_services_architecture ->
-  ?autonomous_maintenance_schedule_type:autonomous_maintenance_schedule_type ->
-  ?is_mtls_connection_required:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?permission_level:permission_level ->
-  ?open_mode:open_mode ->
-  ?license_model:license_model ->
-  ?database_edition:database_edition ->
-  ?ncharacter_set:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?character_set:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?db_workload:db_workload ->
-  ?db_version:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?database_type:database_type ->
-  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status:autonomous_database_resource_status ->
-  ?source_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?db_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?oci_url:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?percent_progress:Smaws_Lib.Smithy_api.Types.float_ ->
-  ?oci_resource_anchor_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?autonomous_database_arn:resource_arn ->
-  ?autonomous_database_id:resource_id_or_arn ->
-  unit ->
-  autonomous_database
-
-val make_get_autonomous_database_output :
-  autonomous_database:autonomous_database -> unit -> get_autonomous_database_output
-
-val make_get_autonomous_database_input :
-  autonomous_database_id:resource_id_or_arn -> unit -> get_autonomous_database_input
-
-val make_autonomous_database_backup :
-  ?type_:autonomous_database_backup_type ->
-  ?time_ended:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_started:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?time_available_till:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?retention_period_in_days:Smaws_Lib.Smithy_api.Types.integer ->
-  ?is_automatic:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status:autonomous_database_backup_status ->
-  ?db_version:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?ocid:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?autonomous_database_id:resource_id ->
-  ?autonomous_database_backup_arn:resource_arn ->
-  ?autonomous_database_backup_id:resource_id ->
-  unit ->
-  autonomous_database_backup
-
-val make_get_autonomous_database_backup_output :
-  ?autonomous_database_backup:autonomous_database_backup ->
-  unit ->
-  get_autonomous_database_backup_output
-
-val make_get_autonomous_database_backup_input :
-  autonomous_database_backup_id:resource_id -> unit -> get_autonomous_database_backup_input
-
-val make_failover_autonomous_database_output :
-  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status:autonomous_database_resource_status ->
-  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  autonomous_database_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  failover_autonomous_database_output
-
-val make_failover_autonomous_database_input :
-  ?peer_db_arn:resource_arn ->
-  autonomous_database_id:resource_id_or_arn ->
-  unit ->
-  failover_autonomous_database_input
-
-val make_delete_odb_peering_connection_output : unit -> unit
-
-val make_delete_odb_peering_connection_input :
-  odb_peering_connection_id:resource_id_or_arn -> unit -> delete_odb_peering_connection_input
-
-val make_delete_odb_network_output : unit -> unit
-
-val make_delete_odb_network_input :
-  delete_associated_resources:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  odb_network_id:resource_id_or_arn ->
-  unit ->
-  delete_odb_network_input
-
-val make_delete_cloud_vm_cluster_output : unit -> unit
-
-val make_delete_cloud_vm_cluster_input :
-  cloud_vm_cluster_id:resource_id -> unit -> delete_cloud_vm_cluster_input
-
-val make_delete_cloud_exadata_infrastructure_output : unit -> unit
-
-val make_delete_cloud_exadata_infrastructure_input :
-  cloud_exadata_infrastructure_id:resource_id_or_arn ->
-  unit ->
-  delete_cloud_exadata_infrastructure_input
-
-val make_delete_cloud_autonomous_vm_cluster_output : unit -> unit
-
-val make_delete_cloud_autonomous_vm_cluster_input :
-  cloud_autonomous_vm_cluster_id:resource_id -> unit -> delete_cloud_autonomous_vm_cluster_input
-
-val make_delete_autonomous_database_output : unit -> unit
-
-val make_delete_autonomous_database_input :
-  autonomous_database_id:resource_id_or_arn -> unit -> delete_autonomous_database_input
-
-val make_delete_autonomous_database_backup_output : unit -> unit
-
-val make_delete_autonomous_database_backup_input :
-  autonomous_database_backup_id:resource_id -> unit -> delete_autonomous_database_backup_input
-
-val make_create_odb_peering_connection_output :
-  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status:resource_status ->
-  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  odb_peering_connection_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  create_odb_peering_connection_output
-
-val make_create_odb_peering_connection_input :
-  ?tags:request_tag_map ->
-  ?client_token:general_input_string ->
-  ?peer_network_route_table_ids:peer_network_route_table_id_list ->
-  ?peer_network_cidrs_to_be_added:peered_cidr_list ->
-  ?display_name:resource_display_name ->
-  peer_network_id:resource_id_or_arn ->
-  odb_network_id:resource_id_or_arn ->
-  unit ->
-  create_odb_peering_connection_input
-
-val make_create_odb_network_output :
-  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status:resource_status ->
-  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  odb_network_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  create_odb_network_output
-
-val make_create_odb_network_input :
-  ?tags:request_tag_map ->
-  ?cross_region_s3_restore_sources_to_enable:string_list ->
-  ?kms_policy_document:policy_document ->
-  ?sts_policy_document:policy_document ->
-  ?s3_policy_document:policy_document ->
-  ?kms_access:access ->
-  ?sts_access:access ->
-  ?zero_etl_access:access ->
-  ?s3_access:access ->
-  ?client_token:general_input_string ->
-  ?default_dns_prefix:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?custom_domain_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?backup_subnet_cidr:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?availability_zone_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?availability_zone:Smaws_Lib.Smithy_api.Types.string_ ->
-  client_subnet_cidr:Smaws_Lib.Smithy_api.Types.string_ ->
-  display_name:resource_display_name ->
-  unit ->
-  create_odb_network_input
-
-val make_create_cloud_vm_cluster_output :
-  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status:resource_status ->
-  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  cloud_vm_cluster_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  create_cloud_vm_cluster_output
-
-val make_create_cloud_vm_cluster_input :
-  ?scan_listener_port_tcp:Smaws_Lib.Smithy_api.Types.integer ->
-  ?client_token:general_input_string ->
-  ?time_zone:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?system_version:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?memory_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?license_model:license_model ->
-  ?is_sparse_diskgroup_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?is_local_backup_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?tags:request_tag_map ->
-  ?db_servers:string_list ->
-  ?db_node_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
-  ?data_collection_options:data_collection_options ->
-  ?cluster_name:cluster_name ->
-  odb_network_id:resource_id_or_arn ->
-  ssh_public_keys:string_list ->
-  hostname:hostname ->
-  gi_version:Smaws_Lib.Smithy_api.Types.string_ ->
-  display_name:resource_display_name ->
-  cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
-  cloud_exadata_infrastructure_id:resource_id_or_arn ->
-  unit ->
-  create_cloud_vm_cluster_input
-
-val make_create_cloud_exadata_infrastructure_output :
-  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status:resource_status ->
-  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  cloud_exadata_infrastructure_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  create_cloud_exadata_infrastructure_output
-
-val make_create_cloud_exadata_infrastructure_input :
-  ?storage_server_type:general_input_string ->
-  ?database_server_type:general_input_string ->
-  ?client_token:general_input_string ->
-  ?maintenance_window:maintenance_window ->
-  ?customer_contacts_to_send_to_oc_i:customer_contacts ->
-  ?tags:request_tag_map ->
-  ?availability_zone_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?availability_zone:Smaws_Lib.Smithy_api.Types.string_ ->
-  storage_count:Smaws_Lib.Smithy_api.Types.integer ->
-  compute_count:Smaws_Lib.Smithy_api.Types.integer ->
-  shape:general_input_string ->
-  display_name:resource_display_name ->
-  unit ->
-  create_cloud_exadata_infrastructure_input
-
-val make_create_cloud_autonomous_vm_cluster_output :
-  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status:resource_status ->
-  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  cloud_autonomous_vm_cluster_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  create_cloud_autonomous_vm_cluster_output
-
-val make_create_cloud_autonomous_vm_cluster_input :
-  ?time_zone:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?tags:request_tag_map ->
-  ?scan_listener_port_tls:Smaws_Lib.Smithy_api.Types.integer ->
-  ?scan_listener_port_non_tls:Smaws_Lib.Smithy_api.Types.integer ->
-  ?maintenance_window:maintenance_window ->
-  ?license_model:license_model ->
-  ?is_mtls_enabled_vm_cluster:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?description:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?db_servers:string_list ->
-  ?client_token:general_input_string ->
-  total_container_databases:Smaws_Lib.Smithy_api.Types.integer ->
-  memory_per_oracle_compute_unit_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  cpu_core_count_per_node:Smaws_Lib.Smithy_api.Types.integer ->
-  autonomous_data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.double ->
-  display_name:resource_display_name ->
-  odb_network_id:resource_id_or_arn ->
-  cloud_exadata_infrastructure_id:resource_id_or_arn ->
-  unit ->
-  create_cloud_autonomous_vm_cluster_input
-
-val make_create_autonomous_database_wallet_output :
-  autonomous_database_wallet_file:autonomous_database_wallet_file ->
-  unit ->
-  create_autonomous_database_wallet_output
-
-val make_create_autonomous_database_wallet_input :
-  ?client_token:general_input_string ->
-  ?wallet_type:wallet_type ->
-  password:sensitive_string ->
-  autonomous_database_id:resource_id_or_arn ->
-  unit ->
-  create_autonomous_database_wallet_input
-
-val make_create_autonomous_database_output :
-  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status:autonomous_database_resource_status ->
-  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  autonomous_database_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  create_autonomous_database_output
-
-val make_create_autonomous_database_input :
-  ?tags:request_tag_map ->
-  ?client_token:general_input_string ->
-  ?encryption_key_configuration:encryption_key_configuration_input ->
-  ?encryption_key_provider:encryption_key_provider_input ->
-  ?source_configuration:source_configuration ->
-  ?source:source_type ->
-  ?db_tools_details:database_tool_list ->
-  ?is_mtls_connection_required:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?is_local_data_guard_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?is_backup_retention_locked:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?transportable_tablespace:transportable_tablespace ->
-  ?allowlisted_ips:string_list ->
-  ?standby_allowlisted_ips:string_list ->
-  ?scheduled_operations:scheduled_operation_details_list ->
-  ?resource_pool_summary:resource_pool_summary ->
-  ?resource_pool_leader_id:resource_id_or_arn ->
-  ?private_endpoint_label:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?private_endpoint_ip:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?customer_contacts_to_send_to_oc_i:customer_contacts ->
-  ?cpu_core_count:Smaws_Lib.Smithy_api.Types.integer ->
-  ?byol_compute_count_limit:Smaws_Lib.Smithy_api.Types.double ->
-  ?backup_retention_period_in_days:Smaws_Lib.Smithy_api.Types.integer ->
-  ?autonomous_maintenance_schedule_type:autonomous_maintenance_schedule_type ->
-  ?standby_allowlisted_ips_source:standby_allowlisted_ips_source ->
-  ?database_edition:database_edition ->
-  ?db_version:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?ncharacter_set:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?character_set:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?license_model:license_model ->
-  ?is_auto_scaling_for_storage_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?is_auto_scaling_enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?db_workload:db_workload ->
-  ?data_storage_size_in_g_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?data_storage_size_in_t_bs:Smaws_Lib.Smithy_api.Types.integer ->
-  ?compute_count:Smaws_Lib.Smithy_api.Types.double ->
-  ?admin_password:sensitive_string ->
-  ?db_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?display_name:resource_display_name ->
-  ?odb_network_id:resource_id_or_arn ->
-  unit ->
-  create_autonomous_database_input
-
-val make_create_autonomous_database_backup_output :
-  ?status_reason:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status:resource_status ->
-  ?display_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  autonomous_database_backup_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  create_autonomous_database_backup_output
-
-val make_create_autonomous_database_backup_input :
-  ?tags:request_tag_map ->
-  ?client_token:general_input_string ->
-  ?retention_period_in_days:Smaws_Lib.Smithy_api.Types.integer ->
-  ?display_name:resource_display_name ->
-  autonomous_database_id:resource_id_or_arn ->
-  unit ->
-  create_autonomous_database_backup_input

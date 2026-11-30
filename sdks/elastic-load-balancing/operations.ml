@@ -1101,27 +1101,29 @@ end
 
 module Waiters = struct
   let rec jmespath_of_describe_end_point_state_output (x : describe_end_point_state_output) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "InstanceStates",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_instance_states v)
-            x.instance_states );
+        Smaws_Lib.Waiter.Convert.optional "InstanceStates"
+          (fun v -> jmespath_of_instance_states v)
+          x.instance_states;
       ]
 
   and jmespath_of_instance_states (x : instance_states) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_instance_state v) x)
 
   and jmespath_of_instance_state (x : instance_state) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Description",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.description );
-        ( "ReasonCode",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.reason_code );
-        ("State", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.state);
-        ( "InstanceId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.instance_id );
+        Smaws_Lib.Waiter.Convert.optional "Description"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.description;
+        Smaws_Lib.Waiter.Convert.optional "ReasonCode"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.reason_code;
+        Smaws_Lib.Waiter.Convert.optional "State" (fun v -> Smaws_Lib.Jmespath.String v) x.state;
+        Smaws_Lib.Waiter.Convert.optional "InstanceId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.instance_id;
       ]
 
   let any_instance_in_service =

@@ -372,6 +372,176 @@ let scope_details_of_yojson tree path =
 
 let scopes_of_yojson tree path = list_of_yojson scope_details_of_yojson tree path
 
+let grant_type_of_yojson (tree : t) path =
+  ((match tree with
+    | `String "urn:ietf:params:oauth:grant-type:token-exchange" -> TOKEN_EXCHANGE
+    | `String "urn:ietf:params:oauth:grant-type:jwt-bearer" -> JWT_BEARER
+    | `String "refresh_token" -> REFRESH_TOKEN
+    | `String "authorization_code" -> AUTHORIZATION_CODE
+    | `String value -> Unknown_value value
+    | _ -> raise (deserialize_wrong_type_error path "GrantType")
+     : grant_type)
+    : grant_type)
+
+let redirect_uris_of_yojson tree path = list_of_yojson ur_i_of_yojson tree path
+
+let authorization_code_grant_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     redirect_uris =
+       option_of_yojson (value_for_key redirect_uris_of_yojson "RedirectUris") _list path;
+   }
+    : authorization_code_grant)
+
+let authorized_token_issuer_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     authorized_audiences =
+       option_of_yojson
+         (value_for_key token_issuer_audiences_of_yojson "AuthorizedAudiences")
+         _list path;
+     trusted_token_issuer_arn =
+       option_of_yojson
+         (value_for_key trusted_token_issuer_arn_of_yojson "TrustedTokenIssuerArn")
+         _list path;
+   }
+    : authorized_token_issuer)
+
+let authorized_token_issuers_of_yojson tree path =
+  list_of_yojson authorized_token_issuer_of_yojson tree path
+
+let jwt_bearer_grant_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     authorized_token_issuers =
+       option_of_yojson
+         (value_for_key authorized_token_issuers_of_yojson "AuthorizedTokenIssuers")
+         _list path;
+   }
+    : jwt_bearer_grant)
+
+let refresh_token_grant_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let grant_of_yojson (tree : t) path =
+  let key, value_ = union_member_of_yojson tree path in
+  (match key with
+   | "TokenExchange" -> TokenExchange (token_exchange_grant_of_yojson value_ path)
+   | "RefreshToken" -> RefreshToken (refresh_token_grant_of_yojson value_ path)
+   | "JwtBearer" -> JwtBearer (jwt_bearer_grant_of_yojson value_ path)
+   | "AuthorizationCode" -> AuthorizationCode (authorization_code_grant_of_yojson value_ path)
+   | unknown -> Unknown_value unknown
+    : grant)
+
+let grant_item_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     grant = value_for_key_or ~default:(Unknown_value "" : grant) grant_of_yojson "Grant" _list path;
+     grant_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : grant_type)
+         grant_type_of_yojson "GrantType" _list path;
+   }
+    : grant_item)
+
+let grants_of_yojson tree path = list_of_yojson grant_item_of_yojson tree path
+
+let list_application_grants_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
+     grants = value_for_key_or ~default:[] grants_of_yojson "Grants" _list path;
+   }
+    : list_application_grants_response)
+
+let get_application_grant_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     grant = value_for_key_or ~default:(Unknown_value "" : grant) grant_of_yojson "Grant" _list path;
+   }
+    : get_application_grant_response)
+
+let authentication_method_type_of_yojson (tree : t) path =
+  ((match tree with
+    | `String "IAM" -> IAM
+    | `String value -> Unknown_value value
+    | _ -> raise (deserialize_wrong_type_error path "AuthenticationMethodType")
+     : authentication_method_type)
+    : authentication_method_type)
+
+let actor_policy_document_of_yojson = json_of_yojson
+
+let iam_authentication_method_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     actor_policy =
+       value_for_key_or ~default:`Null actor_policy_document_of_yojson "ActorPolicy" _list path;
+   }
+    : iam_authentication_method)
+
+let authentication_method_of_yojson (tree : t) path =
+  let key, value_ = union_member_of_yojson tree path in
+  (match key with
+   | "Iam" -> Iam (iam_authentication_method_of_yojson value_ path)
+   | unknown -> Unknown_value unknown
+    : authentication_method)
+
+let authentication_method_item_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     authentication_method =
+       option_of_yojson
+         (value_for_key authentication_method_of_yojson "AuthenticationMethod")
+         _list path;
+     authentication_method_type =
+       option_of_yojson
+         (value_for_key authentication_method_type_of_yojson "AuthenticationMethodType")
+         _list path;
+   }
+    : authentication_method_item)
+
+let authentication_methods_of_yojson tree path =
+  list_of_yojson authentication_method_item_of_yojson tree path
+
+let list_application_authentication_methods_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
+     authentication_methods =
+       option_of_yojson
+         (value_for_key authentication_methods_of_yojson "AuthenticationMethods")
+         _list path;
+   }
+    : list_application_authentication_methods_response)
+
+let get_application_authentication_method_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     authentication_method =
+       option_of_yojson
+         (value_for_key authentication_method_of_yojson "AuthenticationMethod")
+         _list path;
+   }
+    : get_application_authentication_method_response)
+
+let list_application_access_scopes_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
+     scopes = value_for_key_or ~default:[] scopes_of_yojson "Scopes" _list path;
+   }
+    : list_application_access_scopes_response)
+
+let get_application_access_scope_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     authorized_targets =
+       option_of_yojson (value_for_key scope_targets_of_yojson "AuthorizedTargets") _list path;
+     scope = value_for_key_or ~default:"" scope_of_yojson "Scope" _list path;
+   }
+    : get_application_access_scope_response)
+
 let region_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "REMOVING" -> REMOVING
@@ -1315,173 +1485,3 @@ let add_region_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ status = option_of_yojson (value_for_key region_status_of_yojson "Status") _list path }
     : add_region_response)
-
-let refresh_token_grant_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let redirect_uris_of_yojson tree path = list_of_yojson ur_i_of_yojson tree path
-
-let grant_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "urn:ietf:params:oauth:grant-type:token-exchange" -> TOKEN_EXCHANGE
-    | `String "urn:ietf:params:oauth:grant-type:jwt-bearer" -> JWT_BEARER
-    | `String "refresh_token" -> REFRESH_TOKEN
-    | `String "authorization_code" -> AUTHORIZATION_CODE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "GrantType")
-     : grant_type)
-    : grant_type)
-
-let authorization_code_grant_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     redirect_uris =
-       option_of_yojson (value_for_key redirect_uris_of_yojson "RedirectUris") _list path;
-   }
-    : authorization_code_grant)
-
-let authorized_token_issuer_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     authorized_audiences =
-       option_of_yojson
-         (value_for_key token_issuer_audiences_of_yojson "AuthorizedAudiences")
-         _list path;
-     trusted_token_issuer_arn =
-       option_of_yojson
-         (value_for_key trusted_token_issuer_arn_of_yojson "TrustedTokenIssuerArn")
-         _list path;
-   }
-    : authorized_token_issuer)
-
-let authorized_token_issuers_of_yojson tree path =
-  list_of_yojson authorized_token_issuer_of_yojson tree path
-
-let jwt_bearer_grant_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     authorized_token_issuers =
-       option_of_yojson
-         (value_for_key authorized_token_issuers_of_yojson "AuthorizedTokenIssuers")
-         _list path;
-   }
-    : jwt_bearer_grant)
-
-let grant_of_yojson (tree : t) path =
-  let key, value_ = union_member_of_yojson tree path in
-  (match key with
-   | "TokenExchange" -> TokenExchange (token_exchange_grant_of_yojson value_ path)
-   | "RefreshToken" -> RefreshToken (refresh_token_grant_of_yojson value_ path)
-   | "JwtBearer" -> JwtBearer (jwt_bearer_grant_of_yojson value_ path)
-   | "AuthorizationCode" -> AuthorizationCode (authorization_code_grant_of_yojson value_ path)
-   | unknown -> Unknown_value unknown
-    : grant)
-
-let authentication_method_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "IAM" -> IAM
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "AuthenticationMethodType")
-     : authentication_method_type)
-    : authentication_method_type)
-
-let actor_policy_document_of_yojson = json_of_yojson
-
-let iam_authentication_method_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     actor_policy =
-       value_for_key_or ~default:`Null actor_policy_document_of_yojson "ActorPolicy" _list path;
-   }
-    : iam_authentication_method)
-
-let authentication_method_of_yojson (tree : t) path =
-  let key, value_ = union_member_of_yojson tree path in
-  (match key with
-   | "Iam" -> Iam (iam_authentication_method_of_yojson value_ path)
-   | unknown -> Unknown_value unknown
-    : authentication_method)
-
-let grant_item_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     grant = value_for_key_or ~default:(Unknown_value "" : grant) grant_of_yojson "Grant" _list path;
-     grant_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : grant_type)
-         grant_type_of_yojson "GrantType" _list path;
-   }
-    : grant_item)
-
-let grants_of_yojson tree path = list_of_yojson grant_item_of_yojson tree path
-
-let list_application_grants_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
-     grants = value_for_key_or ~default:[] grants_of_yojson "Grants" _list path;
-   }
-    : list_application_grants_response)
-
-let authentication_method_item_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     authentication_method =
-       option_of_yojson
-         (value_for_key authentication_method_of_yojson "AuthenticationMethod")
-         _list path;
-     authentication_method_type =
-       option_of_yojson
-         (value_for_key authentication_method_type_of_yojson "AuthenticationMethodType")
-         _list path;
-   }
-    : authentication_method_item)
-
-let authentication_methods_of_yojson tree path =
-  list_of_yojson authentication_method_item_of_yojson tree path
-
-let list_application_authentication_methods_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
-     authentication_methods =
-       option_of_yojson
-         (value_for_key authentication_methods_of_yojson "AuthenticationMethods")
-         _list path;
-   }
-    : list_application_authentication_methods_response)
-
-let list_application_access_scopes_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
-     scopes = value_for_key_or ~default:[] scopes_of_yojson "Scopes" _list path;
-   }
-    : list_application_access_scopes_response)
-
-let get_application_grant_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     grant = value_for_key_or ~default:(Unknown_value "" : grant) grant_of_yojson "Grant" _list path;
-   }
-    : get_application_grant_response)
-
-let get_application_authentication_method_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     authentication_method =
-       option_of_yojson
-         (value_for_key authentication_method_of_yojson "AuthenticationMethod")
-         _list path;
-   }
-    : get_application_authentication_method_response)
-
-let get_application_access_scope_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     authorized_targets =
-       option_of_yojson (value_for_key scope_targets_of_yojson "AuthorizedTargets") _list path;
-     scope = value_for_key_or ~default:"" scope_of_yojson "Scope" _list path;
-   }
-    : get_application_access_scope_response)

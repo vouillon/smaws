@@ -1476,7 +1476,7 @@ let update_partner_app_request_to_yojson (x : update_partner_app_request) =
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("AppVersion", option_to_yojson major_minor_version_to_yojson x.app_version);
       ( "EnableAutoMinorVersionUpgrade",
         option_to_yojson boolean__to_yojson x.enable_auto_minor_version_upgrade );
@@ -6458,7 +6458,8 @@ let send_pipeline_execution_step_success_request_to_yojson
       ( "ClientRequestToken",
         Some
           (idempotency_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("OutputParameters", option_to_yojson output_parameter_list_to_yojson x.output_parameters);
       ("CallbackToken", Some (callback_token_to_yojson x.callback_token));
     ]
@@ -6470,7 +6471,8 @@ let send_pipeline_execution_step_failure_request_to_yojson
       ( "ClientRequestToken",
         Some
           (idempotency_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("FailureReason", option_to_yojson string256_to_yojson x.failure_reason);
       ("CallbackToken", Some (callback_token_to_yojson x.callback_token));
     ]
@@ -11311,7 +11313,7 @@ let delete_partner_app_request_to_yojson (x : delete_partner_app_request) =
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Arn", Some (partner_app_arn_to_yojson x.arn));
     ]
 
@@ -11867,7 +11869,7 @@ let create_partner_app_request_to_yojson (x : create_partner_app_request) =
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ( "EnableAutoMinorVersionUpgrade",
         option_to_yojson boolean__to_yojson x.enable_auto_minor_version_upgrade );
       ( "EnableIamSessionBasedIdentity",
@@ -12012,7 +12014,7 @@ let create_model_package_input_to_yojson (x : create_model_package_input) =
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("ModelMetrics", option_to_yojson model_metrics_to_yojson x.model_metrics);
       ("MetadataProperties", option_to_yojson metadata_properties_to_yojson x.metadata_properties);
       ( "ModelApprovalStatus",
@@ -12799,8 +12801,9 @@ let batch_add_cluster_nodes_request_to_yojson (x : batch_add_cluster_nodes_reque
     [
       ("NodesToAdd", Some (add_cluster_node_specification_list_to_yojson x.nodes_to_add));
       ( "ClientToken",
-        Some (string__to_yojson (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ())))
-      );
+        Some
+          (string__to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("ClusterName", Some (cluster_name_or_arn_to_yojson x.cluster_name));
     ]
 

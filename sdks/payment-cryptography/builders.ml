@@ -178,6 +178,99 @@ let make_put_resource_policy_input ~policy:(policy_ : resource_policy)
     ~resource_arn:(resource_arn_ : resource_arn) () =
   ({ policy = policy_; resource_arn = resource_arn_ } : put_resource_policy_input)
 
+let make_add_key_replication_regions_output ~key:(key_ : key) () =
+  ({ key = key_ } : add_key_replication_regions_output)
+
+let make_add_key_replication_regions_input ~replication_regions:(replication_regions_ : regions)
+    ~key_identifier:(key_identifier_ : key_arn_or_key_alias_type) () =
+  ({ replication_regions = replication_regions_; key_identifier = key_identifier_ }
+    : add_key_replication_regions_input)
+
+let make_key_summary ?primary_region:(primary_region_ : region option)
+    ?multi_region_key_type:(multi_region_key_type_ : multi_region_key_type option)
+    ~enabled:(enabled_ : Smaws_Lib.Smithy_api.Types.boolean_)
+    ~exportable:(exportable_ : Smaws_Lib.Smithy_api.Types.boolean_)
+    ~key_check_value:(key_check_value_ : key_check_value)
+    ~key_attributes:(key_attributes_ : key_attributes) ~key_state:(key_state_ : key_state)
+    ~key_arn:(key_arn_ : key_arn) () =
+  ({
+     primary_region = primary_region_;
+     multi_region_key_type = multi_region_key_type_;
+     enabled = enabled_;
+     exportable = exportable_;
+     key_check_value = key_check_value_;
+     key_attributes = key_attributes_;
+     key_state = key_state_;
+     key_arn = key_arn_;
+   }
+    : key_summary)
+
+let make_list_keys_output ?next_token:(next_token_ : next_token option)
+    ~keys:(keys_ : key_summary_list) () =
+  ({ next_token = next_token_; keys = keys_ } : list_keys_output)
+
+let make_list_keys_input ?max_results:(max_results_ : max_results option)
+    ?next_token:(next_token_ : next_token option) ?key_state:(key_state_ : key_state option) () =
+  ({ max_results = max_results_; next_token = next_token_; key_state = key_state_ }
+    : list_keys_input)
+
+let make_delete_key_output ~key:(key_ : key) () = ({ key = key_ } : delete_key_output)
+
+let make_delete_key_input
+    ?delete_key_in_days:(delete_key_in_days_ : Smaws_Lib.Smithy_api.Types.integer option)
+    ~key_identifier:(key_identifier_ : key_arn_or_key_alias_type) () =
+  ({ delete_key_in_days = delete_key_in_days_; key_identifier = key_identifier_ }
+    : delete_key_input)
+
+let make_get_key_output ~key:(key_ : key) () = ({ key = key_ } : get_key_output)
+
+let make_get_key_input ~key_identifier:(key_identifier_ : key_arn_or_key_alias_type) () =
+  ({ key_identifier = key_identifier_ } : get_key_input)
+
+let make_create_key_output ~key:(key_ : key) () = ({ key = key_ } : create_key_output)
+
+let make_create_key_input ?replication_regions:(replication_regions_ : regions option)
+    ?derive_key_usage:(derive_key_usage_ : derive_key_usage option) ?tags:(tags_ : tags option)
+    ?enabled:(enabled_ : Smaws_Lib.Smithy_api.Types.boolean_ option)
+    ?key_check_value_algorithm:(key_check_value_algorithm_ : key_check_value_algorithm option)
+    ~exportable:(exportable_ : Smaws_Lib.Smithy_api.Types.boolean_)
+    ~key_attributes:(key_attributes_ : key_attributes) () =
+  ({
+     replication_regions = replication_regions_;
+     derive_key_usage = derive_key_usage_;
+     tags = tags_;
+     enabled = enabled_;
+     exportable = exportable_;
+     key_check_value_algorithm = key_check_value_algorithm_;
+     key_attributes = key_attributes_;
+   }
+    : create_key_input)
+
+let make_list_aliases_output ?next_token:(next_token_ : next_token option)
+    ~aliases:(aliases_ : aliases) () =
+  ({ next_token = next_token_; aliases = aliases_ } : list_aliases_output)
+
+let make_list_aliases_input ?max_results:(max_results_ : max_results option)
+    ?next_token:(next_token_ : next_token option) ?key_arn:(key_arn_ : key_arn option) () =
+  ({ max_results = max_results_; next_token = next_token_; key_arn = key_arn_ }
+    : list_aliases_input)
+
+let make_delete_alias_output () = (() : unit)
+
+let make_delete_alias_input ~alias_name:(alias_name_ : alias_name) () =
+  ({ alias_name = alias_name_ } : delete_alias_input)
+
+let make_get_alias_output ~alias:(alias_ : alias) () = ({ alias = alias_ } : get_alias_output)
+
+let make_get_alias_input ~alias_name:(alias_name_ : alias_name) () =
+  ({ alias_name = alias_name_ } : get_alias_input)
+
+let make_create_alias_output ~alias:(alias_ : alias) () = ({ alias = alias_ } : create_alias_output)
+
+let make_create_alias_input ?key_arn:(key_arn_ : key_arn option)
+    ~alias_name:(alias_name_ : alias_name) () =
+  ({ key_arn = key_arn_; alias_name = alias_name_ } : create_alias_input)
+
 let make_list_tags_for_resource_output ?next_token:(next_token_ : next_token option)
     ~tags:(tags_ : tags) () =
   ({ next_token = next_token_; tags = tags_ } : list_tags_for_resource_output)
@@ -558,96 +651,3 @@ let make_associate_mpa_team_input
     ~mpa_team_arn:(mpa_team_arn_ : mpa_team_arn) ~action:(action_ : mpa_operation) () =
   ({ requester_comment = requester_comment_; mpa_team_arn = mpa_team_arn_; action = action_ }
     : associate_mpa_team_input)
-
-let make_key_summary ?primary_region:(primary_region_ : region option)
-    ?multi_region_key_type:(multi_region_key_type_ : multi_region_key_type option)
-    ~enabled:(enabled_ : Smaws_Lib.Smithy_api.Types.boolean_)
-    ~exportable:(exportable_ : Smaws_Lib.Smithy_api.Types.boolean_)
-    ~key_check_value:(key_check_value_ : key_check_value)
-    ~key_attributes:(key_attributes_ : key_attributes) ~key_state:(key_state_ : key_state)
-    ~key_arn:(key_arn_ : key_arn) () =
-  ({
-     primary_region = primary_region_;
-     multi_region_key_type = multi_region_key_type_;
-     enabled = enabled_;
-     exportable = exportable_;
-     key_check_value = key_check_value_;
-     key_attributes = key_attributes_;
-     key_state = key_state_;
-     key_arn = key_arn_;
-   }
-    : key_summary)
-
-let make_list_keys_output ?next_token:(next_token_ : next_token option)
-    ~keys:(keys_ : key_summary_list) () =
-  ({ next_token = next_token_; keys = keys_ } : list_keys_output)
-
-let make_list_keys_input ?max_results:(max_results_ : max_results option)
-    ?next_token:(next_token_ : next_token option) ?key_state:(key_state_ : key_state option) () =
-  ({ max_results = max_results_; next_token = next_token_; key_state = key_state_ }
-    : list_keys_input)
-
-let make_list_aliases_output ?next_token:(next_token_ : next_token option)
-    ~aliases:(aliases_ : aliases) () =
-  ({ next_token = next_token_; aliases = aliases_ } : list_aliases_output)
-
-let make_list_aliases_input ?max_results:(max_results_ : max_results option)
-    ?next_token:(next_token_ : next_token option) ?key_arn:(key_arn_ : key_arn option) () =
-  ({ max_results = max_results_; next_token = next_token_; key_arn = key_arn_ }
-    : list_aliases_input)
-
-let make_get_key_output ~key:(key_ : key) () = ({ key = key_ } : get_key_output)
-
-let make_get_key_input ~key_identifier:(key_identifier_ : key_arn_or_key_alias_type) () =
-  ({ key_identifier = key_identifier_ } : get_key_input)
-
-let make_get_alias_output ~alias:(alias_ : alias) () = ({ alias = alias_ } : get_alias_output)
-
-let make_get_alias_input ~alias_name:(alias_name_ : alias_name) () =
-  ({ alias_name = alias_name_ } : get_alias_input)
-
-let make_delete_key_output ~key:(key_ : key) () = ({ key = key_ } : delete_key_output)
-
-let make_delete_key_input
-    ?delete_key_in_days:(delete_key_in_days_ : Smaws_Lib.Smithy_api.Types.integer option)
-    ~key_identifier:(key_identifier_ : key_arn_or_key_alias_type) () =
-  ({ delete_key_in_days = delete_key_in_days_; key_identifier = key_identifier_ }
-    : delete_key_input)
-
-let make_delete_alias_output () = (() : unit)
-
-let make_delete_alias_input ~alias_name:(alias_name_ : alias_name) () =
-  ({ alias_name = alias_name_ } : delete_alias_input)
-
-let make_create_key_output ~key:(key_ : key) () = ({ key = key_ } : create_key_output)
-
-let make_create_key_input ?replication_regions:(replication_regions_ : regions option)
-    ?derive_key_usage:(derive_key_usage_ : derive_key_usage option) ?tags:(tags_ : tags option)
-    ?enabled:(enabled_ : Smaws_Lib.Smithy_api.Types.boolean_ option)
-    ?key_check_value_algorithm:(key_check_value_algorithm_ : key_check_value_algorithm option)
-    ~exportable:(exportable_ : Smaws_Lib.Smithy_api.Types.boolean_)
-    ~key_attributes:(key_attributes_ : key_attributes) () =
-  ({
-     replication_regions = replication_regions_;
-     derive_key_usage = derive_key_usage_;
-     tags = tags_;
-     enabled = enabled_;
-     exportable = exportable_;
-     key_check_value_algorithm = key_check_value_algorithm_;
-     key_attributes = key_attributes_;
-   }
-    : create_key_input)
-
-let make_create_alias_output ~alias:(alias_ : alias) () = ({ alias = alias_ } : create_alias_output)
-
-let make_create_alias_input ?key_arn:(key_arn_ : key_arn option)
-    ~alias_name:(alias_name_ : alias_name) () =
-  ({ key_arn = key_arn_; alias_name = alias_name_ } : create_alias_input)
-
-let make_add_key_replication_regions_output ~key:(key_ : key) () =
-  ({ key = key_ } : add_key_replication_regions_output)
-
-let make_add_key_replication_regions_input ~replication_regions:(replication_regions_ : regions)
-    ~key_identifier:(key_identifier_ : key_arn_or_key_alias_type) () =
-  ({ replication_regions = replication_regions_; key_identifier = key_identifier_ }
-    : add_key_replication_regions_input)

@@ -67,7 +67,7 @@ let meter_usage_request_to_yojson (x : meter_usage_request) =
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("UsageAllocations", option_to_yojson usage_allocations_to_yojson x.usage_allocations);
       ("DryRun", option_to_yojson boolean__to_yojson x.dry_run);
       ("UsageQuantity", option_to_yojson usage_quantity_to_yojson x.usage_quantity);

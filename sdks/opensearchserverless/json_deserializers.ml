@@ -85,6 +85,122 @@ let vpc_endpoint_detail_of_yojson tree path =
 let vpc_endpoint_details_of_yojson tree path =
   list_of_yojson vpc_endpoint_detail_of_yojson tree path
 
+let validation_exception_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     message =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message")
+         _list path;
+   }
+    : validation_exception)
+
+let internal_server_exception_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     message =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message")
+         _list path;
+   }
+    : internal_server_exception)
+
+let list_vpc_endpoints_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
+         _list path;
+     vpc_endpoint_summaries =
+       option_of_yojson
+         (value_for_key vpc_endpoint_summaries_of_yojson "vpcEndpointSummaries")
+         _list path;
+   }
+    : list_vpc_endpoints_response)
+
+let resource_not_found_exception_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     message =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message")
+         _list path;
+   }
+    : resource_not_found_exception)
+
+let conflict_exception_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     message =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message")
+         _list path;
+   }
+    : conflict_exception)
+
+let delete_vpc_endpoint_detail_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     status = option_of_yojson (value_for_key vpc_endpoint_status_of_yojson "status") _list path;
+     name = option_of_yojson (value_for_key vpc_endpoint_name_of_yojson "name") _list path;
+     id = option_of_yojson (value_for_key vpc_endpoint_id_of_yojson "id") _list path;
+   }
+    : delete_vpc_endpoint_detail)
+
+let delete_vpc_endpoint_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     delete_vpc_endpoint_detail =
+       option_of_yojson
+         (value_for_key delete_vpc_endpoint_detail_of_yojson "deleteVpcEndpointDetail")
+         _list path;
+   }
+    : delete_vpc_endpoint_response)
+
+let service_quota_exceeded_exception_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     quota_code =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "quotaCode")
+         _list path;
+     service_code =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "serviceCode" _list path;
+     resource_type =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceType")
+         _list path;
+     resource_id =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceId")
+         _list path;
+     message =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
+   }
+    : service_quota_exceeded_exception)
+
+let create_vpc_endpoint_detail_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     status = option_of_yojson (value_for_key vpc_endpoint_status_of_yojson "status") _list path;
+     name = option_of_yojson (value_for_key vpc_endpoint_name_of_yojson "name") _list path;
+     id = option_of_yojson (value_for_key vpc_endpoint_id_of_yojson "id") _list path;
+   }
+    : create_vpc_endpoint_detail)
+
+let create_vpc_endpoint_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     create_vpc_endpoint_detail =
+       option_of_yojson
+         (value_for_key create_vpc_endpoint_detail_of_yojson "createVpcEndpointDetail")
+         _list path;
+   }
+    : create_vpc_endpoint_response)
+
 let serverless_vector_acceleration_status_of_yojson (tree : t) path =
   ((match tree with
     | `String "ENABLED" -> ENABLED
@@ -104,16 +220,6 @@ let vector_options_of_yojson tree path =
          serverless_vector_acceleration_status_of_yojson "ServerlessVectorAcceleration" _list path;
    }
     : vector_options)
-
-let validation_exception_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     message =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message")
-         _list path;
-   }
-    : validation_exception)
 
 let update_vpc_endpoint_detail_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -140,26 +246,6 @@ let update_vpc_endpoint_response_of_yojson tree path =
          _list path;
    }
     : update_vpc_endpoint_response)
-
-let internal_server_exception_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     message =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message")
-         _list path;
-   }
-    : internal_server_exception)
-
-let conflict_exception_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     message =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message")
-         _list path;
-   }
-    : conflict_exception)
 
 let security_policy_type_of_yojson (tree : t) path =
   ((match tree with
@@ -207,40 +293,6 @@ let update_security_policy_response_of_yojson tree path =
          _list path;
    }
     : update_security_policy_response)
-
-let service_quota_exceeded_exception_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     quota_code =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "quotaCode")
-         _list path;
-     service_code =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "serviceCode" _list path;
-     resource_type =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceType")
-         _list path;
-     resource_id =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceId")
-         _list path;
-     message =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "message" _list path;
-   }
-    : service_quota_exceeded_exception)
-
-let resource_not_found_exception_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     message =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message")
-         _list path;
-   }
-    : resource_not_found_exception)
 
 let security_config_id_of_yojson = string_of_yojson
 
@@ -733,6 +785,36 @@ let security_policy_stats_of_yojson tree path =
    }
     : security_policy_stats)
 
+let list_security_policies_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
+         _list path;
+     security_policy_summaries =
+       option_of_yojson
+         (value_for_key security_policy_summaries_of_yojson "securityPolicySummaries")
+         _list path;
+   }
+    : list_security_policies_response)
+
+let resource_of_yojson = string_of_yojson
+
+let delete_security_policy_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let get_security_policy_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     security_policy_detail =
+       option_of_yojson
+         (value_for_key security_policy_detail_of_yojson "securityPolicyDetail")
+         _list path;
+   }
+    : get_security_policy_response)
+
 let security_config_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -766,6 +848,44 @@ let security_config_stats_of_yojson tree path =
    }
     : security_config_stats)
 
+let list_security_configs_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
+         _list path;
+     security_config_summaries =
+       option_of_yojson
+         (value_for_key security_config_summaries_of_yojson "securityConfigSummaries")
+         _list path;
+   }
+    : list_security_configs_response)
+
+let delete_security_config_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let get_security_config_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     security_config_detail =
+       option_of_yojson
+         (value_for_key security_config_detail_of_yojson "securityConfigDetail")
+         _list path;
+   }
+    : get_security_config_response)
+
+let create_security_config_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     security_config_detail =
+       option_of_yojson
+         (value_for_key security_config_detail_of_yojson "securityConfigDetail")
+         _list path;
+   }
+    : create_security_config_response)
+
 let resource_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "index" -> Index
@@ -774,7 +894,330 @@ let resource_type_of_yojson (tree : t) path =
      : resource_type)
     : resource_type)
 
-let resource_of_yojson = string_of_yojson
+let lifecycle_policy_summary_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     last_modified_date =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "lastModifiedDate")
+         _list path;
+     created_date =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "createdDate")
+         _list path;
+     description =
+       option_of_yojson (value_for_key policy_description_of_yojson "description") _list path;
+     policy_version =
+       option_of_yojson (value_for_key policy_version_of_yojson "policyVersion") _list path;
+     name = option_of_yojson (value_for_key policy_name_of_yojson "name") _list path;
+     type_ = option_of_yojson (value_for_key lifecycle_policy_type_of_yojson "type") _list path;
+   }
+    : lifecycle_policy_summary)
+
+let lifecycle_policy_summaries_of_yojson tree path =
+  list_of_yojson lifecycle_policy_summary_of_yojson tree path
+
+let list_lifecycle_policies_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
+         _list path;
+     lifecycle_policy_summaries =
+       option_of_yojson
+         (value_for_key lifecycle_policy_summaries_of_yojson "lifecyclePolicySummaries")
+         _list path;
+   }
+    : list_lifecycle_policies_response)
+
+let delete_lifecycle_policy_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let delete_index_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let get_index_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     index_schema = option_of_yojson (value_for_key index_schema_of_yojson "indexSchema") _list path;
+   }
+    : get_index_response)
+
+let create_index_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let collection_group_summary_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     generation =
+       option_of_yojson (value_for_key serverless_generation_of_yojson "generation") _list path;
+     capacity_limits =
+       option_of_yojson
+         (value_for_key collection_group_capacity_limits_of_yojson "capacityLimits")
+         _list path;
+     created_date =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "createdDate")
+         _list path;
+     number_of_collections =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "numberOfCollections")
+         _list path;
+     name = option_of_yojson (value_for_key collection_group_name_of_yojson "name") _list path;
+     arn =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "arn")
+         _list path;
+     id = option_of_yojson (value_for_key collection_group_id_of_yojson "id") _list path;
+   }
+    : collection_group_summary)
+
+let collection_group_summaries_of_yojson tree path =
+  list_of_yojson collection_group_summary_of_yojson tree path
+
+let list_collection_groups_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
+         _list path;
+     collection_group_summaries =
+       option_of_yojson
+         (value_for_key collection_group_summaries_of_yojson "collectionGroupSummaries")
+         _list path;
+   }
+    : list_collection_groups_response)
+
+let delete_collection_group_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let create_collection_group_detail_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     generation =
+       option_of_yojson (value_for_key serverless_generation_of_yojson "generation") _list path;
+     capacity_limits =
+       option_of_yojson
+         (value_for_key collection_group_capacity_limits_of_yojson "capacityLimits")
+         _list path;
+     created_date =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "createdDate")
+         _list path;
+     tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
+     description =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "description")
+         _list path;
+     standby_replicas =
+       option_of_yojson (value_for_key standby_replicas_of_yojson "standbyReplicas") _list path;
+     name = option_of_yojson (value_for_key collection_group_name_of_yojson "name") _list path;
+     arn =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "arn")
+         _list path;
+     id = option_of_yojson (value_for_key collection_group_id_of_yojson "id") _list path;
+   }
+    : create_collection_group_detail)
+
+let create_collection_group_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     create_collection_group_detail =
+       option_of_yojson
+         (value_for_key create_collection_group_detail_of_yojson "createCollectionGroupDetail")
+         _list path;
+   }
+    : create_collection_group_response)
+
+let collection_summary_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     collection_group_name =
+       option_of_yojson
+         (value_for_key collection_group_name_of_yojson "collectionGroupName")
+         _list path;
+     kms_key_arn =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "kmsKeyArn")
+         _list path;
+     arn =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "arn")
+         _list path;
+     status = option_of_yojson (value_for_key collection_status_of_yojson "status") _list path;
+     name = option_of_yojson (value_for_key collection_name_of_yojson "name") _list path;
+     id = option_of_yojson (value_for_key collection_id_of_yojson "id") _list path;
+   }
+    : collection_summary)
+
+let collection_summaries_of_yojson tree path = list_of_yojson collection_summary_of_yojson tree path
+
+let list_collections_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
+         _list path;
+     collection_summaries =
+       option_of_yojson
+         (value_for_key collection_summaries_of_yojson "collectionSummaries")
+         _list path;
+   }
+    : list_collections_response)
+
+let delete_collection_detail_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     deletion_protection =
+       option_of_yojson
+         (value_for_key deletion_protection_of_yojson "deletionProtection")
+         _list path;
+     status = option_of_yojson (value_for_key collection_status_of_yojson "status") _list path;
+     name = option_of_yojson (value_for_key collection_name_of_yojson "name") _list path;
+     id = option_of_yojson (value_for_key collection_id_of_yojson "id") _list path;
+   }
+    : delete_collection_detail)
+
+let delete_collection_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     delete_collection_detail =
+       option_of_yojson
+         (value_for_key delete_collection_detail_of_yojson "deleteCollectionDetail")
+         _list path;
+   }
+    : delete_collection_response)
+
+let ocu_limit_exceeded_exception_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     message =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
+   }
+    : ocu_limit_exceeded_exception)
+
+let create_collection_detail_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     collection_group_name =
+       option_of_yojson
+         (value_for_key collection_group_name_of_yojson "collectionGroupName")
+         _list path;
+     last_modified_date =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "lastModifiedDate")
+         _list path;
+     created_date =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "createdDate")
+         _list path;
+     vector_options =
+       option_of_yojson (value_for_key vector_options_of_yojson "vectorOptions") _list path;
+     deletion_protection =
+       option_of_yojson
+         (value_for_key deletion_protection_of_yojson "deletionProtection")
+         _list path;
+     standby_replicas =
+       option_of_yojson (value_for_key standby_replicas_of_yojson "standbyReplicas") _list path;
+     kms_key_arn =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "kmsKeyArn")
+         _list path;
+     arn =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "arn")
+         _list path;
+     description =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "description")
+         _list path;
+     type_ = option_of_yojson (value_for_key collection_type_of_yojson "type") _list path;
+     status = option_of_yojson (value_for_key collection_status_of_yojson "status") _list path;
+     name = option_of_yojson (value_for_key collection_name_of_yojson "name") _list path;
+     id = option_of_yojson (value_for_key collection_id_of_yojson "id") _list path;
+   }
+    : create_collection_detail)
+
+let create_collection_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     create_collection_detail =
+       option_of_yojson
+         (value_for_key create_collection_detail_of_yojson "createCollectionDetail")
+         _list path;
+   }
+    : create_collection_response)
+
+let access_policy_summary_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     last_modified_date =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "lastModifiedDate")
+         _list path;
+     created_date =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "createdDate")
+         _list path;
+     description =
+       option_of_yojson (value_for_key policy_description_of_yojson "description") _list path;
+     policy_version =
+       option_of_yojson (value_for_key policy_version_of_yojson "policyVersion") _list path;
+     name = option_of_yojson (value_for_key policy_name_of_yojson "name") _list path;
+     type_ = option_of_yojson (value_for_key access_policy_type_of_yojson "type") _list path;
+   }
+    : access_policy_summary)
+
+let access_policy_summaries_of_yojson tree path =
+  list_of_yojson access_policy_summary_of_yojson tree path
+
+let list_access_policies_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
+         _list path;
+     access_policy_summaries =
+       option_of_yojson
+         (value_for_key access_policy_summaries_of_yojson "accessPolicySummaries")
+         _list path;
+   }
+    : list_access_policies_response)
+
+let delete_access_policy_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let get_access_policy_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     access_policy_detail =
+       option_of_yojson
+         (value_for_key access_policy_detail_of_yojson "accessPolicyDetail")
+         _list path;
+   }
+    : get_access_policy_response)
+
+let create_access_policy_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     access_policy_detail =
+       option_of_yojson
+         (value_for_key access_policy_detail_of_yojson "accessPolicyDetail")
+         _list path;
+   }
+    : create_access_policy_response)
 
 let list_tags_for_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1176,446 +1619,3 @@ let batch_get_collection_response_of_yojson tree path =
        option_of_yojson (value_for_key collection_details_of_yojson "collectionDetails") _list path;
    }
     : batch_get_collection_response)
-
-let ocu_limit_exceeded_exception_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     message =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "message" _list path;
-   }
-    : ocu_limit_exceeded_exception)
-
-let list_vpc_endpoints_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
-         _list path;
-     vpc_endpoint_summaries =
-       option_of_yojson
-         (value_for_key vpc_endpoint_summaries_of_yojson "vpcEndpointSummaries")
-         _list path;
-   }
-    : list_vpc_endpoints_response)
-
-let list_security_policies_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
-         _list path;
-     security_policy_summaries =
-       option_of_yojson
-         (value_for_key security_policy_summaries_of_yojson "securityPolicySummaries")
-         _list path;
-   }
-    : list_security_policies_response)
-
-let list_security_configs_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
-         _list path;
-     security_config_summaries =
-       option_of_yojson
-         (value_for_key security_config_summaries_of_yojson "securityConfigSummaries")
-         _list path;
-   }
-    : list_security_configs_response)
-
-let lifecycle_policy_summary_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     last_modified_date =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "lastModifiedDate")
-         _list path;
-     created_date =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "createdDate")
-         _list path;
-     description =
-       option_of_yojson (value_for_key policy_description_of_yojson "description") _list path;
-     policy_version =
-       option_of_yojson (value_for_key policy_version_of_yojson "policyVersion") _list path;
-     name = option_of_yojson (value_for_key policy_name_of_yojson "name") _list path;
-     type_ = option_of_yojson (value_for_key lifecycle_policy_type_of_yojson "type") _list path;
-   }
-    : lifecycle_policy_summary)
-
-let lifecycle_policy_summaries_of_yojson tree path =
-  list_of_yojson lifecycle_policy_summary_of_yojson tree path
-
-let list_lifecycle_policies_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
-         _list path;
-     lifecycle_policy_summaries =
-       option_of_yojson
-         (value_for_key lifecycle_policy_summaries_of_yojson "lifecyclePolicySummaries")
-         _list path;
-   }
-    : list_lifecycle_policies_response)
-
-let collection_summary_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     collection_group_name =
-       option_of_yojson
-         (value_for_key collection_group_name_of_yojson "collectionGroupName")
-         _list path;
-     kms_key_arn =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "kmsKeyArn")
-         _list path;
-     arn =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "arn")
-         _list path;
-     status = option_of_yojson (value_for_key collection_status_of_yojson "status") _list path;
-     name = option_of_yojson (value_for_key collection_name_of_yojson "name") _list path;
-     id = option_of_yojson (value_for_key collection_id_of_yojson "id") _list path;
-   }
-    : collection_summary)
-
-let collection_summaries_of_yojson tree path = list_of_yojson collection_summary_of_yojson tree path
-
-let list_collections_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
-         _list path;
-     collection_summaries =
-       option_of_yojson
-         (value_for_key collection_summaries_of_yojson "collectionSummaries")
-         _list path;
-   }
-    : list_collections_response)
-
-let collection_group_summary_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     generation =
-       option_of_yojson (value_for_key serverless_generation_of_yojson "generation") _list path;
-     capacity_limits =
-       option_of_yojson
-         (value_for_key collection_group_capacity_limits_of_yojson "capacityLimits")
-         _list path;
-     created_date =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "createdDate")
-         _list path;
-     number_of_collections =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
-            "numberOfCollections")
-         _list path;
-     name = option_of_yojson (value_for_key collection_group_name_of_yojson "name") _list path;
-     arn =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "arn")
-         _list path;
-     id = option_of_yojson (value_for_key collection_group_id_of_yojson "id") _list path;
-   }
-    : collection_group_summary)
-
-let collection_group_summaries_of_yojson tree path =
-  list_of_yojson collection_group_summary_of_yojson tree path
-
-let list_collection_groups_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
-         _list path;
-     collection_group_summaries =
-       option_of_yojson
-         (value_for_key collection_group_summaries_of_yojson "collectionGroupSummaries")
-         _list path;
-   }
-    : list_collection_groups_response)
-
-let access_policy_summary_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     last_modified_date =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "lastModifiedDate")
-         _list path;
-     created_date =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "createdDate")
-         _list path;
-     description =
-       option_of_yojson (value_for_key policy_description_of_yojson "description") _list path;
-     policy_version =
-       option_of_yojson (value_for_key policy_version_of_yojson "policyVersion") _list path;
-     name = option_of_yojson (value_for_key policy_name_of_yojson "name") _list path;
-     type_ = option_of_yojson (value_for_key access_policy_type_of_yojson "type") _list path;
-   }
-    : access_policy_summary)
-
-let access_policy_summaries_of_yojson tree path =
-  list_of_yojson access_policy_summary_of_yojson tree path
-
-let list_access_policies_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
-         _list path;
-     access_policy_summaries =
-       option_of_yojson
-         (value_for_key access_policy_summaries_of_yojson "accessPolicySummaries")
-         _list path;
-   }
-    : list_access_policies_response)
-
-let get_security_policy_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     security_policy_detail =
-       option_of_yojson
-         (value_for_key security_policy_detail_of_yojson "securityPolicyDetail")
-         _list path;
-   }
-    : get_security_policy_response)
-
-let get_security_config_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     security_config_detail =
-       option_of_yojson
-         (value_for_key security_config_detail_of_yojson "securityConfigDetail")
-         _list path;
-   }
-    : get_security_config_response)
-
-let get_index_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     index_schema = option_of_yojson (value_for_key index_schema_of_yojson "indexSchema") _list path;
-   }
-    : get_index_response)
-
-let get_access_policy_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     access_policy_detail =
-       option_of_yojson
-         (value_for_key access_policy_detail_of_yojson "accessPolicyDetail")
-         _list path;
-   }
-    : get_access_policy_response)
-
-let delete_vpc_endpoint_detail_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     status = option_of_yojson (value_for_key vpc_endpoint_status_of_yojson "status") _list path;
-     name = option_of_yojson (value_for_key vpc_endpoint_name_of_yojson "name") _list path;
-     id = option_of_yojson (value_for_key vpc_endpoint_id_of_yojson "id") _list path;
-   }
-    : delete_vpc_endpoint_detail)
-
-let delete_vpc_endpoint_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     delete_vpc_endpoint_detail =
-       option_of_yojson
-         (value_for_key delete_vpc_endpoint_detail_of_yojson "deleteVpcEndpointDetail")
-         _list path;
-   }
-    : delete_vpc_endpoint_response)
-
-let delete_security_policy_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let delete_security_config_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let delete_lifecycle_policy_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let delete_index_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let delete_collection_detail_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     deletion_protection =
-       option_of_yojson
-         (value_for_key deletion_protection_of_yojson "deletionProtection")
-         _list path;
-     status = option_of_yojson (value_for_key collection_status_of_yojson "status") _list path;
-     name = option_of_yojson (value_for_key collection_name_of_yojson "name") _list path;
-     id = option_of_yojson (value_for_key collection_id_of_yojson "id") _list path;
-   }
-    : delete_collection_detail)
-
-let delete_collection_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     delete_collection_detail =
-       option_of_yojson
-         (value_for_key delete_collection_detail_of_yojson "deleteCollectionDetail")
-         _list path;
-   }
-    : delete_collection_response)
-
-let delete_collection_group_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let delete_access_policy_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let create_vpc_endpoint_detail_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     status = option_of_yojson (value_for_key vpc_endpoint_status_of_yojson "status") _list path;
-     name = option_of_yojson (value_for_key vpc_endpoint_name_of_yojson "name") _list path;
-     id = option_of_yojson (value_for_key vpc_endpoint_id_of_yojson "id") _list path;
-   }
-    : create_vpc_endpoint_detail)
-
-let create_vpc_endpoint_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     create_vpc_endpoint_detail =
-       option_of_yojson
-         (value_for_key create_vpc_endpoint_detail_of_yojson "createVpcEndpointDetail")
-         _list path;
-   }
-    : create_vpc_endpoint_response)
-
-let create_security_config_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     security_config_detail =
-       option_of_yojson
-         (value_for_key security_config_detail_of_yojson "securityConfigDetail")
-         _list path;
-   }
-    : create_security_config_response)
-
-let create_index_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let create_collection_detail_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     collection_group_name =
-       option_of_yojson
-         (value_for_key collection_group_name_of_yojson "collectionGroupName")
-         _list path;
-     last_modified_date =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "lastModifiedDate")
-         _list path;
-     created_date =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "createdDate")
-         _list path;
-     vector_options =
-       option_of_yojson (value_for_key vector_options_of_yojson "vectorOptions") _list path;
-     deletion_protection =
-       option_of_yojson
-         (value_for_key deletion_protection_of_yojson "deletionProtection")
-         _list path;
-     standby_replicas =
-       option_of_yojson (value_for_key standby_replicas_of_yojson "standbyReplicas") _list path;
-     kms_key_arn =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "kmsKeyArn")
-         _list path;
-     arn =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "arn")
-         _list path;
-     description =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "description")
-         _list path;
-     type_ = option_of_yojson (value_for_key collection_type_of_yojson "type") _list path;
-     status = option_of_yojson (value_for_key collection_status_of_yojson "status") _list path;
-     name = option_of_yojson (value_for_key collection_name_of_yojson "name") _list path;
-     id = option_of_yojson (value_for_key collection_id_of_yojson "id") _list path;
-   }
-    : create_collection_detail)
-
-let create_collection_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     create_collection_detail =
-       option_of_yojson
-         (value_for_key create_collection_detail_of_yojson "createCollectionDetail")
-         _list path;
-   }
-    : create_collection_response)
-
-let create_collection_group_detail_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     generation =
-       option_of_yojson (value_for_key serverless_generation_of_yojson "generation") _list path;
-     capacity_limits =
-       option_of_yojson
-         (value_for_key collection_group_capacity_limits_of_yojson "capacityLimits")
-         _list path;
-     created_date =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "createdDate")
-         _list path;
-     tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
-     description =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "description")
-         _list path;
-     standby_replicas =
-       option_of_yojson (value_for_key standby_replicas_of_yojson "standbyReplicas") _list path;
-     name = option_of_yojson (value_for_key collection_group_name_of_yojson "name") _list path;
-     arn =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "arn")
-         _list path;
-     id = option_of_yojson (value_for_key collection_group_id_of_yojson "id") _list path;
-   }
-    : create_collection_group_detail)
-
-let create_collection_group_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     create_collection_group_detail =
-       option_of_yojson
-         (value_for_key create_collection_group_detail_of_yojson "createCollectionGroupDetail")
-         _list path;
-   }
-    : create_collection_group_response)
-
-let create_access_policy_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     access_policy_detail =
-       option_of_yojson
-         (value_for_key access_policy_detail_of_yojson "accessPolicyDetail")
-         _list path;
-   }
-    : create_access_policy_response)

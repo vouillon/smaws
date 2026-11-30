@@ -992,8 +992,6 @@ type nonrec get_depot_url_request = {
 
 type nonrec esx_version = string [@@ocaml.doc ""]
 
-type nonrec environment_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
 type nonrec disassociate_eip_from_vlan_response = { vlan : vlan option [@ocaml.doc ""] }
 [@@ocaml.doc ""]
 
@@ -1012,24 +1010,6 @@ type nonrec disassociate_eip_from_vlan_request = {
          parameter, it will have no effect.\n\n\
         \  A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
          environment creation request. If you do not specify a client token, a randomly generated \
-         token is used for the request to ensure idempotency."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_environment_response = {
-  environment : environment option; [@ocaml.doc "A description of the deleted environment."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_environment_request = {
-  environment_id : environment_id;
-      [@ocaml.doc "A unique ID associated with the environment to be deleted."]
-  client_token : client_token option;
-      [@ocaml.doc
-        "This parameter is not used in Amazon EVS currently. If you supply input for this \
-         parameter, it will have no effect.\n\n\
-        \  A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
-         environment deletion request. If you do not specify a client token, a randomly generated \
          token is used for the request to ensure idempotency."]
 }
 [@@ocaml.doc ""]
@@ -1095,6 +1075,126 @@ type nonrec delete_entitlement_request = {
          parameter, it will have no effect.\n\n\
         \  A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
          entitlement deletion request. If you do not specify a client token, a randomly generated \
+         token is used for the request to ensure idempotency."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_environment_host_response = {
+  host : host option; [@ocaml.doc "A description of the created host."]
+  environment_summary : environment_summary option;
+      [@ocaml.doc "A summary of the environment that the host is created in."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_environment_host_request = {
+  esx_version : esx_version option; [@ocaml.doc "The ESX version to use for the host."]
+  host : host_info_for_create; [@ocaml.doc "The host that is created and added to the environment."]
+  environment_id : environment_id;
+      [@ocaml.doc "A unique ID for the environment that the host is added to."]
+  client_token : client_token option;
+      [@ocaml.doc
+        "This parameter is not used in Amazon EVS currently. If you supply input for this \
+         parameter, it will have no effect.\n\n\
+        \  A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
+         host creation request. If you do not specify a client token, a randomly generated token \
+         is used for the request to ensure idempotency."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_environment_connector_response = {
+  connector : connector option; [@ocaml.doc "A description of the created connector."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_environment_connector_request = {
+  secret_identifier : secret_identifier;
+      [@ocaml.doc
+        "The ARN or name of the Amazon Web Services Secrets Manager secret that stores the \
+         credentials for the VCF appliance. [SDDC_MANAGER] requires an [apiKey] field; \
+         [OPERATIONS_MANAGER] and [VCENTER] require [username] and [password] fields.\n\n\
+        \  Do not use credentials with Administrator privileges. We recommend using a service \
+         account with read-only permissions."]
+  appliance_fqdn : appliance_fqdn;
+      [@ocaml.doc
+        "The fully qualified domain name (FQDN) of the VCF appliance that the connector targets."]
+  type_ : connector_type;
+      [@ocaml.doc
+        "The type of connector to create.\n\n\
+        \ \n\
+         {ul {- [OPERATIONS_MANAGER]: Connector to an Operations Manager appliance. Required for \
+         VCF 9x environments.} {- [SDDC_MANAGER]: Connector to an SDDC Manager appliance. Required \
+         for VCF 5.x environments.} {- [VCENTER]: Connector to a vCenter Server appliance. \
+         Required for features that depend on vCenter, such as Windows Server license-included.}}"]
+  environment_id : environment_id;
+      [@ocaml.doc "A unique ID for the environment to create the connector in."]
+  client_token : client_token option;
+      [@ocaml.doc
+        "This parameter is not used in Amazon EVS currently. If you supply input for this \
+         parameter, it will have no effect.\n\n\
+        \  A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
+         connector creation request. If you do not specify a client token, a randomly generated \
+         token is used for the request to ensure idempotency."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_entitlement_response = {
+  entitlements : vm_entitlement_list option; [@ocaml.doc "A list of the created entitlements."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_entitlement_request = {
+  vm_ids : vm_id_list;
+      [@ocaml.doc
+        "The list of VMware vSphere virtual machine managed object IDs to create entitlements for."]
+  entitlement_type : entitlement_type; [@ocaml.doc "The type of entitlement to create."]
+  connector_id : connector_id;
+      [@ocaml.doc "A unique ID for the connector associated with the entitlement."]
+  environment_id : environment_id;
+      [@ocaml.doc "A unique ID for the environment to create the entitlement in."]
+  client_token : client_token option;
+      [@ocaml.doc
+        "This parameter is not used in Amazon EVS currently. If you supply input for this \
+         parameter, it will have no effect.\n\n\
+        \  A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
+         entitlement creation request. If you do not specify a client token, a randomly generated \
+         token is used for the request to ensure idempotency."]
+}
+[@@ocaml.doc ""]
+
+type nonrec associate_eip_to_vlan_response = { vlan : vlan option [@ocaml.doc ""] } [@@ocaml.doc ""]
+
+type nonrec associate_eip_to_vlan_request = {
+  allocation_id : allocation_id; [@ocaml.doc "The Elastic IP address allocation ID."]
+  vlan_name : Smaws_Lib.Smithy_api.Types.string_;
+      [@ocaml.doc "The name of the VLAN. [hcx] is the only accepted VLAN name at this time."]
+  environment_id : environment_id;
+      [@ocaml.doc
+        "A unique ID for the environment containing the VLAN that the Elastic IP address \
+         associates with."]
+  client_token : client_token option;
+      [@ocaml.doc
+        "This parameter is not used in Amazon EVS currently. If you supply input for this \
+         parameter, it will have no effect.\n\n\
+        \  A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
+         environment creation request. If you do not specify a client token, a randomly generated \
+         token is used for the request to ensure idempotency."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_environment_response = {
+  environment : environment option; [@ocaml.doc "A description of the deleted environment."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_environment_request = {
+  environment_id : environment_id;
+      [@ocaml.doc "A unique ID associated with the environment to be deleted."]
+  client_token : client_token option;
+      [@ocaml.doc
+        "This parameter is not used in Amazon EVS currently. If you supply input for this \
+         parameter, it will have no effect.\n\n\
+        \  A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
+         environment deletion request. If you do not specify a client token, a randomly generated \
          token is used for the request to ensure idempotency."]
 }
 [@@ocaml.doc ""]
@@ -1227,104 +1327,4 @@ type nonrec create_environment_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec create_environment_host_response = {
-  host : host option; [@ocaml.doc "A description of the created host."]
-  environment_summary : environment_summary option;
-      [@ocaml.doc "A summary of the environment that the host is created in."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_environment_host_request = {
-  esx_version : esx_version option; [@ocaml.doc "The ESX version to use for the host."]
-  host : host_info_for_create; [@ocaml.doc "The host that is created and added to the environment."]
-  environment_id : environment_id;
-      [@ocaml.doc "A unique ID for the environment that the host is added to."]
-  client_token : client_token option;
-      [@ocaml.doc
-        "This parameter is not used in Amazon EVS currently. If you supply input for this \
-         parameter, it will have no effect.\n\n\
-        \  A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
-         host creation request. If you do not specify a client token, a randomly generated token \
-         is used for the request to ensure idempotency."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_environment_connector_response = {
-  connector : connector option; [@ocaml.doc "A description of the created connector."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_environment_connector_request = {
-  secret_identifier : secret_identifier;
-      [@ocaml.doc
-        "The ARN or name of the Amazon Web Services Secrets Manager secret that stores the \
-         credentials for the VCF appliance. [SDDC_MANAGER] requires an [apiKey] field; \
-         [OPERATIONS_MANAGER] and [VCENTER] require [username] and [password] fields.\n\n\
-        \  Do not use credentials with Administrator privileges. We recommend using a service \
-         account with read-only permissions."]
-  appliance_fqdn : appliance_fqdn;
-      [@ocaml.doc
-        "The fully qualified domain name (FQDN) of the VCF appliance that the connector targets."]
-  type_ : connector_type;
-      [@ocaml.doc
-        "The type of connector to create.\n\n\
-        \ \n\
-         {ul {- [OPERATIONS_MANAGER]: Connector to an Operations Manager appliance. Required for \
-         VCF 9x environments.} {- [SDDC_MANAGER]: Connector to an SDDC Manager appliance. Required \
-         for VCF 5.x environments.} {- [VCENTER]: Connector to a vCenter Server appliance. \
-         Required for features that depend on vCenter, such as Windows Server license-included.}}"]
-  environment_id : environment_id;
-      [@ocaml.doc "A unique ID for the environment to create the connector in."]
-  client_token : client_token option;
-      [@ocaml.doc
-        "This parameter is not used in Amazon EVS currently. If you supply input for this \
-         parameter, it will have no effect.\n\n\
-        \  A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
-         connector creation request. If you do not specify a client token, a randomly generated \
-         token is used for the request to ensure idempotency."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_entitlement_response = {
-  entitlements : vm_entitlement_list option; [@ocaml.doc "A list of the created entitlements."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_entitlement_request = {
-  vm_ids : vm_id_list;
-      [@ocaml.doc
-        "The list of VMware vSphere virtual machine managed object IDs to create entitlements for."]
-  entitlement_type : entitlement_type; [@ocaml.doc "The type of entitlement to create."]
-  connector_id : connector_id;
-      [@ocaml.doc "A unique ID for the connector associated with the entitlement."]
-  environment_id : environment_id;
-      [@ocaml.doc "A unique ID for the environment to create the entitlement in."]
-  client_token : client_token option;
-      [@ocaml.doc
-        "This parameter is not used in Amazon EVS currently. If you supply input for this \
-         parameter, it will have no effect.\n\n\
-        \  A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
-         entitlement creation request. If you do not specify a client token, a randomly generated \
-         token is used for the request to ensure idempotency."]
-}
-[@@ocaml.doc ""]
-
-type nonrec associate_eip_to_vlan_response = { vlan : vlan option [@ocaml.doc ""] } [@@ocaml.doc ""]
-
-type nonrec associate_eip_to_vlan_request = {
-  allocation_id : allocation_id; [@ocaml.doc "The Elastic IP address allocation ID."]
-  vlan_name : Smaws_Lib.Smithy_api.Types.string_;
-      [@ocaml.doc "The name of the VLAN. [hcx] is the only accepted VLAN name at this time."]
-  environment_id : environment_id;
-      [@ocaml.doc
-        "A unique ID for the environment containing the VLAN that the Elastic IP address \
-         associates with."]
-  client_token : client_token option;
-      [@ocaml.doc
-        "This parameter is not used in Amazon EVS currently. If you supply input for this \
-         parameter, it will have no effect.\n\n\
-        \  A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
-         environment creation request. If you do not specify a client token, a randomly generated \
-         token is used for the request to ensure idempotency."]
-}
-[@@ocaml.doc ""]
+type nonrec environment_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]

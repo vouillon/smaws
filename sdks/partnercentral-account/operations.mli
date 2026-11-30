@@ -4,12 +4,12 @@ module Errors : sig
   type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
     | `InternalServerException of internal_server_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
+    | `ValidationException of validation_exception
+    | `ConflictException of conflict_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
 
   val error_to_string : t -> string
 end
@@ -211,77 +211,6 @@ end
 
 [@@@ocaml.text "{2:resource-connectioninvitation ConnectionInvitation}"]
 
-module AcceptConnectionInvitation : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( accept_connection_invitation_request,
-      accept_connection_invitation_response,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    accept_connection_invitation_request ->
-    (accept_connection_invitation_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    accept_connection_invitation_request ->
-    ( accept_connection_invitation_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Accepts a connection invitation from another partner, establishing a formal partnership \
-   connection between the two parties."]
-
-module CancelConnectionInvitation : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( cancel_connection_invitation_request,
-      cancel_connection_invitation_response,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    cancel_connection_invitation_request ->
-    (cancel_connection_invitation_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    cancel_connection_invitation_request ->
-    ( cancel_connection_invitation_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Cancels a pending connection invitation before it has been accepted or rejected."]
-
 module CreateConnectionInvitation : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -404,6 +333,77 @@ end
   "Lists connection invitations for the partner account, with optional filtering by status, type, \
    and other criteria."]
 
+module AcceptConnectionInvitation : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( accept_connection_invitation_request,
+      accept_connection_invitation_response,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    accept_connection_invitation_request ->
+    (accept_connection_invitation_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    accept_connection_invitation_request ->
+    ( accept_connection_invitation_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Accepts a connection invitation from another partner, establishing a formal partnership \
+   connection between the two parties."]
+
+module CancelConnectionInvitation : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( cancel_connection_invitation_request,
+      cancel_connection_invitation_response,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    cancel_connection_invitation_request ->
+    (cancel_connection_invitation_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    cancel_connection_invitation_request ->
+    ( cancel_connection_invitation_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Cancels a pending connection invitation before it has been accepted or rejected."]
+
 module RejectConnectionInvitation : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -512,38 +512,6 @@ end
 
 [@@@ocaml.text "{2:resource-connection Connection}"]
 
-module CancelConnection : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (cancel_connection_request, cancel_connection_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    cancel_connection_request ->
-    (cancel_connection_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    cancel_connection_request ->
-    ( cancel_connection_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Cancels an existing connection between partners, terminating the partnership relationship."]
-
 module GetConnection : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -619,7 +587,137 @@ end
   "Lists active connections for the partner account, with optional filtering by connection type \
    and participant."]
 
+module CancelConnection : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (cancel_connection_request, cancel_connection_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    cancel_connection_request ->
+    (cancel_connection_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    cancel_connection_request ->
+    ( cancel_connection_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Cancels an existing connection between partners, terminating the partnership relationship."]
+
 [@@@ocaml.text "{2:resource-partner Partner}"]
+
+module CreatePartner : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (create_partner_request, create_partner_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    create_partner_request ->
+    (create_partner_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    create_partner_request ->
+    (create_partner_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc
+  "Creates a new partner account in the AWS Partner Network with the specified details and \
+   configuration."]
+
+module GetPartner : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (get_partner_request, get_partner_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_partner_request ->
+    (get_partner_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_partner_request ->
+    (get_partner_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc "Retrieves detailed information about a specific partner account."]
+
+module ListPartners : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (list_partners_request, list_partners_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    list_partners_request ->
+    (list_partners_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    list_partners_request ->
+    (list_partners_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+
+  val paginator : (list_partners_request, list_partners_response, [> errors ]) Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_partners_request ->
+    (list_partners_response, [> errors ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_partners_response -> partner_summary_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
+end
+[@@ocaml.doc "Lists partner accounts in the catalog, providing a summary view of all partners."]
 
 module AssociateAwsTrainingCertificationEmailDomain : sig
   type errors =
@@ -692,36 +790,6 @@ end
 [@@ocaml.doc
   "Cancels an in-progress profile update task, stopping any pending changes to the partner profile."]
 
-module CreatePartner : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (create_partner_request, create_partner_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    create_partner_request ->
-    (create_partner_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    create_partner_request ->
-    (create_partner_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc
-  "Creates a new partner account in the AWS Partner Network with the specified details and \
-   configuration."]
-
 module DisassociateAwsTrainingCertificationEmailDomain : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -790,33 +858,6 @@ module GetAllianceLeadContact : sig
 end
 [@@ocaml.doc "Retrieves the alliance lead contact information for a partner account."]
 
-module GetPartner : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation : (get_partner_request, get_partner_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_partner_request ->
-    (get_partner_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_partner_request ->
-    (get_partner_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc "Retrieves detailed information about a specific partner account."]
-
 module GetProfileUpdateTask : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -884,47 +925,6 @@ end
 [@@ocaml.doc
   "Retrieves the visibility settings for a partner profile, determining who can see the profile \
    information."]
-
-module ListPartners : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation : (list_partners_request, list_partners_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_partners_request ->
-    (list_partners_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    list_partners_request ->
-    (list_partners_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-
-  val paginator : (list_partners_request, list_partners_response, [> errors ]) Smaws_Lib.Paginator.t
-  [@@ocaml.doc
-    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
-
-  val pages :
-    'http_type Smaws_Lib.Context.t ->
-    list_partners_request ->
-    (list_partners_response, [> errors ]) result Seq.t
-  [@@ocaml.doc
-    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
-    \        element "]
-
-  val items : list_partners_response -> partner_summary_list
-  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
-end
-[@@ocaml.doc "Lists partner accounts in the catalog, providing a summary view of all partners."]
 
 module PutAllianceLeadContact : sig
   type errors =

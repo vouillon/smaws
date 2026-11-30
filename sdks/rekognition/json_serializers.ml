@@ -426,7 +426,8 @@ let start_media_analysis_job_request_to_yojson (x : start_media_analysis_job_req
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
     ]
 
 let label_detection_feature_name_to_yojson (x : label_detection_feature_name) =
@@ -864,7 +865,8 @@ let disassociate_faces_request_to_yojson (x : disassociate_faces_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("UserId", Some (user_id_to_yojson x.user_id));
       ("CollectionId", Some (collection_id_to_yojson x.collection_id));
     ]
@@ -1071,7 +1073,8 @@ let delete_user_request_to_yojson (x : delete_user_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("UserId", Some (user_id_to_yojson x.user_id));
       ("CollectionId", Some (collection_id_to_yojson x.collection_id));
     ]
@@ -1114,7 +1117,8 @@ let create_user_request_to_yojson (x : create_user_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("UserId", Some (user_id_to_yojson x.user_id));
       ("CollectionId", Some (collection_id_to_yojson x.collection_id));
     ]
@@ -1250,7 +1254,8 @@ let associate_faces_request_to_yojson (x : associate_faces_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("UserMatchThreshold", option_to_yojson percent_to_yojson x.user_match_threshold);
       ("FaceIds", Some (user_face_id_list_to_yojson x.face_ids));
       ("UserId", Some (user_id_to_yojson x.user_id));

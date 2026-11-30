@@ -29,6 +29,51 @@ val make_vpc_endpoint_detail :
   unit ->
   vpc_endpoint_detail
 
+val make_list_vpc_endpoints_response :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?vpc_endpoint_summaries:vpc_endpoint_summaries ->
+  unit ->
+  list_vpc_endpoints_response
+
+val make_list_vpc_endpoints_request :
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?vpc_endpoint_filters:vpc_endpoint_filters ->
+  unit ->
+  list_vpc_endpoints_request
+
+val make_delete_vpc_endpoint_detail :
+  ?status:vpc_endpoint_status ->
+  ?name:vpc_endpoint_name ->
+  ?id:vpc_endpoint_id ->
+  unit ->
+  delete_vpc_endpoint_detail
+
+val make_delete_vpc_endpoint_response :
+  ?delete_vpc_endpoint_detail:delete_vpc_endpoint_detail -> unit -> delete_vpc_endpoint_response
+
+val make_delete_vpc_endpoint_request :
+  ?client_token:client_token -> id:vpc_endpoint_id -> unit -> delete_vpc_endpoint_request
+
+val make_create_vpc_endpoint_detail :
+  ?status:vpc_endpoint_status ->
+  ?name:vpc_endpoint_name ->
+  ?id:vpc_endpoint_id ->
+  unit ->
+  create_vpc_endpoint_detail
+
+val make_create_vpc_endpoint_response :
+  ?create_vpc_endpoint_detail:create_vpc_endpoint_detail -> unit -> create_vpc_endpoint_response
+
+val make_create_vpc_endpoint_request :
+  ?client_token:client_token ->
+  ?security_group_ids:security_group_ids ->
+  subnet_ids:subnet_ids ->
+  vpc_id:vpc_id ->
+  name:vpc_endpoint_name ->
+  unit ->
+  create_vpc_endpoint_request
+
 val make_vector_options :
   serverless_vector_acceleration:serverless_vector_acceleration_status -> unit -> vector_options
 
@@ -293,6 +338,35 @@ val make_security_policy_stats :
   unit ->
   security_policy_stats
 
+val make_list_security_policies_response :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?security_policy_summaries:security_policy_summaries ->
+  unit ->
+  list_security_policies_response
+
+val make_list_security_policies_request :
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?resource:resource_filter ->
+  type_:security_policy_type ->
+  unit ->
+  list_security_policies_request
+
+val make_delete_security_policy_response : unit -> unit
+
+val make_delete_security_policy_request :
+  ?client_token:client_token ->
+  name:policy_name ->
+  type_:security_policy_type ->
+  unit ->
+  delete_security_policy_request
+
+val make_get_security_policy_response :
+  ?security_policy_detail:security_policy_detail -> unit -> get_security_policy_response
+
+val make_get_security_policy_request :
+  name:policy_name -> type_:security_policy_type -> unit -> get_security_policy_request
+
 val make_security_config_summary :
   ?last_modified_date:Smaws_Lib.Smithy_api.Types.long ->
   ?created_date:Smaws_Lib.Smithy_api.Types.long ->
@@ -305,6 +379,291 @@ val make_security_config_summary :
 
 val make_security_config_stats :
   ?saml_config_count:Smaws_Lib.Smithy_api.Types.long -> unit -> security_config_stats
+
+val make_list_security_configs_response :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?security_config_summaries:security_config_summaries ->
+  unit ->
+  list_security_configs_response
+
+val make_list_security_configs_request :
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  type_:security_config_type ->
+  unit ->
+  list_security_configs_request
+
+val make_delete_security_config_response : unit -> unit
+
+val make_delete_security_config_request :
+  ?client_token:client_token -> id:security_config_id -> unit -> delete_security_config_request
+
+val make_get_security_config_response :
+  ?security_config_detail:security_config_detail -> unit -> get_security_config_response
+
+val make_get_security_config_request : id:security_config_id -> unit -> get_security_config_request
+
+val make_create_security_config_response :
+  ?security_config_detail:security_config_detail -> unit -> create_security_config_response
+
+val make_create_iam_identity_center_config_options :
+  ?group_attribute:iam_identity_center_group_attribute ->
+  ?user_attribute:iam_identity_center_user_attribute ->
+  instance_arn:iam_identity_center_instance_arn ->
+  unit ->
+  create_iam_identity_center_config_options
+
+val make_create_security_config_request :
+  ?client_token:client_token ->
+  ?iam_federation_options:iam_federation_config_options ->
+  ?iam_identity_center_options:create_iam_identity_center_config_options ->
+  ?saml_options:saml_config_options ->
+  ?description:config_description ->
+  name:config_name ->
+  type_:security_config_type ->
+  unit ->
+  create_security_config_request
+
+val make_lifecycle_policy_summary :
+  ?last_modified_date:Smaws_Lib.Smithy_api.Types.long ->
+  ?created_date:Smaws_Lib.Smithy_api.Types.long ->
+  ?description:policy_description ->
+  ?policy_version:policy_version ->
+  ?name:policy_name ->
+  ?type_:lifecycle_policy_type ->
+  unit ->
+  lifecycle_policy_summary
+
+val make_list_lifecycle_policies_response :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?lifecycle_policy_summaries:lifecycle_policy_summaries ->
+  unit ->
+  list_lifecycle_policies_response
+
+val make_list_lifecycle_policies_request :
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?resources:lifecycle_resource_filter ->
+  type_:lifecycle_policy_type ->
+  unit ->
+  list_lifecycle_policies_request
+
+val make_delete_lifecycle_policy_response : unit -> unit
+
+val make_delete_lifecycle_policy_request :
+  ?client_token:client_token ->
+  name:policy_name ->
+  type_:lifecycle_policy_type ->
+  unit ->
+  delete_lifecycle_policy_request
+
+val make_delete_index_response : unit -> unit
+
+val make_delete_index_request :
+  index_name:index_name -> id:collection_id -> unit -> delete_index_request
+
+val make_get_index_response : ?index_schema:index_schema -> unit -> get_index_response
+val make_get_index_request : index_name:index_name -> id:collection_id -> unit -> get_index_request
+val make_create_index_response : unit -> unit
+
+val make_create_index_request :
+  ?index_schema:index_schema ->
+  index_name:index_name ->
+  id:collection_id ->
+  unit ->
+  create_index_request
+
+val make_collection_group_summary :
+  ?generation:serverless_generation ->
+  ?capacity_limits:collection_group_capacity_limits ->
+  ?created_date:Smaws_Lib.Smithy_api.Types.long ->
+  ?number_of_collections:Smaws_Lib.Smithy_api.Types.integer ->
+  ?name:collection_group_name ->
+  ?arn:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?id:collection_group_id ->
+  unit ->
+  collection_group_summary
+
+val make_list_collection_groups_response :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?collection_group_summaries:collection_group_summaries ->
+  unit ->
+  list_collection_groups_response
+
+val make_list_collection_groups_request :
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  list_collection_groups_request
+
+val make_delete_collection_group_response : unit -> unit
+
+val make_delete_collection_group_request :
+  ?client_token:client_token -> id:collection_group_id -> unit -> delete_collection_group_request
+
+val make_create_collection_group_detail :
+  ?generation:serverless_generation ->
+  ?capacity_limits:collection_group_capacity_limits ->
+  ?created_date:Smaws_Lib.Smithy_api.Types.long ->
+  ?tags:tags ->
+  ?description:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?standby_replicas:standby_replicas ->
+  ?name:collection_group_name ->
+  ?arn:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?id:collection_group_id ->
+  unit ->
+  create_collection_group_detail
+
+val make_create_collection_group_response :
+  ?create_collection_group_detail:create_collection_group_detail ->
+  unit ->
+  create_collection_group_response
+
+val make_create_collection_group_request :
+  ?client_token:client_token ->
+  ?generation:serverless_generation ->
+  ?capacity_limits:collection_group_capacity_limits ->
+  ?tags:tags ->
+  ?description:Smaws_Lib.Smithy_api.Types.string_ ->
+  standby_replicas:standby_replicas ->
+  name:collection_group_name ->
+  unit ->
+  create_collection_group_request
+
+val make_collection_summary :
+  ?collection_group_name:collection_group_name ->
+  ?kms_key_arn:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?arn:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?status:collection_status ->
+  ?name:collection_name ->
+  ?id:collection_id ->
+  unit ->
+  collection_summary
+
+val make_list_collections_response :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?collection_summaries:collection_summaries ->
+  unit ->
+  list_collections_response
+
+val make_collection_filters :
+  ?collection_group_name:collection_group_name ->
+  ?status:collection_status ->
+  ?name:collection_name ->
+  unit ->
+  collection_filters
+
+val make_list_collections_request :
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?collection_filters:collection_filters ->
+  unit ->
+  list_collections_request
+
+val make_delete_collection_detail :
+  ?deletion_protection:deletion_protection ->
+  ?status:collection_status ->
+  ?name:collection_name ->
+  ?id:collection_id ->
+  unit ->
+  delete_collection_detail
+
+val make_delete_collection_response :
+  ?delete_collection_detail:delete_collection_detail -> unit -> delete_collection_response
+
+val make_delete_collection_request :
+  ?client_token:client_token -> id:collection_id -> unit -> delete_collection_request
+
+val make_create_collection_detail :
+  ?collection_group_name:collection_group_name ->
+  ?last_modified_date:Smaws_Lib.Smithy_api.Types.long ->
+  ?created_date:Smaws_Lib.Smithy_api.Types.long ->
+  ?vector_options:vector_options ->
+  ?deletion_protection:deletion_protection ->
+  ?standby_replicas:standby_replicas ->
+  ?kms_key_arn:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?arn:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?description:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?type_:collection_type ->
+  ?status:collection_status ->
+  ?name:collection_name ->
+  ?id:collection_id ->
+  unit ->
+  create_collection_detail
+
+val make_create_collection_response :
+  ?create_collection_detail:create_collection_detail -> unit -> create_collection_response
+
+val make_encryption_config :
+  ?kms_key_arn:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?a_ws_owned_key:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  unit ->
+  encryption_config
+
+val make_create_collection_request :
+  ?client_token:client_token ->
+  ?deletion_protection:deletion_protection ->
+  ?encryption_config:encryption_config ->
+  ?collection_group_name:collection_group_name ->
+  ?vector_options:vector_options ->
+  ?standby_replicas:standby_replicas ->
+  ?tags:tags ->
+  ?description:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?type_:collection_type ->
+  name:collection_name ->
+  unit ->
+  create_collection_request
+
+val make_access_policy_summary :
+  ?last_modified_date:Smaws_Lib.Smithy_api.Types.long ->
+  ?created_date:Smaws_Lib.Smithy_api.Types.long ->
+  ?description:policy_description ->
+  ?policy_version:policy_version ->
+  ?name:policy_name ->
+  ?type_:access_policy_type ->
+  unit ->
+  access_policy_summary
+
+val make_list_access_policies_response :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?access_policy_summaries:access_policy_summaries ->
+  unit ->
+  list_access_policies_response
+
+val make_list_access_policies_request :
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?resource:resource_filter ->
+  type_:access_policy_type ->
+  unit ->
+  list_access_policies_request
+
+val make_delete_access_policy_response : unit -> unit
+
+val make_delete_access_policy_request :
+  ?client_token:client_token ->
+  name:policy_name ->
+  type_:access_policy_type ->
+  unit ->
+  delete_access_policy_request
+
+val make_get_access_policy_response :
+  ?access_policy_detail:access_policy_detail -> unit -> get_access_policy_response
+
+val make_get_access_policy_request :
+  name:policy_name -> type_:access_policy_type -> unit -> get_access_policy_request
+
+val make_create_access_policy_response :
+  ?access_policy_detail:access_policy_detail -> unit -> create_access_policy_response
+
+val make_create_access_policy_request :
+  ?client_token:client_token ->
+  ?description:policy_description ->
+  policy:policy_document ->
+  name:policy_name ->
+  type_:access_policy_type ->
+  unit ->
+  create_access_policy_request
 
 val make_list_tags_for_resource_response : ?tags:tags -> unit -> list_tags_for_resource_response
 val make_list_tags_for_resource_request : resource_arn:arn -> unit -> list_tags_for_resource_request
@@ -507,362 +866,3 @@ val make_batch_get_collection_response :
 
 val make_batch_get_collection_request :
   ?names:collection_names -> ?ids:collection_ids -> unit -> batch_get_collection_request
-
-val make_list_vpc_endpoints_response :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?vpc_endpoint_summaries:vpc_endpoint_summaries ->
-  unit ->
-  list_vpc_endpoints_response
-
-val make_list_vpc_endpoints_request :
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?vpc_endpoint_filters:vpc_endpoint_filters ->
-  unit ->
-  list_vpc_endpoints_request
-
-val make_list_security_policies_response :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?security_policy_summaries:security_policy_summaries ->
-  unit ->
-  list_security_policies_response
-
-val make_list_security_policies_request :
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?resource:resource_filter ->
-  type_:security_policy_type ->
-  unit ->
-  list_security_policies_request
-
-val make_list_security_configs_response :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?security_config_summaries:security_config_summaries ->
-  unit ->
-  list_security_configs_response
-
-val make_list_security_configs_request :
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  type_:security_config_type ->
-  unit ->
-  list_security_configs_request
-
-val make_lifecycle_policy_summary :
-  ?last_modified_date:Smaws_Lib.Smithy_api.Types.long ->
-  ?created_date:Smaws_Lib.Smithy_api.Types.long ->
-  ?description:policy_description ->
-  ?policy_version:policy_version ->
-  ?name:policy_name ->
-  ?type_:lifecycle_policy_type ->
-  unit ->
-  lifecycle_policy_summary
-
-val make_list_lifecycle_policies_response :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?lifecycle_policy_summaries:lifecycle_policy_summaries ->
-  unit ->
-  list_lifecycle_policies_response
-
-val make_list_lifecycle_policies_request :
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?resources:lifecycle_resource_filter ->
-  type_:lifecycle_policy_type ->
-  unit ->
-  list_lifecycle_policies_request
-
-val make_collection_summary :
-  ?collection_group_name:collection_group_name ->
-  ?kms_key_arn:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?arn:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?status:collection_status ->
-  ?name:collection_name ->
-  ?id:collection_id ->
-  unit ->
-  collection_summary
-
-val make_list_collections_response :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?collection_summaries:collection_summaries ->
-  unit ->
-  list_collections_response
-
-val make_collection_filters :
-  ?collection_group_name:collection_group_name ->
-  ?status:collection_status ->
-  ?name:collection_name ->
-  unit ->
-  collection_filters
-
-val make_list_collections_request :
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?collection_filters:collection_filters ->
-  unit ->
-  list_collections_request
-
-val make_collection_group_summary :
-  ?generation:serverless_generation ->
-  ?capacity_limits:collection_group_capacity_limits ->
-  ?created_date:Smaws_Lib.Smithy_api.Types.long ->
-  ?number_of_collections:Smaws_Lib.Smithy_api.Types.integer ->
-  ?name:collection_group_name ->
-  ?arn:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?id:collection_group_id ->
-  unit ->
-  collection_group_summary
-
-val make_list_collection_groups_response :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?collection_group_summaries:collection_group_summaries ->
-  unit ->
-  list_collection_groups_response
-
-val make_list_collection_groups_request :
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  list_collection_groups_request
-
-val make_access_policy_summary :
-  ?last_modified_date:Smaws_Lib.Smithy_api.Types.long ->
-  ?created_date:Smaws_Lib.Smithy_api.Types.long ->
-  ?description:policy_description ->
-  ?policy_version:policy_version ->
-  ?name:policy_name ->
-  ?type_:access_policy_type ->
-  unit ->
-  access_policy_summary
-
-val make_list_access_policies_response :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?access_policy_summaries:access_policy_summaries ->
-  unit ->
-  list_access_policies_response
-
-val make_list_access_policies_request :
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?resource:resource_filter ->
-  type_:access_policy_type ->
-  unit ->
-  list_access_policies_request
-
-val make_get_security_policy_response :
-  ?security_policy_detail:security_policy_detail -> unit -> get_security_policy_response
-
-val make_get_security_policy_request :
-  name:policy_name -> type_:security_policy_type -> unit -> get_security_policy_request
-
-val make_get_security_config_response :
-  ?security_config_detail:security_config_detail -> unit -> get_security_config_response
-
-val make_get_security_config_request : id:security_config_id -> unit -> get_security_config_request
-val make_get_index_response : ?index_schema:index_schema -> unit -> get_index_response
-val make_get_index_request : index_name:index_name -> id:collection_id -> unit -> get_index_request
-
-val make_get_access_policy_response :
-  ?access_policy_detail:access_policy_detail -> unit -> get_access_policy_response
-
-val make_get_access_policy_request :
-  name:policy_name -> type_:access_policy_type -> unit -> get_access_policy_request
-
-val make_encryption_config :
-  ?kms_key_arn:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?a_ws_owned_key:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  unit ->
-  encryption_config
-
-val make_delete_vpc_endpoint_detail :
-  ?status:vpc_endpoint_status ->
-  ?name:vpc_endpoint_name ->
-  ?id:vpc_endpoint_id ->
-  unit ->
-  delete_vpc_endpoint_detail
-
-val make_delete_vpc_endpoint_response :
-  ?delete_vpc_endpoint_detail:delete_vpc_endpoint_detail -> unit -> delete_vpc_endpoint_response
-
-val make_delete_vpc_endpoint_request :
-  ?client_token:client_token -> id:vpc_endpoint_id -> unit -> delete_vpc_endpoint_request
-
-val make_delete_security_policy_response : unit -> unit
-
-val make_delete_security_policy_request :
-  ?client_token:client_token ->
-  name:policy_name ->
-  type_:security_policy_type ->
-  unit ->
-  delete_security_policy_request
-
-val make_delete_security_config_response : unit -> unit
-
-val make_delete_security_config_request :
-  ?client_token:client_token -> id:security_config_id -> unit -> delete_security_config_request
-
-val make_delete_lifecycle_policy_response : unit -> unit
-
-val make_delete_lifecycle_policy_request :
-  ?client_token:client_token ->
-  name:policy_name ->
-  type_:lifecycle_policy_type ->
-  unit ->
-  delete_lifecycle_policy_request
-
-val make_delete_index_response : unit -> unit
-
-val make_delete_index_request :
-  index_name:index_name -> id:collection_id -> unit -> delete_index_request
-
-val make_delete_collection_detail :
-  ?deletion_protection:deletion_protection ->
-  ?status:collection_status ->
-  ?name:collection_name ->
-  ?id:collection_id ->
-  unit ->
-  delete_collection_detail
-
-val make_delete_collection_response :
-  ?delete_collection_detail:delete_collection_detail -> unit -> delete_collection_response
-
-val make_delete_collection_request :
-  ?client_token:client_token -> id:collection_id -> unit -> delete_collection_request
-
-val make_delete_collection_group_response : unit -> unit
-
-val make_delete_collection_group_request :
-  ?client_token:client_token -> id:collection_group_id -> unit -> delete_collection_group_request
-
-val make_delete_access_policy_response : unit -> unit
-
-val make_delete_access_policy_request :
-  ?client_token:client_token ->
-  name:policy_name ->
-  type_:access_policy_type ->
-  unit ->
-  delete_access_policy_request
-
-val make_create_vpc_endpoint_detail :
-  ?status:vpc_endpoint_status ->
-  ?name:vpc_endpoint_name ->
-  ?id:vpc_endpoint_id ->
-  unit ->
-  create_vpc_endpoint_detail
-
-val make_create_vpc_endpoint_response :
-  ?create_vpc_endpoint_detail:create_vpc_endpoint_detail -> unit -> create_vpc_endpoint_response
-
-val make_create_vpc_endpoint_request :
-  ?client_token:client_token ->
-  ?security_group_ids:security_group_ids ->
-  subnet_ids:subnet_ids ->
-  vpc_id:vpc_id ->
-  name:vpc_endpoint_name ->
-  unit ->
-  create_vpc_endpoint_request
-
-val make_create_security_config_response :
-  ?security_config_detail:security_config_detail -> unit -> create_security_config_response
-
-val make_create_iam_identity_center_config_options :
-  ?group_attribute:iam_identity_center_group_attribute ->
-  ?user_attribute:iam_identity_center_user_attribute ->
-  instance_arn:iam_identity_center_instance_arn ->
-  unit ->
-  create_iam_identity_center_config_options
-
-val make_create_security_config_request :
-  ?client_token:client_token ->
-  ?iam_federation_options:iam_federation_config_options ->
-  ?iam_identity_center_options:create_iam_identity_center_config_options ->
-  ?saml_options:saml_config_options ->
-  ?description:config_description ->
-  name:config_name ->
-  type_:security_config_type ->
-  unit ->
-  create_security_config_request
-
-val make_create_index_response : unit -> unit
-
-val make_create_index_request :
-  ?index_schema:index_schema ->
-  index_name:index_name ->
-  id:collection_id ->
-  unit ->
-  create_index_request
-
-val make_create_collection_detail :
-  ?collection_group_name:collection_group_name ->
-  ?last_modified_date:Smaws_Lib.Smithy_api.Types.long ->
-  ?created_date:Smaws_Lib.Smithy_api.Types.long ->
-  ?vector_options:vector_options ->
-  ?deletion_protection:deletion_protection ->
-  ?standby_replicas:standby_replicas ->
-  ?kms_key_arn:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?arn:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?description:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?type_:collection_type ->
-  ?status:collection_status ->
-  ?name:collection_name ->
-  ?id:collection_id ->
-  unit ->
-  create_collection_detail
-
-val make_create_collection_response :
-  ?create_collection_detail:create_collection_detail -> unit -> create_collection_response
-
-val make_create_collection_request :
-  ?client_token:client_token ->
-  ?deletion_protection:deletion_protection ->
-  ?encryption_config:encryption_config ->
-  ?collection_group_name:collection_group_name ->
-  ?vector_options:vector_options ->
-  ?standby_replicas:standby_replicas ->
-  ?tags:tags ->
-  ?description:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?type_:collection_type ->
-  name:collection_name ->
-  unit ->
-  create_collection_request
-
-val make_create_collection_group_detail :
-  ?generation:serverless_generation ->
-  ?capacity_limits:collection_group_capacity_limits ->
-  ?created_date:Smaws_Lib.Smithy_api.Types.long ->
-  ?tags:tags ->
-  ?description:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?standby_replicas:standby_replicas ->
-  ?name:collection_group_name ->
-  ?arn:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?id:collection_group_id ->
-  unit ->
-  create_collection_group_detail
-
-val make_create_collection_group_response :
-  ?create_collection_group_detail:create_collection_group_detail ->
-  unit ->
-  create_collection_group_response
-
-val make_create_collection_group_request :
-  ?client_token:client_token ->
-  ?generation:serverless_generation ->
-  ?capacity_limits:collection_group_capacity_limits ->
-  ?tags:tags ->
-  ?description:Smaws_Lib.Smithy_api.Types.string_ ->
-  standby_replicas:standby_replicas ->
-  name:collection_group_name ->
-  unit ->
-  create_collection_group_request
-
-val make_create_access_policy_response :
-  ?access_policy_detail:access_policy_detail -> unit -> create_access_policy_response
-
-val make_create_access_policy_request :
-  ?client_token:client_token ->
-  ?description:policy_description ->
-  policy:policy_document ->
-  name:policy_name ->
-  type_:access_policy_type ->
-  unit ->
-  create_access_policy_request

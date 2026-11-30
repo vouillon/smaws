@@ -81,6 +81,60 @@ let make_workflow_step ?decrypt_step_details:(decrypt_step_details_ : decrypt_st
    }
     : workflow_step)
 
+let make_listed_workflow ?arn:(arn_ : arn option)
+    ?description:(description_ : workflow_description option)
+    ?workflow_id:(workflow_id_ : workflow_id option) () =
+  ({ arn = arn_; description = description_; workflow_id = workflow_id_ } : listed_workflow)
+
+let make_list_workflows_response ?next_token:(next_token_ : next_token option)
+    ~workflows:(workflows_ : listed_workflows) () =
+  ({ workflows = workflows_; next_token = next_token_ } : list_workflows_response)
+
+let make_list_workflows_request ?next_token:(next_token_ : next_token option)
+    ?max_results:(max_results_ : max_results option) () =
+  ({ next_token = next_token_; max_results = max_results_ } : list_workflows_request)
+
+let make_delete_workflow_request ~workflow_id:(workflow_id_ : workflow_id) () =
+  ({ workflow_id = workflow_id_ } : delete_workflow_request)
+
+let make_tag ~value:(value_ : tag_value) ~key:(key_ : tag_key) () =
+  ({ value = value_; key = key_ } : tag)
+
+let make_described_workflow ?tags:(tags_ : tags option)
+    ?workflow_id:(workflow_id_ : workflow_id option)
+    ?on_exception_steps:(on_exception_steps_ : workflow_steps option)
+    ?steps:(steps_ : workflow_steps option)
+    ?description:(description_ : workflow_description option) ~arn:(arn_ : arn) () =
+  ({
+     tags = tags_;
+     workflow_id = workflow_id_;
+     on_exception_steps = on_exception_steps_;
+     steps = steps_;
+     description = description_;
+     arn = arn_;
+   }
+    : described_workflow)
+
+let make_describe_workflow_response ~workflow:(workflow_ : described_workflow) () =
+  ({ workflow = workflow_ } : describe_workflow_response)
+
+let make_describe_workflow_request ~workflow_id:(workflow_id_ : workflow_id) () =
+  ({ workflow_id = workflow_id_ } : describe_workflow_request)
+
+let make_create_workflow_response ~workflow_id:(workflow_id_ : workflow_id) () =
+  ({ workflow_id = workflow_id_ } : create_workflow_response)
+
+let make_create_workflow_request ?tags:(tags_ : tags option)
+    ?on_exception_steps:(on_exception_steps_ : workflow_steps option)
+    ?description:(description_ : workflow_description option) ~steps:(steps_ : workflow_steps) () =
+  ({
+     tags = tags_;
+     on_exception_steps = on_exception_steps_;
+     steps = steps_;
+     description = description_;
+   }
+    : create_workflow_request)
+
 let make_workflow_detail ~execution_role:(execution_role_ : role)
     ~workflow_id:(workflow_id_ : workflow_id) () =
   ({ execution_role = execution_role_; workflow_id = workflow_id_ } : workflow_detail)
@@ -102,24 +156,40 @@ let make_web_app_vpc_config
    }
     : web_app_vpc_config)
 
-let make_identity_center_config ?role:(role_ : role option)
-    ?instance_arn:(instance_arn_ : identity_center_instance_arn option) () =
-  ({ role = role_; instance_arn = instance_arn_ } : identity_center_config)
+let make_listed_web_app ?endpoint_type:(endpoint_type_ : web_app_endpoint_type option)
+    ?web_app_endpoint:(web_app_endpoint_ : web_app_endpoint option)
+    ?access_endpoint:(access_endpoint_ : web_app_access_endpoint option)
+    ~web_app_id:(web_app_id_ : web_app_id) ~arn:(arn_ : arn) () =
+  ({
+     endpoint_type = endpoint_type_;
+     web_app_endpoint = web_app_endpoint_;
+     access_endpoint = access_endpoint_;
+     web_app_id = web_app_id_;
+     arn = arn_;
+   }
+    : listed_web_app)
 
-let make_user_details ?session_id:(session_id_ : session_id option)
-    ~server_id:(server_id_ : server_id) ~user_name:(user_name_ : user_name) () =
-  ({ session_id = session_id_; server_id = server_id_; user_name = user_name_ } : user_details)
+let make_list_web_apps_response ?next_token:(next_token_ : next_token option)
+    ~web_apps:(web_apps_ : listed_web_apps) () =
+  ({ web_apps = web_apps_; next_token = next_token_ } : list_web_apps_response)
 
-let make_update_web_app_vpc_config
-    ?ip_address_type:(ip_address_type_ : web_app_vpc_endpoint_ip_address_type option)
-    ?subnet_ids:(subnet_ids_ : subnet_ids option) () =
-  ({ ip_address_type = ip_address_type_; subnet_ids = subnet_ids_ } : update_web_app_vpc_config)
+let make_list_web_apps_request ?next_token:(next_token_ : next_token option)
+    ?max_results:(max_results_ : max_results option) () =
+  ({ next_token = next_token_; max_results = max_results_ } : list_web_apps_request)
+
+let make_delete_web_app_request ~web_app_id:(web_app_id_ : web_app_id) () =
+  ({ web_app_id = web_app_id_ } : delete_web_app_request)
 
 let make_update_web_app_response ~web_app_id:(web_app_id_ : web_app_id) () =
   ({ web_app_id = web_app_id_ } : update_web_app_response)
 
 let make_update_web_app_identity_center_config ?role:(role_ : role option) () =
   ({ role = role_ } : update_web_app_identity_center_config)
+
+let make_update_web_app_vpc_config
+    ?ip_address_type:(ip_address_type_ : web_app_vpc_endpoint_ip_address_type option)
+    ?subnet_ids:(subnet_ids_ : subnet_ids option) () =
+  ({ ip_address_type = ip_address_type_; subnet_ids = subnet_ids_ } : update_web_app_vpc_config)
 
 let make_update_web_app_request
     ?endpoint_details:(endpoint_details_ : update_web_app_endpoint_details option)
@@ -137,6 +207,74 @@ let make_update_web_app_request
    }
     : update_web_app_request)
 
+let make_described_identity_center_config ?role:(role_ : role option)
+    ?instance_arn:(instance_arn_ : identity_center_instance_arn option)
+    ?application_arn:(application_arn_ : identity_center_application_arn option) () =
+  ({ role = role_; instance_arn = instance_arn_; application_arn = application_arn_ }
+    : described_identity_center_config)
+
+let make_described_web_app_vpc_config ?vpc_endpoint_id:(vpc_endpoint_id_ : vpc_endpoint_id option)
+    ?vpc_id:(vpc_id_ : vpc_id option) ?subnet_ids:(subnet_ids_ : subnet_ids option) () =
+  ({ vpc_endpoint_id = vpc_endpoint_id_; vpc_id = vpc_id_; subnet_ids = subnet_ids_ }
+    : described_web_app_vpc_config)
+
+let make_described_web_app
+    ?described_endpoint_details:
+      (described_endpoint_details_ : described_web_app_endpoint_details option)
+    ?endpoint_type:(endpoint_type_ : web_app_endpoint_type option)
+    ?web_app_endpoint_policy:(web_app_endpoint_policy_ : web_app_endpoint_policy option)
+    ?tags:(tags_ : tags option) ?web_app_units:(web_app_units_ : web_app_units option)
+    ?web_app_endpoint:(web_app_endpoint_ : web_app_endpoint option)
+    ?access_endpoint:(access_endpoint_ : web_app_access_endpoint option)
+    ?described_identity_provider_details:
+      (described_identity_provider_details_ : described_web_app_identity_provider_details option)
+    ~web_app_id:(web_app_id_ : web_app_id) ~arn:(arn_ : arn) () =
+  ({
+     described_endpoint_details = described_endpoint_details_;
+     endpoint_type = endpoint_type_;
+     web_app_endpoint_policy = web_app_endpoint_policy_;
+     tags = tags_;
+     web_app_units = web_app_units_;
+     web_app_endpoint = web_app_endpoint_;
+     access_endpoint = access_endpoint_;
+     described_identity_provider_details = described_identity_provider_details_;
+     web_app_id = web_app_id_;
+     arn = arn_;
+   }
+    : described_web_app)
+
+let make_describe_web_app_response ~web_app:(web_app_ : described_web_app) () =
+  ({ web_app = web_app_ } : describe_web_app_response)
+
+let make_describe_web_app_request ~web_app_id:(web_app_id_ : web_app_id) () =
+  ({ web_app_id = web_app_id_ } : describe_web_app_request)
+
+let make_create_web_app_response ~web_app_id:(web_app_id_ : web_app_id) () =
+  ({ web_app_id = web_app_id_ } : create_web_app_response)
+
+let make_identity_center_config ?role:(role_ : role option)
+    ?instance_arn:(instance_arn_ : identity_center_instance_arn option) () =
+  ({ role = role_; instance_arn = instance_arn_ } : identity_center_config)
+
+let make_create_web_app_request
+    ?endpoint_details:(endpoint_details_ : web_app_endpoint_details option)
+    ?web_app_endpoint_policy:(web_app_endpoint_policy_ : web_app_endpoint_policy option)
+    ?tags:(tags_ : tags option) ?web_app_units:(web_app_units_ : web_app_units option)
+    ?access_endpoint:(access_endpoint_ : web_app_access_endpoint option)
+    ~identity_provider_details:(identity_provider_details_ : web_app_identity_provider_details) () =
+  ({
+     endpoint_details = endpoint_details_;
+     web_app_endpoint_policy = web_app_endpoint_policy_;
+     tags = tags_;
+     web_app_units = web_app_units_;
+     access_endpoint = access_endpoint_;
+     identity_provider_details = identity_provider_details_;
+   }
+    : create_web_app_request)
+
+let make_delete_web_app_customization_request ~web_app_id:(web_app_id_ : web_app_id) () =
+  ({ web_app_id = web_app_id_ } : delete_web_app_customization_request)
+
 let make_update_web_app_customization_response ~web_app_id:(web_app_id_ : web_app_id) () =
   ({ web_app_id = web_app_id_ } : update_web_app_customization_response)
 
@@ -151,6 +289,53 @@ let make_update_web_app_customization_request
      web_app_id = web_app_id_;
    }
     : update_web_app_customization_request)
+
+let make_described_web_app_customization ?favicon_file:(favicon_file_ : web_app_favicon_file option)
+    ?logo_file:(logo_file_ : web_app_logo_file option) ?title:(title_ : web_app_title option)
+    ~web_app_id:(web_app_id_ : web_app_id) ~arn:(arn_ : arn) () =
+  ({
+     favicon_file = favicon_file_;
+     logo_file = logo_file_;
+     title = title_;
+     web_app_id = web_app_id_;
+     arn = arn_;
+   }
+    : described_web_app_customization)
+
+let make_describe_web_app_customization_response
+    ~web_app_customization:(web_app_customization_ : described_web_app_customization) () =
+  ({ web_app_customization = web_app_customization_ } : describe_web_app_customization_response)
+
+let make_describe_web_app_customization_request ~web_app_id:(web_app_id_ : web_app_id) () =
+  ({ web_app_id = web_app_id_ } : describe_web_app_customization_request)
+
+let make_listed_user ?user_name:(user_name_ : user_name option)
+    ?ssh_public_key_count:(ssh_public_key_count_ : ssh_public_key_count option)
+    ?role:(role_ : role option)
+    ?home_directory_type:(home_directory_type_ : home_directory_type option)
+    ?home_directory:(home_directory_ : home_directory option) ~arn:(arn_ : arn) () =
+  ({
+     user_name = user_name_;
+     ssh_public_key_count = ssh_public_key_count_;
+     role = role_;
+     home_directory_type = home_directory_type_;
+     home_directory = home_directory_;
+     arn = arn_;
+   }
+    : listed_user)
+
+let make_list_users_response ?next_token:(next_token_ : next_token option)
+    ~users:(users_ : listed_users) ~server_id:(server_id_ : server_id) () =
+  ({ users = users_; server_id = server_id_; next_token = next_token_ } : list_users_response)
+
+let make_list_users_request ?next_token:(next_token_ : next_token option)
+    ?max_results:(max_results_ : max_results option) ~server_id:(server_id_ : server_id) () =
+  ({ server_id = server_id_; next_token = next_token_; max_results = max_results_ }
+    : list_users_request)
+
+let make_delete_user_request ~user_name:(user_name_ : user_name) ~server_id:(server_id_ : server_id)
+    () =
+  ({ user_name = user_name_; server_id = server_id_ } : delete_user_request)
 
 let make_update_user_response ~user_name:(user_name_ : user_name)
     ~server_id:(server_id_ : server_id) () =
@@ -181,6 +366,73 @@ let make_update_user_request ?role:(role_ : role option)
      home_directory = home_directory_;
    }
     : update_user_request)
+
+let make_ssh_public_key ~ssh_public_key_id:(ssh_public_key_id_ : ssh_public_key_id)
+    ~ssh_public_key_body:(ssh_public_key_body_ : ssh_public_key_body)
+    ~date_imported:(date_imported_ : date_imported) () =
+  ({
+     ssh_public_key_id = ssh_public_key_id_;
+     ssh_public_key_body = ssh_public_key_body_;
+     date_imported = date_imported_;
+   }
+    : ssh_public_key)
+
+let make_described_user ?user_name:(user_name_ : user_name option) ?tags:(tags_ : tags option)
+    ?ssh_public_keys:(ssh_public_keys_ : ssh_public_keys option) ?role:(role_ : role option)
+    ?posix_profile:(posix_profile_ : posix_profile option) ?policy:(policy_ : policy option)
+    ?home_directory_type:(home_directory_type_ : home_directory_type option)
+    ?home_directory_mappings:(home_directory_mappings_ : home_directory_mappings option)
+    ?home_directory:(home_directory_ : home_directory option) ~arn:(arn_ : arn) () =
+  ({
+     user_name = user_name_;
+     tags = tags_;
+     ssh_public_keys = ssh_public_keys_;
+     role = role_;
+     posix_profile = posix_profile_;
+     policy = policy_;
+     home_directory_type = home_directory_type_;
+     home_directory_mappings = home_directory_mappings_;
+     home_directory = home_directory_;
+     arn = arn_;
+   }
+    : described_user)
+
+let make_describe_user_response ~user:(user_ : described_user) ~server_id:(server_id_ : server_id)
+    () =
+  ({ user = user_; server_id = server_id_ } : describe_user_response)
+
+let make_describe_user_request ~user_name:(user_name_ : user_name)
+    ~server_id:(server_id_ : server_id) () =
+  ({ user_name = user_name_; server_id = server_id_ } : describe_user_request)
+
+let make_create_user_response ~user_name:(user_name_ : user_name)
+    ~server_id:(server_id_ : server_id) () =
+  ({ user_name = user_name_; server_id = server_id_ } : create_user_response)
+
+let make_create_user_request ?tags:(tags_ : tags option)
+    ?ssh_public_key_body:(ssh_public_key_body_ : ssh_public_key_body option)
+    ?posix_profile:(posix_profile_ : posix_profile option) ?policy:(policy_ : policy option)
+    ?home_directory_mappings:(home_directory_mappings_ : home_directory_mappings option)
+    ?home_directory_type:(home_directory_type_ : home_directory_type option)
+    ?home_directory:(home_directory_ : home_directory option) ~user_name:(user_name_ : user_name)
+    ~server_id:(server_id_ : server_id) ~role:(role_ : role) () =
+  ({
+     user_name = user_name_;
+     tags = tags_;
+     ssh_public_key_body = ssh_public_key_body_;
+     server_id = server_id_;
+     role = role_;
+     posix_profile = posix_profile_;
+     policy = policy_;
+     home_directory_mappings = home_directory_mappings_;
+     home_directory_type = home_directory_type_;
+     home_directory = home_directory_;
+   }
+    : create_user_request)
+
+let make_user_details ?session_id:(session_id_ : session_id option)
+    ~server_id:(server_id_ : server_id) ~user_name:(user_name_ : user_name) () =
+  ({ session_id = session_id_; server_id = server_id_; user_name = user_name_ } : user_details)
 
 let make_update_server_response ~server_id:(server_id_ : server_id) () =
   ({ server_id = server_id_ } : update_server_response)
@@ -439,6 +691,451 @@ let make_update_access_request ?role:(role_ : role option)
 let make_untag_resource_request ~tag_keys:(tag_keys_ : tag_keys) ~arn:(arn_ : arn) () =
   ({ tag_keys = tag_keys_; arn = arn_ } : untag_resource_request)
 
+let make_listed_server ?user_count:(user_count_ : user_count option) ?state:(state_ : state option)
+    ?server_id:(server_id_ : server_id option) ?logging_role:(logging_role_ : role option)
+    ?endpoint_type:(endpoint_type_ : endpoint_type option)
+    ?identity_provider_type:(identity_provider_type_ : identity_provider_type option)
+    ?domain:(domain_ : domain option) ~arn:(arn_ : arn) () =
+  ({
+     user_count = user_count_;
+     state = state_;
+     server_id = server_id_;
+     logging_role = logging_role_;
+     endpoint_type = endpoint_type_;
+     identity_provider_type = identity_provider_type_;
+     domain = domain_;
+     arn = arn_;
+   }
+    : listed_server)
+
+let make_list_servers_response ?next_token:(next_token_ : next_token option)
+    ~servers:(servers_ : listed_servers) () =
+  ({ servers = servers_; next_token = next_token_ } : list_servers_response)
+
+let make_list_servers_request ?next_token:(next_token_ : next_token option)
+    ?max_results:(max_results_ : max_results option) () =
+  ({ next_token = next_token_; max_results = max_results_ } : list_servers_request)
+
+let make_delete_server_request ~server_id:(server_id_ : server_id) () =
+  ({ server_id = server_id_ } : delete_server_request)
+
+let make_described_server ?ip_address_type:(ip_address_type_ : ip_address_type option)
+    ?as2_service_managed_egress_ip_addresses:
+      (as2_service_managed_egress_ip_addresses_ : service_managed_egress_ip_addresses option)
+    ?s3_storage_options:(s3_storage_options_ : s3_storage_options option)
+    ?structured_log_destinations:(structured_log_destinations_ : structured_log_destinations option)
+    ?workflow_details:(workflow_details_ : workflow_details option)
+    ?user_count:(user_count_ : user_count option) ?tags:(tags_ : tags option)
+    ?state:(state_ : state option) ?server_id:(server_id_ : server_id option)
+    ?security_policy_name:(security_policy_name_ : security_policy_name option)
+    ?protocols:(protocols_ : protocols option)
+    ?pre_authentication_login_banner:
+      (pre_authentication_login_banner_ : pre_authentication_login_banner option)
+    ?post_authentication_login_banner:
+      (post_authentication_login_banner_ : post_authentication_login_banner option)
+    ?logging_role:(logging_role_ : nullable_role option)
+    ?identity_provider_type:(identity_provider_type_ : identity_provider_type option)
+    ?identity_provider_details:(identity_provider_details_ : identity_provider_details option)
+    ?host_key_fingerprint:(host_key_fingerprint_ : host_key_fingerprint option)
+    ?endpoint_type:(endpoint_type_ : endpoint_type option)
+    ?endpoint_details:(endpoint_details_ : endpoint_details option)
+    ?domain:(domain_ : domain option)
+    ?protocol_details:(protocol_details_ : protocol_details option)
+    ?certificate:(certificate_ : certificate option) ~arn:(arn_ : arn) () =
+  ({
+     ip_address_type = ip_address_type_;
+     as2_service_managed_egress_ip_addresses = as2_service_managed_egress_ip_addresses_;
+     s3_storage_options = s3_storage_options_;
+     structured_log_destinations = structured_log_destinations_;
+     workflow_details = workflow_details_;
+     user_count = user_count_;
+     tags = tags_;
+     state = state_;
+     server_id = server_id_;
+     security_policy_name = security_policy_name_;
+     protocols = protocols_;
+     pre_authentication_login_banner = pre_authentication_login_banner_;
+     post_authentication_login_banner = post_authentication_login_banner_;
+     logging_role = logging_role_;
+     identity_provider_type = identity_provider_type_;
+     identity_provider_details = identity_provider_details_;
+     host_key_fingerprint = host_key_fingerprint_;
+     endpoint_type = endpoint_type_;
+     endpoint_details = endpoint_details_;
+     domain = domain_;
+     protocol_details = protocol_details_;
+     certificate = certificate_;
+     arn = arn_;
+   }
+    : described_server)
+
+let make_describe_server_response ~server:(server_ : described_server) () =
+  ({ server = server_ } : describe_server_response)
+
+let make_describe_server_request ~server_id:(server_id_ : server_id) () =
+  ({ server_id = server_id_ } : describe_server_request)
+
+let make_create_server_response ~server_id:(server_id_ : server_id) () =
+  ({ server_id = server_id_ } : create_server_response)
+
+let make_create_server_request ?ip_address_type:(ip_address_type_ : ip_address_type option)
+    ?s3_storage_options:(s3_storage_options_ : s3_storage_options option)
+    ?structured_log_destinations:(structured_log_destinations_ : structured_log_destinations option)
+    ?workflow_details:(workflow_details_ : workflow_details option) ?tags:(tags_ : tags option)
+    ?security_policy_name:(security_policy_name_ : security_policy_name option)
+    ?protocol_details:(protocol_details_ : protocol_details option)
+    ?protocols:(protocols_ : protocols option)
+    ?pre_authentication_login_banner:
+      (pre_authentication_login_banner_ : pre_authentication_login_banner option)
+    ?post_authentication_login_banner:
+      (post_authentication_login_banner_ : post_authentication_login_banner option)
+    ?logging_role:(logging_role_ : nullable_role option)
+    ?identity_provider_type:(identity_provider_type_ : identity_provider_type option)
+    ?identity_provider_details:(identity_provider_details_ : identity_provider_details option)
+    ?host_key:(host_key_ : host_key option) ?endpoint_type:(endpoint_type_ : endpoint_type option)
+    ?endpoint_details:(endpoint_details_ : endpoint_details option)
+    ?domain:(domain_ : domain option) ?certificate:(certificate_ : certificate option) () =
+  ({
+     ip_address_type = ip_address_type_;
+     s3_storage_options = s3_storage_options_;
+     structured_log_destinations = structured_log_destinations_;
+     workflow_details = workflow_details_;
+     tags = tags_;
+     security_policy_name = security_policy_name_;
+     protocol_details = protocol_details_;
+     protocols = protocols_;
+     pre_authentication_login_banner = pre_authentication_login_banner_;
+     post_authentication_login_banner = post_authentication_login_banner_;
+     logging_role = logging_role_;
+     identity_provider_type = identity_provider_type_;
+     identity_provider_details = identity_provider_details_;
+     host_key = host_key_;
+     endpoint_type = endpoint_type_;
+     endpoint_details = endpoint_details_;
+     domain = domain_;
+     certificate = certificate_;
+   }
+    : create_server_request)
+
+let make_listed_profile ?profile_type:(profile_type_ : profile_type option)
+    ?as2_id:(as2_id_ : as2_id option) ?profile_id:(profile_id_ : profile_id option)
+    ?arn:(arn_ : arn option) () =
+  ({ profile_type = profile_type_; as2_id = as2_id_; profile_id = profile_id_; arn = arn_ }
+    : listed_profile)
+
+let make_list_profiles_response ?next_token:(next_token_ : next_token option)
+    ~profiles:(profiles_ : listed_profiles) () =
+  ({ profiles = profiles_; next_token = next_token_ } : list_profiles_response)
+
+let make_list_profiles_request ?profile_type:(profile_type_ : profile_type option)
+    ?next_token:(next_token_ : next_token option) ?max_results:(max_results_ : max_results option)
+    () =
+  ({ profile_type = profile_type_; next_token = next_token_; max_results = max_results_ }
+    : list_profiles_request)
+
+let make_delete_profile_request ~profile_id:(profile_id_ : profile_id) () =
+  ({ profile_id = profile_id_ } : delete_profile_request)
+
+let make_described_profile ?tags:(tags_ : tags option)
+    ?certificate_ids:(certificate_ids_ : certificate_ids option) ?as2_id:(as2_id_ : as2_id option)
+    ?profile_type:(profile_type_ : profile_type option)
+    ?profile_id:(profile_id_ : profile_id option) ~arn:(arn_ : arn) () =
+  ({
+     tags = tags_;
+     certificate_ids = certificate_ids_;
+     as2_id = as2_id_;
+     profile_type = profile_type_;
+     profile_id = profile_id_;
+     arn = arn_;
+   }
+    : described_profile)
+
+let make_describe_profile_response ~profile:(profile_ : described_profile) () =
+  ({ profile = profile_ } : describe_profile_response)
+
+let make_describe_profile_request ~profile_id:(profile_id_ : profile_id) () =
+  ({ profile_id = profile_id_ } : describe_profile_request)
+
+let make_create_profile_response ~profile_id:(profile_id_ : profile_id) () =
+  ({ profile_id = profile_id_ } : create_profile_response)
+
+let make_create_profile_request ?tags:(tags_ : tags option)
+    ?certificate_ids:(certificate_ids_ : certificate_ids option)
+    ~profile_type:(profile_type_ : profile_type) ~as2_id:(as2_id_ : as2_id) () =
+  ({
+     tags = tags_;
+     certificate_ids = certificate_ids_;
+     profile_type = profile_type_;
+     as2_id = as2_id_;
+   }
+    : create_profile_request)
+
+let make_listed_connector ?url:(url_ : url option)
+    ?connector_id:(connector_id_ : connector_id option) ?arn:(arn_ : arn option) () =
+  ({ url = url_; connector_id = connector_id_; arn = arn_ } : listed_connector)
+
+let make_list_connectors_response ?next_token:(next_token_ : next_token option)
+    ~connectors:(connectors_ : listed_connectors) () =
+  ({ connectors = connectors_; next_token = next_token_ } : list_connectors_response)
+
+let make_list_connectors_request ?next_token:(next_token_ : next_token option)
+    ?max_results:(max_results_ : max_results option) () =
+  ({ next_token = next_token_; max_results = max_results_ } : list_connectors_request)
+
+let make_delete_connector_request ~connector_id:(connector_id_ : connector_id) () =
+  ({ connector_id = connector_id_ } : delete_connector_request)
+
+let make_described_connector_vpc_lattice_egress_config
+    ?port_number:(port_number_ : sftp_port option)
+    ~resource_configuration_arn:
+      (resource_configuration_arn_ : vpc_lattice_resource_configuration_arn) () =
+  ({ port_number = port_number_; resource_configuration_arn = resource_configuration_arn_ }
+    : described_connector_vpc_lattice_egress_config)
+
+let make_described_connector ?ip_address_type:(ip_address_type_ : connectors_ip_address_type option)
+    ?error_message:(error_message_ : connector_error_message option)
+    ?egress_config:(egress_config_ : described_connector_egress_config option)
+    ?security_policy_name:(security_policy_name_ : connector_security_policy_name option)
+    ?service_managed_egress_ip_addresses:
+      (service_managed_egress_ip_addresses_ : service_managed_egress_ip_addresses option)
+    ?sftp_config:(sftp_config_ : sftp_connector_config option) ?tags:(tags_ : tags option)
+    ?logging_role:(logging_role_ : role option) ?access_role:(access_role_ : role option)
+    ?as2_config:(as2_config_ : as2_connector_config option) ?url:(url_ : url option)
+    ?connector_id:(connector_id_ : connector_id option) ~status:(status_ : connector_status)
+    ~egress_type:(egress_type_ : connector_egress_type) ~arn:(arn_ : arn) () =
+  ({
+     ip_address_type = ip_address_type_;
+     status = status_;
+     error_message = error_message_;
+     egress_type = egress_type_;
+     egress_config = egress_config_;
+     security_policy_name = security_policy_name_;
+     service_managed_egress_ip_addresses = service_managed_egress_ip_addresses_;
+     sftp_config = sftp_config_;
+     tags = tags_;
+     logging_role = logging_role_;
+     access_role = access_role_;
+     as2_config = as2_config_;
+     url = url_;
+     connector_id = connector_id_;
+     arn = arn_;
+   }
+    : described_connector)
+
+let make_describe_connector_response ~connector:(connector_ : described_connector) () =
+  ({ connector = connector_ } : describe_connector_response)
+
+let make_describe_connector_request ~connector_id:(connector_id_ : connector_id) () =
+  ({ connector_id = connector_id_ } : describe_connector_request)
+
+let make_create_connector_response ~connector_id:(connector_id_ : connector_id) () =
+  ({ connector_id = connector_id_ } : create_connector_response)
+
+let make_connector_vpc_lattice_egress_config ?port_number:(port_number_ : sftp_port option)
+    ~resource_configuration_arn:
+      (resource_configuration_arn_ : vpc_lattice_resource_configuration_arn) () =
+  ({ port_number = port_number_; resource_configuration_arn = resource_configuration_arn_ }
+    : connector_vpc_lattice_egress_config)
+
+let make_create_connector_request
+    ?ip_address_type:(ip_address_type_ : connectors_ip_address_type option)
+    ?egress_config:(egress_config_ : connector_egress_config option)
+    ?security_policy_name:(security_policy_name_ : connector_security_policy_name option)
+    ?sftp_config:(sftp_config_ : sftp_connector_config option) ?tags:(tags_ : tags option)
+    ?logging_role:(logging_role_ : role option)
+    ?as2_config:(as2_config_ : as2_connector_config option) ?url:(url_ : url option)
+    ~access_role:(access_role_ : role) () =
+  ({
+     ip_address_type = ip_address_type_;
+     egress_config = egress_config_;
+     security_policy_name = security_policy_name_;
+     sftp_config = sftp_config_;
+     tags = tags_;
+     logging_role = logging_role_;
+     access_role = access_role_;
+     as2_config = as2_config_;
+     url = url_;
+   }
+    : create_connector_request)
+
+let make_listed_certificate ?description:(description_ : description option)
+    ?type_:(type__ : certificate_type option) ?inactive_date:(inactive_date_ : cert_date option)
+    ?active_date:(active_date_ : cert_date option)
+    ?status:(status_ : certificate_status_type option)
+    ?usage:(usage_ : certificate_usage_type option)
+    ?certificate_id:(certificate_id_ : certificate_id option) ?arn:(arn_ : arn option) () =
+  ({
+     description = description_;
+     type_ = type__;
+     inactive_date = inactive_date_;
+     active_date = active_date_;
+     status = status_;
+     usage = usage_;
+     certificate_id = certificate_id_;
+     arn = arn_;
+   }
+    : listed_certificate)
+
+let make_list_certificates_response ?next_token:(next_token_ : next_token option)
+    ~certificates:(certificates_ : listed_certificates) () =
+  ({ certificates = certificates_; next_token = next_token_ } : list_certificates_response)
+
+let make_list_certificates_request ?next_token:(next_token_ : next_token option)
+    ?max_results:(max_results_ : max_results option) () =
+  ({ next_token = next_token_; max_results = max_results_ } : list_certificates_request)
+
+let make_delete_certificate_request ~certificate_id:(certificate_id_ : certificate_id) () =
+  ({ certificate_id = certificate_id_ } : delete_certificate_request)
+
+let make_described_certificate ?tags:(tags_ : tags option)
+    ?description:(description_ : description option) ?type_:(type__ : certificate_type option)
+    ?not_after_date:(not_after_date_ : cert_date option)
+    ?not_before_date:(not_before_date_ : cert_date option) ?serial:(serial_ : cert_serial option)
+    ?inactive_date:(inactive_date_ : cert_date option)
+    ?active_date:(active_date_ : cert_date option)
+    ?certificate_chain:(certificate_chain_ : certificate_chain_type option)
+    ?certificate:(certificate_ : certificate_body_type option)
+    ?status:(status_ : certificate_status_type option)
+    ?usage:(usage_ : certificate_usage_type option)
+    ?certificate_id:(certificate_id_ : certificate_id option) ~arn:(arn_ : arn) () =
+  ({
+     tags = tags_;
+     description = description_;
+     type_ = type__;
+     not_after_date = not_after_date_;
+     not_before_date = not_before_date_;
+     serial = serial_;
+     inactive_date = inactive_date_;
+     active_date = active_date_;
+     certificate_chain = certificate_chain_;
+     certificate = certificate_;
+     status = status_;
+     usage = usage_;
+     certificate_id = certificate_id_;
+     arn = arn_;
+   }
+    : described_certificate)
+
+let make_describe_certificate_response ~certificate:(certificate_ : described_certificate) () =
+  ({ certificate = certificate_ } : describe_certificate_response)
+
+let make_describe_certificate_request ~certificate_id:(certificate_id_ : certificate_id) () =
+  ({ certificate_id = certificate_id_ } : describe_certificate_request)
+
+let make_import_certificate_response ~certificate_id:(certificate_id_ : certificate_id) () =
+  ({ certificate_id = certificate_id_ } : import_certificate_response)
+
+let make_import_certificate_request ?tags:(tags_ : tags option)
+    ?description:(description_ : description option)
+    ?inactive_date:(inactive_date_ : cert_date option)
+    ?active_date:(active_date_ : cert_date option)
+    ?private_key:(private_key_ : private_key_type option)
+    ?certificate_chain:(certificate_chain_ : certificate_chain_type option)
+    ~certificate:(certificate_ : certificate_body_type) ~usage:(usage_ : certificate_usage_type) ()
+    =
+  ({
+     tags = tags_;
+     description = description_;
+     inactive_date = inactive_date_;
+     active_date = active_date_;
+     private_key = private_key_;
+     certificate_chain = certificate_chain_;
+     certificate = certificate_;
+     usage = usage_;
+   }
+    : import_certificate_request)
+
+let make_listed_agreement ?partner_profile_id:(partner_profile_id_ : profile_id option)
+    ?local_profile_id:(local_profile_id_ : profile_id option)
+    ?server_id:(server_id_ : server_id option) ?status:(status_ : agreement_status_type option)
+    ?description:(description_ : description option)
+    ?agreement_id:(agreement_id_ : agreement_id option) ?arn:(arn_ : arn option) () =
+  ({
+     partner_profile_id = partner_profile_id_;
+     local_profile_id = local_profile_id_;
+     server_id = server_id_;
+     status = status_;
+     description = description_;
+     agreement_id = agreement_id_;
+     arn = arn_;
+   }
+    : listed_agreement)
+
+let make_list_agreements_response ?next_token:(next_token_ : next_token option)
+    ~agreements:(agreements_ : listed_agreements) () =
+  ({ agreements = agreements_; next_token = next_token_ } : list_agreements_response)
+
+let make_list_agreements_request ?next_token:(next_token_ : next_token option)
+    ?max_results:(max_results_ : max_results option) ~server_id:(server_id_ : server_id) () =
+  ({ server_id = server_id_; next_token = next_token_; max_results = max_results_ }
+    : list_agreements_request)
+
+let make_delete_agreement_request ~server_id:(server_id_ : server_id)
+    ~agreement_id:(agreement_id_ : agreement_id) () =
+  ({ server_id = server_id_; agreement_id = agreement_id_ } : delete_agreement_request)
+
+let make_described_agreement
+    ?custom_directories:(custom_directories_ : custom_directories_type option)
+    ?enforce_message_signing:(enforce_message_signing_ : enforce_message_signing_type option)
+    ?preserve_filename:(preserve_filename_ : preserve_filename_type option)
+    ?tags:(tags_ : tags option) ?access_role:(access_role_ : role option)
+    ?base_directory:(base_directory_ : home_directory option)
+    ?partner_profile_id:(partner_profile_id_ : profile_id option)
+    ?local_profile_id:(local_profile_id_ : profile_id option)
+    ?server_id:(server_id_ : server_id option) ?status:(status_ : agreement_status_type option)
+    ?description:(description_ : description option)
+    ?agreement_id:(agreement_id_ : agreement_id option) ~arn:(arn_ : arn) () =
+  ({
+     custom_directories = custom_directories_;
+     enforce_message_signing = enforce_message_signing_;
+     preserve_filename = preserve_filename_;
+     tags = tags_;
+     access_role = access_role_;
+     base_directory = base_directory_;
+     partner_profile_id = partner_profile_id_;
+     local_profile_id = local_profile_id_;
+     server_id = server_id_;
+     status = status_;
+     description = description_;
+     agreement_id = agreement_id_;
+     arn = arn_;
+   }
+    : described_agreement)
+
+let make_describe_agreement_response ~agreement:(agreement_ : described_agreement) () =
+  ({ agreement = agreement_ } : describe_agreement_response)
+
+let make_describe_agreement_request ~server_id:(server_id_ : server_id)
+    ~agreement_id:(agreement_id_ : agreement_id) () =
+  ({ server_id = server_id_; agreement_id = agreement_id_ } : describe_agreement_request)
+
+let make_create_agreement_response ~agreement_id:(agreement_id_ : agreement_id) () =
+  ({ agreement_id = agreement_id_ } : create_agreement_response)
+
+let make_create_agreement_request
+    ?custom_directories:(custom_directories_ : custom_directories_type option)
+    ?enforce_message_signing:(enforce_message_signing_ : enforce_message_signing_type option)
+    ?preserve_filename:(preserve_filename_ : preserve_filename_type option)
+    ?tags:(tags_ : tags option) ?status:(status_ : agreement_status_type option)
+    ?base_directory:(base_directory_ : home_directory option)
+    ?description:(description_ : description option) ~access_role:(access_role_ : role)
+    ~partner_profile_id:(partner_profile_id_ : profile_id)
+    ~local_profile_id:(local_profile_id_ : profile_id) ~server_id:(server_id_ : server_id) () =
+  ({
+     custom_directories = custom_directories_;
+     enforce_message_signing = enforce_message_signing_;
+     preserve_filename = preserve_filename_;
+     tags = tags_;
+     status = status_;
+     access_role = access_role_;
+     base_directory = base_directory_;
+     partner_profile_id = partner_profile_id_;
+     local_profile_id = local_profile_id_;
+     server_id = server_id_;
+     description = description_;
+   }
+    : create_agreement_request)
+
 let make_test_identity_provider_response ?message:(message_ : message option)
     ?response:(response_ : response option) ~url:(url_ : url)
     ~status_code:(status_code_ : status_code) () =
@@ -475,9 +1172,6 @@ let make_test_connection_response
 
 let make_test_connection_request ~connector_id:(connector_id_ : connector_id) () =
   ({ connector_id = connector_id_ } : test_connection_request)
-
-let make_tag ~value:(value_ : tag_value) ~key:(key_ : tag_key) () =
-  ({ value = value_; key = key_ } : tag)
 
 let make_tag_resource_request ~tags:(tags_ : tags) ~arn:(arn_ : arn) () =
   ({ tags = tags_; arn = arn_ } : tag_resource_request)
@@ -845,697 +1539,3 @@ let make_create_access_request ?posix_profile:(posix_profile_ : posix_profile op
      home_directory = home_directory_;
    }
     : create_access_request)
-
-let make_ssh_public_key ~ssh_public_key_id:(ssh_public_key_id_ : ssh_public_key_id)
-    ~ssh_public_key_body:(ssh_public_key_body_ : ssh_public_key_body)
-    ~date_imported:(date_imported_ : date_imported) () =
-  ({
-     ssh_public_key_id = ssh_public_key_id_;
-     ssh_public_key_body = ssh_public_key_body_;
-     date_imported = date_imported_;
-   }
-    : ssh_public_key)
-
-let make_listed_workflow ?arn:(arn_ : arn option)
-    ?description:(description_ : workflow_description option)
-    ?workflow_id:(workflow_id_ : workflow_id option) () =
-  ({ arn = arn_; description = description_; workflow_id = workflow_id_ } : listed_workflow)
-
-let make_listed_web_app ?endpoint_type:(endpoint_type_ : web_app_endpoint_type option)
-    ?web_app_endpoint:(web_app_endpoint_ : web_app_endpoint option)
-    ?access_endpoint:(access_endpoint_ : web_app_access_endpoint option)
-    ~web_app_id:(web_app_id_ : web_app_id) ~arn:(arn_ : arn) () =
-  ({
-     endpoint_type = endpoint_type_;
-     web_app_endpoint = web_app_endpoint_;
-     access_endpoint = access_endpoint_;
-     web_app_id = web_app_id_;
-     arn = arn_;
-   }
-    : listed_web_app)
-
-let make_listed_user ?user_name:(user_name_ : user_name option)
-    ?ssh_public_key_count:(ssh_public_key_count_ : ssh_public_key_count option)
-    ?role:(role_ : role option)
-    ?home_directory_type:(home_directory_type_ : home_directory_type option)
-    ?home_directory:(home_directory_ : home_directory option) ~arn:(arn_ : arn) () =
-  ({
-     user_name = user_name_;
-     ssh_public_key_count = ssh_public_key_count_;
-     role = role_;
-     home_directory_type = home_directory_type_;
-     home_directory = home_directory_;
-     arn = arn_;
-   }
-    : listed_user)
-
-let make_listed_server ?user_count:(user_count_ : user_count option) ?state:(state_ : state option)
-    ?server_id:(server_id_ : server_id option) ?logging_role:(logging_role_ : role option)
-    ?endpoint_type:(endpoint_type_ : endpoint_type option)
-    ?identity_provider_type:(identity_provider_type_ : identity_provider_type option)
-    ?domain:(domain_ : domain option) ~arn:(arn_ : arn) () =
-  ({
-     user_count = user_count_;
-     state = state_;
-     server_id = server_id_;
-     logging_role = logging_role_;
-     endpoint_type = endpoint_type_;
-     identity_provider_type = identity_provider_type_;
-     domain = domain_;
-     arn = arn_;
-   }
-    : listed_server)
-
-let make_listed_profile ?profile_type:(profile_type_ : profile_type option)
-    ?as2_id:(as2_id_ : as2_id option) ?profile_id:(profile_id_ : profile_id option)
-    ?arn:(arn_ : arn option) () =
-  ({ profile_type = profile_type_; as2_id = as2_id_; profile_id = profile_id_; arn = arn_ }
-    : listed_profile)
-
-let make_listed_connector ?url:(url_ : url option)
-    ?connector_id:(connector_id_ : connector_id option) ?arn:(arn_ : arn option) () =
-  ({ url = url_; connector_id = connector_id_; arn = arn_ } : listed_connector)
-
-let make_listed_certificate ?description:(description_ : description option)
-    ?type_:(type__ : certificate_type option) ?inactive_date:(inactive_date_ : cert_date option)
-    ?active_date:(active_date_ : cert_date option)
-    ?status:(status_ : certificate_status_type option)
-    ?usage:(usage_ : certificate_usage_type option)
-    ?certificate_id:(certificate_id_ : certificate_id option) ?arn:(arn_ : arn option) () =
-  ({
-     description = description_;
-     type_ = type__;
-     inactive_date = inactive_date_;
-     active_date = active_date_;
-     status = status_;
-     usage = usage_;
-     certificate_id = certificate_id_;
-     arn = arn_;
-   }
-    : listed_certificate)
-
-let make_listed_agreement ?partner_profile_id:(partner_profile_id_ : profile_id option)
-    ?local_profile_id:(local_profile_id_ : profile_id option)
-    ?server_id:(server_id_ : server_id option) ?status:(status_ : agreement_status_type option)
-    ?description:(description_ : description option)
-    ?agreement_id:(agreement_id_ : agreement_id option) ?arn:(arn_ : arn option) () =
-  ({
-     partner_profile_id = partner_profile_id_;
-     local_profile_id = local_profile_id_;
-     server_id = server_id_;
-     status = status_;
-     description = description_;
-     agreement_id = agreement_id_;
-     arn = arn_;
-   }
-    : listed_agreement)
-
-let make_list_workflows_response ?next_token:(next_token_ : next_token option)
-    ~workflows:(workflows_ : listed_workflows) () =
-  ({ workflows = workflows_; next_token = next_token_ } : list_workflows_response)
-
-let make_list_workflows_request ?next_token:(next_token_ : next_token option)
-    ?max_results:(max_results_ : max_results option) () =
-  ({ next_token = next_token_; max_results = max_results_ } : list_workflows_request)
-
-let make_list_web_apps_response ?next_token:(next_token_ : next_token option)
-    ~web_apps:(web_apps_ : listed_web_apps) () =
-  ({ web_apps = web_apps_; next_token = next_token_ } : list_web_apps_response)
-
-let make_list_web_apps_request ?next_token:(next_token_ : next_token option)
-    ?max_results:(max_results_ : max_results option) () =
-  ({ next_token = next_token_; max_results = max_results_ } : list_web_apps_request)
-
-let make_list_users_response ?next_token:(next_token_ : next_token option)
-    ~users:(users_ : listed_users) ~server_id:(server_id_ : server_id) () =
-  ({ users = users_; server_id = server_id_; next_token = next_token_ } : list_users_response)
-
-let make_list_users_request ?next_token:(next_token_ : next_token option)
-    ?max_results:(max_results_ : max_results option) ~server_id:(server_id_ : server_id) () =
-  ({ server_id = server_id_; next_token = next_token_; max_results = max_results_ }
-    : list_users_request)
-
-let make_list_servers_response ?next_token:(next_token_ : next_token option)
-    ~servers:(servers_ : listed_servers) () =
-  ({ servers = servers_; next_token = next_token_ } : list_servers_response)
-
-let make_list_servers_request ?next_token:(next_token_ : next_token option)
-    ?max_results:(max_results_ : max_results option) () =
-  ({ next_token = next_token_; max_results = max_results_ } : list_servers_request)
-
-let make_list_profiles_response ?next_token:(next_token_ : next_token option)
-    ~profiles:(profiles_ : listed_profiles) () =
-  ({ profiles = profiles_; next_token = next_token_ } : list_profiles_response)
-
-let make_list_profiles_request ?profile_type:(profile_type_ : profile_type option)
-    ?next_token:(next_token_ : next_token option) ?max_results:(max_results_ : max_results option)
-    () =
-  ({ profile_type = profile_type_; next_token = next_token_; max_results = max_results_ }
-    : list_profiles_request)
-
-let make_list_connectors_response ?next_token:(next_token_ : next_token option)
-    ~connectors:(connectors_ : listed_connectors) () =
-  ({ connectors = connectors_; next_token = next_token_ } : list_connectors_response)
-
-let make_list_connectors_request ?next_token:(next_token_ : next_token option)
-    ?max_results:(max_results_ : max_results option) () =
-  ({ next_token = next_token_; max_results = max_results_ } : list_connectors_request)
-
-let make_list_certificates_response ?next_token:(next_token_ : next_token option)
-    ~certificates:(certificates_ : listed_certificates) () =
-  ({ certificates = certificates_; next_token = next_token_ } : list_certificates_response)
-
-let make_list_certificates_request ?next_token:(next_token_ : next_token option)
-    ?max_results:(max_results_ : max_results option) () =
-  ({ next_token = next_token_; max_results = max_results_ } : list_certificates_request)
-
-let make_list_agreements_response ?next_token:(next_token_ : next_token option)
-    ~agreements:(agreements_ : listed_agreements) () =
-  ({ agreements = agreements_; next_token = next_token_ } : list_agreements_response)
-
-let make_list_agreements_request ?next_token:(next_token_ : next_token option)
-    ?max_results:(max_results_ : max_results option) ~server_id:(server_id_ : server_id) () =
-  ({ server_id = server_id_; next_token = next_token_; max_results = max_results_ }
-    : list_agreements_request)
-
-let make_import_certificate_response ~certificate_id:(certificate_id_ : certificate_id) () =
-  ({ certificate_id = certificate_id_ } : import_certificate_response)
-
-let make_import_certificate_request ?tags:(tags_ : tags option)
-    ?description:(description_ : description option)
-    ?inactive_date:(inactive_date_ : cert_date option)
-    ?active_date:(active_date_ : cert_date option)
-    ?private_key:(private_key_ : private_key_type option)
-    ?certificate_chain:(certificate_chain_ : certificate_chain_type option)
-    ~certificate:(certificate_ : certificate_body_type) ~usage:(usage_ : certificate_usage_type) ()
-    =
-  ({
-     tags = tags_;
-     description = description_;
-     inactive_date = inactive_date_;
-     active_date = active_date_;
-     private_key = private_key_;
-     certificate_chain = certificate_chain_;
-     certificate = certificate_;
-     usage = usage_;
-   }
-    : import_certificate_request)
-
-let make_described_workflow ?tags:(tags_ : tags option)
-    ?workflow_id:(workflow_id_ : workflow_id option)
-    ?on_exception_steps:(on_exception_steps_ : workflow_steps option)
-    ?steps:(steps_ : workflow_steps option)
-    ?description:(description_ : workflow_description option) ~arn:(arn_ : arn) () =
-  ({
-     tags = tags_;
-     workflow_id = workflow_id_;
-     on_exception_steps = on_exception_steps_;
-     steps = steps_;
-     description = description_;
-     arn = arn_;
-   }
-    : described_workflow)
-
-let make_described_web_app_vpc_config ?vpc_endpoint_id:(vpc_endpoint_id_ : vpc_endpoint_id option)
-    ?vpc_id:(vpc_id_ : vpc_id option) ?subnet_ids:(subnet_ids_ : subnet_ids option) () =
-  ({ vpc_endpoint_id = vpc_endpoint_id_; vpc_id = vpc_id_; subnet_ids = subnet_ids_ }
-    : described_web_app_vpc_config)
-
-let make_described_identity_center_config ?role:(role_ : role option)
-    ?instance_arn:(instance_arn_ : identity_center_instance_arn option)
-    ?application_arn:(application_arn_ : identity_center_application_arn option) () =
-  ({ role = role_; instance_arn = instance_arn_; application_arn = application_arn_ }
-    : described_identity_center_config)
-
-let make_described_web_app_customization ?favicon_file:(favicon_file_ : web_app_favicon_file option)
-    ?logo_file:(logo_file_ : web_app_logo_file option) ?title:(title_ : web_app_title option)
-    ~web_app_id:(web_app_id_ : web_app_id) ~arn:(arn_ : arn) () =
-  ({
-     favicon_file = favicon_file_;
-     logo_file = logo_file_;
-     title = title_;
-     web_app_id = web_app_id_;
-     arn = arn_;
-   }
-    : described_web_app_customization)
-
-let make_described_web_app
-    ?described_endpoint_details:
-      (described_endpoint_details_ : described_web_app_endpoint_details option)
-    ?endpoint_type:(endpoint_type_ : web_app_endpoint_type option)
-    ?web_app_endpoint_policy:(web_app_endpoint_policy_ : web_app_endpoint_policy option)
-    ?tags:(tags_ : tags option) ?web_app_units:(web_app_units_ : web_app_units option)
-    ?web_app_endpoint:(web_app_endpoint_ : web_app_endpoint option)
-    ?access_endpoint:(access_endpoint_ : web_app_access_endpoint option)
-    ?described_identity_provider_details:
-      (described_identity_provider_details_ : described_web_app_identity_provider_details option)
-    ~web_app_id:(web_app_id_ : web_app_id) ~arn:(arn_ : arn) () =
-  ({
-     described_endpoint_details = described_endpoint_details_;
-     endpoint_type = endpoint_type_;
-     web_app_endpoint_policy = web_app_endpoint_policy_;
-     tags = tags_;
-     web_app_units = web_app_units_;
-     web_app_endpoint = web_app_endpoint_;
-     access_endpoint = access_endpoint_;
-     described_identity_provider_details = described_identity_provider_details_;
-     web_app_id = web_app_id_;
-     arn = arn_;
-   }
-    : described_web_app)
-
-let make_described_user ?user_name:(user_name_ : user_name option) ?tags:(tags_ : tags option)
-    ?ssh_public_keys:(ssh_public_keys_ : ssh_public_keys option) ?role:(role_ : role option)
-    ?posix_profile:(posix_profile_ : posix_profile option) ?policy:(policy_ : policy option)
-    ?home_directory_type:(home_directory_type_ : home_directory_type option)
-    ?home_directory_mappings:(home_directory_mappings_ : home_directory_mappings option)
-    ?home_directory:(home_directory_ : home_directory option) ~arn:(arn_ : arn) () =
-  ({
-     user_name = user_name_;
-     tags = tags_;
-     ssh_public_keys = ssh_public_keys_;
-     role = role_;
-     posix_profile = posix_profile_;
-     policy = policy_;
-     home_directory_type = home_directory_type_;
-     home_directory_mappings = home_directory_mappings_;
-     home_directory = home_directory_;
-     arn = arn_;
-   }
-    : described_user)
-
-let make_described_server ?ip_address_type:(ip_address_type_ : ip_address_type option)
-    ?as2_service_managed_egress_ip_addresses:
-      (as2_service_managed_egress_ip_addresses_ : service_managed_egress_ip_addresses option)
-    ?s3_storage_options:(s3_storage_options_ : s3_storage_options option)
-    ?structured_log_destinations:(structured_log_destinations_ : structured_log_destinations option)
-    ?workflow_details:(workflow_details_ : workflow_details option)
-    ?user_count:(user_count_ : user_count option) ?tags:(tags_ : tags option)
-    ?state:(state_ : state option) ?server_id:(server_id_ : server_id option)
-    ?security_policy_name:(security_policy_name_ : security_policy_name option)
-    ?protocols:(protocols_ : protocols option)
-    ?pre_authentication_login_banner:
-      (pre_authentication_login_banner_ : pre_authentication_login_banner option)
-    ?post_authentication_login_banner:
-      (post_authentication_login_banner_ : post_authentication_login_banner option)
-    ?logging_role:(logging_role_ : nullable_role option)
-    ?identity_provider_type:(identity_provider_type_ : identity_provider_type option)
-    ?identity_provider_details:(identity_provider_details_ : identity_provider_details option)
-    ?host_key_fingerprint:(host_key_fingerprint_ : host_key_fingerprint option)
-    ?endpoint_type:(endpoint_type_ : endpoint_type option)
-    ?endpoint_details:(endpoint_details_ : endpoint_details option)
-    ?domain:(domain_ : domain option)
-    ?protocol_details:(protocol_details_ : protocol_details option)
-    ?certificate:(certificate_ : certificate option) ~arn:(arn_ : arn) () =
-  ({
-     ip_address_type = ip_address_type_;
-     as2_service_managed_egress_ip_addresses = as2_service_managed_egress_ip_addresses_;
-     s3_storage_options = s3_storage_options_;
-     structured_log_destinations = structured_log_destinations_;
-     workflow_details = workflow_details_;
-     user_count = user_count_;
-     tags = tags_;
-     state = state_;
-     server_id = server_id_;
-     security_policy_name = security_policy_name_;
-     protocols = protocols_;
-     pre_authentication_login_banner = pre_authentication_login_banner_;
-     post_authentication_login_banner = post_authentication_login_banner_;
-     logging_role = logging_role_;
-     identity_provider_type = identity_provider_type_;
-     identity_provider_details = identity_provider_details_;
-     host_key_fingerprint = host_key_fingerprint_;
-     endpoint_type = endpoint_type_;
-     endpoint_details = endpoint_details_;
-     domain = domain_;
-     protocol_details = protocol_details_;
-     certificate = certificate_;
-     arn = arn_;
-   }
-    : described_server)
-
-let make_described_profile ?tags:(tags_ : tags option)
-    ?certificate_ids:(certificate_ids_ : certificate_ids option) ?as2_id:(as2_id_ : as2_id option)
-    ?profile_type:(profile_type_ : profile_type option)
-    ?profile_id:(profile_id_ : profile_id option) ~arn:(arn_ : arn) () =
-  ({
-     tags = tags_;
-     certificate_ids = certificate_ids_;
-     as2_id = as2_id_;
-     profile_type = profile_type_;
-     profile_id = profile_id_;
-     arn = arn_;
-   }
-    : described_profile)
-
-let make_described_connector_vpc_lattice_egress_config
-    ?port_number:(port_number_ : sftp_port option)
-    ~resource_configuration_arn:
-      (resource_configuration_arn_ : vpc_lattice_resource_configuration_arn) () =
-  ({ port_number = port_number_; resource_configuration_arn = resource_configuration_arn_ }
-    : described_connector_vpc_lattice_egress_config)
-
-let make_described_connector ?ip_address_type:(ip_address_type_ : connectors_ip_address_type option)
-    ?error_message:(error_message_ : connector_error_message option)
-    ?egress_config:(egress_config_ : described_connector_egress_config option)
-    ?security_policy_name:(security_policy_name_ : connector_security_policy_name option)
-    ?service_managed_egress_ip_addresses:
-      (service_managed_egress_ip_addresses_ : service_managed_egress_ip_addresses option)
-    ?sftp_config:(sftp_config_ : sftp_connector_config option) ?tags:(tags_ : tags option)
-    ?logging_role:(logging_role_ : role option) ?access_role:(access_role_ : role option)
-    ?as2_config:(as2_config_ : as2_connector_config option) ?url:(url_ : url option)
-    ?connector_id:(connector_id_ : connector_id option) ~status:(status_ : connector_status)
-    ~egress_type:(egress_type_ : connector_egress_type) ~arn:(arn_ : arn) () =
-  ({
-     ip_address_type = ip_address_type_;
-     status = status_;
-     error_message = error_message_;
-     egress_type = egress_type_;
-     egress_config = egress_config_;
-     security_policy_name = security_policy_name_;
-     service_managed_egress_ip_addresses = service_managed_egress_ip_addresses_;
-     sftp_config = sftp_config_;
-     tags = tags_;
-     logging_role = logging_role_;
-     access_role = access_role_;
-     as2_config = as2_config_;
-     url = url_;
-     connector_id = connector_id_;
-     arn = arn_;
-   }
-    : described_connector)
-
-let make_described_certificate ?tags:(tags_ : tags option)
-    ?description:(description_ : description option) ?type_:(type__ : certificate_type option)
-    ?not_after_date:(not_after_date_ : cert_date option)
-    ?not_before_date:(not_before_date_ : cert_date option) ?serial:(serial_ : cert_serial option)
-    ?inactive_date:(inactive_date_ : cert_date option)
-    ?active_date:(active_date_ : cert_date option)
-    ?certificate_chain:(certificate_chain_ : certificate_chain_type option)
-    ?certificate:(certificate_ : certificate_body_type option)
-    ?status:(status_ : certificate_status_type option)
-    ?usage:(usage_ : certificate_usage_type option)
-    ?certificate_id:(certificate_id_ : certificate_id option) ~arn:(arn_ : arn) () =
-  ({
-     tags = tags_;
-     description = description_;
-     type_ = type__;
-     not_after_date = not_after_date_;
-     not_before_date = not_before_date_;
-     serial = serial_;
-     inactive_date = inactive_date_;
-     active_date = active_date_;
-     certificate_chain = certificate_chain_;
-     certificate = certificate_;
-     status = status_;
-     usage = usage_;
-     certificate_id = certificate_id_;
-     arn = arn_;
-   }
-    : described_certificate)
-
-let make_described_agreement
-    ?custom_directories:(custom_directories_ : custom_directories_type option)
-    ?enforce_message_signing:(enforce_message_signing_ : enforce_message_signing_type option)
-    ?preserve_filename:(preserve_filename_ : preserve_filename_type option)
-    ?tags:(tags_ : tags option) ?access_role:(access_role_ : role option)
-    ?base_directory:(base_directory_ : home_directory option)
-    ?partner_profile_id:(partner_profile_id_ : profile_id option)
-    ?local_profile_id:(local_profile_id_ : profile_id option)
-    ?server_id:(server_id_ : server_id option) ?status:(status_ : agreement_status_type option)
-    ?description:(description_ : description option)
-    ?agreement_id:(agreement_id_ : agreement_id option) ~arn:(arn_ : arn) () =
-  ({
-     custom_directories = custom_directories_;
-     enforce_message_signing = enforce_message_signing_;
-     preserve_filename = preserve_filename_;
-     tags = tags_;
-     access_role = access_role_;
-     base_directory = base_directory_;
-     partner_profile_id = partner_profile_id_;
-     local_profile_id = local_profile_id_;
-     server_id = server_id_;
-     status = status_;
-     description = description_;
-     agreement_id = agreement_id_;
-     arn = arn_;
-   }
-    : described_agreement)
-
-let make_describe_workflow_response ~workflow:(workflow_ : described_workflow) () =
-  ({ workflow = workflow_ } : describe_workflow_response)
-
-let make_describe_workflow_request ~workflow_id:(workflow_id_ : workflow_id) () =
-  ({ workflow_id = workflow_id_ } : describe_workflow_request)
-
-let make_describe_web_app_response ~web_app:(web_app_ : described_web_app) () =
-  ({ web_app = web_app_ } : describe_web_app_response)
-
-let make_describe_web_app_request ~web_app_id:(web_app_id_ : web_app_id) () =
-  ({ web_app_id = web_app_id_ } : describe_web_app_request)
-
-let make_describe_web_app_customization_response
-    ~web_app_customization:(web_app_customization_ : described_web_app_customization) () =
-  ({ web_app_customization = web_app_customization_ } : describe_web_app_customization_response)
-
-let make_describe_web_app_customization_request ~web_app_id:(web_app_id_ : web_app_id) () =
-  ({ web_app_id = web_app_id_ } : describe_web_app_customization_request)
-
-let make_describe_user_response ~user:(user_ : described_user) ~server_id:(server_id_ : server_id)
-    () =
-  ({ user = user_; server_id = server_id_ } : describe_user_response)
-
-let make_describe_user_request ~user_name:(user_name_ : user_name)
-    ~server_id:(server_id_ : server_id) () =
-  ({ user_name = user_name_; server_id = server_id_ } : describe_user_request)
-
-let make_describe_server_response ~server:(server_ : described_server) () =
-  ({ server = server_ } : describe_server_response)
-
-let make_describe_server_request ~server_id:(server_id_ : server_id) () =
-  ({ server_id = server_id_ } : describe_server_request)
-
-let make_describe_profile_response ~profile:(profile_ : described_profile) () =
-  ({ profile = profile_ } : describe_profile_response)
-
-let make_describe_profile_request ~profile_id:(profile_id_ : profile_id) () =
-  ({ profile_id = profile_id_ } : describe_profile_request)
-
-let make_describe_connector_response ~connector:(connector_ : described_connector) () =
-  ({ connector = connector_ } : describe_connector_response)
-
-let make_describe_connector_request ~connector_id:(connector_id_ : connector_id) () =
-  ({ connector_id = connector_id_ } : describe_connector_request)
-
-let make_describe_certificate_response ~certificate:(certificate_ : described_certificate) () =
-  ({ certificate = certificate_ } : describe_certificate_response)
-
-let make_describe_certificate_request ~certificate_id:(certificate_id_ : certificate_id) () =
-  ({ certificate_id = certificate_id_ } : describe_certificate_request)
-
-let make_describe_agreement_response ~agreement:(agreement_ : described_agreement) () =
-  ({ agreement = agreement_ } : describe_agreement_response)
-
-let make_describe_agreement_request ~server_id:(server_id_ : server_id)
-    ~agreement_id:(agreement_id_ : agreement_id) () =
-  ({ server_id = server_id_; agreement_id = agreement_id_ } : describe_agreement_request)
-
-let make_delete_workflow_request ~workflow_id:(workflow_id_ : workflow_id) () =
-  ({ workflow_id = workflow_id_ } : delete_workflow_request)
-
-let make_delete_web_app_request ~web_app_id:(web_app_id_ : web_app_id) () =
-  ({ web_app_id = web_app_id_ } : delete_web_app_request)
-
-let make_delete_web_app_customization_request ~web_app_id:(web_app_id_ : web_app_id) () =
-  ({ web_app_id = web_app_id_ } : delete_web_app_customization_request)
-
-let make_delete_user_request ~user_name:(user_name_ : user_name) ~server_id:(server_id_ : server_id)
-    () =
-  ({ user_name = user_name_; server_id = server_id_ } : delete_user_request)
-
-let make_delete_server_request ~server_id:(server_id_ : server_id) () =
-  ({ server_id = server_id_ } : delete_server_request)
-
-let make_delete_profile_request ~profile_id:(profile_id_ : profile_id) () =
-  ({ profile_id = profile_id_ } : delete_profile_request)
-
-let make_delete_connector_request ~connector_id:(connector_id_ : connector_id) () =
-  ({ connector_id = connector_id_ } : delete_connector_request)
-
-let make_delete_certificate_request ~certificate_id:(certificate_id_ : certificate_id) () =
-  ({ certificate_id = certificate_id_ } : delete_certificate_request)
-
-let make_delete_agreement_request ~server_id:(server_id_ : server_id)
-    ~agreement_id:(agreement_id_ : agreement_id) () =
-  ({ server_id = server_id_; agreement_id = agreement_id_ } : delete_agreement_request)
-
-let make_create_workflow_response ~workflow_id:(workflow_id_ : workflow_id) () =
-  ({ workflow_id = workflow_id_ } : create_workflow_response)
-
-let make_create_workflow_request ?tags:(tags_ : tags option)
-    ?on_exception_steps:(on_exception_steps_ : workflow_steps option)
-    ?description:(description_ : workflow_description option) ~steps:(steps_ : workflow_steps) () =
-  ({
-     tags = tags_;
-     on_exception_steps = on_exception_steps_;
-     steps = steps_;
-     description = description_;
-   }
-    : create_workflow_request)
-
-let make_create_web_app_response ~web_app_id:(web_app_id_ : web_app_id) () =
-  ({ web_app_id = web_app_id_ } : create_web_app_response)
-
-let make_create_web_app_request
-    ?endpoint_details:(endpoint_details_ : web_app_endpoint_details option)
-    ?web_app_endpoint_policy:(web_app_endpoint_policy_ : web_app_endpoint_policy option)
-    ?tags:(tags_ : tags option) ?web_app_units:(web_app_units_ : web_app_units option)
-    ?access_endpoint:(access_endpoint_ : web_app_access_endpoint option)
-    ~identity_provider_details:(identity_provider_details_ : web_app_identity_provider_details) () =
-  ({
-     endpoint_details = endpoint_details_;
-     web_app_endpoint_policy = web_app_endpoint_policy_;
-     tags = tags_;
-     web_app_units = web_app_units_;
-     access_endpoint = access_endpoint_;
-     identity_provider_details = identity_provider_details_;
-   }
-    : create_web_app_request)
-
-let make_create_user_response ~user_name:(user_name_ : user_name)
-    ~server_id:(server_id_ : server_id) () =
-  ({ user_name = user_name_; server_id = server_id_ } : create_user_response)
-
-let make_create_user_request ?tags:(tags_ : tags option)
-    ?ssh_public_key_body:(ssh_public_key_body_ : ssh_public_key_body option)
-    ?posix_profile:(posix_profile_ : posix_profile option) ?policy:(policy_ : policy option)
-    ?home_directory_mappings:(home_directory_mappings_ : home_directory_mappings option)
-    ?home_directory_type:(home_directory_type_ : home_directory_type option)
-    ?home_directory:(home_directory_ : home_directory option) ~user_name:(user_name_ : user_name)
-    ~server_id:(server_id_ : server_id) ~role:(role_ : role) () =
-  ({
-     user_name = user_name_;
-     tags = tags_;
-     ssh_public_key_body = ssh_public_key_body_;
-     server_id = server_id_;
-     role = role_;
-     posix_profile = posix_profile_;
-     policy = policy_;
-     home_directory_mappings = home_directory_mappings_;
-     home_directory_type = home_directory_type_;
-     home_directory = home_directory_;
-   }
-    : create_user_request)
-
-let make_create_server_response ~server_id:(server_id_ : server_id) () =
-  ({ server_id = server_id_ } : create_server_response)
-
-let make_create_server_request ?ip_address_type:(ip_address_type_ : ip_address_type option)
-    ?s3_storage_options:(s3_storage_options_ : s3_storage_options option)
-    ?structured_log_destinations:(structured_log_destinations_ : structured_log_destinations option)
-    ?workflow_details:(workflow_details_ : workflow_details option) ?tags:(tags_ : tags option)
-    ?security_policy_name:(security_policy_name_ : security_policy_name option)
-    ?protocol_details:(protocol_details_ : protocol_details option)
-    ?protocols:(protocols_ : protocols option)
-    ?pre_authentication_login_banner:
-      (pre_authentication_login_banner_ : pre_authentication_login_banner option)
-    ?post_authentication_login_banner:
-      (post_authentication_login_banner_ : post_authentication_login_banner option)
-    ?logging_role:(logging_role_ : nullable_role option)
-    ?identity_provider_type:(identity_provider_type_ : identity_provider_type option)
-    ?identity_provider_details:(identity_provider_details_ : identity_provider_details option)
-    ?host_key:(host_key_ : host_key option) ?endpoint_type:(endpoint_type_ : endpoint_type option)
-    ?endpoint_details:(endpoint_details_ : endpoint_details option)
-    ?domain:(domain_ : domain option) ?certificate:(certificate_ : certificate option) () =
-  ({
-     ip_address_type = ip_address_type_;
-     s3_storage_options = s3_storage_options_;
-     structured_log_destinations = structured_log_destinations_;
-     workflow_details = workflow_details_;
-     tags = tags_;
-     security_policy_name = security_policy_name_;
-     protocol_details = protocol_details_;
-     protocols = protocols_;
-     pre_authentication_login_banner = pre_authentication_login_banner_;
-     post_authentication_login_banner = post_authentication_login_banner_;
-     logging_role = logging_role_;
-     identity_provider_type = identity_provider_type_;
-     identity_provider_details = identity_provider_details_;
-     host_key = host_key_;
-     endpoint_type = endpoint_type_;
-     endpoint_details = endpoint_details_;
-     domain = domain_;
-     certificate = certificate_;
-   }
-    : create_server_request)
-
-let make_create_profile_response ~profile_id:(profile_id_ : profile_id) () =
-  ({ profile_id = profile_id_ } : create_profile_response)
-
-let make_create_profile_request ?tags:(tags_ : tags option)
-    ?certificate_ids:(certificate_ids_ : certificate_ids option)
-    ~profile_type:(profile_type_ : profile_type) ~as2_id:(as2_id_ : as2_id) () =
-  ({
-     tags = tags_;
-     certificate_ids = certificate_ids_;
-     profile_type = profile_type_;
-     as2_id = as2_id_;
-   }
-    : create_profile_request)
-
-let make_create_connector_response ~connector_id:(connector_id_ : connector_id) () =
-  ({ connector_id = connector_id_ } : create_connector_response)
-
-let make_connector_vpc_lattice_egress_config ?port_number:(port_number_ : sftp_port option)
-    ~resource_configuration_arn:
-      (resource_configuration_arn_ : vpc_lattice_resource_configuration_arn) () =
-  ({ port_number = port_number_; resource_configuration_arn = resource_configuration_arn_ }
-    : connector_vpc_lattice_egress_config)
-
-let make_create_connector_request
-    ?ip_address_type:(ip_address_type_ : connectors_ip_address_type option)
-    ?egress_config:(egress_config_ : connector_egress_config option)
-    ?security_policy_name:(security_policy_name_ : connector_security_policy_name option)
-    ?sftp_config:(sftp_config_ : sftp_connector_config option) ?tags:(tags_ : tags option)
-    ?logging_role:(logging_role_ : role option)
-    ?as2_config:(as2_config_ : as2_connector_config option) ?url:(url_ : url option)
-    ~access_role:(access_role_ : role) () =
-  ({
-     ip_address_type = ip_address_type_;
-     egress_config = egress_config_;
-     security_policy_name = security_policy_name_;
-     sftp_config = sftp_config_;
-     tags = tags_;
-     logging_role = logging_role_;
-     access_role = access_role_;
-     as2_config = as2_config_;
-     url = url_;
-   }
-    : create_connector_request)
-
-let make_create_agreement_response ~agreement_id:(agreement_id_ : agreement_id) () =
-  ({ agreement_id = agreement_id_ } : create_agreement_response)
-
-let make_create_agreement_request
-    ?custom_directories:(custom_directories_ : custom_directories_type option)
-    ?enforce_message_signing:(enforce_message_signing_ : enforce_message_signing_type option)
-    ?preserve_filename:(preserve_filename_ : preserve_filename_type option)
-    ?tags:(tags_ : tags option) ?status:(status_ : agreement_status_type option)
-    ?base_directory:(base_directory_ : home_directory option)
-    ?description:(description_ : description option) ~access_role:(access_role_ : role)
-    ~partner_profile_id:(partner_profile_id_ : profile_id)
-    ~local_profile_id:(local_profile_id_ : profile_id) ~server_id:(server_id_ : server_id) () =
-  ({
-     custom_directories = custom_directories_;
-     enforce_message_signing = enforce_message_signing_;
-     preserve_filename = preserve_filename_;
-     tags = tags_;
-     status = status_;
-     access_role = access_role_;
-     base_directory = base_directory_;
-     partner_profile_id = partner_profile_id_;
-     local_profile_id = local_profile_id_;
-     server_id = server_id_;
-     description = description_;
-   }
-    : create_agreement_request)

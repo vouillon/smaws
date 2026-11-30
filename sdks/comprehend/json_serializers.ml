@@ -317,7 +317,8 @@ let start_topics_detection_job_request_to_yojson (x : start_topics_detection_job
       ( "ClientRequestToken",
         Some
           (client_request_token_string_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("NumberOfTopics", option_to_yojson number_of_topics_integer_to_yojson x.number_of_topics);
       ("JobName", option_to_yojson job_name_to_yojson x.job_name);
       ("DataAccessRoleArn", Some (iam_role_arn_to_yojson x.data_access_role_arn));
@@ -335,7 +336,8 @@ let start_targeted_sentiment_detection_job_request_to_yojson
       ( "ClientRequestToken",
         Some
           (client_request_token_string_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("LanguageCode", Some (language_code_to_yojson x.language_code));
       ("JobName", option_to_yojson job_name_to_yojson x.job_name);
       ("DataAccessRoleArn", Some (iam_role_arn_to_yojson x.data_access_role_arn));
@@ -352,7 +354,8 @@ let start_sentiment_detection_job_request_to_yojson (x : start_sentiment_detecti
       ( "ClientRequestToken",
         Some
           (client_request_token_string_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("LanguageCode", Some (language_code_to_yojson x.language_code));
       ("JobName", option_to_yojson job_name_to_yojson x.job_name);
       ("DataAccessRoleArn", Some (iam_role_arn_to_yojson x.data_access_role_arn));
@@ -433,7 +436,8 @@ let start_pii_entities_detection_job_request_to_yojson
       ( "ClientRequestToken",
         Some
           (client_request_token_string_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("LanguageCode", Some (language_code_to_yojson x.language_code));
       ("JobName", option_to_yojson job_name_to_yojson x.job_name);
       ("DataAccessRoleArn", Some (iam_role_arn_to_yojson x.data_access_role_arn));
@@ -453,7 +457,8 @@ let start_key_phrases_detection_job_request_to_yojson (x : start_key_phrases_det
       ( "ClientRequestToken",
         Some
           (client_request_token_string_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("LanguageCode", Some (language_code_to_yojson x.language_code));
       ("JobName", option_to_yojson job_name_to_yojson x.job_name);
       ("DataAccessRoleArn", Some (iam_role_arn_to_yojson x.data_access_role_arn));
@@ -477,7 +482,8 @@ let start_events_detection_job_request_to_yojson (x : start_events_detection_job
       ( "ClientRequestToken",
         Some
           (client_request_token_string_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("LanguageCode", Some (language_code_to_yojson x.language_code));
       ("JobName", option_to_yojson job_name_to_yojson x.job_name);
       ("DataAccessRoleArn", Some (iam_role_arn_to_yojson x.data_access_role_arn));
@@ -495,7 +501,8 @@ let start_entities_detection_job_request_to_yojson (x : start_entities_detection
       ( "ClientRequestToken",
         Some
           (client_request_token_string_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("LanguageCode", Some (language_code_to_yojson x.language_code));
       ( "EntityRecognizerArn",
         option_to_yojson entity_recognizer_arn_to_yojson x.entity_recognizer_arn );
@@ -515,7 +522,8 @@ let start_dominant_language_detection_job_request_to_yojson
       ( "ClientRequestToken",
         Some
           (client_request_token_string_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("JobName", option_to_yojson job_name_to_yojson x.job_name);
       ("DataAccessRoleArn", Some (iam_role_arn_to_yojson x.data_access_role_arn));
       ("OutputDataConfig", Some (output_data_config_to_yojson x.output_data_config));
@@ -533,7 +541,8 @@ let start_document_classification_job_request_to_yojson
       ( "ClientRequestToken",
         Some
           (client_request_token_string_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("DataAccessRoleArn", Some (iam_role_arn_to_yojson x.data_access_role_arn));
       ("OutputDataConfig", Some (output_data_config_to_yojson x.output_data_config));
       ("InputDataConfig", Some (input_data_config_to_yojson x.input_data_config));
@@ -1202,7 +1211,8 @@ let create_flywheel_request_to_yojson (x : create_flywheel_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_string_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("DataSecurityConfig", option_to_yojson data_security_config_to_yojson x.data_security_config);
       ("DataLakeS3Uri", Some (flywheel_s3_uri_to_yojson x.data_lake_s3_uri));
       ("ModelType", option_to_yojson model_type_to_yojson x.model_type);
@@ -1223,7 +1233,8 @@ let create_entity_recognizer_request_to_yojson (x : create_entity_recognizer_req
       ( "ClientRequestToken",
         Some
           (client_request_token_string_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("InputDataConfig", Some (entity_recognizer_input_data_config_to_yojson x.input_data_config));
       ("Tags", option_to_yojson tag_list_to_yojson x.tags);
       ("DataAccessRoleArn", Some (iam_role_arn_to_yojson x.data_access_role_arn));
@@ -1242,7 +1253,8 @@ let create_endpoint_request_to_yojson (x : create_endpoint_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_string_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("DesiredInferenceUnits", Some (inference_units_integer_to_yojson x.desired_inference_units));
       ("ModelArn", option_to_yojson comprehend_model_arn_to_yojson x.model_arn);
       ("EndpointName", Some (comprehend_endpoint_name_to_yojson x.endpoint_name));
@@ -1260,7 +1272,8 @@ let create_document_classifier_request_to_yojson (x : create_document_classifier
       ( "ClientRequestToken",
         Some
           (client_request_token_string_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ( "OutputDataConfig",
         option_to_yojson document_classifier_output_data_config_to_yojson x.output_data_config );
       ("InputDataConfig", Some (document_classifier_input_data_config_to_yojson x.input_data_config));
@@ -1277,7 +1290,8 @@ let create_dataset_request_to_yojson (x : create_dataset_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_string_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("InputDataConfig", Some (dataset_input_data_config_to_yojson x.input_data_config));
       ("Description", option_to_yojson description_to_yojson x.description);
       ("DatasetType", option_to_yojson dataset_type_to_yojson x.dataset_type);

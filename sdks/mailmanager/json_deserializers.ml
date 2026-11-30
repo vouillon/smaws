@@ -1036,12 +1036,64 @@ let traffic_policy_of_yojson tree path =
     : traffic_policy)
 
 let traffic_policy_list_of_yojson tree path = list_of_yojson traffic_policy_of_yojson tree path
-let traffic_policy_arn_of_yojson = string_of_yojson
-let tag_value_of_yojson = string_of_yojson
+let pagination_token_of_yojson = string_of_yojson
 
-let tag_resource_response_of_yojson tree path =
+let list_traffic_policies_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
+     traffic_policies =
+       option_of_yojson (value_for_key traffic_policy_list_of_yojson "TrafficPolicies") _list path;
+   }
+    : list_traffic_policies_response)
+
+let delete_traffic_policy_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
+
+let traffic_policy_arn_of_yojson = string_of_yojson
+
+let get_traffic_policy_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     last_updated_timestamp =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+            "LastUpdatedTimestamp")
+         _list path;
+     created_timestamp =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+            "CreatedTimestamp")
+         _list path;
+     default_action =
+       option_of_yojson (value_for_key accept_action_of_yojson "DefaultAction") _list path;
+     max_message_size_bytes =
+       option_of_yojson
+         (value_for_key max_message_size_bytes_of_yojson "MaxMessageSizeBytes")
+         _list path;
+     policy_statements =
+       option_of_yojson
+         (value_for_key policy_statement_list_of_yojson "PolicyStatements")
+         _list path;
+     traffic_policy_arn =
+       option_of_yojson (value_for_key traffic_policy_arn_of_yojson "TrafficPolicyArn") _list path;
+     traffic_policy_id =
+       value_for_key_or ~default:"" traffic_policy_id_of_yojson "TrafficPolicyId" _list path;
+     traffic_policy_name =
+       value_for_key_or ~default:"" traffic_policy_name_of_yojson "TrafficPolicyName" _list path;
+   }
+    : get_traffic_policy_response)
+
+let create_traffic_policy_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     traffic_policy_id =
+       value_for_key_or ~default:"" traffic_policy_id_of_yojson "TrafficPolicyId" _list path;
+   }
+    : create_traffic_policy_response)
+
+let tag_value_of_yojson = string_of_yojson
 
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1052,6 +1104,11 @@ let tag_of_yojson tree path =
     : tag)
 
 let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
+
+let tag_resource_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
 let string_value_of_yojson = string_of_yojson
 let string_value_list_of_yojson tree path = list_of_yojson string_value_of_yojson tree path
 
@@ -1282,7 +1339,46 @@ let rule_set_of_yojson tree path =
     : rule_set)
 
 let rule_sets_of_yojson tree path = list_of_yojson rule_set_of_yojson tree path
+
+let list_rule_sets_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
+     rule_sets = value_for_key_or ~default:[] rule_sets_of_yojson "RuleSets" _list path;
+   }
+    : list_rule_sets_response)
+
+let delete_rule_set_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
 let rule_set_arn_of_yojson = string_of_yojson
+
+let get_rule_set_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     rules = value_for_key_or ~default:[] rules_of_yojson "Rules" _list path;
+     last_modification_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+         "LastModificationDate" _list path;
+     created_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson "CreatedDate"
+         _list path;
+     rule_set_name = value_for_key_or ~default:"" rule_set_name_of_yojson "RuleSetName" _list path;
+     rule_set_arn = value_for_key_or ~default:"" rule_set_arn_of_yojson "RuleSetArn" _list path;
+     rule_set_id = value_for_key_or ~default:"" rule_set_id_of_yojson "RuleSetId" _list path;
+   }
+    : get_rule_set_response)
+
+let create_rule_set_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ rule_set_id = value_for_key_or ~default:"" rule_set_id_of_yojson "RuleSetId" _list path }
+    : create_rule_set_response)
+
 let archived_message_id_of_yojson = string_of_yojson
 
 let email_received_headers_list_of_yojson tree path =
@@ -1393,7 +1489,50 @@ let relay_of_yojson tree path =
     : relay)
 
 let relays_of_yojson tree path = list_of_yojson relay_of_yojson tree path
+
+let list_relays_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
+     relays = value_for_key_or ~default:[] relays_of_yojson "Relays" _list path;
+   }
+    : list_relays_response)
+
+let delete_relay_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
 let relay_arn_of_yojson = string_of_yojson
+
+let get_relay_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     last_modified_timestamp =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+            "LastModifiedTimestamp")
+         _list path;
+     created_timestamp =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+            "CreatedTimestamp")
+         _list path;
+     authentication =
+       option_of_yojson (value_for_key relay_authentication_of_yojson "Authentication") _list path;
+     server_port =
+       option_of_yojson (value_for_key relay_server_port_of_yojson "ServerPort") _list path;
+     server_name =
+       option_of_yojson (value_for_key relay_server_name_of_yojson "ServerName") _list path;
+     relay_name = option_of_yojson (value_for_key relay_name_of_yojson "RelayName") _list path;
+     relay_arn = option_of_yojson (value_for_key relay_arn_of_yojson "RelayArn") _list path;
+     relay_id = value_for_key_or ~default:"" relay_id_of_yojson "RelayId" _list path;
+   }
+    : get_relay_response)
+
+let create_relay_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ relay_id = value_for_key_or ~default:"" relay_id_of_yojson "RelayId" _list path }
+    : create_relay_response)
 
 let register_member_to_address_list_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1424,7 +1563,6 @@ let private_network_configuration_of_yojson tree path =
     : private_network_configuration)
 
 let pre_signed_url_of_yojson = string_of_yojson
-let pagination_token_of_yojson = string_of_yojson
 
 let network_configuration_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
@@ -1504,6 +1642,424 @@ let message_body_of_yojson tree path =
          _list path;
    }
     : message_body)
+
+let ingress_point_status_of_yojson (tree : t) path =
+  ((match tree with
+    | `String "ASSOCIATED_VPC_ENDPOINT_DOES_NOT_EXIST" -> ASSOCIATED_VPC_ENDPOINT_DOES_NOT_EXIST
+    | `String "FAILED" -> FAILED
+    | `String "CLOSED" -> CLOSED
+    | `String "ACTIVE" -> ACTIVE
+    | `String "UPDATING" -> UPDATING
+    | `String "DEPROVISIONING" -> DEPROVISIONING
+    | `String "PROVISIONING" -> PROVISIONING
+    | `String value -> Unknown_value value
+    | _ -> raise (deserialize_wrong_type_error path "IngressPointStatus")
+     : ingress_point_status)
+    : ingress_point_status)
+
+let ingress_point_type_of_yojson (tree : t) path =
+  ((match tree with
+    | `String "MTLS" -> MTLS
+    | `String "AUTH" -> AUTH
+    | `String "OPEN" -> OPEN
+    | `String value -> Unknown_value value
+    | _ -> raise (deserialize_wrong_type_error path "IngressPointType")
+     : ingress_point_type)
+    : ingress_point_type)
+
+let ingress_point_a_record_of_yojson = string_of_yojson
+
+let ingress_point_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     a_record =
+       option_of_yojson (value_for_key ingress_point_a_record_of_yojson "ARecord") _list path;
+     type_ =
+       value_for_key_or
+         ~default:(Unknown_value "" : ingress_point_type)
+         ingress_point_type_of_yojson "Type" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : ingress_point_status)
+         ingress_point_status_of_yojson "Status" _list path;
+     ingress_point_id =
+       value_for_key_or ~default:"" ingress_point_id_of_yojson "IngressPointId" _list path;
+     ingress_point_name =
+       value_for_key_or ~default:"" ingress_point_name_of_yojson "IngressPointName" _list path;
+   }
+    : ingress_point)
+
+let ingress_points_list_of_yojson tree path = list_of_yojson ingress_point_of_yojson tree path
+
+let list_ingress_points_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
+     ingress_points =
+       option_of_yojson (value_for_key ingress_points_list_of_yojson "IngressPoints") _list path;
+   }
+    : list_ingress_points_response)
+
+let delete_ingress_point_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let ingress_point_arn_of_yojson = string_of_yojson
+
+let ingress_point_password_configuration_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     previous_smtp_password_expiry_timestamp =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+            "PreviousSmtpPasswordExpiryTimestamp")
+         _list path;
+     previous_smtp_password_version =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+            "PreviousSmtpPasswordVersion")
+         _list path;
+     smtp_password_version =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+            "SmtpPasswordVersion")
+         _list path;
+   }
+    : ingress_point_password_configuration)
+
+let ingress_point_auth_configuration_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     tls_auth_configuration =
+       option_of_yojson
+         (value_for_key tls_auth_configuration_of_yojson "TlsAuthConfiguration")
+         _list path;
+     secret_arn = option_of_yojson (value_for_key secret_arn_of_yojson "SecretArn") _list path;
+     ingress_point_password_configuration =
+       option_of_yojson
+         (value_for_key ingress_point_password_configuration_of_yojson
+            "IngressPointPasswordConfiguration")
+         _list path;
+   }
+    : ingress_point_auth_configuration)
+
+let get_ingress_point_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     last_updated_timestamp =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+            "LastUpdatedTimestamp")
+         _list path;
+     created_timestamp =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+            "CreatedTimestamp")
+         _list path;
+     tls_policy = option_of_yojson (value_for_key tls_policy_of_yojson "TlsPolicy") _list path;
+     network_configuration =
+       option_of_yojson
+         (value_for_key network_configuration_of_yojson "NetworkConfiguration")
+         _list path;
+     ingress_point_auth_configuration =
+       option_of_yojson
+         (value_for_key ingress_point_auth_configuration_of_yojson "IngressPointAuthConfiguration")
+         _list path;
+     traffic_policy_id =
+       option_of_yojson (value_for_key traffic_policy_id_of_yojson "TrafficPolicyId") _list path;
+     rule_set_id = option_of_yojson (value_for_key rule_set_id_of_yojson "RuleSetId") _list path;
+     a_record =
+       option_of_yojson (value_for_key ingress_point_a_record_of_yojson "ARecord") _list path;
+     type_ = option_of_yojson (value_for_key ingress_point_type_of_yojson "Type") _list path;
+     status = option_of_yojson (value_for_key ingress_point_status_of_yojson "Status") _list path;
+     ingress_point_arn =
+       option_of_yojson (value_for_key ingress_point_arn_of_yojson "IngressPointArn") _list path;
+     ingress_point_name =
+       value_for_key_or ~default:"" ingress_point_name_of_yojson "IngressPointName" _list path;
+     ingress_point_id =
+       value_for_key_or ~default:"" ingress_point_id_of_yojson "IngressPointId" _list path;
+   }
+    : get_ingress_point_response)
+
+let create_ingress_point_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     ingress_point_id =
+       value_for_key_or ~default:"" ingress_point_id_of_yojson "IngressPointId" _list path;
+   }
+    : create_ingress_point_response)
+
+let archive_state_of_yojson (tree : t) path =
+  ((match tree with
+    | `String "PENDING_DELETION" -> PENDING_DELETION
+    | `String "ACTIVE" -> ACTIVE
+    | `String value -> Unknown_value value
+    | _ -> raise (deserialize_wrong_type_error path "ArchiveState")
+     : archive_state)
+    : archive_state)
+
+let archive_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     last_updated_timestamp =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+            "LastUpdatedTimestamp")
+         _list path;
+     archive_state =
+       option_of_yojson (value_for_key archive_state_of_yojson "ArchiveState") _list path;
+     archive_name =
+       option_of_yojson (value_for_key archive_name_string_of_yojson "ArchiveName") _list path;
+     archive_id = value_for_key_or ~default:"" archive_id_string_of_yojson "ArchiveId" _list path;
+   }
+    : archive)
+
+let archives_list_of_yojson tree path = list_of_yojson archive_of_yojson tree path
+
+let list_archives_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
+     archives = value_for_key_or ~default:[] archives_list_of_yojson "Archives" _list path;
+   }
+    : list_archives_response)
+
+let delete_archive_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let archive_arn_of_yojson = string_of_yojson
+
+let get_archive_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     kms_key_arn = option_of_yojson (value_for_key kms_key_arn_of_yojson "KmsKeyArn") _list path;
+     last_updated_timestamp =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+            "LastUpdatedTimestamp")
+         _list path;
+     created_timestamp =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+            "CreatedTimestamp")
+         _list path;
+     retention =
+       value_for_key_or
+         ~default:(Unknown_value "" : archive_retention)
+         archive_retention_of_yojson "Retention" _list path;
+     archive_state =
+       value_for_key_or
+         ~default:(Unknown_value "" : archive_state)
+         archive_state_of_yojson "ArchiveState" _list path;
+     archive_arn = value_for_key_or ~default:"" archive_arn_of_yojson "ArchiveArn" _list path;
+     archive_name =
+       value_for_key_or ~default:"" archive_name_string_of_yojson "ArchiveName" _list path;
+     archive_id = value_for_key_or ~default:"" archive_id_string_of_yojson "ArchiveId" _list path;
+   }
+    : get_archive_response)
+
+let create_archive_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ archive_id = value_for_key_or ~default:"" archive_id_string_of_yojson "ArchiveId" _list path }
+    : create_archive_response)
+
+let address_list_name_of_yojson = string_of_yojson
+
+let address_list_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     last_updated_timestamp =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+         "LastUpdatedTimestamp" _list path;
+     created_timestamp =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+         "CreatedTimestamp" _list path;
+     address_list_name =
+       value_for_key_or ~default:"" address_list_name_of_yojson "AddressListName" _list path;
+     address_list_arn =
+       value_for_key_or ~default:"" address_list_arn_of_yojson "AddressListArn" _list path;
+     address_list_id =
+       value_for_key_or ~default:"" address_list_id_of_yojson "AddressListId" _list path;
+   }
+    : address_list)
+
+let address_lists_of_yojson tree path = list_of_yojson address_list_of_yojson tree path
+
+let list_address_lists_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
+     address_lists = value_for_key_or ~default:[] address_lists_of_yojson "AddressLists" _list path;
+   }
+    : list_address_lists_response)
+
+let delete_address_list_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let get_address_list_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     last_updated_timestamp =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+         "LastUpdatedTimestamp" _list path;
+     created_timestamp =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+         "CreatedTimestamp" _list path;
+     address_list_name =
+       value_for_key_or ~default:"" address_list_name_of_yojson "AddressListName" _list path;
+     address_list_arn =
+       value_for_key_or ~default:"" address_list_arn_of_yojson "AddressListArn" _list path;
+     address_list_id =
+       value_for_key_or ~default:"" address_list_id_of_yojson "AddressListId" _list path;
+   }
+    : get_address_list_response)
+
+let create_address_list_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     address_list_id =
+       value_for_key_or ~default:"" address_list_id_of_yojson "AddressListId" _list path;
+   }
+    : create_address_list_response)
+
+let addon_subscription_id_of_yojson = string_of_yojson
+let addon_name_of_yojson = string_of_yojson
+let addon_subscription_arn_of_yojson = string_of_yojson
+
+let addon_subscription_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     created_timestamp =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+            "CreatedTimestamp")
+         _list path;
+     addon_subscription_arn =
+       option_of_yojson
+         (value_for_key addon_subscription_arn_of_yojson "AddonSubscriptionArn")
+         _list path;
+     addon_name = option_of_yojson (value_for_key addon_name_of_yojson "AddonName") _list path;
+     addon_subscription_id =
+       option_of_yojson
+         (value_for_key addon_subscription_id_of_yojson "AddonSubscriptionId")
+         _list path;
+   }
+    : addon_subscription)
+
+let addon_subscriptions_of_yojson tree path = list_of_yojson addon_subscription_of_yojson tree path
+
+let list_addon_subscriptions_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
+     addon_subscriptions =
+       option_of_yojson
+         (value_for_key addon_subscriptions_of_yojson "AddonSubscriptions")
+         _list path;
+   }
+    : list_addon_subscriptions_response)
+
+let delete_addon_subscription_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let get_addon_subscription_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     created_timestamp =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+            "CreatedTimestamp")
+         _list path;
+     addon_subscription_arn =
+       option_of_yojson
+         (value_for_key addon_subscription_arn_of_yojson "AddonSubscriptionArn")
+         _list path;
+     addon_name = option_of_yojson (value_for_key addon_name_of_yojson "AddonName") _list path;
+   }
+    : get_addon_subscription_response)
+
+let create_addon_subscription_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     addon_subscription_id =
+       value_for_key_or ~default:"" addon_subscription_id_of_yojson "AddonSubscriptionId" _list path;
+   }
+    : create_addon_subscription_response)
+
+let addon_instance_id_of_yojson = string_of_yojson
+let addon_instance_arn_of_yojson = string_of_yojson
+
+let addon_instance_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     created_timestamp =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+            "CreatedTimestamp")
+         _list path;
+     addon_instance_arn =
+       option_of_yojson (value_for_key addon_instance_arn_of_yojson "AddonInstanceArn") _list path;
+     addon_name = option_of_yojson (value_for_key addon_name_of_yojson "AddonName") _list path;
+     addon_subscription_id =
+       option_of_yojson
+         (value_for_key addon_subscription_id_of_yojson "AddonSubscriptionId")
+         _list path;
+     addon_instance_id =
+       option_of_yojson (value_for_key addon_instance_id_of_yojson "AddonInstanceId") _list path;
+   }
+    : addon_instance)
+
+let addon_instances_of_yojson tree path = list_of_yojson addon_instance_of_yojson tree path
+
+let list_addon_instances_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
+     addon_instances =
+       option_of_yojson (value_for_key addon_instances_of_yojson "AddonInstances") _list path;
+   }
+    : list_addon_instances_response)
+
+let delete_addon_instance_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let get_addon_instance_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     created_timestamp =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+            "CreatedTimestamp")
+         _list path;
+     addon_instance_arn =
+       option_of_yojson (value_for_key addon_instance_arn_of_yojson "AddonInstanceArn") _list path;
+     addon_name = option_of_yojson (value_for_key addon_name_of_yojson "AddonName") _list path;
+     addon_subscription_id =
+       option_of_yojson
+         (value_for_key addon_subscription_id_of_yojson "AddonSubscriptionId")
+         _list path;
+   }
+    : get_addon_instance_response)
+
+let create_addon_instance_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     addon_instance_id =
+       value_for_key_or ~default:"" addon_instance_id_of_yojson "AddonInstanceId" _list path;
+   }
+    : create_addon_instance_response)
 
 let list_tags_for_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1793,553 +2349,3 @@ let create_address_list_import_job_response_of_yojson tree path =
      job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path;
    }
     : create_address_list_import_job_response)
-
-let list_traffic_policies_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     traffic_policies =
-       option_of_yojson (value_for_key traffic_policy_list_of_yojson "TrafficPolicies") _list path;
-   }
-    : list_traffic_policies_response)
-
-let list_rule_sets_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     rule_sets = value_for_key_or ~default:[] rule_sets_of_yojson "RuleSets" _list path;
-   }
-    : list_rule_sets_response)
-
-let list_relays_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     relays = value_for_key_or ~default:[] relays_of_yojson "Relays" _list path;
-   }
-    : list_relays_response)
-
-let ingress_point_status_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "ASSOCIATED_VPC_ENDPOINT_DOES_NOT_EXIST" -> ASSOCIATED_VPC_ENDPOINT_DOES_NOT_EXIST
-    | `String "FAILED" -> FAILED
-    | `String "CLOSED" -> CLOSED
-    | `String "ACTIVE" -> ACTIVE
-    | `String "UPDATING" -> UPDATING
-    | `String "DEPROVISIONING" -> DEPROVISIONING
-    | `String "PROVISIONING" -> PROVISIONING
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "IngressPointStatus")
-     : ingress_point_status)
-    : ingress_point_status)
-
-let ingress_point_type_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "MTLS" -> MTLS
-    | `String "AUTH" -> AUTH
-    | `String "OPEN" -> OPEN
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "IngressPointType")
-     : ingress_point_type)
-    : ingress_point_type)
-
-let ingress_point_a_record_of_yojson = string_of_yojson
-
-let ingress_point_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     a_record =
-       option_of_yojson (value_for_key ingress_point_a_record_of_yojson "ARecord") _list path;
-     type_ =
-       value_for_key_or
-         ~default:(Unknown_value "" : ingress_point_type)
-         ingress_point_type_of_yojson "Type" _list path;
-     status =
-       value_for_key_or
-         ~default:(Unknown_value "" : ingress_point_status)
-         ingress_point_status_of_yojson "Status" _list path;
-     ingress_point_id =
-       value_for_key_or ~default:"" ingress_point_id_of_yojson "IngressPointId" _list path;
-     ingress_point_name =
-       value_for_key_or ~default:"" ingress_point_name_of_yojson "IngressPointName" _list path;
-   }
-    : ingress_point)
-
-let ingress_points_list_of_yojson tree path = list_of_yojson ingress_point_of_yojson tree path
-
-let list_ingress_points_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     ingress_points =
-       option_of_yojson (value_for_key ingress_points_list_of_yojson "IngressPoints") _list path;
-   }
-    : list_ingress_points_response)
-
-let archive_state_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "PENDING_DELETION" -> PENDING_DELETION
-    | `String "ACTIVE" -> ACTIVE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ArchiveState")
-     : archive_state)
-    : archive_state)
-
-let archive_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     last_updated_timestamp =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-            "LastUpdatedTimestamp")
-         _list path;
-     archive_state =
-       option_of_yojson (value_for_key archive_state_of_yojson "ArchiveState") _list path;
-     archive_name =
-       option_of_yojson (value_for_key archive_name_string_of_yojson "ArchiveName") _list path;
-     archive_id = value_for_key_or ~default:"" archive_id_string_of_yojson "ArchiveId" _list path;
-   }
-    : archive)
-
-let archives_list_of_yojson tree path = list_of_yojson archive_of_yojson tree path
-
-let list_archives_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     archives = value_for_key_or ~default:[] archives_list_of_yojson "Archives" _list path;
-   }
-    : list_archives_response)
-
-let address_list_name_of_yojson = string_of_yojson
-
-let address_list_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     last_updated_timestamp =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-         "LastUpdatedTimestamp" _list path;
-     created_timestamp =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-         "CreatedTimestamp" _list path;
-     address_list_name =
-       value_for_key_or ~default:"" address_list_name_of_yojson "AddressListName" _list path;
-     address_list_arn =
-       value_for_key_or ~default:"" address_list_arn_of_yojson "AddressListArn" _list path;
-     address_list_id =
-       value_for_key_or ~default:"" address_list_id_of_yojson "AddressListId" _list path;
-   }
-    : address_list)
-
-let address_lists_of_yojson tree path = list_of_yojson address_list_of_yojson tree path
-
-let list_address_lists_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     address_lists = value_for_key_or ~default:[] address_lists_of_yojson "AddressLists" _list path;
-   }
-    : list_address_lists_response)
-
-let addon_subscription_id_of_yojson = string_of_yojson
-let addon_name_of_yojson = string_of_yojson
-let addon_subscription_arn_of_yojson = string_of_yojson
-
-let addon_subscription_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     created_timestamp =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-            "CreatedTimestamp")
-         _list path;
-     addon_subscription_arn =
-       option_of_yojson
-         (value_for_key addon_subscription_arn_of_yojson "AddonSubscriptionArn")
-         _list path;
-     addon_name = option_of_yojson (value_for_key addon_name_of_yojson "AddonName") _list path;
-     addon_subscription_id =
-       option_of_yojson
-         (value_for_key addon_subscription_id_of_yojson "AddonSubscriptionId")
-         _list path;
-   }
-    : addon_subscription)
-
-let addon_subscriptions_of_yojson tree path = list_of_yojson addon_subscription_of_yojson tree path
-
-let list_addon_subscriptions_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     addon_subscriptions =
-       option_of_yojson
-         (value_for_key addon_subscriptions_of_yojson "AddonSubscriptions")
-         _list path;
-   }
-    : list_addon_subscriptions_response)
-
-let addon_instance_id_of_yojson = string_of_yojson
-let addon_instance_arn_of_yojson = string_of_yojson
-
-let addon_instance_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     created_timestamp =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-            "CreatedTimestamp")
-         _list path;
-     addon_instance_arn =
-       option_of_yojson (value_for_key addon_instance_arn_of_yojson "AddonInstanceArn") _list path;
-     addon_name = option_of_yojson (value_for_key addon_name_of_yojson "AddonName") _list path;
-     addon_subscription_id =
-       option_of_yojson
-         (value_for_key addon_subscription_id_of_yojson "AddonSubscriptionId")
-         _list path;
-     addon_instance_id =
-       option_of_yojson (value_for_key addon_instance_id_of_yojson "AddonInstanceId") _list path;
-   }
-    : addon_instance)
-
-let addon_instances_of_yojson tree path = list_of_yojson addon_instance_of_yojson tree path
-
-let list_addon_instances_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     addon_instances =
-       option_of_yojson (value_for_key addon_instances_of_yojson "AddonInstances") _list path;
-   }
-    : list_addon_instances_response)
-
-let ingress_point_password_configuration_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     previous_smtp_password_expiry_timestamp =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-            "PreviousSmtpPasswordExpiryTimestamp")
-         _list path;
-     previous_smtp_password_version =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-            "PreviousSmtpPasswordVersion")
-         _list path;
-     smtp_password_version =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-            "SmtpPasswordVersion")
-         _list path;
-   }
-    : ingress_point_password_configuration)
-
-let ingress_point_auth_configuration_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tls_auth_configuration =
-       option_of_yojson
-         (value_for_key tls_auth_configuration_of_yojson "TlsAuthConfiguration")
-         _list path;
-     secret_arn = option_of_yojson (value_for_key secret_arn_of_yojson "SecretArn") _list path;
-     ingress_point_password_configuration =
-       option_of_yojson
-         (value_for_key ingress_point_password_configuration_of_yojson
-            "IngressPointPasswordConfiguration")
-         _list path;
-   }
-    : ingress_point_auth_configuration)
-
-let ingress_point_arn_of_yojson = string_of_yojson
-
-let get_traffic_policy_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     last_updated_timestamp =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-            "LastUpdatedTimestamp")
-         _list path;
-     created_timestamp =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-            "CreatedTimestamp")
-         _list path;
-     default_action =
-       option_of_yojson (value_for_key accept_action_of_yojson "DefaultAction") _list path;
-     max_message_size_bytes =
-       option_of_yojson
-         (value_for_key max_message_size_bytes_of_yojson "MaxMessageSizeBytes")
-         _list path;
-     policy_statements =
-       option_of_yojson
-         (value_for_key policy_statement_list_of_yojson "PolicyStatements")
-         _list path;
-     traffic_policy_arn =
-       option_of_yojson (value_for_key traffic_policy_arn_of_yojson "TrafficPolicyArn") _list path;
-     traffic_policy_id =
-       value_for_key_or ~default:"" traffic_policy_id_of_yojson "TrafficPolicyId" _list path;
-     traffic_policy_name =
-       value_for_key_or ~default:"" traffic_policy_name_of_yojson "TrafficPolicyName" _list path;
-   }
-    : get_traffic_policy_response)
-
-let get_rule_set_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     rules = value_for_key_or ~default:[] rules_of_yojson "Rules" _list path;
-     last_modification_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-         "LastModificationDate" _list path;
-     created_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson "CreatedDate"
-         _list path;
-     rule_set_name = value_for_key_or ~default:"" rule_set_name_of_yojson "RuleSetName" _list path;
-     rule_set_arn = value_for_key_or ~default:"" rule_set_arn_of_yojson "RuleSetArn" _list path;
-     rule_set_id = value_for_key_or ~default:"" rule_set_id_of_yojson "RuleSetId" _list path;
-   }
-    : get_rule_set_response)
-
-let get_relay_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     last_modified_timestamp =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-            "LastModifiedTimestamp")
-         _list path;
-     created_timestamp =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-            "CreatedTimestamp")
-         _list path;
-     authentication =
-       option_of_yojson (value_for_key relay_authentication_of_yojson "Authentication") _list path;
-     server_port =
-       option_of_yojson (value_for_key relay_server_port_of_yojson "ServerPort") _list path;
-     server_name =
-       option_of_yojson (value_for_key relay_server_name_of_yojson "ServerName") _list path;
-     relay_name = option_of_yojson (value_for_key relay_name_of_yojson "RelayName") _list path;
-     relay_arn = option_of_yojson (value_for_key relay_arn_of_yojson "RelayArn") _list path;
-     relay_id = value_for_key_or ~default:"" relay_id_of_yojson "RelayId" _list path;
-   }
-    : get_relay_response)
-
-let get_ingress_point_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     last_updated_timestamp =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-            "LastUpdatedTimestamp")
-         _list path;
-     created_timestamp =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-            "CreatedTimestamp")
-         _list path;
-     tls_policy = option_of_yojson (value_for_key tls_policy_of_yojson "TlsPolicy") _list path;
-     network_configuration =
-       option_of_yojson
-         (value_for_key network_configuration_of_yojson "NetworkConfiguration")
-         _list path;
-     ingress_point_auth_configuration =
-       option_of_yojson
-         (value_for_key ingress_point_auth_configuration_of_yojson "IngressPointAuthConfiguration")
-         _list path;
-     traffic_policy_id =
-       option_of_yojson (value_for_key traffic_policy_id_of_yojson "TrafficPolicyId") _list path;
-     rule_set_id = option_of_yojson (value_for_key rule_set_id_of_yojson "RuleSetId") _list path;
-     a_record =
-       option_of_yojson (value_for_key ingress_point_a_record_of_yojson "ARecord") _list path;
-     type_ = option_of_yojson (value_for_key ingress_point_type_of_yojson "Type") _list path;
-     status = option_of_yojson (value_for_key ingress_point_status_of_yojson "Status") _list path;
-     ingress_point_arn =
-       option_of_yojson (value_for_key ingress_point_arn_of_yojson "IngressPointArn") _list path;
-     ingress_point_name =
-       value_for_key_or ~default:"" ingress_point_name_of_yojson "IngressPointName" _list path;
-     ingress_point_id =
-       value_for_key_or ~default:"" ingress_point_id_of_yojson "IngressPointId" _list path;
-   }
-    : get_ingress_point_response)
-
-let archive_arn_of_yojson = string_of_yojson
-
-let get_archive_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     kms_key_arn = option_of_yojson (value_for_key kms_key_arn_of_yojson "KmsKeyArn") _list path;
-     last_updated_timestamp =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-            "LastUpdatedTimestamp")
-         _list path;
-     created_timestamp =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-            "CreatedTimestamp")
-         _list path;
-     retention =
-       value_for_key_or
-         ~default:(Unknown_value "" : archive_retention)
-         archive_retention_of_yojson "Retention" _list path;
-     archive_state =
-       value_for_key_or
-         ~default:(Unknown_value "" : archive_state)
-         archive_state_of_yojson "ArchiveState" _list path;
-     archive_arn = value_for_key_or ~default:"" archive_arn_of_yojson "ArchiveArn" _list path;
-     archive_name =
-       value_for_key_or ~default:"" archive_name_string_of_yojson "ArchiveName" _list path;
-     archive_id = value_for_key_or ~default:"" archive_id_string_of_yojson "ArchiveId" _list path;
-   }
-    : get_archive_response)
-
-let get_address_list_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     last_updated_timestamp =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-         "LastUpdatedTimestamp" _list path;
-     created_timestamp =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-         "CreatedTimestamp" _list path;
-     address_list_name =
-       value_for_key_or ~default:"" address_list_name_of_yojson "AddressListName" _list path;
-     address_list_arn =
-       value_for_key_or ~default:"" address_list_arn_of_yojson "AddressListArn" _list path;
-     address_list_id =
-       value_for_key_or ~default:"" address_list_id_of_yojson "AddressListId" _list path;
-   }
-    : get_address_list_response)
-
-let get_addon_subscription_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     created_timestamp =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-            "CreatedTimestamp")
-         _list path;
-     addon_subscription_arn =
-       option_of_yojson
-         (value_for_key addon_subscription_arn_of_yojson "AddonSubscriptionArn")
-         _list path;
-     addon_name = option_of_yojson (value_for_key addon_name_of_yojson "AddonName") _list path;
-   }
-    : get_addon_subscription_response)
-
-let get_addon_instance_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     created_timestamp =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-            "CreatedTimestamp")
-         _list path;
-     addon_instance_arn =
-       option_of_yojson (value_for_key addon_instance_arn_of_yojson "AddonInstanceArn") _list path;
-     addon_name = option_of_yojson (value_for_key addon_name_of_yojson "AddonName") _list path;
-     addon_subscription_id =
-       option_of_yojson
-         (value_for_key addon_subscription_id_of_yojson "AddonSubscriptionId")
-         _list path;
-   }
-    : get_addon_instance_response)
-
-let delete_traffic_policy_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let delete_rule_set_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let delete_relay_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let delete_ingress_point_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let delete_archive_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let delete_address_list_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let delete_addon_subscription_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let delete_addon_instance_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let create_traffic_policy_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     traffic_policy_id =
-       value_for_key_or ~default:"" traffic_policy_id_of_yojson "TrafficPolicyId" _list path;
-   }
-    : create_traffic_policy_response)
-
-let create_rule_set_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ rule_set_id = value_for_key_or ~default:"" rule_set_id_of_yojson "RuleSetId" _list path }
-    : create_rule_set_response)
-
-let create_relay_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ relay_id = value_for_key_or ~default:"" relay_id_of_yojson "RelayId" _list path }
-    : create_relay_response)
-
-let create_ingress_point_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     ingress_point_id =
-       value_for_key_or ~default:"" ingress_point_id_of_yojson "IngressPointId" _list path;
-   }
-    : create_ingress_point_response)
-
-let create_archive_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ archive_id = value_for_key_or ~default:"" archive_id_string_of_yojson "ArchiveId" _list path }
-    : create_archive_response)
-
-let create_address_list_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     address_list_id =
-       value_for_key_or ~default:"" address_list_id_of_yojson "AddressListId" _list path;
-   }
-    : create_address_list_response)
-
-let create_addon_subscription_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     addon_subscription_id =
-       value_for_key_or ~default:"" addon_subscription_id_of_yojson "AddonSubscriptionId" _list path;
-   }
-    : create_addon_subscription_response)
-
-let create_addon_instance_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     addon_instance_id =
-       value_for_key_or ~default:"" addon_instance_id_of_yojson "AddonInstanceId" _list path;
-   }
-    : create_addon_instance_response)

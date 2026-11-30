@@ -12995,69 +12995,60 @@ end
 
 module Waiters = struct
   let rec jmespath_of_describe_endpoint_output (x : describe_endpoint_output) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "MetricsConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_metrics_config v)
-            x.metrics_config );
-        ( "ShadowProductionVariants",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_production_variant_summary_list v)
-            x.shadow_production_variants );
-        ( "ExplainerConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_explainer_config v)
-            x.explainer_config );
-        ( "PendingDeploymentSummary",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_pending_deployment_summary v)
-            x.pending_deployment_summary );
-        ( "AsyncInferenceConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_async_inference_config v)
-            x.async_inference_config );
-        ( "LastDeploymentConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_deployment_config v)
-            x.last_deployment_config );
-        ("LastModifiedTime", Smaws_Lib.Waiter.Convert.of_timestamp x.last_modified_time);
-        ("CreationTime", Smaws_Lib.Waiter.Convert.of_timestamp x.creation_time);
-        ( "FailureReason",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.failure_reason
-        );
-        ("EndpointStatus", jmespath_of_endpoint_status x.endpoint_status);
-        ( "DataCaptureConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_data_capture_config_summary v)
-            x.data_capture_config );
-        ( "ProductionVariants",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_production_variant_summary_list v)
-            x.production_variants );
-        ( "EndpointConfigName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.endpoint_config_name );
-        ("EndpointArn", Smaws_Lib.Jmespath.String x.endpoint_arn);
-        ("EndpointName", Smaws_Lib.Jmespath.String x.endpoint_name);
+        Smaws_Lib.Waiter.Convert.optional "MetricsConfig"
+          (fun v -> jmespath_of_metrics_config v)
+          x.metrics_config;
+        Smaws_Lib.Waiter.Convert.optional "ShadowProductionVariants"
+          (fun v -> jmespath_of_production_variant_summary_list v)
+          x.shadow_production_variants;
+        Smaws_Lib.Waiter.Convert.optional "ExplainerConfig"
+          (fun v -> jmespath_of_explainer_config v)
+          x.explainer_config;
+        Smaws_Lib.Waiter.Convert.optional "PendingDeploymentSummary"
+          (fun v -> jmespath_of_pending_deployment_summary v)
+          x.pending_deployment_summary;
+        Smaws_Lib.Waiter.Convert.optional "AsyncInferenceConfig"
+          (fun v -> jmespath_of_async_inference_config v)
+          x.async_inference_config;
+        Smaws_Lib.Waiter.Convert.optional "LastDeploymentConfig"
+          (fun v -> jmespath_of_deployment_config v)
+          x.last_deployment_config;
+        Smaws_Lib.Waiter.Convert.required "LastModifiedTime"
+          (Smaws_Lib.Waiter.Convert.of_timestamp x.last_modified_time);
+        Smaws_Lib.Waiter.Convert.required "CreationTime"
+          (Smaws_Lib.Waiter.Convert.of_timestamp x.creation_time);
+        Smaws_Lib.Waiter.Convert.optional "FailureReason"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.failure_reason;
+        Smaws_Lib.Waiter.Convert.required "EndpointStatus"
+          (jmespath_of_endpoint_status x.endpoint_status);
+        Smaws_Lib.Waiter.Convert.optional "DataCaptureConfig"
+          (fun v -> jmespath_of_data_capture_config_summary v)
+          x.data_capture_config;
+        Smaws_Lib.Waiter.Convert.optional "ProductionVariants"
+          (fun v -> jmespath_of_production_variant_summary_list v)
+          x.production_variants;
+        Smaws_Lib.Waiter.Convert.optional "EndpointConfigName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.endpoint_config_name;
+        Smaws_Lib.Waiter.Convert.required "EndpointArn" (Smaws_Lib.Jmespath.String x.endpoint_arn);
+        Smaws_Lib.Waiter.Convert.required "EndpointName" (Smaws_Lib.Jmespath.String x.endpoint_name);
       ]
 
   and jmespath_of_metrics_config (x : metrics_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "MetricPublishFrequencyInSeconds",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_metric_publish_frequency_in_seconds v)
-            x.metric_publish_frequency_in_seconds );
-        ( "EnableDetailedObservability",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.enable_detailed_observability );
-        ( "EnableEnhancedMetrics",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.enable_enhanced_metrics );
+        Smaws_Lib.Waiter.Convert.optional "MetricPublishFrequencyInSeconds"
+          (fun v -> jmespath_of_metric_publish_frequency_in_seconds v)
+          x.metric_publish_frequency_in_seconds;
+        Smaws_Lib.Waiter.Convert.optional "EnableDetailedObservability"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.enable_detailed_observability;
+        Smaws_Lib.Waiter.Convert.optional "EnableEnhancedMetrics"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.enable_enhanced_metrics;
       ]
 
   and jmespath_of_metric_publish_frequency_in_seconds (x : metric_publish_frequency_in_seconds) =
@@ -13076,109 +13067,89 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_production_variant_summary v) x)
 
   and jmespath_of_production_variant_summary (x : production_variant_summary) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "CapacityReservationConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_production_variant_capacity_reservation_summary v)
-            x.capacity_reservation_config );
-        ( "RoutingConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_production_variant_routing_config v)
-            x.routing_config );
-        ( "ManagedInstanceScaling",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_production_variant_managed_instance_scaling v)
-            x.managed_instance_scaling );
-        ( "DesiredServerlessConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_production_variant_serverless_config v)
-            x.desired_serverless_config );
-        ( "CurrentServerlessConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_production_variant_serverless_config v)
-            x.current_serverless_config );
-        ( "VariantStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_production_variant_status_list v)
-            x.variant_status );
-        ( "InstancePools",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_instance_pool_summary_list v)
-            x.instance_pools );
-        ( "DesiredInstanceCount",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.desired_instance_count );
-        ( "CurrentInstanceCount",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.current_instance_count );
-        ( "DesiredWeight",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Number v) x.desired_weight
-        );
-        ( "CurrentWeight",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Number v) x.current_weight
-        );
-        ( "DeployedImages",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_deployed_images v)
-            x.deployed_images );
-        ("VariantName", Smaws_Lib.Jmespath.String x.variant_name);
+        Smaws_Lib.Waiter.Convert.optional "CapacityReservationConfig"
+          (fun v -> jmespath_of_production_variant_capacity_reservation_summary v)
+          x.capacity_reservation_config;
+        Smaws_Lib.Waiter.Convert.optional "RoutingConfig"
+          (fun v -> jmespath_of_production_variant_routing_config v)
+          x.routing_config;
+        Smaws_Lib.Waiter.Convert.optional "ManagedInstanceScaling"
+          (fun v -> jmespath_of_production_variant_managed_instance_scaling v)
+          x.managed_instance_scaling;
+        Smaws_Lib.Waiter.Convert.optional "DesiredServerlessConfig"
+          (fun v -> jmespath_of_production_variant_serverless_config v)
+          x.desired_serverless_config;
+        Smaws_Lib.Waiter.Convert.optional "CurrentServerlessConfig"
+          (fun v -> jmespath_of_production_variant_serverless_config v)
+          x.current_serverless_config;
+        Smaws_Lib.Waiter.Convert.optional "VariantStatus"
+          (fun v -> jmespath_of_production_variant_status_list v)
+          x.variant_status;
+        Smaws_Lib.Waiter.Convert.optional "InstancePools"
+          (fun v -> jmespath_of_instance_pool_summary_list v)
+          x.instance_pools;
+        Smaws_Lib.Waiter.Convert.optional "DesiredInstanceCount"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.desired_instance_count;
+        Smaws_Lib.Waiter.Convert.optional "CurrentInstanceCount"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.current_instance_count;
+        Smaws_Lib.Waiter.Convert.optional "DesiredWeight"
+          (fun v -> Smaws_Lib.Jmespath.Number v)
+          x.desired_weight;
+        Smaws_Lib.Waiter.Convert.optional "CurrentWeight"
+          (fun v -> Smaws_Lib.Jmespath.Number v)
+          x.current_weight;
+        Smaws_Lib.Waiter.Convert.optional "DeployedImages"
+          (fun v -> jmespath_of_deployed_images v)
+          x.deployed_images;
+        Smaws_Lib.Waiter.Convert.required "VariantName" (Smaws_Lib.Jmespath.String x.variant_name);
       ]
 
   and jmespath_of_production_variant_capacity_reservation_summary
       (x : production_variant_capacity_reservation_summary) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Ec2CapacityReservations",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_ec2_capacity_reservations_list v)
-            x.ec2_capacity_reservations );
-        ( "UsedByCurrentEndpoint",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.used_by_current_endpoint );
-        ( "AvailableInstanceCount",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.available_instance_count );
-        ( "TotalInstanceCount",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.total_instance_count );
-        ( "CapacityReservationPreference",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_capacity_reservation_preference v)
-            x.capacity_reservation_preference );
-        ( "MlReservationArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.ml_reservation_arn );
+        Smaws_Lib.Waiter.Convert.optional "Ec2CapacityReservations"
+          (fun v -> jmespath_of_ec2_capacity_reservations_list v)
+          x.ec2_capacity_reservations;
+        Smaws_Lib.Waiter.Convert.optional "UsedByCurrentEndpoint"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.used_by_current_endpoint;
+        Smaws_Lib.Waiter.Convert.optional "AvailableInstanceCount"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.available_instance_count;
+        Smaws_Lib.Waiter.Convert.optional "TotalInstanceCount"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.total_instance_count;
+        Smaws_Lib.Waiter.Convert.optional "CapacityReservationPreference"
+          (fun v -> jmespath_of_capacity_reservation_preference v)
+          x.capacity_reservation_preference;
+        Smaws_Lib.Waiter.Convert.optional "MlReservationArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.ml_reservation_arn;
       ]
 
   and jmespath_of_ec2_capacity_reservations_list (x : ec2_capacity_reservations_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_ec2_capacity_reservation v) x)
 
   and jmespath_of_ec2_capacity_reservation (x : ec2_capacity_reservation) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "UsedByCurrentEndpoint",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.used_by_current_endpoint );
-        ( "AvailableInstanceCount",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.available_instance_count );
-        ( "TotalInstanceCount",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.total_instance_count );
-        ( "Ec2CapacityReservationId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.ec2_capacity_reservation_id );
+        Smaws_Lib.Waiter.Convert.optional "UsedByCurrentEndpoint"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.used_by_current_endpoint;
+        Smaws_Lib.Waiter.Convert.optional "AvailableInstanceCount"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.available_instance_count;
+        Smaws_Lib.Waiter.Convert.optional "TotalInstanceCount"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.total_instance_count;
+        Smaws_Lib.Waiter.Convert.optional "Ec2CapacityReservationId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.ec2_capacity_reservation_id;
       ]
 
   and jmespath_of_capacity_reservation_preference (x : capacity_reservation_preference) =
@@ -13188,8 +13159,11 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_production_variant_routing_config (x : production_variant_routing_config) =
-    Smaws_Lib.Jmespath.Object
-      [ ("RoutingStrategy", jmespath_of_routing_strategy x.routing_strategy) ]
+    Smaws_Lib.Waiter.Convert.object_
+      [
+        Smaws_Lib.Waiter.Convert.required "RoutingStrategy"
+          (jmespath_of_routing_strategy x.routing_strategy);
+      ]
 
   and jmespath_of_routing_strategy (x : routing_strategy) =
     Smaws_Lib.Jmespath.String
@@ -13200,39 +13174,34 @@ module Waiters = struct
 
   and jmespath_of_production_variant_managed_instance_scaling
       (x : production_variant_managed_instance_scaling) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "ScaleInPolicy",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_production_variant_managed_instance_scaling_scale_in_policy v)
-            x.scale_in_policy );
-        ( "MaxInstanceCount",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.max_instance_count );
-        ( "MinInstanceCount",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.min_instance_count );
-        ( "Status",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_managed_instance_scaling_status v)
-            x.status );
+        Smaws_Lib.Waiter.Convert.optional "ScaleInPolicy"
+          (fun v -> jmespath_of_production_variant_managed_instance_scaling_scale_in_policy v)
+          x.scale_in_policy;
+        Smaws_Lib.Waiter.Convert.optional "MaxInstanceCount"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.max_instance_count;
+        Smaws_Lib.Waiter.Convert.optional "MinInstanceCount"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.min_instance_count;
+        Smaws_Lib.Waiter.Convert.optional "Status"
+          (fun v -> jmespath_of_managed_instance_scaling_status v)
+          x.status;
       ]
 
   and jmespath_of_production_variant_managed_instance_scaling_scale_in_policy
       (x : production_variant_managed_instance_scaling_scale_in_policy) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "CooldownInMinutes",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.cooldown_in_minutes );
-        ( "MaximumStepSize",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.maximum_step_size );
-        ("Strategy", jmespath_of_managed_instance_scaling_scale_in_strategy x.strategy);
+        Smaws_Lib.Waiter.Convert.optional "CooldownInMinutes"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.cooldown_in_minutes;
+        Smaws_Lib.Waiter.Convert.optional "MaximumStepSize"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.maximum_step_size;
+        Smaws_Lib.Waiter.Convert.required "Strategy"
+          (jmespath_of_managed_instance_scaling_scale_in_strategy x.strategy);
       ]
 
   and jmespath_of_managed_instance_scaling_scale_in_strategy
@@ -13248,30 +13217,30 @@ module Waiters = struct
       (match x with DISABLED -> "DISABLED" | ENABLED -> "ENABLED" | Unknown_value v -> v)
 
   and jmespath_of_production_variant_serverless_config (x : production_variant_serverless_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "ProvisionedConcurrency",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.provisioned_concurrency );
-        ("MaxConcurrency", Smaws_Lib.Waiter.Convert.of_int x.max_concurrency);
-        ("MemorySizeInMB", Smaws_Lib.Waiter.Convert.of_int x.memory_size_in_m_b);
+        Smaws_Lib.Waiter.Convert.optional "ProvisionedConcurrency"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.provisioned_concurrency;
+        Smaws_Lib.Waiter.Convert.required "MaxConcurrency"
+          (Smaws_Lib.Waiter.Convert.of_int x.max_concurrency);
+        Smaws_Lib.Waiter.Convert.required "MemorySizeInMB"
+          (Smaws_Lib.Waiter.Convert.of_int x.memory_size_in_m_b);
       ]
 
   and jmespath_of_production_variant_status_list (x : production_variant_status_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_production_variant_status v) x)
 
   and jmespath_of_production_variant_status (x : production_variant_status) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "StartTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.start_time );
-        ( "StatusMessage",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status_message
-        );
-        ("Status", jmespath_of_variant_status x.status);
+        Smaws_Lib.Waiter.Convert.optional "StartTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.start_time;
+        Smaws_Lib.Waiter.Convert.optional "StatusMessage"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.status_message;
+        Smaws_Lib.Waiter.Convert.required "Status" (jmespath_of_variant_status x.status);
       ]
 
   and jmespath_of_variant_status (x : variant_status) =
@@ -13288,10 +13257,12 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_instance_pool_summary v) x)
 
   and jmespath_of_instance_pool_summary (x : instance_pool_summary) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("CurrentInstanceCount", Smaws_Lib.Waiter.Convert.of_int x.current_instance_count);
-        ("InstanceType", jmespath_of_production_variant_instance_type x.instance_type);
+        Smaws_Lib.Waiter.Convert.required "CurrentInstanceCount"
+          (Smaws_Lib.Waiter.Convert.of_int x.current_instance_count);
+        Smaws_Lib.Waiter.Convert.required "InstanceType"
+          (jmespath_of_production_variant_instance_type x.instance_type);
       ]
 
   and jmespath_of_production_variant_instance_type (x : production_variant_instance_type) =
@@ -13574,67 +13545,63 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_deployed_image v) x)
 
   and jmespath_of_deployed_image (x : deployed_image) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "ResolutionTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.resolution_time );
-        ( "ResolvedImage",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.resolved_image
-        );
-        ( "SpecifiedImage",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.specified_image );
+        Smaws_Lib.Waiter.Convert.optional "ResolutionTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.resolution_time;
+        Smaws_Lib.Waiter.Convert.optional "ResolvedImage"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.resolved_image;
+        Smaws_Lib.Waiter.Convert.optional "SpecifiedImage"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.specified_image;
       ]
 
   and jmespath_of_explainer_config (x : explainer_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "ClarifyExplainerConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_clarify_explainer_config v)
-            x.clarify_explainer_config );
+        Smaws_Lib.Waiter.Convert.optional "ClarifyExplainerConfig"
+          (fun v -> jmespath_of_clarify_explainer_config v)
+          x.clarify_explainer_config;
       ]
 
   and jmespath_of_clarify_explainer_config (x : clarify_explainer_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("ShapConfig", jmespath_of_clarify_shap_config x.shap_config);
-        ( "InferenceConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_clarify_inference_config v)
-            x.inference_config );
-        ( "EnableExplanations",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.enable_explanations );
+        Smaws_Lib.Waiter.Convert.required "ShapConfig"
+          (jmespath_of_clarify_shap_config x.shap_config);
+        Smaws_Lib.Waiter.Convert.optional "InferenceConfig"
+          (fun v -> jmespath_of_clarify_inference_config v)
+          x.inference_config;
+        Smaws_Lib.Waiter.Convert.optional "EnableExplanations"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.enable_explanations;
       ]
 
   and jmespath_of_clarify_shap_config (x : clarify_shap_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "TextConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_clarify_text_config v)
-            x.text_config );
-        ( "Seed",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.seed );
-        ( "UseLogit",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.use_logit );
-        ( "NumberOfSamples",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.number_of_samples );
-        ("ShapBaselineConfig", jmespath_of_clarify_shap_baseline_config x.shap_baseline_config);
+        Smaws_Lib.Waiter.Convert.optional "TextConfig"
+          (fun v -> jmespath_of_clarify_text_config v)
+          x.text_config;
+        Smaws_Lib.Waiter.Convert.optional "Seed" (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.seed;
+        Smaws_Lib.Waiter.Convert.optional "UseLogit"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.use_logit;
+        Smaws_Lib.Waiter.Convert.optional "NumberOfSamples"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.number_of_samples;
+        Smaws_Lib.Waiter.Convert.required "ShapBaselineConfig"
+          (jmespath_of_clarify_shap_baseline_config x.shap_baseline_config);
       ]
 
   and jmespath_of_clarify_text_config (x : clarify_text_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("Granularity", jmespath_of_clarify_text_granularity x.granularity);
-        ("Language", jmespath_of_clarify_text_language x.language);
+        Smaws_Lib.Waiter.Convert.required "Granularity"
+          (jmespath_of_clarify_text_granularity x.granularity);
+        Smaws_Lib.Waiter.Convert.required "Language" (jmespath_of_clarify_text_language x.language);
       ]
 
   and jmespath_of_clarify_text_granularity (x : clarify_text_granularity) =
@@ -13711,66 +13678,55 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_clarify_shap_baseline_config (x : clarify_shap_baseline_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "ShapBaselineUri",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.shap_baseline_uri );
-        ( "ShapBaseline",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.shap_baseline
-        );
-        ( "MimeType",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.mime_type );
+        Smaws_Lib.Waiter.Convert.optional "ShapBaselineUri"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.shap_baseline_uri;
+        Smaws_Lib.Waiter.Convert.optional "ShapBaseline"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.shap_baseline;
+        Smaws_Lib.Waiter.Convert.optional "MimeType"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.mime_type;
       ]
 
   and jmespath_of_clarify_inference_config (x : clarify_inference_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "FeatureTypes",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_clarify_feature_types v)
-            x.feature_types );
-        ( "FeatureHeaders",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_clarify_feature_headers v)
-            x.feature_headers );
-        ( "LabelHeaders",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_clarify_label_headers v)
-            x.label_headers );
-        ( "LabelAttribute",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.label_attribute );
-        ( "ProbabilityAttribute",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.probability_attribute );
-        ( "LabelIndex",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.label_index );
-        ( "ProbabilityIndex",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.probability_index );
-        ( "MaxPayloadInMB",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.max_payload_in_m_b );
-        ( "MaxRecordCount",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.max_record_count );
-        ( "ContentTemplate",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.content_template );
-        ( "FeaturesAttribute",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.features_attribute );
+        Smaws_Lib.Waiter.Convert.optional "FeatureTypes"
+          (fun v -> jmespath_of_clarify_feature_types v)
+          x.feature_types;
+        Smaws_Lib.Waiter.Convert.optional "FeatureHeaders"
+          (fun v -> jmespath_of_clarify_feature_headers v)
+          x.feature_headers;
+        Smaws_Lib.Waiter.Convert.optional "LabelHeaders"
+          (fun v -> jmespath_of_clarify_label_headers v)
+          x.label_headers;
+        Smaws_Lib.Waiter.Convert.optional "LabelAttribute"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.label_attribute;
+        Smaws_Lib.Waiter.Convert.optional "ProbabilityAttribute"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.probability_attribute;
+        Smaws_Lib.Waiter.Convert.optional "LabelIndex"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.label_index;
+        Smaws_Lib.Waiter.Convert.optional "ProbabilityIndex"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.probability_index;
+        Smaws_Lib.Waiter.Convert.optional "MaxPayloadInMB"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.max_payload_in_m_b;
+        Smaws_Lib.Waiter.Convert.optional "MaxRecordCount"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.max_record_count;
+        Smaws_Lib.Waiter.Convert.optional "ContentTemplate"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.content_template;
+        Smaws_Lib.Waiter.Convert.optional "FeaturesAttribute"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.features_attribute;
       ]
 
   and jmespath_of_clarify_feature_types (x : clarify_feature_types) =
@@ -13791,21 +13747,19 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> Smaws_Lib.Jmespath.String v) x)
 
   and jmespath_of_pending_deployment_summary (x : pending_deployment_summary) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "ShadowProductionVariants",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_pending_production_variant_summary_list v)
-            x.shadow_production_variants );
-        ( "StartTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.start_time );
-        ( "ProductionVariants",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_pending_production_variant_summary_list v)
-            x.production_variants );
-        ("EndpointConfigName", Smaws_Lib.Jmespath.String x.endpoint_config_name);
+        Smaws_Lib.Waiter.Convert.optional "ShadowProductionVariants"
+          (fun v -> jmespath_of_pending_production_variant_summary_list v)
+          x.shadow_production_variants;
+        Smaws_Lib.Waiter.Convert.optional "StartTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.start_time;
+        Smaws_Lib.Waiter.Convert.optional "ProductionVariants"
+          (fun v -> jmespath_of_pending_production_variant_summary_list v)
+          x.production_variants;
+        Smaws_Lib.Waiter.Convert.required "EndpointConfigName"
+          (Smaws_Lib.Jmespath.String x.endpoint_config_name);
       ]
 
   and jmespath_of_pending_production_variant_summary_list
@@ -13813,59 +13767,48 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_pending_production_variant_summary v) x)
 
   and jmespath_of_pending_production_variant_summary (x : pending_production_variant_summary) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "RoutingConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_production_variant_routing_config v)
-            x.routing_config );
-        ( "ManagedInstanceScaling",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_production_variant_managed_instance_scaling v)
-            x.managed_instance_scaling );
-        ( "DesiredServerlessConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_production_variant_serverless_config v)
-            x.desired_serverless_config );
-        ( "CurrentServerlessConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_production_variant_serverless_config v)
-            x.current_serverless_config );
-        ( "VariantStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_production_variant_status_list v)
-            x.variant_status );
-        ( "AcceleratorType",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_production_variant_accelerator_type v)
-            x.accelerator_type );
-        ( "InstancePools",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_instance_pool_summary_list v)
-            x.instance_pools );
-        ( "InstanceType",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_production_variant_instance_type v)
-            x.instance_type );
-        ( "DesiredInstanceCount",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.desired_instance_count );
-        ( "CurrentInstanceCount",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.current_instance_count );
-        ( "DesiredWeight",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Number v) x.desired_weight
-        );
-        ( "CurrentWeight",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Number v) x.current_weight
-        );
-        ( "DeployedImages",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_deployed_images v)
-            x.deployed_images );
-        ("VariantName", Smaws_Lib.Jmespath.String x.variant_name);
+        Smaws_Lib.Waiter.Convert.optional "RoutingConfig"
+          (fun v -> jmespath_of_production_variant_routing_config v)
+          x.routing_config;
+        Smaws_Lib.Waiter.Convert.optional "ManagedInstanceScaling"
+          (fun v -> jmespath_of_production_variant_managed_instance_scaling v)
+          x.managed_instance_scaling;
+        Smaws_Lib.Waiter.Convert.optional "DesiredServerlessConfig"
+          (fun v -> jmespath_of_production_variant_serverless_config v)
+          x.desired_serverless_config;
+        Smaws_Lib.Waiter.Convert.optional "CurrentServerlessConfig"
+          (fun v -> jmespath_of_production_variant_serverless_config v)
+          x.current_serverless_config;
+        Smaws_Lib.Waiter.Convert.optional "VariantStatus"
+          (fun v -> jmespath_of_production_variant_status_list v)
+          x.variant_status;
+        Smaws_Lib.Waiter.Convert.optional "AcceleratorType"
+          (fun v -> jmespath_of_production_variant_accelerator_type v)
+          x.accelerator_type;
+        Smaws_Lib.Waiter.Convert.optional "InstancePools"
+          (fun v -> jmespath_of_instance_pool_summary_list v)
+          x.instance_pools;
+        Smaws_Lib.Waiter.Convert.optional "InstanceType"
+          (fun v -> jmespath_of_production_variant_instance_type v)
+          x.instance_type;
+        Smaws_Lib.Waiter.Convert.optional "DesiredInstanceCount"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.desired_instance_count;
+        Smaws_Lib.Waiter.Convert.optional "CurrentInstanceCount"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.current_instance_count;
+        Smaws_Lib.Waiter.Convert.optional "DesiredWeight"
+          (fun v -> Smaws_Lib.Jmespath.Number v)
+          x.desired_weight;
+        Smaws_Lib.Waiter.Convert.optional "CurrentWeight"
+          (fun v -> Smaws_Lib.Jmespath.Number v)
+          x.current_weight;
+        Smaws_Lib.Waiter.Convert.optional "DeployedImages"
+          (fun v -> jmespath_of_deployed_images v)
+          x.deployed_images;
+        Smaws_Lib.Waiter.Convert.required "VariantName" (Smaws_Lib.Jmespath.String x.variant_name);
       ]
 
   and jmespath_of_production_variant_accelerator_type (x : production_variant_accelerator_type) =
@@ -13880,45 +13823,44 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_async_inference_config (x : async_inference_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("OutputConfig", jmespath_of_async_inference_output_config x.output_config);
-        ( "ClientConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_async_inference_client_config v)
-            x.client_config );
+        Smaws_Lib.Waiter.Convert.required "OutputConfig"
+          (jmespath_of_async_inference_output_config x.output_config);
+        Smaws_Lib.Waiter.Convert.optional "ClientConfig"
+          (fun v -> jmespath_of_async_inference_client_config v)
+          x.client_config;
       ]
 
   and jmespath_of_async_inference_output_config (x : async_inference_output_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "S3FailurePath",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.s3_failure_path );
-        ( "NotificationConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_async_inference_notification_config v)
-            x.notification_config );
-        ( "S3OutputPath",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.s3_output_path
-        );
-        ( "KmsKeyId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.kms_key_id );
+        Smaws_Lib.Waiter.Convert.optional "S3FailurePath"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.s3_failure_path;
+        Smaws_Lib.Waiter.Convert.optional "NotificationConfig"
+          (fun v -> jmespath_of_async_inference_notification_config v)
+          x.notification_config;
+        Smaws_Lib.Waiter.Convert.optional "S3OutputPath"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.s3_output_path;
+        Smaws_Lib.Waiter.Convert.optional "KmsKeyId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.kms_key_id;
       ]
 
   and jmespath_of_async_inference_notification_config (x : async_inference_notification_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "IncludeInferenceResponseIn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_async_notification_topic_type_list v)
-            x.include_inference_response_in );
-        ( "ErrorTopic",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.error_topic );
-        ( "SuccessTopic",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.success_topic
-        );
+        Smaws_Lib.Waiter.Convert.optional "IncludeInferenceResponseIn"
+          (fun v -> jmespath_of_async_notification_topic_type_list v)
+          x.include_inference_response_in;
+        Smaws_Lib.Waiter.Convert.optional "ErrorTopic"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.error_topic;
+        Smaws_Lib.Waiter.Convert.optional "SuccessTopic"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.success_topic;
       ]
 
   and jmespath_of_async_notification_topic_type_list (x : async_notification_topic_type_list) =
@@ -13932,67 +13874,62 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_async_inference_client_config (x : async_inference_client_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "MaxConcurrentInvocationsPerInstance",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.max_concurrent_invocations_per_instance );
+        Smaws_Lib.Waiter.Convert.optional "MaxConcurrentInvocationsPerInstance"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.max_concurrent_invocations_per_instance;
       ]
 
   and jmespath_of_deployment_config (x : deployment_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "AutoRollbackConfiguration",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_auto_rollback_config v)
-            x.auto_rollback_configuration );
-        ( "RollingUpdatePolicy",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_rolling_update_policy v)
-            x.rolling_update_policy );
-        ( "BlueGreenUpdatePolicy",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_blue_green_update_policy v)
-            x.blue_green_update_policy );
+        Smaws_Lib.Waiter.Convert.optional "AutoRollbackConfiguration"
+          (fun v -> jmespath_of_auto_rollback_config v)
+          x.auto_rollback_configuration;
+        Smaws_Lib.Waiter.Convert.optional "RollingUpdatePolicy"
+          (fun v -> jmespath_of_rolling_update_policy v)
+          x.rolling_update_policy;
+        Smaws_Lib.Waiter.Convert.optional "BlueGreenUpdatePolicy"
+          (fun v -> jmespath_of_blue_green_update_policy v)
+          x.blue_green_update_policy;
       ]
 
   and jmespath_of_auto_rollback_config (x : auto_rollback_config) =
-    Smaws_Lib.Jmespath.Object
-      [
-        ("Alarms", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_alarm_list v) x.alarms);
-      ]
+    Smaws_Lib.Waiter.Convert.object_
+      [ Smaws_Lib.Waiter.Convert.optional "Alarms" (fun v -> jmespath_of_alarm_list v) x.alarms ]
 
   and jmespath_of_alarm_list (x : alarm_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_alarm v) x)
 
   and jmespath_of_alarm (x : alarm) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "AlarmName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.alarm_name );
+        Smaws_Lib.Waiter.Convert.optional "AlarmName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.alarm_name;
       ]
 
   and jmespath_of_rolling_update_policy (x : rolling_update_policy) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "RollbackMaximumBatchSize",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_capacity_size v)
-            x.rollback_maximum_batch_size );
-        ( "MaximumExecutionTimeoutInSeconds",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.maximum_execution_timeout_in_seconds );
-        ("WaitIntervalInSeconds", Smaws_Lib.Waiter.Convert.of_int x.wait_interval_in_seconds);
-        ("MaximumBatchSize", jmespath_of_capacity_size x.maximum_batch_size);
+        Smaws_Lib.Waiter.Convert.optional "RollbackMaximumBatchSize"
+          (fun v -> jmespath_of_capacity_size v)
+          x.rollback_maximum_batch_size;
+        Smaws_Lib.Waiter.Convert.optional "MaximumExecutionTimeoutInSeconds"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.maximum_execution_timeout_in_seconds;
+        Smaws_Lib.Waiter.Convert.required "WaitIntervalInSeconds"
+          (Smaws_Lib.Waiter.Convert.of_int x.wait_interval_in_seconds);
+        Smaws_Lib.Waiter.Convert.required "MaximumBatchSize"
+          (jmespath_of_capacity_size x.maximum_batch_size);
       ]
 
   and jmespath_of_capacity_size (x : capacity_size) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("Value", Smaws_Lib.Waiter.Convert.of_int x.value);
-        ("Type", jmespath_of_capacity_size_type x.type_);
+        Smaws_Lib.Waiter.Convert.required "Value" (Smaws_Lib.Waiter.Convert.of_int x.value);
+        Smaws_Lib.Waiter.Convert.required "Type" (jmespath_of_capacity_size_type x.type_);
       ]
 
   and jmespath_of_capacity_size_type (x : capacity_size_type) =
@@ -14003,31 +13940,30 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_blue_green_update_policy (x : blue_green_update_policy) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "MaximumExecutionTimeoutInSeconds",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.maximum_execution_timeout_in_seconds );
-        ( "TerminationWaitInSeconds",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.termination_wait_in_seconds );
-        ( "TrafficRoutingConfiguration",
-          jmespath_of_traffic_routing_config x.traffic_routing_configuration );
+        Smaws_Lib.Waiter.Convert.optional "MaximumExecutionTimeoutInSeconds"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.maximum_execution_timeout_in_seconds;
+        Smaws_Lib.Waiter.Convert.optional "TerminationWaitInSeconds"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.termination_wait_in_seconds;
+        Smaws_Lib.Waiter.Convert.required "TrafficRoutingConfiguration"
+          (jmespath_of_traffic_routing_config x.traffic_routing_configuration);
       ]
 
   and jmespath_of_traffic_routing_config (x : traffic_routing_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "LinearStepSize",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_capacity_size v)
-            x.linear_step_size );
-        ( "CanarySize",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_capacity_size v) x.canary_size );
-        ("WaitIntervalInSeconds", Smaws_Lib.Waiter.Convert.of_int x.wait_interval_in_seconds);
-        ("Type", jmespath_of_traffic_routing_config_type x.type_);
+        Smaws_Lib.Waiter.Convert.optional "LinearStepSize"
+          (fun v -> jmespath_of_capacity_size v)
+          x.linear_step_size;
+        Smaws_Lib.Waiter.Convert.optional "CanarySize"
+          (fun v -> jmespath_of_capacity_size v)
+          x.canary_size;
+        Smaws_Lib.Waiter.Convert.required "WaitIntervalInSeconds"
+          (Smaws_Lib.Waiter.Convert.of_int x.wait_interval_in_seconds);
+        Smaws_Lib.Waiter.Convert.required "Type" (jmespath_of_traffic_routing_config_type x.type_);
       ]
 
   and jmespath_of_traffic_routing_config_type (x : traffic_routing_config_type) =
@@ -14053,13 +13989,16 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_data_capture_config_summary (x : data_capture_config_summary) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("KmsKeyId", Smaws_Lib.Jmespath.String x.kms_key_id);
-        ("DestinationS3Uri", Smaws_Lib.Jmespath.String x.destination_s3_uri);
-        ("CurrentSamplingPercentage", Smaws_Lib.Waiter.Convert.of_int x.current_sampling_percentage);
-        ("CaptureStatus", jmespath_of_capture_status x.capture_status);
-        ("EnableCapture", Smaws_Lib.Jmespath.Bool x.enable_capture);
+        Smaws_Lib.Waiter.Convert.required "KmsKeyId" (Smaws_Lib.Jmespath.String x.kms_key_id);
+        Smaws_Lib.Waiter.Convert.required "DestinationS3Uri"
+          (Smaws_Lib.Jmespath.String x.destination_s3_uri);
+        Smaws_Lib.Waiter.Convert.required "CurrentSamplingPercentage"
+          (Smaws_Lib.Waiter.Convert.of_int x.current_sampling_percentage);
+        Smaws_Lib.Waiter.Convert.required "CaptureStatus"
+          (jmespath_of_capture_status x.capture_status);
+        Smaws_Lib.Waiter.Convert.required "EnableCapture" (Smaws_Lib.Jmespath.Bool x.enable_capture);
       ]
 
   and jmespath_of_capture_status (x : capture_status) =
@@ -14067,32 +14006,35 @@ module Waiters = struct
       (match x with STOPPED -> "Stopped" | STARTED -> "Started" | Unknown_value v -> v)
 
   and jmespath_of_describe_image_response (x : describe_image_response) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "RoleArn",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.role_arn );
-        ( "LastModifiedTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.last_modified_time );
-        ( "ImageStatus",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_image_status v) x.image_status );
-        ( "ImageName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.image_name );
-        ( "ImageArn",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.image_arn );
-        ( "FailureReason",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.failure_reason
-        );
-        ( "DisplayName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.display_name
-        );
-        ( "Description",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.description );
-        ( "CreationTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.creation_time );
+        Smaws_Lib.Waiter.Convert.optional "RoleArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.role_arn;
+        Smaws_Lib.Waiter.Convert.optional "LastModifiedTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.last_modified_time;
+        Smaws_Lib.Waiter.Convert.optional "ImageStatus"
+          (fun v -> jmespath_of_image_status v)
+          x.image_status;
+        Smaws_Lib.Waiter.Convert.optional "ImageName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.image_name;
+        Smaws_Lib.Waiter.Convert.optional "ImageArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.image_arn;
+        Smaws_Lib.Waiter.Convert.optional "FailureReason"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.failure_reason;
+        Smaws_Lib.Waiter.Convert.optional "DisplayName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.display_name;
+        Smaws_Lib.Waiter.Convert.optional "Description"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.description;
+        Smaws_Lib.Waiter.Convert.optional "CreationTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.creation_time;
       ]
 
   and jmespath_of_image_status (x : image_status) =
@@ -14108,57 +14050,50 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_describe_image_version_response (x : describe_image_version_response) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "ReleaseNotes",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.release_notes
-        );
-        ( "Horovod",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.horovod );
-        ( "Processor",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_processor v) x.processor );
-        ( "ProgrammingLang",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.programming_lang );
-        ( "MLFramework",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.ml_framework
-        );
-        ("JobType", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_job_type v) x.job_type);
-        ( "VendorGuidance",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_vendor_guidance v)
-            x.vendor_guidance );
-        ( "Version",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.version
-        );
-        ( "LastModifiedTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.last_modified_time );
-        ( "ImageVersionStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_image_version_status v)
-            x.image_version_status );
-        ( "ImageVersionArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.image_version_arn );
-        ( "ImageArn",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.image_arn );
-        ( "FailureReason",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.failure_reason
-        );
-        ( "CreationTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.creation_time );
-        ( "ContainerImage",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.container_image );
-        ( "BaseImage",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.base_image );
+        Smaws_Lib.Waiter.Convert.optional "ReleaseNotes"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.release_notes;
+        Smaws_Lib.Waiter.Convert.optional "Horovod" (fun v -> Smaws_Lib.Jmespath.Bool v) x.horovod;
+        Smaws_Lib.Waiter.Convert.optional "Processor" (fun v -> jmespath_of_processor v) x.processor;
+        Smaws_Lib.Waiter.Convert.optional "ProgrammingLang"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.programming_lang;
+        Smaws_Lib.Waiter.Convert.optional "MLFramework"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.ml_framework;
+        Smaws_Lib.Waiter.Convert.optional "JobType" (fun v -> jmespath_of_job_type v) x.job_type;
+        Smaws_Lib.Waiter.Convert.optional "VendorGuidance"
+          (fun v -> jmespath_of_vendor_guidance v)
+          x.vendor_guidance;
+        Smaws_Lib.Waiter.Convert.optional "Version"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.version;
+        Smaws_Lib.Waiter.Convert.optional "LastModifiedTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.last_modified_time;
+        Smaws_Lib.Waiter.Convert.optional "ImageVersionStatus"
+          (fun v -> jmespath_of_image_version_status v)
+          x.image_version_status;
+        Smaws_Lib.Waiter.Convert.optional "ImageVersionArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.image_version_arn;
+        Smaws_Lib.Waiter.Convert.optional "ImageArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.image_arn;
+        Smaws_Lib.Waiter.Convert.optional "FailureReason"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.failure_reason;
+        Smaws_Lib.Waiter.Convert.optional "CreationTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.creation_time;
+        Smaws_Lib.Waiter.Convert.optional "ContainerImage"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.container_image;
+        Smaws_Lib.Waiter.Convert.optional "BaseImage"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.base_image;
       ]
 
   and jmespath_of_processor (x : processor) =
@@ -14192,95 +14127,83 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_describe_notebook_instance_output (x : describe_notebook_instance_output) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "InstanceMetadataServiceConfiguration",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_instance_metadata_service_configuration v)
-            x.instance_metadata_service_configuration );
-        ( "PlatformIdentifier",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.platform_identifier );
-        ( "RootAccess",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_root_access v) x.root_access );
-        ( "AdditionalCodeRepositories",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_additional_code_repository_names_or_urls v)
-            x.additional_code_repositories );
-        ( "DefaultCodeRepository",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.default_code_repository );
-        ( "AcceleratorTypes",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_notebook_instance_accelerator_types v)
-            x.accelerator_types );
-        ( "VolumeSizeInGB",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.volume_size_in_g_b );
-        ( "DirectInternetAccess",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_direct_internet_access v)
-            x.direct_internet_access );
-        ( "NotebookInstanceLifecycleConfigName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.notebook_instance_lifecycle_config_name );
-        ( "CreationTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.creation_time );
-        ( "LastModifiedTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.last_modified_time );
-        ( "NetworkInterfaceId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.network_interface_id );
-        ( "KmsKeyId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.kms_key_id );
-        ( "RoleArn",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.role_arn );
-        ( "SecurityGroups",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_security_group_ids v)
-            x.security_groups );
-        ( "SubnetId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.subnet_id );
-        ( "IpAddressType",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_ip_address_type v)
-            x.ip_address_type );
-        ( "InstanceType",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_instance_type v) x.instance_type
-        );
-        ("Url", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.url);
-        ( "FailureReason",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.failure_reason
-        );
-        ( "NotebookInstanceStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_notebook_instance_status v)
-            x.notebook_instance_status );
-        ( "NotebookInstanceName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.notebook_instance_name );
-        ( "NotebookInstanceArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.notebook_instance_arn );
+        Smaws_Lib.Waiter.Convert.optional "InstanceMetadataServiceConfiguration"
+          (fun v -> jmespath_of_instance_metadata_service_configuration v)
+          x.instance_metadata_service_configuration;
+        Smaws_Lib.Waiter.Convert.optional "PlatformIdentifier"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.platform_identifier;
+        Smaws_Lib.Waiter.Convert.optional "RootAccess"
+          (fun v -> jmespath_of_root_access v)
+          x.root_access;
+        Smaws_Lib.Waiter.Convert.optional "AdditionalCodeRepositories"
+          (fun v -> jmespath_of_additional_code_repository_names_or_urls v)
+          x.additional_code_repositories;
+        Smaws_Lib.Waiter.Convert.optional "DefaultCodeRepository"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.default_code_repository;
+        Smaws_Lib.Waiter.Convert.optional "AcceleratorTypes"
+          (fun v -> jmespath_of_notebook_instance_accelerator_types v)
+          x.accelerator_types;
+        Smaws_Lib.Waiter.Convert.optional "VolumeSizeInGB"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.volume_size_in_g_b;
+        Smaws_Lib.Waiter.Convert.optional "DirectInternetAccess"
+          (fun v -> jmespath_of_direct_internet_access v)
+          x.direct_internet_access;
+        Smaws_Lib.Waiter.Convert.optional "NotebookInstanceLifecycleConfigName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.notebook_instance_lifecycle_config_name;
+        Smaws_Lib.Waiter.Convert.optional "CreationTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.creation_time;
+        Smaws_Lib.Waiter.Convert.optional "LastModifiedTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.last_modified_time;
+        Smaws_Lib.Waiter.Convert.optional "NetworkInterfaceId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.network_interface_id;
+        Smaws_Lib.Waiter.Convert.optional "KmsKeyId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.kms_key_id;
+        Smaws_Lib.Waiter.Convert.optional "RoleArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.role_arn;
+        Smaws_Lib.Waiter.Convert.optional "SecurityGroups"
+          (fun v -> jmespath_of_security_group_ids v)
+          x.security_groups;
+        Smaws_Lib.Waiter.Convert.optional "SubnetId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.subnet_id;
+        Smaws_Lib.Waiter.Convert.optional "IpAddressType"
+          (fun v -> jmespath_of_ip_address_type v)
+          x.ip_address_type;
+        Smaws_Lib.Waiter.Convert.optional "InstanceType"
+          (fun v -> jmespath_of_instance_type v)
+          x.instance_type;
+        Smaws_Lib.Waiter.Convert.optional "Url" (fun v -> Smaws_Lib.Jmespath.String v) x.url;
+        Smaws_Lib.Waiter.Convert.optional "FailureReason"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.failure_reason;
+        Smaws_Lib.Waiter.Convert.optional "NotebookInstanceStatus"
+          (fun v -> jmespath_of_notebook_instance_status v)
+          x.notebook_instance_status;
+        Smaws_Lib.Waiter.Convert.optional "NotebookInstanceName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.notebook_instance_name;
+        Smaws_Lib.Waiter.Convert.optional "NotebookInstanceArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.notebook_instance_arn;
       ]
 
   and jmespath_of_instance_metadata_service_configuration
       (x : instance_metadata_service_configuration) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "MinimumInstanceMetadataServiceVersion",
-          Smaws_Lib.Jmespath.String x.minimum_instance_metadata_service_version );
+        Smaws_Lib.Waiter.Convert.required "MinimumInstanceMetadataServiceVersion"
+          (Smaws_Lib.Jmespath.String x.minimum_instance_metadata_service_version);
       ]
 
   and jmespath_of_root_access (x : root_access) =
@@ -14517,70 +14440,65 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_describe_processing_job_response (x : describe_processing_job_response) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "TrainingJobArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.training_job_arn );
-        ( "AutoMLJobArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.auto_ml_job_arn );
-        ( "MonitoringScheduleArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.monitoring_schedule_arn );
-        ("CreationTime", Smaws_Lib.Waiter.Convert.of_timestamp x.creation_time);
-        ( "LastModifiedTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.last_modified_time );
-        ( "ProcessingStartTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.processing_start_time );
-        ( "ProcessingEndTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.processing_end_time );
-        ( "FailureReason",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.failure_reason
-        );
-        ( "ExitMessage",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.exit_message
-        );
-        ("ProcessingJobStatus", jmespath_of_processing_job_status x.processing_job_status);
-        ("ProcessingJobArn", Smaws_Lib.Jmespath.String x.processing_job_arn);
-        ( "ExperimentConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_experiment_config v)
-            x.experiment_config );
-        ( "RoleArn",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.role_arn );
-        ( "NetworkConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_network_config v)
-            x.network_config );
-        ( "Environment",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_processing_environment_map v)
-            x.environment );
-        ("AppSpecification", jmespath_of_app_specification x.app_specification);
-        ( "StoppingCondition",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_processing_stopping_condition v)
-            x.stopping_condition );
-        ("ProcessingResources", jmespath_of_processing_resources x.processing_resources);
-        ("ProcessingJobName", Smaws_Lib.Jmespath.String x.processing_job_name);
-        ( "ProcessingOutputConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_processing_output_config v)
-            x.processing_output_config );
-        ( "ProcessingInputs",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_processing_inputs v)
-            x.processing_inputs );
+        Smaws_Lib.Waiter.Convert.optional "TrainingJobArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.training_job_arn;
+        Smaws_Lib.Waiter.Convert.optional "AutoMLJobArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.auto_ml_job_arn;
+        Smaws_Lib.Waiter.Convert.optional "MonitoringScheduleArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.monitoring_schedule_arn;
+        Smaws_Lib.Waiter.Convert.required "CreationTime"
+          (Smaws_Lib.Waiter.Convert.of_timestamp x.creation_time);
+        Smaws_Lib.Waiter.Convert.optional "LastModifiedTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.last_modified_time;
+        Smaws_Lib.Waiter.Convert.optional "ProcessingStartTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.processing_start_time;
+        Smaws_Lib.Waiter.Convert.optional "ProcessingEndTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.processing_end_time;
+        Smaws_Lib.Waiter.Convert.optional "FailureReason"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.failure_reason;
+        Smaws_Lib.Waiter.Convert.optional "ExitMessage"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.exit_message;
+        Smaws_Lib.Waiter.Convert.required "ProcessingJobStatus"
+          (jmespath_of_processing_job_status x.processing_job_status);
+        Smaws_Lib.Waiter.Convert.required "ProcessingJobArn"
+          (Smaws_Lib.Jmespath.String x.processing_job_arn);
+        Smaws_Lib.Waiter.Convert.optional "ExperimentConfig"
+          (fun v -> jmespath_of_experiment_config v)
+          x.experiment_config;
+        Smaws_Lib.Waiter.Convert.optional "RoleArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.role_arn;
+        Smaws_Lib.Waiter.Convert.optional "NetworkConfig"
+          (fun v -> jmespath_of_network_config v)
+          x.network_config;
+        Smaws_Lib.Waiter.Convert.optional "Environment"
+          (fun v -> jmespath_of_processing_environment_map v)
+          x.environment;
+        Smaws_Lib.Waiter.Convert.required "AppSpecification"
+          (jmespath_of_app_specification x.app_specification);
+        Smaws_Lib.Waiter.Convert.optional "StoppingCondition"
+          (fun v -> jmespath_of_processing_stopping_condition v)
+          x.stopping_condition;
+        Smaws_Lib.Waiter.Convert.required "ProcessingResources"
+          (jmespath_of_processing_resources x.processing_resources);
+        Smaws_Lib.Waiter.Convert.required "ProcessingJobName"
+          (Smaws_Lib.Jmespath.String x.processing_job_name);
+        Smaws_Lib.Waiter.Convert.optional "ProcessingOutputConfig"
+          (fun v -> jmespath_of_processing_output_config v)
+          x.processing_output_config;
+        Smaws_Lib.Waiter.Convert.optional "ProcessingInputs"
+          (fun v -> jmespath_of_processing_inputs v)
+          x.processing_inputs;
       ]
 
   and jmespath_of_processing_job_status (x : processing_job_status) =
@@ -14594,42 +14512,42 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_experiment_config (x : experiment_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "RunName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.run_name );
-        ( "TrialComponentDisplayName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.trial_component_display_name );
-        ( "TrialName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.trial_name );
-        ( "ExperimentName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.experiment_name );
+        Smaws_Lib.Waiter.Convert.optional "RunName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.run_name;
+        Smaws_Lib.Waiter.Convert.optional "TrialComponentDisplayName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.trial_component_display_name;
+        Smaws_Lib.Waiter.Convert.optional "TrialName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.trial_name;
+        Smaws_Lib.Waiter.Convert.optional "ExperimentName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.experiment_name;
       ]
 
   and jmespath_of_network_config (x : network_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "VpcConfig",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_vpc_config v) x.vpc_config );
-        ( "EnableNetworkIsolation",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.enable_network_isolation );
-        ( "EnableInterContainerTrafficEncryption",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.enable_inter_container_traffic_encryption );
+        Smaws_Lib.Waiter.Convert.optional "VpcConfig"
+          (fun v -> jmespath_of_vpc_config v)
+          x.vpc_config;
+        Smaws_Lib.Waiter.Convert.optional "EnableNetworkIsolation"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.enable_network_isolation;
+        Smaws_Lib.Waiter.Convert.optional "EnableInterContainerTrafficEncryption"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.enable_inter_container_traffic_encryption;
       ]
 
   and jmespath_of_vpc_config (x : vpc_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("Subnets", jmespath_of_subnets x.subnets);
-        ("SecurityGroupIds", jmespath_of_vpc_security_group_ids x.security_group_ids);
+        Smaws_Lib.Waiter.Convert.required "Subnets" (jmespath_of_subnets x.subnets);
+        Smaws_Lib.Waiter.Convert.required "SecurityGroupIds"
+          (jmespath_of_vpc_security_group_ids x.security_group_ids);
       ]
 
   and jmespath_of_subnets (x : subnets) =
@@ -14646,17 +14564,15 @@ module Waiters = struct
          x)
 
   and jmespath_of_app_specification (x : app_specification) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "ContainerArguments",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_container_arguments v)
-            x.container_arguments );
-        ( "ContainerEntrypoint",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_container_entrypoint v)
-            x.container_entrypoint );
-        ("ImageUri", Smaws_Lib.Jmespath.String x.image_uri);
+        Smaws_Lib.Waiter.Convert.optional "ContainerArguments"
+          (fun v -> jmespath_of_container_arguments v)
+          x.container_arguments;
+        Smaws_Lib.Waiter.Convert.optional "ContainerEntrypoint"
+          (fun v -> jmespath_of_container_entrypoint v)
+          x.container_entrypoint;
+        Smaws_Lib.Waiter.Convert.required "ImageUri" (Smaws_Lib.Jmespath.String x.image_uri);
       ]
 
   and jmespath_of_container_arguments (x : container_arguments) =
@@ -14666,23 +14582,31 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> Smaws_Lib.Jmespath.String v) x)
 
   and jmespath_of_processing_stopping_condition (x : processing_stopping_condition) =
-    Smaws_Lib.Jmespath.Object
-      [ ("MaxRuntimeInSeconds", Smaws_Lib.Waiter.Convert.of_int x.max_runtime_in_seconds) ]
+    Smaws_Lib.Waiter.Convert.object_
+      [
+        Smaws_Lib.Waiter.Convert.required "MaxRuntimeInSeconds"
+          (Smaws_Lib.Waiter.Convert.of_int x.max_runtime_in_seconds);
+      ]
 
   and jmespath_of_processing_resources (x : processing_resources) =
-    Smaws_Lib.Jmespath.Object
-      [ ("ClusterConfig", jmespath_of_processing_cluster_config x.cluster_config) ]
+    Smaws_Lib.Waiter.Convert.object_
+      [
+        Smaws_Lib.Waiter.Convert.required "ClusterConfig"
+          (jmespath_of_processing_cluster_config x.cluster_config);
+      ]
 
   and jmespath_of_processing_cluster_config (x : processing_cluster_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "VolumeKmsKeyId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.volume_kms_key_id );
-        ("VolumeSizeInGB", Smaws_Lib.Waiter.Convert.of_int x.volume_size_in_g_b);
-        ("InstanceType", jmespath_of_processing_instance_type x.instance_type);
-        ("InstanceCount", Smaws_Lib.Waiter.Convert.of_int x.instance_count);
+        Smaws_Lib.Waiter.Convert.optional "VolumeKmsKeyId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.volume_kms_key_id;
+        Smaws_Lib.Waiter.Convert.required "VolumeSizeInGB"
+          (Smaws_Lib.Waiter.Convert.of_int x.volume_size_in_g_b);
+        Smaws_Lib.Waiter.Convert.required "InstanceType"
+          (jmespath_of_processing_instance_type x.instance_type);
+        Smaws_Lib.Waiter.Convert.required "InstanceCount"
+          (Smaws_Lib.Waiter.Convert.of_int x.instance_count);
       ]
 
   and jmespath_of_processing_instance_type (x : processing_instance_type) =
@@ -14818,43 +14742,48 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_processing_output_config (x : processing_output_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "KmsKeyId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.kms_key_id );
-        ("Outputs", jmespath_of_processing_outputs x.outputs);
+        Smaws_Lib.Waiter.Convert.optional "KmsKeyId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.kms_key_id;
+        Smaws_Lib.Waiter.Convert.required "Outputs" (jmespath_of_processing_outputs x.outputs);
       ]
 
   and jmespath_of_processing_outputs (x : processing_outputs) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_processing_output v) x)
 
   and jmespath_of_processing_output (x : processing_output) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "AppManaged",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.app_managed );
-        ( "FeatureStoreOutput",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_processing_feature_store_output v)
-            x.feature_store_output );
-        ( "S3Output",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_processing_s3_output v)
-            x.s3_output );
-        ("OutputName", Smaws_Lib.Jmespath.String x.output_name);
+        Smaws_Lib.Waiter.Convert.optional "AppManaged"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.app_managed;
+        Smaws_Lib.Waiter.Convert.optional "FeatureStoreOutput"
+          (fun v -> jmespath_of_processing_feature_store_output v)
+          x.feature_store_output;
+        Smaws_Lib.Waiter.Convert.optional "S3Output"
+          (fun v -> jmespath_of_processing_s3_output v)
+          x.s3_output;
+        Smaws_Lib.Waiter.Convert.required "OutputName" (Smaws_Lib.Jmespath.String x.output_name);
       ]
 
   and jmespath_of_processing_feature_store_output (x : processing_feature_store_output) =
-    Smaws_Lib.Jmespath.Object
-      [ ("FeatureGroupName", Smaws_Lib.Jmespath.String x.feature_group_name) ]
+    Smaws_Lib.Waiter.Convert.object_
+      [
+        Smaws_Lib.Waiter.Convert.required "FeatureGroupName"
+          (Smaws_Lib.Jmespath.String x.feature_group_name);
+      ]
 
   and jmespath_of_processing_s3_output (x : processing_s3_output) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("S3UploadMode", jmespath_of_processing_s3_upload_mode x.s3_upload_mode);
-        ( "LocalPath",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.local_path );
-        ("S3Uri", Smaws_Lib.Jmespath.String x.s3_uri);
+        Smaws_Lib.Waiter.Convert.required "S3UploadMode"
+          (jmespath_of_processing_s3_upload_mode x.s3_upload_mode);
+        Smaws_Lib.Waiter.Convert.optional "LocalPath"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.local_path;
+        Smaws_Lib.Waiter.Convert.required "S3Uri" (Smaws_Lib.Jmespath.String x.s3_uri);
       ]
 
   and jmespath_of_processing_s3_upload_mode (x : processing_s3_upload_mode) =
@@ -14865,39 +14794,38 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_processing_input v) x)
 
   and jmespath_of_processing_input (x : processing_input) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "DatasetDefinition",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_dataset_definition v)
-            x.dataset_definition );
-        ( "S3Input",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_processing_s3_input v) x.s3_input
-        );
-        ( "AppManaged",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.app_managed );
-        ("InputName", Smaws_Lib.Jmespath.String x.input_name);
+        Smaws_Lib.Waiter.Convert.optional "DatasetDefinition"
+          (fun v -> jmespath_of_dataset_definition v)
+          x.dataset_definition;
+        Smaws_Lib.Waiter.Convert.optional "S3Input"
+          (fun v -> jmespath_of_processing_s3_input v)
+          x.s3_input;
+        Smaws_Lib.Waiter.Convert.optional "AppManaged"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.app_managed;
+        Smaws_Lib.Waiter.Convert.required "InputName" (Smaws_Lib.Jmespath.String x.input_name);
       ]
 
   and jmespath_of_dataset_definition (x : dataset_definition) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "InputMode",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_input_mode v) x.input_mode );
-        ( "DataDistributionType",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_data_distribution_type v)
-            x.data_distribution_type );
-        ( "LocalPath",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.local_path );
-        ( "RedshiftDatasetDefinition",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_redshift_dataset_definition v)
-            x.redshift_dataset_definition );
-        ( "AthenaDatasetDefinition",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_athena_dataset_definition v)
-            x.athena_dataset_definition );
+        Smaws_Lib.Waiter.Convert.optional "InputMode"
+          (fun v -> jmespath_of_input_mode v)
+          x.input_mode;
+        Smaws_Lib.Waiter.Convert.optional "DataDistributionType"
+          (fun v -> jmespath_of_data_distribution_type v)
+          x.data_distribution_type;
+        Smaws_Lib.Waiter.Convert.optional "LocalPath"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.local_path;
+        Smaws_Lib.Waiter.Convert.optional "RedshiftDatasetDefinition"
+          (fun v -> jmespath_of_redshift_dataset_definition v)
+          x.redshift_dataset_definition;
+        Smaws_Lib.Waiter.Convert.optional "AthenaDatasetDefinition"
+          (fun v -> jmespath_of_athena_dataset_definition v)
+          x.athena_dataset_definition;
       ]
 
   and jmespath_of_input_mode (x : input_mode) =
@@ -14912,21 +14840,23 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_redshift_dataset_definition (x : redshift_dataset_definition) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "OutputCompression",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_redshift_result_compression_type v)
-            x.output_compression );
-        ("OutputFormat", jmespath_of_redshift_result_format x.output_format);
-        ( "KmsKeyId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.kms_key_id );
-        ("OutputS3Uri", Smaws_Lib.Jmespath.String x.output_s3_uri);
-        ("ClusterRoleArn", Smaws_Lib.Jmespath.String x.cluster_role_arn);
-        ("QueryString", Smaws_Lib.Jmespath.String x.query_string);
-        ("DbUser", Smaws_Lib.Jmespath.String x.db_user);
-        ("Database", Smaws_Lib.Jmespath.String x.database);
-        ("ClusterId", Smaws_Lib.Jmespath.String x.cluster_id);
+        Smaws_Lib.Waiter.Convert.optional "OutputCompression"
+          (fun v -> jmespath_of_redshift_result_compression_type v)
+          x.output_compression;
+        Smaws_Lib.Waiter.Convert.required "OutputFormat"
+          (jmespath_of_redshift_result_format x.output_format);
+        Smaws_Lib.Waiter.Convert.optional "KmsKeyId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.kms_key_id;
+        Smaws_Lib.Waiter.Convert.required "OutputS3Uri" (Smaws_Lib.Jmespath.String x.output_s3_uri);
+        Smaws_Lib.Waiter.Convert.required "ClusterRoleArn"
+          (Smaws_Lib.Jmespath.String x.cluster_role_arn);
+        Smaws_Lib.Waiter.Convert.required "QueryString" (Smaws_Lib.Jmespath.String x.query_string);
+        Smaws_Lib.Waiter.Convert.required "DbUser" (Smaws_Lib.Jmespath.String x.db_user);
+        Smaws_Lib.Waiter.Convert.required "Database" (Smaws_Lib.Jmespath.String x.database);
+        Smaws_Lib.Waiter.Convert.required "ClusterId" (Smaws_Lib.Jmespath.String x.cluster_id);
       ]
 
   and jmespath_of_redshift_result_compression_type (x : redshift_result_compression_type) =
@@ -14944,21 +14874,23 @@ module Waiters = struct
       (match x with CSV -> "CSV" | PARQUET -> "PARQUET" | Unknown_value v -> v)
 
   and jmespath_of_athena_dataset_definition (x : athena_dataset_definition) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "OutputCompression",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_athena_result_compression_type v)
-            x.output_compression );
-        ("OutputFormat", jmespath_of_athena_result_format x.output_format);
-        ( "KmsKeyId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.kms_key_id );
-        ("OutputS3Uri", Smaws_Lib.Jmespath.String x.output_s3_uri);
-        ( "WorkGroup",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.work_group );
-        ("QueryString", Smaws_Lib.Jmespath.String x.query_string);
-        ("Database", Smaws_Lib.Jmespath.String x.database);
-        ("Catalog", Smaws_Lib.Jmespath.String x.catalog);
+        Smaws_Lib.Waiter.Convert.optional "OutputCompression"
+          (fun v -> jmespath_of_athena_result_compression_type v)
+          x.output_compression;
+        Smaws_Lib.Waiter.Convert.required "OutputFormat"
+          (jmespath_of_athena_result_format x.output_format);
+        Smaws_Lib.Waiter.Convert.optional "KmsKeyId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.kms_key_id;
+        Smaws_Lib.Waiter.Convert.required "OutputS3Uri" (Smaws_Lib.Jmespath.String x.output_s3_uri);
+        Smaws_Lib.Waiter.Convert.optional "WorkGroup"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.work_group;
+        Smaws_Lib.Waiter.Convert.required "QueryString" (Smaws_Lib.Jmespath.String x.query_string);
+        Smaws_Lib.Waiter.Convert.required "Database" (Smaws_Lib.Jmespath.String x.database);
+        Smaws_Lib.Waiter.Convert.required "Catalog" (Smaws_Lib.Jmespath.String x.catalog);
       ]
 
   and jmespath_of_athena_result_compression_type (x : athena_result_compression_type) =
@@ -14976,24 +14908,23 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_processing_s3_input (x : processing_s3_input) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "S3CompressionType",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_processing_s3_compression_type v)
-            x.s3_compression_type );
-        ( "S3DataDistributionType",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_processing_s3_data_distribution_type v)
-            x.s3_data_distribution_type );
-        ( "S3InputMode",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_processing_s3_input_mode v)
-            x.s3_input_mode );
-        ("S3DataType", jmespath_of_processing_s3_data_type x.s3_data_type);
-        ( "LocalPath",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.local_path );
-        ("S3Uri", Smaws_Lib.Jmespath.String x.s3_uri);
+        Smaws_Lib.Waiter.Convert.optional "S3CompressionType"
+          (fun v -> jmespath_of_processing_s3_compression_type v)
+          x.s3_compression_type;
+        Smaws_Lib.Waiter.Convert.optional "S3DataDistributionType"
+          (fun v -> jmespath_of_processing_s3_data_distribution_type v)
+          x.s3_data_distribution_type;
+        Smaws_Lib.Waiter.Convert.optional "S3InputMode"
+          (fun v -> jmespath_of_processing_s3_input_mode v)
+          x.s3_input_mode;
+        Smaws_Lib.Waiter.Convert.required "S3DataType"
+          (jmespath_of_processing_s3_data_type x.s3_data_type);
+        Smaws_Lib.Waiter.Convert.optional "LocalPath"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.local_path;
+        Smaws_Lib.Waiter.Convert.required "S3Uri" (Smaws_Lib.Jmespath.String x.s3_uri);
       ]
 
   and jmespath_of_processing_s3_compression_type (x : processing_s3_compression_type) =
@@ -15019,258 +14950,223 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_describe_training_job_response (x : describe_training_job_response) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "OutputModelPackageArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.output_model_package_arn );
-        ( "ProgressInfo",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_training_progress_info v)
-            x.progress_info );
-        ( "MlflowDetails",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_mlflow_details v)
-            x.mlflow_details );
-        ( "ModelPackageConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_model_package_config v)
-            x.model_package_config );
-        ( "MlflowConfig",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_mlflow_config v) x.mlflow_config
-        );
-        ( "ServerlessJobConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_serverless_job_config v)
-            x.serverless_job_config );
-        ( "InfraCheckConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_infra_check_config v)
-            x.infra_check_config );
-        ( "RemoteDebugConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_remote_debug_config v)
-            x.remote_debug_config );
-        ( "RetryStrategy",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_retry_strategy v)
-            x.retry_strategy );
-        ( "Environment",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_training_environment_map v)
-            x.environment );
-        ( "ProfilingStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_profiling_status v)
-            x.profiling_status );
-        ( "ProfilerRuleEvaluationStatuses",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_profiler_rule_evaluation_statuses v)
-            x.profiler_rule_evaluation_statuses );
-        ( "ProfilerRuleConfigurations",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_profiler_rule_configurations v)
-            x.profiler_rule_configurations );
-        ( "ProfilerConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_profiler_config v)
-            x.profiler_config );
-        ( "DebugRuleEvaluationStatuses",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_debug_rule_evaluation_statuses v)
-            x.debug_rule_evaluation_statuses );
-        ( "TensorBoardOutputConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_tensor_board_output_config v)
-            x.tensor_board_output_config );
-        ( "DebugRuleConfigurations",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_debug_rule_configurations v)
-            x.debug_rule_configurations );
-        ( "ExperimentConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_experiment_config v)
-            x.experiment_config );
-        ( "DebugHookConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_debug_hook_config v)
-            x.debug_hook_config );
-        ( "BillableTokenCount",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
-            x.billable_token_count );
-        ( "BillableTimeInSeconds",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.billable_time_in_seconds );
-        ( "TrainingTimeInSeconds",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.training_time_in_seconds );
-        ( "CheckpointConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_checkpoint_config v)
-            x.checkpoint_config );
-        ( "EnableManagedSpotTraining",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.enable_managed_spot_training );
-        ( "EnableInterContainerTrafficEncryption",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.enable_inter_container_traffic_encryption );
-        ( "EnableNetworkIsolation",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.enable_network_isolation );
-        ( "FinalMetricDataList",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_final_metric_data_list v)
-            x.final_metric_data_list );
-        ( "SecondaryStatusTransitions",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_secondary_status_transitions v)
-            x.secondary_status_transitions );
-        ( "LastModifiedTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.last_modified_time );
-        ( "TrainingEndTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.training_end_time );
-        ( "TrainingStartTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.training_start_time );
-        ("CreationTime", Smaws_Lib.Waiter.Convert.of_timestamp x.creation_time);
-        ("StoppingCondition", jmespath_of_stopping_condition x.stopping_condition);
-        ( "VpcConfig",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_vpc_config v) x.vpc_config );
-        ( "WarmPoolStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_warm_pool_status v)
-            x.warm_pool_status );
-        ( "ResourceConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_resource_config v)
-            x.resource_config );
-        ( "OutputDataConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_output_data_config v)
-            x.output_data_config );
-        ( "InputDataConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_input_data_config v)
-            x.input_data_config );
-        ( "RoleArn",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.role_arn );
-        ( "AlgorithmSpecification",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_algorithm_specification v)
-            x.algorithm_specification );
-        ( "HyperParameters",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_hyper_parameters v)
-            x.hyper_parameters );
-        ( "FailureReason",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.failure_reason
-        );
-        ("SecondaryStatus", jmespath_of_secondary_status x.secondary_status);
-        ("TrainingJobStatus", jmespath_of_training_job_status x.training_job_status);
-        ("ModelArtifacts", jmespath_of_model_artifacts x.model_artifacts);
-        ( "AutoMLJobArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.auto_ml_job_arn );
-        ( "LabelingJobArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.labeling_job_arn );
-        ( "TuningJobArn",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.tuning_job_arn
-        );
-        ("TrainingJobArn", Smaws_Lib.Jmespath.String x.training_job_arn);
-        ("TrainingJobName", Smaws_Lib.Jmespath.String x.training_job_name);
+        Smaws_Lib.Waiter.Convert.optional "OutputModelPackageArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.output_model_package_arn;
+        Smaws_Lib.Waiter.Convert.optional "ProgressInfo"
+          (fun v -> jmespath_of_training_progress_info v)
+          x.progress_info;
+        Smaws_Lib.Waiter.Convert.optional "MlflowDetails"
+          (fun v -> jmespath_of_mlflow_details v)
+          x.mlflow_details;
+        Smaws_Lib.Waiter.Convert.optional "ModelPackageConfig"
+          (fun v -> jmespath_of_model_package_config v)
+          x.model_package_config;
+        Smaws_Lib.Waiter.Convert.optional "MlflowConfig"
+          (fun v -> jmespath_of_mlflow_config v)
+          x.mlflow_config;
+        Smaws_Lib.Waiter.Convert.optional "ServerlessJobConfig"
+          (fun v -> jmespath_of_serverless_job_config v)
+          x.serverless_job_config;
+        Smaws_Lib.Waiter.Convert.optional "InfraCheckConfig"
+          (fun v -> jmespath_of_infra_check_config v)
+          x.infra_check_config;
+        Smaws_Lib.Waiter.Convert.optional "RemoteDebugConfig"
+          (fun v -> jmespath_of_remote_debug_config v)
+          x.remote_debug_config;
+        Smaws_Lib.Waiter.Convert.optional "RetryStrategy"
+          (fun v -> jmespath_of_retry_strategy v)
+          x.retry_strategy;
+        Smaws_Lib.Waiter.Convert.optional "Environment"
+          (fun v -> jmespath_of_training_environment_map v)
+          x.environment;
+        Smaws_Lib.Waiter.Convert.optional "ProfilingStatus"
+          (fun v -> jmespath_of_profiling_status v)
+          x.profiling_status;
+        Smaws_Lib.Waiter.Convert.optional "ProfilerRuleEvaluationStatuses"
+          (fun v -> jmespath_of_profiler_rule_evaluation_statuses v)
+          x.profiler_rule_evaluation_statuses;
+        Smaws_Lib.Waiter.Convert.optional "ProfilerRuleConfigurations"
+          (fun v -> jmespath_of_profiler_rule_configurations v)
+          x.profiler_rule_configurations;
+        Smaws_Lib.Waiter.Convert.optional "ProfilerConfig"
+          (fun v -> jmespath_of_profiler_config v)
+          x.profiler_config;
+        Smaws_Lib.Waiter.Convert.optional "DebugRuleEvaluationStatuses"
+          (fun v -> jmespath_of_debug_rule_evaluation_statuses v)
+          x.debug_rule_evaluation_statuses;
+        Smaws_Lib.Waiter.Convert.optional "TensorBoardOutputConfig"
+          (fun v -> jmespath_of_tensor_board_output_config v)
+          x.tensor_board_output_config;
+        Smaws_Lib.Waiter.Convert.optional "DebugRuleConfigurations"
+          (fun v -> jmespath_of_debug_rule_configurations v)
+          x.debug_rule_configurations;
+        Smaws_Lib.Waiter.Convert.optional "ExperimentConfig"
+          (fun v -> jmespath_of_experiment_config v)
+          x.experiment_config;
+        Smaws_Lib.Waiter.Convert.optional "DebugHookConfig"
+          (fun v -> jmespath_of_debug_hook_config v)
+          x.debug_hook_config;
+        Smaws_Lib.Waiter.Convert.optional "BillableTokenCount"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
+          x.billable_token_count;
+        Smaws_Lib.Waiter.Convert.optional "BillableTimeInSeconds"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.billable_time_in_seconds;
+        Smaws_Lib.Waiter.Convert.optional "TrainingTimeInSeconds"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.training_time_in_seconds;
+        Smaws_Lib.Waiter.Convert.optional "CheckpointConfig"
+          (fun v -> jmespath_of_checkpoint_config v)
+          x.checkpoint_config;
+        Smaws_Lib.Waiter.Convert.optional "EnableManagedSpotTraining"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.enable_managed_spot_training;
+        Smaws_Lib.Waiter.Convert.optional "EnableInterContainerTrafficEncryption"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.enable_inter_container_traffic_encryption;
+        Smaws_Lib.Waiter.Convert.optional "EnableNetworkIsolation"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.enable_network_isolation;
+        Smaws_Lib.Waiter.Convert.optional "FinalMetricDataList"
+          (fun v -> jmespath_of_final_metric_data_list v)
+          x.final_metric_data_list;
+        Smaws_Lib.Waiter.Convert.optional "SecondaryStatusTransitions"
+          (fun v -> jmespath_of_secondary_status_transitions v)
+          x.secondary_status_transitions;
+        Smaws_Lib.Waiter.Convert.optional "LastModifiedTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.last_modified_time;
+        Smaws_Lib.Waiter.Convert.optional "TrainingEndTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.training_end_time;
+        Smaws_Lib.Waiter.Convert.optional "TrainingStartTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.training_start_time;
+        Smaws_Lib.Waiter.Convert.required "CreationTime"
+          (Smaws_Lib.Waiter.Convert.of_timestamp x.creation_time);
+        Smaws_Lib.Waiter.Convert.required "StoppingCondition"
+          (jmespath_of_stopping_condition x.stopping_condition);
+        Smaws_Lib.Waiter.Convert.optional "VpcConfig"
+          (fun v -> jmespath_of_vpc_config v)
+          x.vpc_config;
+        Smaws_Lib.Waiter.Convert.optional "WarmPoolStatus"
+          (fun v -> jmespath_of_warm_pool_status v)
+          x.warm_pool_status;
+        Smaws_Lib.Waiter.Convert.optional "ResourceConfig"
+          (fun v -> jmespath_of_resource_config v)
+          x.resource_config;
+        Smaws_Lib.Waiter.Convert.optional "OutputDataConfig"
+          (fun v -> jmespath_of_output_data_config v)
+          x.output_data_config;
+        Smaws_Lib.Waiter.Convert.optional "InputDataConfig"
+          (fun v -> jmespath_of_input_data_config v)
+          x.input_data_config;
+        Smaws_Lib.Waiter.Convert.optional "RoleArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.role_arn;
+        Smaws_Lib.Waiter.Convert.optional "AlgorithmSpecification"
+          (fun v -> jmespath_of_algorithm_specification v)
+          x.algorithm_specification;
+        Smaws_Lib.Waiter.Convert.optional "HyperParameters"
+          (fun v -> jmespath_of_hyper_parameters v)
+          x.hyper_parameters;
+        Smaws_Lib.Waiter.Convert.optional "FailureReason"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.failure_reason;
+        Smaws_Lib.Waiter.Convert.required "SecondaryStatus"
+          (jmespath_of_secondary_status x.secondary_status);
+        Smaws_Lib.Waiter.Convert.required "TrainingJobStatus"
+          (jmespath_of_training_job_status x.training_job_status);
+        Smaws_Lib.Waiter.Convert.required "ModelArtifacts"
+          (jmespath_of_model_artifacts x.model_artifacts);
+        Smaws_Lib.Waiter.Convert.optional "AutoMLJobArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.auto_ml_job_arn;
+        Smaws_Lib.Waiter.Convert.optional "LabelingJobArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.labeling_job_arn;
+        Smaws_Lib.Waiter.Convert.optional "TuningJobArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.tuning_job_arn;
+        Smaws_Lib.Waiter.Convert.required "TrainingJobArn"
+          (Smaws_Lib.Jmespath.String x.training_job_arn);
+        Smaws_Lib.Waiter.Convert.required "TrainingJobName"
+          (Smaws_Lib.Jmespath.String x.training_job_name);
       ]
 
   and jmespath_of_training_progress_info (x : training_progress_info) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "MaxEpoch",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
-            x.max_epoch );
-        ( "CurrentEpoch",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
-            x.current_epoch );
-        ( "CurrentStep",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
-            x.current_step );
-        ( "TotalStepCountPerEpoch",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
-            x.total_step_count_per_epoch );
+        Smaws_Lib.Waiter.Convert.optional "MaxEpoch"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
+          x.max_epoch;
+        Smaws_Lib.Waiter.Convert.optional "CurrentEpoch"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
+          x.current_epoch;
+        Smaws_Lib.Waiter.Convert.optional "CurrentStep"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
+          x.current_step;
+        Smaws_Lib.Waiter.Convert.optional "TotalStepCountPerEpoch"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
+          x.total_step_count_per_epoch;
       ]
 
   and jmespath_of_mlflow_details (x : mlflow_details) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "MlflowRunId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.mlflow_run_id
-        );
-        ( "MlflowExperimentId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.mlflow_experiment_id );
+        Smaws_Lib.Waiter.Convert.optional "MlflowRunId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.mlflow_run_id;
+        Smaws_Lib.Waiter.Convert.optional "MlflowExperimentId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.mlflow_experiment_id;
       ]
 
   and jmespath_of_model_package_config (x : model_package_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "SourceModelPackageArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.source_model_package_arn );
-        ("ModelPackageGroupArn", Smaws_Lib.Jmespath.String x.model_package_group_arn);
+        Smaws_Lib.Waiter.Convert.optional "SourceModelPackageArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.source_model_package_arn;
+        Smaws_Lib.Waiter.Convert.required "ModelPackageGroupArn"
+          (Smaws_Lib.Jmespath.String x.model_package_group_arn);
       ]
 
   and jmespath_of_mlflow_config (x : mlflow_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "MlflowRunName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.mlflow_run_name );
-        ( "MlflowExperimentName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.mlflow_experiment_name );
-        ("MlflowResourceArn", Smaws_Lib.Jmespath.String x.mlflow_resource_arn);
+        Smaws_Lib.Waiter.Convert.optional "MlflowRunName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.mlflow_run_name;
+        Smaws_Lib.Waiter.Convert.optional "MlflowExperimentName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.mlflow_experiment_name;
+        Smaws_Lib.Waiter.Convert.required "MlflowResourceArn"
+          (Smaws_Lib.Jmespath.String x.mlflow_resource_arn);
       ]
 
   and jmespath_of_serverless_job_config (x : serverless_job_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "EvaluatorArn",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.evaluator_arn
-        );
-        ( "EvaluationType",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_evaluation_type v)
-            x.evaluation_type );
-        ("Peft", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_peft v) x.peft);
-        ( "CustomizationTechnique",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_customization_technique v)
-            x.customization_technique );
-        ("JobType", jmespath_of_serverless_job_type x.job_type);
-        ( "AcceptEula",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.accept_eula );
-        ("BaseModelArn", Smaws_Lib.Jmespath.String x.base_model_arn);
+        Smaws_Lib.Waiter.Convert.optional "EvaluatorArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.evaluator_arn;
+        Smaws_Lib.Waiter.Convert.optional "EvaluationType"
+          (fun v -> jmespath_of_evaluation_type v)
+          x.evaluation_type;
+        Smaws_Lib.Waiter.Convert.optional "Peft" (fun v -> jmespath_of_peft v) x.peft;
+        Smaws_Lib.Waiter.Convert.optional "CustomizationTechnique"
+          (fun v -> jmespath_of_customization_technique v)
+          x.customization_technique;
+        Smaws_Lib.Waiter.Convert.required "JobType" (jmespath_of_serverless_job_type x.job_type);
+        Smaws_Lib.Waiter.Convert.optional "AcceptEula"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.accept_eula;
+        Smaws_Lib.Waiter.Convert.required "BaseModelArn"
+          (Smaws_Lib.Jmespath.String x.base_model_arn);
       ]
 
   and jmespath_of_evaluation_type (x : evaluation_type) =
@@ -15301,26 +15197,27 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_infra_check_config (x : infra_check_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "EnableInfraCheck",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.enable_infra_check );
+        Smaws_Lib.Waiter.Convert.optional "EnableInfraCheck"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.enable_infra_check;
       ]
 
   and jmespath_of_remote_debug_config (x : remote_debug_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "EnableRemoteDebug",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.enable_remote_debug );
+        Smaws_Lib.Waiter.Convert.optional "EnableRemoteDebug"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.enable_remote_debug;
       ]
 
   and jmespath_of_retry_strategy (x : retry_strategy) =
-    Smaws_Lib.Jmespath.Object
-      [ ("MaximumRetryAttempts", Smaws_Lib.Waiter.Convert.of_int x.maximum_retry_attempts) ]
+    Smaws_Lib.Waiter.Convert.object_
+      [
+        Smaws_Lib.Waiter.Convert.required "MaximumRetryAttempts"
+          (Smaws_Lib.Waiter.Convert.of_int x.maximum_retry_attempts);
+      ]
 
   and jmespath_of_training_environment_map (x : training_environment_map) =
     Smaws_Lib.Jmespath.Object
@@ -15337,27 +15234,23 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_profiler_rule_evaluation_status v) x)
 
   and jmespath_of_profiler_rule_evaluation_status (x : profiler_rule_evaluation_status) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "LastModifiedTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.last_modified_time );
-        ( "StatusDetails",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status_details
-        );
-        ( "RuleEvaluationStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_rule_evaluation_status v)
-            x.rule_evaluation_status );
-        ( "RuleEvaluationJobArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.rule_evaluation_job_arn );
-        ( "RuleConfigurationName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.rule_configuration_name );
+        Smaws_Lib.Waiter.Convert.optional "LastModifiedTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.last_modified_time;
+        Smaws_Lib.Waiter.Convert.optional "StatusDetails"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.status_details;
+        Smaws_Lib.Waiter.Convert.optional "RuleEvaluationStatus"
+          (fun v -> jmespath_of_rule_evaluation_status v)
+          x.rule_evaluation_status;
+        Smaws_Lib.Waiter.Convert.optional "RuleEvaluationJobArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.rule_evaluation_job_arn;
+        Smaws_Lib.Waiter.Convert.optional "RuleConfigurationName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.rule_configuration_name;
       ]
 
   and jmespath_of_rule_evaluation_status (x : rule_evaluation_status) =
@@ -15375,27 +15268,27 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_profiler_rule_configuration v) x)
 
   and jmespath_of_profiler_rule_configuration (x : profiler_rule_configuration) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "RuleParameters",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_rule_parameters v)
-            x.rule_parameters );
-        ( "VolumeSizeInGB",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.volume_size_in_g_b );
-        ( "InstanceType",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_processing_instance_type v)
-            x.instance_type );
-        ("RuleEvaluatorImage", Smaws_Lib.Jmespath.String x.rule_evaluator_image);
-        ( "S3OutputPath",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.s3_output_path
-        );
-        ( "LocalPath",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.local_path );
-        ("RuleConfigurationName", Smaws_Lib.Jmespath.String x.rule_configuration_name);
+        Smaws_Lib.Waiter.Convert.optional "RuleParameters"
+          (fun v -> jmespath_of_rule_parameters v)
+          x.rule_parameters;
+        Smaws_Lib.Waiter.Convert.optional "VolumeSizeInGB"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.volume_size_in_g_b;
+        Smaws_Lib.Waiter.Convert.optional "InstanceType"
+          (fun v -> jmespath_of_processing_instance_type v)
+          x.instance_type;
+        Smaws_Lib.Waiter.Convert.required "RuleEvaluatorImage"
+          (Smaws_Lib.Jmespath.String x.rule_evaluator_image);
+        Smaws_Lib.Waiter.Convert.optional "S3OutputPath"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.s3_output_path;
+        Smaws_Lib.Waiter.Convert.optional "LocalPath"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.local_path;
+        Smaws_Lib.Waiter.Convert.required "RuleConfigurationName"
+          (Smaws_Lib.Jmespath.String x.rule_configuration_name);
       ]
 
   and jmespath_of_rule_parameters (x : rule_parameters) =
@@ -15406,22 +15299,20 @@ module Waiters = struct
          x)
 
   and jmespath_of_profiler_config (x : profiler_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "DisableProfiler",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.disable_profiler
-        );
-        ( "ProfilingParameters",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_profiling_parameters v)
-            x.profiling_parameters );
-        ( "ProfilingIntervalInMilliseconds",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
-            x.profiling_interval_in_milliseconds );
-        ( "S3OutputPath",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.s3_output_path
-        );
+        Smaws_Lib.Waiter.Convert.optional "DisableProfiler"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.disable_profiler;
+        Smaws_Lib.Waiter.Convert.optional "ProfilingParameters"
+          (fun v -> jmespath_of_profiling_parameters v)
+          x.profiling_parameters;
+        Smaws_Lib.Waiter.Convert.optional "ProfilingIntervalInMilliseconds"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
+          x.profiling_interval_in_milliseconds;
+        Smaws_Lib.Waiter.Convert.optional "S3OutputPath"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.s3_output_path;
       ]
 
   and jmespath_of_profiling_parameters (x : profiling_parameters) =
@@ -15435,94 +15326,90 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_debug_rule_evaluation_status v) x)
 
   and jmespath_of_debug_rule_evaluation_status (x : debug_rule_evaluation_status) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "LastModifiedTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.last_modified_time );
-        ( "StatusDetails",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status_details
-        );
-        ( "RuleEvaluationStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_rule_evaluation_status v)
-            x.rule_evaluation_status );
-        ( "RuleEvaluationJobArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.rule_evaluation_job_arn );
-        ( "RuleConfigurationName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.rule_configuration_name );
+        Smaws_Lib.Waiter.Convert.optional "LastModifiedTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.last_modified_time;
+        Smaws_Lib.Waiter.Convert.optional "StatusDetails"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.status_details;
+        Smaws_Lib.Waiter.Convert.optional "RuleEvaluationStatus"
+          (fun v -> jmespath_of_rule_evaluation_status v)
+          x.rule_evaluation_status;
+        Smaws_Lib.Waiter.Convert.optional "RuleEvaluationJobArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.rule_evaluation_job_arn;
+        Smaws_Lib.Waiter.Convert.optional "RuleConfigurationName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.rule_configuration_name;
       ]
 
   and jmespath_of_tensor_board_output_config (x : tensor_board_output_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("S3OutputPath", Smaws_Lib.Jmespath.String x.s3_output_path);
-        ( "LocalPath",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.local_path );
+        Smaws_Lib.Waiter.Convert.required "S3OutputPath"
+          (Smaws_Lib.Jmespath.String x.s3_output_path);
+        Smaws_Lib.Waiter.Convert.optional "LocalPath"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.local_path;
       ]
 
   and jmespath_of_debug_rule_configurations (x : debug_rule_configurations) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_debug_rule_configuration v) x)
 
   and jmespath_of_debug_rule_configuration (x : debug_rule_configuration) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "RuleParameters",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_rule_parameters v)
-            x.rule_parameters );
-        ( "VolumeSizeInGB",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.volume_size_in_g_b );
-        ( "InstanceType",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_processing_instance_type v)
-            x.instance_type );
-        ("RuleEvaluatorImage", Smaws_Lib.Jmespath.String x.rule_evaluator_image);
-        ( "S3OutputPath",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.s3_output_path
-        );
-        ( "LocalPath",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.local_path );
-        ("RuleConfigurationName", Smaws_Lib.Jmespath.String x.rule_configuration_name);
+        Smaws_Lib.Waiter.Convert.optional "RuleParameters"
+          (fun v -> jmespath_of_rule_parameters v)
+          x.rule_parameters;
+        Smaws_Lib.Waiter.Convert.optional "VolumeSizeInGB"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.volume_size_in_g_b;
+        Smaws_Lib.Waiter.Convert.optional "InstanceType"
+          (fun v -> jmespath_of_processing_instance_type v)
+          x.instance_type;
+        Smaws_Lib.Waiter.Convert.required "RuleEvaluatorImage"
+          (Smaws_Lib.Jmespath.String x.rule_evaluator_image);
+        Smaws_Lib.Waiter.Convert.optional "S3OutputPath"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.s3_output_path;
+        Smaws_Lib.Waiter.Convert.optional "LocalPath"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.local_path;
+        Smaws_Lib.Waiter.Convert.required "RuleConfigurationName"
+          (Smaws_Lib.Jmespath.String x.rule_configuration_name);
       ]
 
   and jmespath_of_debug_hook_config (x : debug_hook_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "CollectionConfigurations",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_collection_configurations v)
-            x.collection_configurations );
-        ( "HookParameters",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_hook_parameters v)
-            x.hook_parameters );
-        ("S3OutputPath", Smaws_Lib.Jmespath.String x.s3_output_path);
-        ( "LocalPath",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.local_path );
+        Smaws_Lib.Waiter.Convert.optional "CollectionConfigurations"
+          (fun v -> jmespath_of_collection_configurations v)
+          x.collection_configurations;
+        Smaws_Lib.Waiter.Convert.optional "HookParameters"
+          (fun v -> jmespath_of_hook_parameters v)
+          x.hook_parameters;
+        Smaws_Lib.Waiter.Convert.required "S3OutputPath"
+          (Smaws_Lib.Jmespath.String x.s3_output_path);
+        Smaws_Lib.Waiter.Convert.optional "LocalPath"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.local_path;
       ]
 
   and jmespath_of_collection_configurations (x : collection_configurations) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_collection_configuration v) x)
 
   and jmespath_of_collection_configuration (x : collection_configuration) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "CollectionParameters",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_collection_parameters v)
-            x.collection_parameters );
-        ( "CollectionName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.collection_name );
+        Smaws_Lib.Waiter.Convert.optional "CollectionParameters"
+          (fun v -> jmespath_of_collection_parameters v)
+          x.collection_parameters;
+        Smaws_Lib.Waiter.Convert.optional "CollectionName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.collection_name;
       ]
 
   and jmespath_of_collection_parameters (x : collection_parameters) =
@@ -15540,43 +15427,44 @@ module Waiters = struct
          x)
 
   and jmespath_of_checkpoint_config (x : checkpoint_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "LocalPath",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.local_path );
-        ("S3Uri", Smaws_Lib.Jmespath.String x.s3_uri);
+        Smaws_Lib.Waiter.Convert.optional "LocalPath"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.local_path;
+        Smaws_Lib.Waiter.Convert.required "S3Uri" (Smaws_Lib.Jmespath.String x.s3_uri);
       ]
 
   and jmespath_of_final_metric_data_list (x : final_metric_data_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_metric_data v) x)
 
   and jmespath_of_metric_data (x : metric_data) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Timestamp",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.timestamp );
-        ("Value", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Number v) x.value);
-        ( "MetricName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.metric_name );
+        Smaws_Lib.Waiter.Convert.optional "Timestamp"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.timestamp;
+        Smaws_Lib.Waiter.Convert.optional "Value" (fun v -> Smaws_Lib.Jmespath.Number v) x.value;
+        Smaws_Lib.Waiter.Convert.optional "MetricName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.metric_name;
       ]
 
   and jmespath_of_secondary_status_transitions (x : secondary_status_transitions) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_secondary_status_transition v) x)
 
   and jmespath_of_secondary_status_transition (x : secondary_status_transition) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "StatusMessage",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status_message
-        );
-        ( "EndTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.end_time );
-        ("StartTime", Smaws_Lib.Waiter.Convert.of_timestamp x.start_time);
-        ("Status", jmespath_of_secondary_status x.status);
+        Smaws_Lib.Waiter.Convert.optional "StatusMessage"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.status_message;
+        Smaws_Lib.Waiter.Convert.optional "EndTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.end_time;
+        Smaws_Lib.Waiter.Convert.required "StartTime"
+          (Smaws_Lib.Waiter.Convert.of_timestamp x.start_time);
+        Smaws_Lib.Waiter.Convert.required "Status" (jmespath_of_secondary_status x.status);
       ]
 
   and jmespath_of_secondary_status (x : secondary_status) =
@@ -15602,33 +15490,29 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_stopping_condition (x : stopping_condition) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "MaxPendingTimeInSeconds",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.max_pending_time_in_seconds );
-        ( "MaxWaitTimeInSeconds",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.max_wait_time_in_seconds );
-        ( "MaxRuntimeInSeconds",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.max_runtime_in_seconds );
+        Smaws_Lib.Waiter.Convert.optional "MaxPendingTimeInSeconds"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.max_pending_time_in_seconds;
+        Smaws_Lib.Waiter.Convert.optional "MaxWaitTimeInSeconds"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.max_wait_time_in_seconds;
+        Smaws_Lib.Waiter.Convert.optional "MaxRuntimeInSeconds"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.max_runtime_in_seconds;
       ]
 
   and jmespath_of_warm_pool_status (x : warm_pool_status) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "ReusedByJob",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.reused_by_job
-        );
-        ( "ResourceRetainedBillableTimeInSeconds",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.resource_retained_billable_time_in_seconds );
-        ("Status", jmespath_of_warm_pool_resource_status x.status);
+        Smaws_Lib.Waiter.Convert.optional "ReusedByJob"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.reused_by_job;
+        Smaws_Lib.Waiter.Convert.optional "ResourceRetainedBillableTimeInSeconds"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.resource_retained_billable_time_in_seconds;
+        Smaws_Lib.Waiter.Convert.required "Status" (jmespath_of_warm_pool_resource_status x.status);
       ]
 
   and jmespath_of_warm_pool_resource_status (x : warm_pool_resource_status) =
@@ -15641,77 +15525,70 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_resource_config (x : resource_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "InstancePlacementConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_instance_placement_config v)
-            x.instance_placement_config );
-        ( "TrainingPlanArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.training_plan_arn );
-        ( "InstanceGroups",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_instance_groups v)
-            x.instance_groups );
-        ( "KeepAlivePeriodInSeconds",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.keep_alive_period_in_seconds );
-        ( "VolumeKmsKeyId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.volume_kms_key_id );
-        ( "VolumeSizeInGB",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.volume_size_in_g_b );
-        ( "InstanceCount",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.instance_count );
-        ( "InstanceType",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_training_instance_type v)
-            x.instance_type );
+        Smaws_Lib.Waiter.Convert.optional "InstancePlacementConfig"
+          (fun v -> jmespath_of_instance_placement_config v)
+          x.instance_placement_config;
+        Smaws_Lib.Waiter.Convert.optional "TrainingPlanArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.training_plan_arn;
+        Smaws_Lib.Waiter.Convert.optional "InstanceGroups"
+          (fun v -> jmespath_of_instance_groups v)
+          x.instance_groups;
+        Smaws_Lib.Waiter.Convert.optional "KeepAlivePeriodInSeconds"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.keep_alive_period_in_seconds;
+        Smaws_Lib.Waiter.Convert.optional "VolumeKmsKeyId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.volume_kms_key_id;
+        Smaws_Lib.Waiter.Convert.optional "VolumeSizeInGB"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.volume_size_in_g_b;
+        Smaws_Lib.Waiter.Convert.optional "InstanceCount"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.instance_count;
+        Smaws_Lib.Waiter.Convert.optional "InstanceType"
+          (fun v -> jmespath_of_training_instance_type v)
+          x.instance_type;
       ]
 
   and jmespath_of_instance_placement_config (x : instance_placement_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "PlacementSpecifications",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_placement_specifications v)
-            x.placement_specifications );
-        ( "EnableMultipleJobs",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.enable_multiple_jobs );
+        Smaws_Lib.Waiter.Convert.optional "PlacementSpecifications"
+          (fun v -> jmespath_of_placement_specifications v)
+          x.placement_specifications;
+        Smaws_Lib.Waiter.Convert.optional "EnableMultipleJobs"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.enable_multiple_jobs;
       ]
 
   and jmespath_of_placement_specifications (x : placement_specifications) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_placement_specification v) x)
 
   and jmespath_of_placement_specification (x : placement_specification) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("InstanceCount", Smaws_Lib.Waiter.Convert.of_int x.instance_count);
-        ( "UltraServerId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.ultra_server_id );
+        Smaws_Lib.Waiter.Convert.required "InstanceCount"
+          (Smaws_Lib.Waiter.Convert.of_int x.instance_count);
+        Smaws_Lib.Waiter.Convert.optional "UltraServerId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.ultra_server_id;
       ]
 
   and jmespath_of_instance_groups (x : instance_groups) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_instance_group v) x)
 
   and jmespath_of_instance_group (x : instance_group) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("InstanceGroupName", Smaws_Lib.Jmespath.String x.instance_group_name);
-        ("InstanceCount", Smaws_Lib.Waiter.Convert.of_int x.instance_count);
-        ("InstanceType", jmespath_of_training_instance_type x.instance_type);
+        Smaws_Lib.Waiter.Convert.required "InstanceGroupName"
+          (Smaws_Lib.Jmespath.String x.instance_group_name);
+        Smaws_Lib.Waiter.Convert.required "InstanceCount"
+          (Smaws_Lib.Waiter.Convert.of_int x.instance_count);
+        Smaws_Lib.Waiter.Convert.required "InstanceType"
+          (jmespath_of_training_instance_type x.instance_type);
       ]
 
   and jmespath_of_training_instance_type (x : training_instance_type) =
@@ -15865,15 +15742,16 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_output_data_config (x : output_data_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "CompressionType",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_output_compression_type v)
-            x.compression_type );
-        ("S3OutputPath", Smaws_Lib.Jmespath.String x.s3_output_path);
-        ( "KmsKeyId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.kms_key_id );
+        Smaws_Lib.Waiter.Convert.optional "CompressionType"
+          (fun v -> jmespath_of_output_compression_type v)
+          x.compression_type;
+        Smaws_Lib.Waiter.Convert.required "S3OutputPath"
+          (Smaws_Lib.Jmespath.String x.s3_output_path);
+        Smaws_Lib.Waiter.Convert.optional "KmsKeyId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.kms_key_id;
       ]
 
   and jmespath_of_output_compression_type (x : output_compression_type) =
@@ -15884,33 +15762,30 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_channel v) x)
 
   and jmespath_of_channel (x : channel) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "ShuffleConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_shuffle_config v)
-            x.shuffle_config );
-        ( "InputMode",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_training_input_mode v)
-            x.input_mode );
-        ( "RecordWrapperType",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_record_wrapper v)
-            x.record_wrapper_type );
-        ( "CompressionType",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_compression_type v)
-            x.compression_type );
-        ( "ContentType",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.content_type
-        );
-        ("DataSource", jmespath_of_data_source x.data_source);
-        ("ChannelName", Smaws_Lib.Jmespath.String x.channel_name);
+        Smaws_Lib.Waiter.Convert.optional "ShuffleConfig"
+          (fun v -> jmespath_of_shuffle_config v)
+          x.shuffle_config;
+        Smaws_Lib.Waiter.Convert.optional "InputMode"
+          (fun v -> jmespath_of_training_input_mode v)
+          x.input_mode;
+        Smaws_Lib.Waiter.Convert.optional "RecordWrapperType"
+          (fun v -> jmespath_of_record_wrapper v)
+          x.record_wrapper_type;
+        Smaws_Lib.Waiter.Convert.optional "CompressionType"
+          (fun v -> jmespath_of_compression_type v)
+          x.compression_type;
+        Smaws_Lib.Waiter.Convert.optional "ContentType"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.content_type;
+        Smaws_Lib.Waiter.Convert.required "DataSource" (jmespath_of_data_source x.data_source);
+        Smaws_Lib.Waiter.Convert.required "ChannelName" (Smaws_Lib.Jmespath.String x.channel_name);
       ]
 
   and jmespath_of_shuffle_config (x : shuffle_config) =
-    Smaws_Lib.Jmespath.Object [ ("Seed", Smaws_Lib.Waiter.Convert.of_int64 x.seed) ]
+    Smaws_Lib.Waiter.Convert.object_
+      [ Smaws_Lib.Waiter.Convert.required "Seed" (Smaws_Lib.Waiter.Convert.of_int64 x.seed) ]
 
   and jmespath_of_training_input_mode (x : training_input_mode) =
     Smaws_Lib.Jmespath.String
@@ -15929,32 +15804,34 @@ module Waiters = struct
       (match x with GZIP -> "Gzip" | NONE -> "None" | Unknown_value v -> v)
 
   and jmespath_of_data_source (x : data_source) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "DatasetSource",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_dataset_source v)
-            x.dataset_source );
-        ( "FileSystemDataSource",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_file_system_data_source v)
-            x.file_system_data_source );
-        ( "S3DataSource",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_s3_data_source v)
-            x.s3_data_source );
+        Smaws_Lib.Waiter.Convert.optional "DatasetSource"
+          (fun v -> jmespath_of_dataset_source v)
+          x.dataset_source;
+        Smaws_Lib.Waiter.Convert.optional "FileSystemDataSource"
+          (fun v -> jmespath_of_file_system_data_source v)
+          x.file_system_data_source;
+        Smaws_Lib.Waiter.Convert.optional "S3DataSource"
+          (fun v -> jmespath_of_s3_data_source v)
+          x.s3_data_source;
       ]
 
   and jmespath_of_dataset_source (x : dataset_source) =
-    Smaws_Lib.Jmespath.Object [ ("DatasetArn", Smaws_Lib.Jmespath.String x.dataset_arn) ]
+    Smaws_Lib.Waiter.Convert.object_
+      [ Smaws_Lib.Waiter.Convert.required "DatasetArn" (Smaws_Lib.Jmespath.String x.dataset_arn) ]
 
   and jmespath_of_file_system_data_source (x : file_system_data_source) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("DirectoryPath", Smaws_Lib.Jmespath.String x.directory_path);
-        ("FileSystemType", jmespath_of_file_system_type x.file_system_type);
-        ("FileSystemAccessMode", jmespath_of_file_system_access_mode x.file_system_access_mode);
-        ("FileSystemId", Smaws_Lib.Jmespath.String x.file_system_id);
+        Smaws_Lib.Waiter.Convert.required "DirectoryPath"
+          (Smaws_Lib.Jmespath.String x.directory_path);
+        Smaws_Lib.Waiter.Convert.required "FileSystemType"
+          (jmespath_of_file_system_type x.file_system_type);
+        Smaws_Lib.Waiter.Convert.required "FileSystemAccessMode"
+          (jmespath_of_file_system_access_mode x.file_system_access_mode);
+        Smaws_Lib.Waiter.Convert.required "FileSystemId"
+          (Smaws_Lib.Jmespath.String x.file_system_id);
       ]
 
   and jmespath_of_file_system_type (x : file_system_type) =
@@ -15965,37 +15842,37 @@ module Waiters = struct
     Smaws_Lib.Jmespath.String (match x with RO -> "ro" | RW -> "rw" | Unknown_value v -> v)
 
   and jmespath_of_s3_data_source (x : s3_data_source) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "HubAccessConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_hub_access_config v)
-            x.hub_access_config );
-        ( "ModelAccessConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_model_access_config v)
-            x.model_access_config );
-        ( "InstanceGroupNames",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_instance_group_names v)
-            x.instance_group_names );
-        ( "AttributeNames",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_attribute_names v)
-            x.attribute_names );
-        ( "S3DataDistributionType",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_s3_data_distribution v)
-            x.s3_data_distribution_type );
-        ("S3Uri", Smaws_Lib.Jmespath.String x.s3_uri);
-        ("S3DataType", jmespath_of_s3_data_type x.s3_data_type);
+        Smaws_Lib.Waiter.Convert.optional "HubAccessConfig"
+          (fun v -> jmespath_of_hub_access_config v)
+          x.hub_access_config;
+        Smaws_Lib.Waiter.Convert.optional "ModelAccessConfig"
+          (fun v -> jmespath_of_model_access_config v)
+          x.model_access_config;
+        Smaws_Lib.Waiter.Convert.optional "InstanceGroupNames"
+          (fun v -> jmespath_of_instance_group_names v)
+          x.instance_group_names;
+        Smaws_Lib.Waiter.Convert.optional "AttributeNames"
+          (fun v -> jmespath_of_attribute_names v)
+          x.attribute_names;
+        Smaws_Lib.Waiter.Convert.optional "S3DataDistributionType"
+          (fun v -> jmespath_of_s3_data_distribution v)
+          x.s3_data_distribution_type;
+        Smaws_Lib.Waiter.Convert.required "S3Uri" (Smaws_Lib.Jmespath.String x.s3_uri);
+        Smaws_Lib.Waiter.Convert.required "S3DataType" (jmespath_of_s3_data_type x.s3_data_type);
       ]
 
   and jmespath_of_hub_access_config (x : hub_access_config) =
-    Smaws_Lib.Jmespath.Object [ ("HubContentArn", Smaws_Lib.Jmespath.String x.hub_content_arn) ]
+    Smaws_Lib.Waiter.Convert.object_
+      [
+        Smaws_Lib.Waiter.Convert.required "HubContentArn"
+          (Smaws_Lib.Jmespath.String x.hub_content_arn);
+      ]
 
   and jmespath_of_model_access_config (x : model_access_config) =
-    Smaws_Lib.Jmespath.Object [ ("AcceptEula", Smaws_Lib.Jmespath.Bool x.accept_eula) ]
+    Smaws_Lib.Waiter.Convert.object_
+      [ Smaws_Lib.Waiter.Convert.required "AcceptEula" (Smaws_Lib.Jmespath.Bool x.accept_eula) ]
 
   and jmespath_of_instance_group_names (x : instance_group_names) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> Smaws_Lib.Jmespath.String v) x)
@@ -16020,53 +15897,48 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_algorithm_specification (x : algorithm_specification) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "TrainingImageConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_training_image_config v)
-            x.training_image_config );
-        ( "ContainerArguments",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_training_container_arguments v)
-            x.container_arguments );
-        ( "ContainerEntrypoint",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_training_container_entrypoint v)
-            x.container_entrypoint );
-        ( "EnableSageMakerMetricsTimeSeries",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.enable_sage_maker_metrics_time_series );
-        ( "MetricDefinitions",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_metric_definition_list v)
-            x.metric_definitions );
-        ("TrainingInputMode", jmespath_of_training_input_mode x.training_input_mode);
-        ( "AlgorithmName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.algorithm_name
-        );
-        ( "TrainingImage",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.training_image
-        );
+        Smaws_Lib.Waiter.Convert.optional "TrainingImageConfig"
+          (fun v -> jmespath_of_training_image_config v)
+          x.training_image_config;
+        Smaws_Lib.Waiter.Convert.optional "ContainerArguments"
+          (fun v -> jmespath_of_training_container_arguments v)
+          x.container_arguments;
+        Smaws_Lib.Waiter.Convert.optional "ContainerEntrypoint"
+          (fun v -> jmespath_of_training_container_entrypoint v)
+          x.container_entrypoint;
+        Smaws_Lib.Waiter.Convert.optional "EnableSageMakerMetricsTimeSeries"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.enable_sage_maker_metrics_time_series;
+        Smaws_Lib.Waiter.Convert.optional "MetricDefinitions"
+          (fun v -> jmespath_of_metric_definition_list v)
+          x.metric_definitions;
+        Smaws_Lib.Waiter.Convert.required "TrainingInputMode"
+          (jmespath_of_training_input_mode x.training_input_mode);
+        Smaws_Lib.Waiter.Convert.optional "AlgorithmName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.algorithm_name;
+        Smaws_Lib.Waiter.Convert.optional "TrainingImage"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.training_image;
       ]
 
   and jmespath_of_training_image_config (x : training_image_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "TrainingRepositoryAuthConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_training_repository_auth_config v)
-            x.training_repository_auth_config );
-        ( "TrainingRepositoryAccessMode",
-          jmespath_of_training_repository_access_mode x.training_repository_access_mode );
+        Smaws_Lib.Waiter.Convert.optional "TrainingRepositoryAuthConfig"
+          (fun v -> jmespath_of_training_repository_auth_config v)
+          x.training_repository_auth_config;
+        Smaws_Lib.Waiter.Convert.required "TrainingRepositoryAccessMode"
+          (jmespath_of_training_repository_access_mode x.training_repository_access_mode);
       ]
 
   and jmespath_of_training_repository_auth_config (x : training_repository_auth_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "TrainingRepositoryCredentialsProviderArn",
-          Smaws_Lib.Jmespath.String x.training_repository_credentials_provider_arn );
+        Smaws_Lib.Waiter.Convert.required "TrainingRepositoryCredentialsProviderArn"
+          (Smaws_Lib.Jmespath.String x.training_repository_credentials_provider_arn);
       ]
 
   and jmespath_of_training_repository_access_mode (x : training_repository_access_mode) =
@@ -16083,8 +15955,11 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_metric_definition v) x)
 
   and jmespath_of_metric_definition (x : metric_definition) =
-    Smaws_Lib.Jmespath.Object
-      [ ("Regex", Smaws_Lib.Jmespath.String x.regex); ("Name", Smaws_Lib.Jmespath.String x.name) ]
+    Smaws_Lib.Waiter.Convert.object_
+      [
+        Smaws_Lib.Waiter.Convert.required "Regex" (Smaws_Lib.Jmespath.String x.regex);
+        Smaws_Lib.Waiter.Convert.required "Name" (Smaws_Lib.Jmespath.String x.name);
+      ]
 
   and jmespath_of_hyper_parameters (x : hyper_parameters) =
     Smaws_Lib.Jmespath.Object
@@ -16105,87 +15980,84 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_model_artifacts (x : model_artifacts) =
-    Smaws_Lib.Jmespath.Object
-      [ ("S3ModelArtifacts", Smaws_Lib.Jmespath.String x.s3_model_artifacts) ]
+    Smaws_Lib.Waiter.Convert.object_
+      [
+        Smaws_Lib.Waiter.Convert.required "S3ModelArtifacts"
+          (Smaws_Lib.Jmespath.String x.s3_model_artifacts);
+      ]
 
   and jmespath_of_describe_transform_job_response (x : describe_transform_job_response) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "ExperimentConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_experiment_config v)
-            x.experiment_config );
-        ( "DataProcessing",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_data_processing v)
-            x.data_processing );
-        ( "AutoMLJobArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.auto_ml_job_arn );
-        ( "LabelingJobArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.labeling_job_arn );
-        ( "TransformEndTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.transform_end_time );
-        ( "TransformStartTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.transform_start_time );
-        ("CreationTime", Smaws_Lib.Waiter.Convert.of_timestamp x.creation_time);
-        ("TransformResources", jmespath_of_transform_resources x.transform_resources);
-        ( "DataCaptureConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_batch_data_capture_config v)
-            x.data_capture_config );
-        ( "TransformOutput",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_transform_output v)
-            x.transform_output );
-        ("TransformInput", jmespath_of_transform_input x.transform_input);
-        ( "Environment",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_transform_environment_map v)
-            x.environment );
-        ( "BatchStrategy",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_batch_strategy v)
-            x.batch_strategy );
-        ( "MaxPayloadInMB",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.max_payload_in_m_b );
-        ( "ModelClientConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_model_client_config v)
-            x.model_client_config );
-        ( "MaxConcurrentTransforms",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.max_concurrent_transforms );
-        ("ModelName", Smaws_Lib.Jmespath.String x.model_name);
-        ( "FailureReason",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.failure_reason
-        );
-        ("TransformJobStatus", jmespath_of_transform_job_status x.transform_job_status);
-        ("TransformJobArn", Smaws_Lib.Jmespath.String x.transform_job_arn);
-        ("TransformJobName", Smaws_Lib.Jmespath.String x.transform_job_name);
+        Smaws_Lib.Waiter.Convert.optional "ExperimentConfig"
+          (fun v -> jmespath_of_experiment_config v)
+          x.experiment_config;
+        Smaws_Lib.Waiter.Convert.optional "DataProcessing"
+          (fun v -> jmespath_of_data_processing v)
+          x.data_processing;
+        Smaws_Lib.Waiter.Convert.optional "AutoMLJobArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.auto_ml_job_arn;
+        Smaws_Lib.Waiter.Convert.optional "LabelingJobArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.labeling_job_arn;
+        Smaws_Lib.Waiter.Convert.optional "TransformEndTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.transform_end_time;
+        Smaws_Lib.Waiter.Convert.optional "TransformStartTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.transform_start_time;
+        Smaws_Lib.Waiter.Convert.required "CreationTime"
+          (Smaws_Lib.Waiter.Convert.of_timestamp x.creation_time);
+        Smaws_Lib.Waiter.Convert.required "TransformResources"
+          (jmespath_of_transform_resources x.transform_resources);
+        Smaws_Lib.Waiter.Convert.optional "DataCaptureConfig"
+          (fun v -> jmespath_of_batch_data_capture_config v)
+          x.data_capture_config;
+        Smaws_Lib.Waiter.Convert.optional "TransformOutput"
+          (fun v -> jmespath_of_transform_output v)
+          x.transform_output;
+        Smaws_Lib.Waiter.Convert.required "TransformInput"
+          (jmespath_of_transform_input x.transform_input);
+        Smaws_Lib.Waiter.Convert.optional "Environment"
+          (fun v -> jmespath_of_transform_environment_map v)
+          x.environment;
+        Smaws_Lib.Waiter.Convert.optional "BatchStrategy"
+          (fun v -> jmespath_of_batch_strategy v)
+          x.batch_strategy;
+        Smaws_Lib.Waiter.Convert.optional "MaxPayloadInMB"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.max_payload_in_m_b;
+        Smaws_Lib.Waiter.Convert.optional "ModelClientConfig"
+          (fun v -> jmespath_of_model_client_config v)
+          x.model_client_config;
+        Smaws_Lib.Waiter.Convert.optional "MaxConcurrentTransforms"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.max_concurrent_transforms;
+        Smaws_Lib.Waiter.Convert.required "ModelName" (Smaws_Lib.Jmespath.String x.model_name);
+        Smaws_Lib.Waiter.Convert.optional "FailureReason"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.failure_reason;
+        Smaws_Lib.Waiter.Convert.required "TransformJobStatus"
+          (jmespath_of_transform_job_status x.transform_job_status);
+        Smaws_Lib.Waiter.Convert.required "TransformJobArn"
+          (Smaws_Lib.Jmespath.String x.transform_job_arn);
+        Smaws_Lib.Waiter.Convert.required "TransformJobName"
+          (Smaws_Lib.Jmespath.String x.transform_job_name);
       ]
 
   and jmespath_of_data_processing (x : data_processing) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "JoinSource",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_join_source v) x.join_source );
-        ( "OutputFilter",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.output_filter
-        );
-        ( "InputFilter",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.input_filter
-        );
+        Smaws_Lib.Waiter.Convert.optional "JoinSource"
+          (fun v -> jmespath_of_join_source v)
+          x.join_source;
+        Smaws_Lib.Waiter.Convert.optional "OutputFilter"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.output_filter;
+        Smaws_Lib.Waiter.Convert.optional "InputFilter"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.input_filter;
       ]
 
   and jmespath_of_join_source (x : join_source) =
@@ -16193,18 +16065,18 @@ module Waiters = struct
       (match x with NONE -> "None" | INPUT -> "Input" | Unknown_value v -> v)
 
   and jmespath_of_transform_resources (x : transform_resources) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "TransformAmiVersion",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.transform_ami_version );
-        ( "VolumeKmsKeyId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.volume_kms_key_id );
-        ("InstanceCount", Smaws_Lib.Waiter.Convert.of_int x.instance_count);
-        ("InstanceType", jmespath_of_transform_instance_type x.instance_type);
+        Smaws_Lib.Waiter.Convert.optional "TransformAmiVersion"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.transform_ami_version;
+        Smaws_Lib.Waiter.Convert.optional "VolumeKmsKeyId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.volume_kms_key_id;
+        Smaws_Lib.Waiter.Convert.required "InstanceCount"
+          (Smaws_Lib.Waiter.Convert.of_int x.instance_count);
+        Smaws_Lib.Waiter.Convert.required "InstanceType"
+          (jmespath_of_transform_instance_type x.instance_type);
       ]
 
   and jmespath_of_transform_instance_type (x : transform_instance_type) =
@@ -16321,28 +16193,30 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_batch_data_capture_config (x : batch_data_capture_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "GenerateInferenceId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.generate_inference_id );
-        ( "KmsKeyId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.kms_key_id );
-        ("DestinationS3Uri", Smaws_Lib.Jmespath.String x.destination_s3_uri);
+        Smaws_Lib.Waiter.Convert.optional "GenerateInferenceId"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.generate_inference_id;
+        Smaws_Lib.Waiter.Convert.optional "KmsKeyId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.kms_key_id;
+        Smaws_Lib.Waiter.Convert.required "DestinationS3Uri"
+          (Smaws_Lib.Jmespath.String x.destination_s3_uri);
       ]
 
   and jmespath_of_transform_output (x : transform_output) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "KmsKeyId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.kms_key_id );
-        ( "AssembleWith",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_assembly_type v) x.assemble_with
-        );
-        ( "Accept",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.accept );
-        ("S3OutputPath", Smaws_Lib.Jmespath.String x.s3_output_path);
+        Smaws_Lib.Waiter.Convert.optional "KmsKeyId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.kms_key_id;
+        Smaws_Lib.Waiter.Convert.optional "AssembleWith"
+          (fun v -> jmespath_of_assembly_type v)
+          x.assemble_with;
+        Smaws_Lib.Waiter.Convert.optional "Accept" (fun v -> Smaws_Lib.Jmespath.String v) x.accept;
+        Smaws_Lib.Waiter.Convert.required "S3OutputPath"
+          (Smaws_Lib.Jmespath.String x.s3_output_path);
       ]
 
   and jmespath_of_assembly_type (x : assembly_type) =
@@ -16350,18 +16224,19 @@ module Waiters = struct
       (match x with LINE -> "Line" | NONE -> "None" | Unknown_value v -> v)
 
   and jmespath_of_transform_input (x : transform_input) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "SplitType",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_split_type v) x.split_type );
-        ( "CompressionType",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_compression_type v)
-            x.compression_type );
-        ( "ContentType",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.content_type
-        );
-        ("DataSource", jmespath_of_transform_data_source x.data_source);
+        Smaws_Lib.Waiter.Convert.optional "SplitType"
+          (fun v -> jmespath_of_split_type v)
+          x.split_type;
+        Smaws_Lib.Waiter.Convert.optional "CompressionType"
+          (fun v -> jmespath_of_compression_type v)
+          x.compression_type;
+        Smaws_Lib.Waiter.Convert.optional "ContentType"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.content_type;
+        Smaws_Lib.Waiter.Convert.required "DataSource"
+          (jmespath_of_transform_data_source x.data_source);
       ]
 
   and jmespath_of_split_type (x : split_type) =
@@ -16374,14 +16249,17 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_transform_data_source (x : transform_data_source) =
-    Smaws_Lib.Jmespath.Object
-      [ ("S3DataSource", jmespath_of_transform_s3_data_source x.s3_data_source) ]
+    Smaws_Lib.Waiter.Convert.object_
+      [
+        Smaws_Lib.Waiter.Convert.required "S3DataSource"
+          (jmespath_of_transform_s3_data_source x.s3_data_source);
+      ]
 
   and jmespath_of_transform_s3_data_source (x : transform_s3_data_source) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("S3Uri", Smaws_Lib.Jmespath.String x.s3_uri);
-        ("S3DataType", jmespath_of_s3_data_type x.s3_data_type);
+        Smaws_Lib.Waiter.Convert.required "S3Uri" (Smaws_Lib.Jmespath.String x.s3_uri);
+        Smaws_Lib.Waiter.Convert.required "S3DataType" (jmespath_of_s3_data_type x.s3_data_type);
       ]
 
   and jmespath_of_transform_environment_map (x : transform_environment_map) =
@@ -16399,16 +16277,14 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_model_client_config (x : model_client_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "InvocationsMaxRetries",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.invocations_max_retries );
-        ( "InvocationsTimeoutInSeconds",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.invocations_timeout_in_seconds );
+        Smaws_Lib.Waiter.Convert.optional "InvocationsMaxRetries"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.invocations_max_retries;
+        Smaws_Lib.Waiter.Convert.optional "InvocationsTimeoutInSeconds"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.invocations_timeout_in_seconds;
       ]
 
   and jmespath_of_transform_job_status (x : transform_job_status) =

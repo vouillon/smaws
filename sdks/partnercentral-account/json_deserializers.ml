@@ -812,175 +812,6 @@ let partner_domain_of_yojson tree path =
 
 let partner_domain_list_of_yojson tree path = list_of_yojson partner_domain_of_yojson tree path
 
-let list_tags_for_resource_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     resource_arn =
-       value_for_key_or ~default:"" taggable_resource_arn_of_yojson "ResourceArn" _list path;
-   }
-    : list_tags_for_resource_response)
-
-let get_verification_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     completed_at = option_of_yojson (value_for_key date_time_of_yojson "CompletedAt") _list path;
-     started_at =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         date_time_of_yojson "StartedAt" _list path;
-     verification_response_details =
-       value_for_key_or
-         ~default:(Unknown_value "" : verification_response_details)
-         verification_response_details_of_yojson "VerificationResponseDetails" _list path;
-     verification_status_reason =
-       option_of_yojson
-         (value_for_key verification_status_reason_of_yojson "VerificationStatusReason")
-         _list path;
-     verification_status =
-       value_for_key_or
-         ~default:(Unknown_value "" : verification_status)
-         verification_status_of_yojson "VerificationStatus" _list path;
-     verification_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : verification_type)
-         verification_type_of_yojson "VerificationType" _list path;
-   }
-    : get_verification_response)
-
-let account_summary_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" unicode_string_of_yojson "Name" _list path }
-    : account_summary)
-
-let participant_of_yojson (tree : t) path =
-  let key, value_ = union_member_of_yojson tree path in
-  (match key with
-   | "Account" -> Account (account_summary_of_yojson value_ path)
-   | "SellerProfile" -> SellerProfile (seller_profile_summary_of_yojson value_ path)
-   | "PartnerProfile" -> PartnerProfile (partner_profile_summary_of_yojson value_ path)
-   | unknown -> Unknown_value unknown
-    : participant)
-
-let next_token_of_yojson = string_of_yojson
-
-let list_partners_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     partner_summary_list =
-       value_for_key_or ~default:[] partner_summary_list_of_yojson "PartnerSummaryList" _list path;
-   }
-    : list_partners_response)
-
-let connection_arn_of_yojson = string_of_yojson
-let aws_account_id_of_yojson = string_of_yojson
-
-let connection_type_status_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "CANCELED" -> CANCELED
-    | `String "ACTIVE" -> ACTIVE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ConnectionTypeStatus")
-     : connection_type_status)
-    : connection_type_status)
-
-let connection_type_summary_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     other_participant =
-       value_for_key_or
-         ~default:(Unknown_value "" : participant)
-         participant_of_yojson "OtherParticipant" _list path;
-     status =
-       value_for_key_or
-         ~default:(Unknown_value "" : connection_type_status)
-         connection_type_status_of_yojson "Status" _list path;
-   }
-    : connection_type_summary)
-
-let connection_type_summary_map_of_yojson tree path =
-  map_of_yojson connection_type_of_yojson connection_type_summary_of_yojson tree path
-
-let connection_summary_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     connection_types =
-       value_for_key_or ~default:[] connection_type_summary_map_of_yojson "ConnectionTypes" _list
-         path;
-     updated_at =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         date_time_of_yojson "UpdatedAt" _list path;
-     other_participant_account_id =
-       value_for_key_or ~default:"" aws_account_id_of_yojson "OtherParticipantAccountId" _list path;
-     arn = value_for_key_or ~default:"" connection_arn_of_yojson "Arn" _list path;
-     id = value_for_key_or ~default:"" connection_id_of_yojson "Id" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : connection_summary)
-
-let connection_summary_list_of_yojson tree path =
-  list_of_yojson connection_summary_of_yojson tree path
-
-let list_connections_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     connection_summaries =
-       value_for_key_or ~default:[] connection_summary_list_of_yojson "ConnectionSummaries" _list
-         path;
-   }
-    : list_connections_response)
-
-let connection_invitation_summary_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     status =
-       value_for_key_or
-         ~default:(Unknown_value "" : invitation_status)
-         invitation_status_of_yojson "Status" _list path;
-     participant_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : participant_type)
-         participant_type_of_yojson "ParticipantType" _list path;
-     other_participant_identifier =
-       value_for_key_or ~default:"" participant_identifier_of_yojson "OtherParticipantIdentifier"
-         _list path;
-     expires_at = option_of_yojson (value_for_key date_time_of_yojson "ExpiresAt") _list path;
-     updated_at =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         date_time_of_yojson "UpdatedAt" _list path;
-     created_at =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         date_time_of_yojson "CreatedAt" _list path;
-     connection_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : connection_type)
-         connection_type_of_yojson "ConnectionType" _list path;
-     connection_id =
-       option_of_yojson (value_for_key connection_id_of_yojson "ConnectionId") _list path;
-     arn = value_for_key_or ~default:"" connection_invitation_arn_of_yojson "Arn" _list path;
-     id = value_for_key_or ~default:"" connection_invitation_id_of_yojson "Id" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : connection_invitation_summary)
-
-let connection_invitation_summary_list_of_yojson tree path =
-  list_of_yojson connection_invitation_summary_of_yojson tree path
-
-let list_connection_invitations_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     connection_invitation_summaries =
-       value_for_key_or ~default:[] connection_invitation_summary_list_of_yojson
-         "ConnectionInvitationSummaries" _list path;
-   }
-    : list_connection_invitations_response)
-
 let get_profile_visibility_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1031,6 +862,76 @@ let get_profile_update_task_response_of_yojson tree path =
    }
     : get_profile_update_task_response)
 
+let get_alliance_lead_contact_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     alliance_lead_contact =
+       value_for_key_or
+         ~default:
+           ({ business_title = ""; email = ""; last_name = ""; first_name = "" }
+             : alliance_lead_contact)
+         alliance_lead_contact_of_yojson "AllianceLeadContact" _list path;
+     id = value_for_key_or ~default:"" partner_id_of_yojson "Id" _list path;
+     arn = value_for_key_or ~default:"" partner_arn_of_yojson "Arn" _list path;
+     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
+   }
+    : get_alliance_lead_contact_response)
+
+let disassociate_aws_training_certification_email_domain_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let cancel_profile_update_task_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     error_detail_list =
+       option_of_yojson (value_for_key error_detail_list_of_yojson "ErrorDetailList") _list path;
+     ended_at = option_of_yojson (value_for_key date_time_of_yojson "EndedAt") _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : profile_task_status)
+         profile_task_status_of_yojson "Status" _list path;
+     started_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_time_of_yojson "StartedAt" _list path;
+     task_details =
+       value_for_key_or
+         ~default:
+           ({
+              localized_contents = None;
+              translation_source_locale = "";
+              industry_segments = [];
+              primary_solution_type = (Unknown_value "" : primary_solution_type);
+              logo_url = "";
+              website_url = "";
+              description = "";
+              display_name = "";
+            }
+             : task_details)
+         task_details_of_yojson "TaskDetails" _list path;
+     task_id = value_for_key_or ~default:"" profile_task_id_of_yojson "TaskId" _list path;
+     id = value_for_key_or ~default:"" partner_id_of_yojson "Id" _list path;
+     arn = value_for_key_or ~default:"" partner_arn_of_yojson "Arn" _list path;
+     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
+   }
+    : cancel_profile_update_task_response)
+
+let associate_aws_training_certification_email_domain_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let next_token_of_yojson = string_of_yojson
+
+let list_partners_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
+     partner_summary_list =
+       value_for_key_or ~default:[] partner_summary_list_of_yojson "PartnerSummaryList" _list path;
+   }
+    : list_partners_response)
+
 let get_partner_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1065,131 +966,6 @@ let get_partner_response_of_yojson tree path =
      catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
    }
     : get_partner_response)
-
-let connection_type_detail_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     other_participant =
-       value_for_key_or
-         ~default:(Unknown_value "" : participant)
-         participant_of_yojson "OtherParticipant" _list path;
-     canceled_by = option_of_yojson (value_for_key aws_account_id_of_yojson "CanceledBy") _list path;
-     canceled_at = option_of_yojson (value_for_key date_time_of_yojson "CanceledAt") _list path;
-     status =
-       value_for_key_or
-         ~default:(Unknown_value "" : connection_type_status)
-         connection_type_status_of_yojson "Status" _list path;
-     inviter_name =
-       value_for_key_or ~default:"" sensitive_unicode_string_of_yojson "InviterName" _list path;
-     inviter_email = value_for_key_or ~default:"" email_of_yojson "InviterEmail" _list path;
-     created_at =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         date_time_of_yojson "CreatedAt" _list path;
-   }
-    : connection_type_detail)
-
-let connection_type_detail_map_of_yojson tree path =
-  map_of_yojson connection_type_of_yojson connection_type_detail_of_yojson tree path
-
-let get_connection_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     connection_types =
-       value_for_key_or ~default:[] connection_type_detail_map_of_yojson "ConnectionTypes" _list
-         path;
-     updated_at =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         date_time_of_yojson "UpdatedAt" _list path;
-     other_participant_account_id =
-       value_for_key_or ~default:"" aws_account_id_of_yojson "OtherParticipantAccountId" _list path;
-     arn = value_for_key_or ~default:"" connection_arn_of_yojson "Arn" _list path;
-     id = value_for_key_or ~default:"" connection_id_of_yojson "Id" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : get_connection_response)
-
-let get_connection_preferences_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     revision = value_for_key_or ~default:0L revision_of_yojson "Revision" _list path;
-     updated_at =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         date_time_of_yojson "UpdatedAt" _list path;
-     excluded_participant_ids =
-       option_of_yojson
-         (value_for_key participant_identifier_list_of_yojson "ExcludedParticipantIds")
-         _list path;
-     access_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : access_type)
-         access_type_of_yojson "AccessType" _list path;
-     arn = value_for_key_or ~default:"" connection_preferences_arn_of_yojson "Arn" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : get_connection_preferences_response)
-
-let get_connection_invitation_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     inviter_name =
-       value_for_key_or ~default:"" sensitive_unicode_string_of_yojson "InviterName" _list path;
-     inviter_email = value_for_key_or ~default:"" email_of_yojson "InviterEmail" _list path;
-     invitation_message =
-       value_for_key_or ~default:"" unicode_string_including_new_line_of_yojson "InvitationMessage"
-         _list path;
-     status =
-       value_for_key_or
-         ~default:(Unknown_value "" : invitation_status)
-         invitation_status_of_yojson "Status" _list path;
-     participant_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : participant_type)
-         participant_type_of_yojson "ParticipantType" _list path;
-     other_participant_identifier =
-       value_for_key_or ~default:"" participant_identifier_of_yojson "OtherParticipantIdentifier"
-         _list path;
-     expires_at = option_of_yojson (value_for_key date_time_of_yojson "ExpiresAt") _list path;
-     updated_at =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         date_time_of_yojson "UpdatedAt" _list path;
-     created_at =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         date_time_of_yojson "CreatedAt" _list path;
-     connection_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : connection_type)
-         connection_type_of_yojson "ConnectionType" _list path;
-     connection_id =
-       option_of_yojson (value_for_key connection_id_of_yojson "ConnectionId") _list path;
-     arn = value_for_key_or ~default:"" connection_invitation_arn_of_yojson "Arn" _list path;
-     id = value_for_key_or ~default:"" connection_invitation_id_of_yojson "Id" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : get_connection_invitation_response)
-
-let get_alliance_lead_contact_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     alliance_lead_contact =
-       value_for_key_or
-         ~default:
-           ({ business_title = ""; email = ""; last_name = ""; first_name = "" }
-             : alliance_lead_contact)
-         alliance_lead_contact_of_yojson "AllianceLeadContact" _list path;
-     id = value_for_key_or ~default:"" partner_id_of_yojson "Id" _list path;
-     arn = value_for_key_or ~default:"" partner_arn_of_yojson "Arn" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : get_alliance_lead_contact_response)
-
-let disassociate_aws_training_certification_email_domain_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
 
 let create_partner_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1232,100 +1008,57 @@ let create_partner_response_of_yojson tree path =
    }
     : create_partner_response)
 
-let create_connection_invitation_response_of_yojson tree path =
+let connection_arn_of_yojson = string_of_yojson
+let aws_account_id_of_yojson = string_of_yojson
+
+let connection_type_status_of_yojson (tree : t) path =
+  ((match tree with
+    | `String "CANCELED" -> CANCELED
+    | `String "ACTIVE" -> ACTIVE
+    | `String value -> Unknown_value value
+    | _ -> raise (deserialize_wrong_type_error path "ConnectionTypeStatus")
+     : connection_type_status)
+    : connection_type_status)
+
+let account_summary_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ name = value_for_key_or ~default:"" unicode_string_of_yojson "Name" _list path }
+    : account_summary)
+
+let participant_of_yojson (tree : t) path =
+  let key, value_ = union_member_of_yojson tree path in
+  (match key with
+   | "Account" -> Account (account_summary_of_yojson value_ path)
+   | "SellerProfile" -> SellerProfile (seller_profile_summary_of_yojson value_ path)
+   | "PartnerProfile" -> PartnerProfile (partner_profile_summary_of_yojson value_ path)
+   | unknown -> Unknown_value unknown
+    : participant)
+
+let connection_type_detail_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
+     other_participant =
+       value_for_key_or
+         ~default:(Unknown_value "" : participant)
+         participant_of_yojson "OtherParticipant" _list path;
+     canceled_by = option_of_yojson (value_for_key aws_account_id_of_yojson "CanceledBy") _list path;
+     canceled_at = option_of_yojson (value_for_key date_time_of_yojson "CanceledAt") _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : connection_type_status)
+         connection_type_status_of_yojson "Status" _list path;
      inviter_name =
        value_for_key_or ~default:"" sensitive_unicode_string_of_yojson "InviterName" _list path;
      inviter_email = value_for_key_or ~default:"" email_of_yojson "InviterEmail" _list path;
-     invitation_message =
-       value_for_key_or ~default:"" unicode_string_including_new_line_of_yojson "InvitationMessage"
-         _list path;
-     status =
-       value_for_key_or
-         ~default:(Unknown_value "" : invitation_status)
-         invitation_status_of_yojson "Status" _list path;
-     participant_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : participant_type)
-         participant_type_of_yojson "ParticipantType" _list path;
-     other_participant_identifier =
-       value_for_key_or ~default:"" participant_identifier_of_yojson "OtherParticipantIdentifier"
-         _list path;
-     expires_at = option_of_yojson (value_for_key date_time_of_yojson "ExpiresAt") _list path;
-     updated_at =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         date_time_of_yojson "UpdatedAt" _list path;
      created_at =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          date_time_of_yojson "CreatedAt" _list path;
-     connection_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : connection_type)
-         connection_type_of_yojson "ConnectionType" _list path;
-     connection_id =
-       option_of_yojson (value_for_key connection_id_of_yojson "ConnectionId") _list path;
-     arn = value_for_key_or ~default:"" connection_invitation_arn_of_yojson "Arn" _list path;
-     id = value_for_key_or ~default:"" connection_invitation_id_of_yojson "Id" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
    }
-    : create_connection_invitation_response)
+    : connection_type_detail)
 
-let connection_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     connection_types =
-       value_for_key_or ~default:[] connection_type_detail_map_of_yojson "ConnectionTypes" _list
-         path;
-     updated_at =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         date_time_of_yojson "UpdatedAt" _list path;
-     other_participant_account_id =
-       value_for_key_or ~default:"" aws_account_id_of_yojson "OtherParticipantAccountId" _list path;
-     arn = value_for_key_or ~default:"" connection_arn_of_yojson "Arn" _list path;
-     id = value_for_key_or ~default:"" connection_id_of_yojson "Id" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : connection)
-
-let cancel_profile_update_task_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     error_detail_list =
-       option_of_yojson (value_for_key error_detail_list_of_yojson "ErrorDetailList") _list path;
-     ended_at = option_of_yojson (value_for_key date_time_of_yojson "EndedAt") _list path;
-     status =
-       value_for_key_or
-         ~default:(Unknown_value "" : profile_task_status)
-         profile_task_status_of_yojson "Status" _list path;
-     started_at =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         date_time_of_yojson "StartedAt" _list path;
-     task_details =
-       value_for_key_or
-         ~default:
-           ({
-              localized_contents = None;
-              translation_source_locale = "";
-              industry_segments = [];
-              primary_solution_type = (Unknown_value "" : primary_solution_type);
-              logo_url = "";
-              website_url = "";
-              description = "";
-              display_name = "";
-            }
-             : task_details)
-         task_details_of_yojson "TaskDetails" _list path;
-     task_id = value_for_key_or ~default:"" profile_task_id_of_yojson "TaskId" _list path;
-     id = value_for_key_or ~default:"" partner_id_of_yojson "Id" _list path;
-     arn = value_for_key_or ~default:"" partner_arn_of_yojson "Arn" _list path;
-     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
-   }
-    : cancel_profile_update_task_response)
+let connection_type_detail_map_of_yojson tree path =
+  map_of_yojson connection_type_of_yojson connection_type_detail_of_yojson tree path
 
 let cancel_connection_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1344,6 +1077,93 @@ let cancel_connection_response_of_yojson tree path =
      catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
    }
     : cancel_connection_response)
+
+let connection_type_summary_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     other_participant =
+       value_for_key_or
+         ~default:(Unknown_value "" : participant)
+         participant_of_yojson "OtherParticipant" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : connection_type_status)
+         connection_type_status_of_yojson "Status" _list path;
+   }
+    : connection_type_summary)
+
+let connection_type_summary_map_of_yojson tree path =
+  map_of_yojson connection_type_of_yojson connection_type_summary_of_yojson tree path
+
+let connection_summary_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     connection_types =
+       value_for_key_or ~default:[] connection_type_summary_map_of_yojson "ConnectionTypes" _list
+         path;
+     updated_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_time_of_yojson "UpdatedAt" _list path;
+     other_participant_account_id =
+       value_for_key_or ~default:"" aws_account_id_of_yojson "OtherParticipantAccountId" _list path;
+     arn = value_for_key_or ~default:"" connection_arn_of_yojson "Arn" _list path;
+     id = value_for_key_or ~default:"" connection_id_of_yojson "Id" _list path;
+     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
+   }
+    : connection_summary)
+
+let connection_summary_list_of_yojson tree path =
+  list_of_yojson connection_summary_of_yojson tree path
+
+let list_connections_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
+     connection_summaries =
+       value_for_key_or ~default:[] connection_summary_list_of_yojson "ConnectionSummaries" _list
+         path;
+   }
+    : list_connections_response)
+
+let get_connection_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     connection_types =
+       value_for_key_or ~default:[] connection_type_detail_map_of_yojson "ConnectionTypes" _list
+         path;
+     updated_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_time_of_yojson "UpdatedAt" _list path;
+     other_participant_account_id =
+       value_for_key_or ~default:"" aws_account_id_of_yojson "OtherParticipantAccountId" _list path;
+     arn = value_for_key_or ~default:"" connection_arn_of_yojson "Arn" _list path;
+     id = value_for_key_or ~default:"" connection_id_of_yojson "Id" _list path;
+     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
+   }
+    : get_connection_response)
+
+let get_connection_preferences_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     revision = value_for_key_or ~default:0L revision_of_yojson "Revision" _list path;
+     updated_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_time_of_yojson "UpdatedAt" _list path;
+     excluded_participant_ids =
+       option_of_yojson
+         (value_for_key participant_identifier_list_of_yojson "ExcludedParticipantIds")
+         _list path;
+     access_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : access_type)
+         access_type_of_yojson "AccessType" _list path;
+     arn = value_for_key_or ~default:"" connection_preferences_arn_of_yojson "Arn" _list path;
+     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
+   }
+    : get_connection_preferences_response)
 
 let cancel_connection_invitation_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1386,9 +1206,23 @@ let cancel_connection_invitation_response_of_yojson tree path =
    }
     : cancel_connection_invitation_response)
 
-let associate_aws_training_certification_email_domain_response_of_yojson tree path =
+let connection_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  (() : unit)
+  ({
+     connection_types =
+       value_for_key_or ~default:[] connection_type_detail_map_of_yojson "ConnectionTypes" _list
+         path;
+     updated_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_time_of_yojson "UpdatedAt" _list path;
+     other_participant_account_id =
+       value_for_key_or ~default:"" aws_account_id_of_yojson "OtherParticipantAccountId" _list path;
+     arn = value_for_key_or ~default:"" connection_arn_of_yojson "Arn" _list path;
+     id = value_for_key_or ~default:"" connection_id_of_yojson "Id" _list path;
+     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
+   }
+    : connection)
 
 let accept_connection_invitation_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1408,3 +1242,169 @@ let accept_connection_invitation_response_of_yojson tree path =
          connection_of_yojson "Connection" _list path;
    }
     : accept_connection_invitation_response)
+
+let connection_invitation_summary_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : invitation_status)
+         invitation_status_of_yojson "Status" _list path;
+     participant_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : participant_type)
+         participant_type_of_yojson "ParticipantType" _list path;
+     other_participant_identifier =
+       value_for_key_or ~default:"" participant_identifier_of_yojson "OtherParticipantIdentifier"
+         _list path;
+     expires_at = option_of_yojson (value_for_key date_time_of_yojson "ExpiresAt") _list path;
+     updated_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_time_of_yojson "UpdatedAt" _list path;
+     created_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_time_of_yojson "CreatedAt" _list path;
+     connection_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : connection_type)
+         connection_type_of_yojson "ConnectionType" _list path;
+     connection_id =
+       option_of_yojson (value_for_key connection_id_of_yojson "ConnectionId") _list path;
+     arn = value_for_key_or ~default:"" connection_invitation_arn_of_yojson "Arn" _list path;
+     id = value_for_key_or ~default:"" connection_invitation_id_of_yojson "Id" _list path;
+     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
+   }
+    : connection_invitation_summary)
+
+let connection_invitation_summary_list_of_yojson tree path =
+  list_of_yojson connection_invitation_summary_of_yojson tree path
+
+let list_connection_invitations_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
+     connection_invitation_summaries =
+       value_for_key_or ~default:[] connection_invitation_summary_list_of_yojson
+         "ConnectionInvitationSummaries" _list path;
+   }
+    : list_connection_invitations_response)
+
+let get_connection_invitation_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     inviter_name =
+       value_for_key_or ~default:"" sensitive_unicode_string_of_yojson "InviterName" _list path;
+     inviter_email = value_for_key_or ~default:"" email_of_yojson "InviterEmail" _list path;
+     invitation_message =
+       value_for_key_or ~default:"" unicode_string_including_new_line_of_yojson "InvitationMessage"
+         _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : invitation_status)
+         invitation_status_of_yojson "Status" _list path;
+     participant_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : participant_type)
+         participant_type_of_yojson "ParticipantType" _list path;
+     other_participant_identifier =
+       value_for_key_or ~default:"" participant_identifier_of_yojson "OtherParticipantIdentifier"
+         _list path;
+     expires_at = option_of_yojson (value_for_key date_time_of_yojson "ExpiresAt") _list path;
+     updated_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_time_of_yojson "UpdatedAt" _list path;
+     created_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_time_of_yojson "CreatedAt" _list path;
+     connection_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : connection_type)
+         connection_type_of_yojson "ConnectionType" _list path;
+     connection_id =
+       option_of_yojson (value_for_key connection_id_of_yojson "ConnectionId") _list path;
+     arn = value_for_key_or ~default:"" connection_invitation_arn_of_yojson "Arn" _list path;
+     id = value_for_key_or ~default:"" connection_invitation_id_of_yojson "Id" _list path;
+     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
+   }
+    : get_connection_invitation_response)
+
+let create_connection_invitation_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     inviter_name =
+       value_for_key_or ~default:"" sensitive_unicode_string_of_yojson "InviterName" _list path;
+     inviter_email = value_for_key_or ~default:"" email_of_yojson "InviterEmail" _list path;
+     invitation_message =
+       value_for_key_or ~default:"" unicode_string_including_new_line_of_yojson "InvitationMessage"
+         _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : invitation_status)
+         invitation_status_of_yojson "Status" _list path;
+     participant_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : participant_type)
+         participant_type_of_yojson "ParticipantType" _list path;
+     other_participant_identifier =
+       value_for_key_or ~default:"" participant_identifier_of_yojson "OtherParticipantIdentifier"
+         _list path;
+     expires_at = option_of_yojson (value_for_key date_time_of_yojson "ExpiresAt") _list path;
+     updated_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_time_of_yojson "UpdatedAt" _list path;
+     created_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_time_of_yojson "CreatedAt" _list path;
+     connection_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : connection_type)
+         connection_type_of_yojson "ConnectionType" _list path;
+     connection_id =
+       option_of_yojson (value_for_key connection_id_of_yojson "ConnectionId") _list path;
+     arn = value_for_key_or ~default:"" connection_invitation_arn_of_yojson "Arn" _list path;
+     id = value_for_key_or ~default:"" connection_invitation_id_of_yojson "Id" _list path;
+     catalog = value_for_key_or ~default:"" catalog_of_yojson "Catalog" _list path;
+   }
+    : create_connection_invitation_response)
+
+let list_tags_for_resource_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
+     resource_arn =
+       value_for_key_or ~default:"" taggable_resource_arn_of_yojson "ResourceArn" _list path;
+   }
+    : list_tags_for_resource_response)
+
+let get_verification_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     completed_at = option_of_yojson (value_for_key date_time_of_yojson "CompletedAt") _list path;
+     started_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_time_of_yojson "StartedAt" _list path;
+     verification_response_details =
+       value_for_key_or
+         ~default:(Unknown_value "" : verification_response_details)
+         verification_response_details_of_yojson "VerificationResponseDetails" _list path;
+     verification_status_reason =
+       option_of_yojson
+         (value_for_key verification_status_reason_of_yojson "VerificationStatusReason")
+         _list path;
+     verification_status =
+       value_for_key_or
+         ~default:(Unknown_value "" : verification_status)
+         verification_status_of_yojson "VerificationStatus" _list path;
+     verification_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : verification_type)
+         verification_type_of_yojson "VerificationType" _list path;
+   }
+    : get_verification_response)

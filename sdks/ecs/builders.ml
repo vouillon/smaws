@@ -1565,9 +1565,151 @@ let make_task_volume_configuration
     ~name:(name_ : ecs_volume_name) () =
   ({ managed_ebs_volume = managed_ebs_volume_; name = name_ } : task_volume_configuration)
 
-let make_task_definition_placement_constraint ?expression:(expression_ : string_ option)
-    ?type_:(type__ : task_definition_placement_constraint_type option) () =
-  ({ expression = expression_; type_ = type__ } : task_definition_placement_constraint)
+let make_describe_task_sets_response ?failures:(failures_ : failures option)
+    ?task_sets:(task_sets_ : task_sets option) () =
+  ({ failures = failures_; task_sets = task_sets_ } : describe_task_sets_response)
+
+let make_describe_task_sets_request ?include_:(include__ : task_set_field_list option)
+    ?task_sets:(task_sets_ : string_list option) ~service:(service_ : string_)
+    ~cluster:(cluster_ : string_) () =
+  ({ include_ = include__; task_sets = task_sets_; service = service_; cluster = cluster_ }
+    : describe_task_sets_request)
+
+let make_create_task_set_response ?task_set:(task_set_ : task_set option) () =
+  ({ task_set = task_set_ } : create_task_set_response)
+
+let make_create_task_set_request ?tags:(tags_ : tags option)
+    ?client_token:(client_token_ : string_ option) ?scale:(scale_ : scale option)
+    ?platform_version:(platform_version_ : string_ option)
+    ?capacity_provider_strategy:(capacity_provider_strategy_ : capacity_provider_strategy option)
+    ?launch_type:(launch_type_ : launch_type option)
+    ?service_registries:(service_registries_ : service_registries option)
+    ?load_balancers:(load_balancers_ : load_balancers option)
+    ?network_configuration:(network_configuration_ : network_configuration option)
+    ?external_id:(external_id_ : string_ option) ~task_definition:(task_definition_ : string_)
+    ~cluster:(cluster_ : string_) ~service:(service_ : string_) () =
+  ({
+     tags = tags_;
+     client_token = client_token_;
+     scale = scale_;
+     platform_version = platform_version_;
+     capacity_provider_strategy = capacity_provider_strategy_;
+     launch_type = launch_type_;
+     service_registries = service_registries_;
+     load_balancers = load_balancers_;
+     network_configuration = network_configuration_;
+     task_definition = task_definition_;
+     external_id = external_id_;
+     cluster = cluster_;
+     service = service_;
+   }
+    : create_task_set_request)
+
+let make_delete_task_set_response ?task_set:(task_set_ : task_set option) () =
+  ({ task_set = task_set_ } : delete_task_set_response)
+
+let make_delete_task_set_request ?force:(force_ : boxed_boolean option)
+    ~task_set:(task_set_ : string_) ~service:(service_ : string_) ~cluster:(cluster_ : string_) () =
+  ({ force = force_; task_set = task_set_; service = service_; cluster = cluster_ }
+    : delete_task_set_request)
+
+let make_stop_task_response ?task:(task_ : task option) () = ({ task = task_ } : stop_task_response)
+
+let make_stop_task_request ?reason:(reason_ : string_ option) ?cluster:(cluster_ : string_ option)
+    ~task:(task_ : string_) () =
+  ({ reason = reason_; task = task_; cluster = cluster_ } : stop_task_request)
+
+let make_start_task_response ?failures:(failures_ : failures option) ?tasks:(tasks_ : tasks option)
+    () =
+  ({ failures = failures_; tasks = tasks_ } : start_task_response)
+
+let make_start_task_request
+    ?volume_configurations:(volume_configurations_ : task_volume_configurations option)
+    ?tags:(tags_ : tags option) ?started_by:(started_by_ : string_ option)
+    ?reference_id:(reference_id_ : string_ option)
+    ?propagate_tags:(propagate_tags_ : propagate_tags option)
+    ?overrides:(overrides_ : task_override option)
+    ?network_configuration:(network_configuration_ : network_configuration option)
+    ?group:(group_ : string_ option)
+    ?enable_execute_command:(enable_execute_command_ : boolean_ option)
+    ?enable_ecs_managed_tags:(enable_ecs_managed_tags_ : boolean_ option)
+    ?cluster:(cluster_ : string_ option) ~task_definition:(task_definition_ : string_)
+    ~container_instances:(container_instances_ : string_list) () =
+  ({
+     volume_configurations = volume_configurations_;
+     task_definition = task_definition_;
+     tags = tags_;
+     started_by = started_by_;
+     reference_id = reference_id_;
+     propagate_tags = propagate_tags_;
+     overrides = overrides_;
+     network_configuration = network_configuration_;
+     group = group_;
+     enable_execute_command = enable_execute_command_;
+     enable_ecs_managed_tags = enable_ecs_managed_tags_;
+     container_instances = container_instances_;
+     cluster = cluster_;
+   }
+    : start_task_request)
+
+let make_run_task_response ?failures:(failures_ : failures option) ?tasks:(tasks_ : tasks option) ()
+    =
+  ({ failures = failures_; tasks = tasks_ } : run_task_response)
+
+let make_run_task_request
+    ?volume_configurations:(volume_configurations_ : task_volume_configurations option)
+    ?client_token:(client_token_ : string_ option) ?tags:(tags_ : tags option)
+    ?started_by:(started_by_ : string_ option) ?reference_id:(reference_id_ : string_ option)
+    ?propagate_tags:(propagate_tags_ : propagate_tags option)
+    ?platform_version:(platform_version_ : string_ option)
+    ?placement_strategy:(placement_strategy_ : placement_strategies option)
+    ?placement_constraints:(placement_constraints_ : placement_constraints option)
+    ?overrides:(overrides_ : task_override option)
+    ?network_configuration:(network_configuration_ : network_configuration option)
+    ?launch_type:(launch_type_ : launch_type option) ?group:(group_ : string_ option)
+    ?enable_execute_command:(enable_execute_command_ : boolean_ option)
+    ?enable_ecs_managed_tags:(enable_ecs_managed_tags_ : boolean_ option)
+    ?count:(count_ : boxed_integer option) ?cluster:(cluster_ : string_ option)
+    ?capacity_provider_strategy:(capacity_provider_strategy_ : capacity_provider_strategy option)
+    ~task_definition:(task_definition_ : string_) () =
+  ({
+     volume_configurations = volume_configurations_;
+     client_token = client_token_;
+     task_definition = task_definition_;
+     tags = tags_;
+     started_by = started_by_;
+     reference_id = reference_id_;
+     propagate_tags = propagate_tags_;
+     platform_version = platform_version_;
+     placement_strategy = placement_strategy_;
+     placement_constraints = placement_constraints_;
+     overrides = overrides_;
+     network_configuration = network_configuration_;
+     launch_type = launch_type_;
+     group = group_;
+     enable_execute_command = enable_execute_command_;
+     enable_ecs_managed_tags = enable_ecs_managed_tags_;
+     count = count_;
+     cluster = cluster_;
+     capacity_provider_strategy = capacity_provider_strategy_;
+   }
+    : run_task_request)
+
+let make_get_task_protection_response ?failures:(failures_ : failures option)
+    ?protected_tasks:(protected_tasks_ : protected_tasks option) () =
+  ({ failures = failures_; protected_tasks = protected_tasks_ } : get_task_protection_response)
+
+let make_get_task_protection_request ?tasks:(tasks_ : string_list option)
+    ~cluster:(cluster_ : string_) () =
+  ({ tasks = tasks_; cluster = cluster_ } : get_task_protection_request)
+
+let make_describe_tasks_response ?failures:(failures_ : failures option)
+    ?tasks:(tasks_ : tasks option) () =
+  ({ failures = failures_; tasks = tasks_ } : describe_tasks_response)
+
+let make_describe_tasks_request ?include_:(include__ : task_field_list option)
+    ?cluster:(cluster_ : string_ option) ~tasks:(tasks_ : string_list) () =
+  ({ include_ = include__; tasks = tasks_; cluster = cluster_ } : describe_tasks_request)
 
 let make_repository_credentials ~credentials_parameter:(credentials_parameter_ : string_) () =
   ({ credentials_parameter = credentials_parameter_ } : repository_credentials)
@@ -1739,6 +1881,10 @@ let make_container_definition ?credential_specs:(credential_specs_ : string_list
    }
     : container_definition)
 
+let make_task_definition_placement_constraint ?expression:(expression_ : string_ option)
+    ?type_:(type__ : task_definition_placement_constraint_type option) () =
+  ({ expression = expression_; type_ = type__ } : task_definition_placement_constraint)
+
 let make_runtime_platform ?operating_system_family:(operating_system_family_ : os_family option)
     ?cpu_architecture:(cpu_architecture_ : cpu_architecture option) () =
   ({ operating_system_family = operating_system_family_; cpu_architecture = cpu_architecture_ }
@@ -1800,6 +1946,73 @@ let make_task_definition ?enable_fault_injection:(enable_fault_injection_ : boxe
      task_definition_arn = task_definition_arn_;
    }
     : task_definition)
+
+let make_register_task_definition_response ?tags:(tags_ : tags option)
+    ?task_definition:(task_definition_ : task_definition option) () =
+  ({ tags = tags_; task_definition = task_definition_ } : register_task_definition_response)
+
+let make_register_task_definition_request
+    ?enable_fault_injection:(enable_fault_injection_ : boxed_boolean option)
+    ?runtime_platform:(runtime_platform_ : runtime_platform option)
+    ?ephemeral_storage:(ephemeral_storage_ : ephemeral_storage option)
+    ?inference_accelerators:(inference_accelerators_ : inference_accelerators option)
+    ?proxy_configuration:(proxy_configuration_ : proxy_configuration option)
+    ?ipc_mode:(ipc_mode_ : ipc_mode option) ?pid_mode:(pid_mode_ : pid_mode option)
+    ?tags:(tags_ : tags option) ?memory:(memory_ : string_ option) ?cpu:(cpu_ : string_ option)
+    ?requires_compatibilities:(requires_compatibilities_ : compatibility_list option)
+    ?placement_constraints:(placement_constraints_ : task_definition_placement_constraints option)
+    ?volumes:(volumes_ : volume_list option) ?network_mode:(network_mode_ : network_mode option)
+    ?execution_role_arn:(execution_role_arn_ : string_ option)
+    ?task_role_arn:(task_role_arn_ : string_ option)
+    ~container_definitions:(container_definitions_ : container_definitions)
+    ~family:(family_ : string_) () =
+  ({
+     enable_fault_injection = enable_fault_injection_;
+     runtime_platform = runtime_platform_;
+     ephemeral_storage = ephemeral_storage_;
+     inference_accelerators = inference_accelerators_;
+     proxy_configuration = proxy_configuration_;
+     ipc_mode = ipc_mode_;
+     pid_mode = pid_mode_;
+     tags = tags_;
+     memory = memory_;
+     cpu = cpu_;
+     requires_compatibilities = requires_compatibilities_;
+     placement_constraints = placement_constraints_;
+     volumes = volumes_;
+     container_definitions = container_definitions_;
+     network_mode = network_mode_;
+     execution_role_arn = execution_role_arn_;
+     task_role_arn = task_role_arn_;
+     family = family_;
+   }
+    : register_task_definition_request)
+
+let make_list_task_definitions_response ?next_token:(next_token_ : string_ option)
+    ?task_definition_arns:(task_definition_arns_ : string_list option) () =
+  ({ next_token = next_token_; task_definition_arns = task_definition_arns_ }
+    : list_task_definitions_response)
+
+let make_list_task_definitions_request ?max_results:(max_results_ : boxed_integer option)
+    ?next_token:(next_token_ : string_ option) ?sort:(sort_ : sort_order option)
+    ?status:(status_ : task_definition_status option)
+    ?family_prefix:(family_prefix_ : string_ option) () =
+  ({
+     max_results = max_results_;
+     next_token = next_token_;
+     sort = sort_;
+     status = status_;
+     family_prefix = family_prefix_;
+   }
+    : list_task_definitions_request)
+
+let make_delete_task_definitions_response ?failures:(failures_ : failures option)
+    ?task_definitions:(task_definitions_ : task_definition_list option) () =
+  ({ failures = failures_; task_definitions = task_definitions_ }
+    : delete_task_definitions_response)
+
+let make_delete_task_definitions_request ~task_definitions:(task_definitions_ : string_list) () =
+  ({ task_definitions = task_definitions_ } : delete_task_definitions_request)
 
 let make_tag_resource_response () = (() : unit)
 
@@ -1894,12 +2107,6 @@ let make_submit_attachment_state_changes_request ?cluster:(cluster_ : string_ op
     ~attachments:(attachments_ : attachment_state_changes) () =
   ({ attachments = attachments_; cluster = cluster_ } : submit_attachment_state_changes_request)
 
-let make_stop_task_response ?task:(task_ : task option) () = ({ task = task_ } : stop_task_response)
-
-let make_stop_task_request ?reason:(reason_ : string_ option) ?cluster:(cluster_ : string_ option)
-    ~task:(task_ : string_) () =
-  ({ reason = reason_; task = task_; cluster = cluster_ } : stop_task_request)
-
 let make_stop_service_deployment_response
     ?service_deployment_arn:(service_deployment_arn_ : string_ option) () =
   ({ service_deployment_arn = service_deployment_arn_ } : stop_service_deployment_response)
@@ -1909,39 +2116,6 @@ let make_stop_service_deployment_request
     ~service_deployment_arn:(service_deployment_arn_ : string_) () =
   ({ stop_type = stop_type_; service_deployment_arn = service_deployment_arn_ }
     : stop_service_deployment_request)
-
-let make_start_task_response ?failures:(failures_ : failures option) ?tasks:(tasks_ : tasks option)
-    () =
-  ({ failures = failures_; tasks = tasks_ } : start_task_response)
-
-let make_start_task_request
-    ?volume_configurations:(volume_configurations_ : task_volume_configurations option)
-    ?tags:(tags_ : tags option) ?started_by:(started_by_ : string_ option)
-    ?reference_id:(reference_id_ : string_ option)
-    ?propagate_tags:(propagate_tags_ : propagate_tags option)
-    ?overrides:(overrides_ : task_override option)
-    ?network_configuration:(network_configuration_ : network_configuration option)
-    ?group:(group_ : string_ option)
-    ?enable_execute_command:(enable_execute_command_ : boolean_ option)
-    ?enable_ecs_managed_tags:(enable_ecs_managed_tags_ : boolean_ option)
-    ?cluster:(cluster_ : string_ option) ~task_definition:(task_definition_ : string_)
-    ~container_instances:(container_instances_ : string_list) () =
-  ({
-     volume_configurations = volume_configurations_;
-     task_definition = task_definition_;
-     tags = tags_;
-     started_by = started_by_;
-     reference_id = reference_id_;
-     propagate_tags = propagate_tags_;
-     overrides = overrides_;
-     network_configuration = network_configuration_;
-     group = group_;
-     enable_execute_command = enable_execute_command_;
-     enable_ecs_managed_tags = enable_ecs_managed_tags_;
-     container_instances = container_instances_;
-     cluster = cluster_;
-   }
-    : start_task_request)
 
 let make_setting ?type_:(type__ : setting_type option)
     ?principal_arn:(principal_arn_ : string_ option) ?value:(value_ : string_ option)
@@ -2180,6 +2354,35 @@ let make_service_revision ?monitoring:(monitoring_ : monitoring_configuration op
    }
     : service_revision)
 
+let make_describe_service_revisions_response ?failures:(failures_ : failures option)
+    ?service_revisions:(service_revisions_ : service_revisions option) () =
+  ({ failures = failures_; service_revisions = service_revisions_ }
+    : describe_service_revisions_response)
+
+let make_describe_service_revisions_request
+    ~service_revision_arns:(service_revision_arns_ : string_list) () =
+  ({ service_revision_arns = service_revision_arns_ } : describe_service_revisions_request)
+
+let make_list_services_response ?next_token:(next_token_ : string_ option)
+    ?service_arns:(service_arns_ : string_list option) () =
+  ({ next_token = next_token_; service_arns = service_arns_ } : list_services_response)
+
+let make_list_services_request
+    ?resource_management_type:(resource_management_type_ : resource_management_type option)
+    ?scheduling_strategy:(scheduling_strategy_ : scheduling_strategy option)
+    ?launch_type:(launch_type_ : launch_type option)
+    ?max_results:(max_results_ : boxed_integer option) ?next_token:(next_token_ : string_ option)
+    ?cluster:(cluster_ : string_ option) () =
+  ({
+     resource_management_type = resource_management_type_;
+     scheduling_strategy = scheduling_strategy_;
+     launch_type = launch_type_;
+     max_results = max_results_;
+     next_token = next_token_;
+     cluster = cluster_;
+   }
+    : list_services_request)
+
 let make_service_deployment_brief ?status_reason:(status_reason_ : string_ option)
     ?status:(status_ : service_deployment_status option)
     ?target_service_revision_arn:(target_service_revision_arn_ : string_ option)
@@ -2199,6 +2402,174 @@ let make_service_deployment_brief ?status_reason:(status_reason_ : string_ optio
      service_deployment_arn = service_deployment_arn_;
    }
     : service_deployment_brief)
+
+let make_list_service_deployments_response ?next_token:(next_token_ : string_ option)
+    ?service_deployments:(service_deployments_ : service_deployments_brief option) () =
+  ({ next_token = next_token_; service_deployments = service_deployments_ }
+    : list_service_deployments_response)
+
+let make_created_at ?after:(after_ : timestamp option) ?before:(before_ : timestamp option) () =
+  ({ after = after_; before = before_ } : created_at)
+
+let make_list_service_deployments_request ?max_results:(max_results_ : boxed_integer option)
+    ?next_token:(next_token_ : string_ option) ?created_at:(created_at_ : created_at option)
+    ?status:(status_ : service_deployment_status_list option) ?cluster:(cluster_ : string_ option)
+    ~service:(service_ : string_) () =
+  ({
+     max_results = max_results_;
+     next_token = next_token_;
+     created_at = created_at_;
+     status = status_;
+     cluster = cluster_;
+     service = service_;
+   }
+    : list_service_deployments_request)
+
+let make_describe_services_response ?failures:(failures_ : failures option)
+    ?services:(services_ : services option) () =
+  ({ failures = failures_; services = services_ } : describe_services_response)
+
+let make_describe_services_request ?include_:(include__ : service_field_list option)
+    ?cluster:(cluster_ : string_ option) ~services:(services_ : string_list) () =
+  ({ include_ = include__; services = services_; cluster = cluster_ } : describe_services_request)
+
+let make_ecs_express_gateway_service ?updated_at:(updated_at_ : timestamp option)
+    ?created_at:(created_at_ : timestamp option) ?tags:(tags_ : tags option)
+    ?active_configurations:(active_configurations_ : express_gateway_service_configurations option)
+    ?current_deployment:(current_deployment_ : string_ option)
+    ?status:(status_ : express_gateway_service_status option)
+    ?infrastructure_role_arn:(infrastructure_role_arn_ : string_ option)
+    ?service_arn:(service_arn_ : string_ option) ?service_name:(service_name_ : string_ option)
+    ?cluster:(cluster_ : string_ option) () =
+  ({
+     updated_at = updated_at_;
+     created_at = created_at_;
+     tags = tags_;
+     active_configurations = active_configurations_;
+     current_deployment = current_deployment_;
+     status = status_;
+     infrastructure_role_arn = infrastructure_role_arn_;
+     service_arn = service_arn_;
+     service_name = service_name_;
+     cluster = cluster_;
+   }
+    : ecs_express_gateway_service)
+
+let make_describe_express_gateway_service_response
+    ?service:(service_ : ecs_express_gateway_service option) () =
+  ({ service = service_ } : describe_express_gateway_service_response)
+
+let make_describe_express_gateway_service_request
+    ?include_:(include__ : express_gateway_service_include_list option)
+    ~service_arn:(service_arn_ : string_) () =
+  ({ include_ = include__; service_arn = service_arn_ } : describe_express_gateway_service_request)
+
+let make_delete_service_response ?service:(service_ : service option) () =
+  ({ service = service_ } : delete_service_response)
+
+let make_delete_service_request ?force:(force_ : boxed_boolean option)
+    ?cluster:(cluster_ : string_ option) ~service:(service_ : string_) () =
+  ({ force = force_; service = service_; cluster = cluster_ } : delete_service_request)
+
+let make_delete_express_gateway_service_response
+    ?service:(service_ : ecs_express_gateway_service option) () =
+  ({ service = service_ } : delete_express_gateway_service_response)
+
+let make_delete_express_gateway_service_request ~service_arn:(service_arn_ : string_) () =
+  ({ service_arn = service_arn_ } : delete_express_gateway_service_request)
+
+let make_create_service_response ?service:(service_ : service option) () =
+  ({ service = service_ } : create_service_response)
+
+let make_create_service_request ?monitoring:(monitoring_ : monitoring_configuration option)
+    ?vpc_lattice_configurations:(vpc_lattice_configurations_ : vpc_lattice_configurations option)
+    ?volume_configurations:(volume_configurations_ : service_volume_configurations option)
+    ?service_connect_configuration:
+      (service_connect_configuration_ : service_connect_configuration option)
+    ?enable_execute_command:(enable_execute_command_ : boolean_ option)
+    ?propagate_tags:(propagate_tags_ : propagate_tags option)
+    ?enable_ecs_managed_tags:(enable_ecs_managed_tags_ : boolean_ option)
+    ?tags:(tags_ : tags option)
+    ?deployment_controller:(deployment_controller_ : deployment_controller option)
+    ?scheduling_strategy:(scheduling_strategy_ : scheduling_strategy option)
+    ?health_check_grace_period_seconds:(health_check_grace_period_seconds_ : boxed_integer option)
+    ?network_configuration:(network_configuration_ : network_configuration option)
+    ?placement_strategy:(placement_strategy_ : placement_strategies option)
+    ?placement_constraints:(placement_constraints_ : placement_constraints option)
+    ?deployment_configuration:(deployment_configuration_ : deployment_configuration option)
+    ?role:(role_ : string_ option) ?platform_version:(platform_version_ : string_ option)
+    ?capacity_provider_strategy:(capacity_provider_strategy_ : capacity_provider_strategy option)
+    ?launch_type:(launch_type_ : launch_type option) ?client_token:(client_token_ : string_ option)
+    ?desired_count:(desired_count_ : boxed_integer option)
+    ?service_registries:(service_registries_ : service_registries option)
+    ?load_balancers:(load_balancers_ : load_balancers option)
+    ?availability_zone_rebalancing:
+      (availability_zone_rebalancing_ : availability_zone_rebalancing option)
+    ?task_definition:(task_definition_ : string_ option) ?cluster:(cluster_ : string_ option)
+    ~service_name:(service_name_ : string_) () =
+  ({
+     monitoring = monitoring_;
+     vpc_lattice_configurations = vpc_lattice_configurations_;
+     volume_configurations = volume_configurations_;
+     service_connect_configuration = service_connect_configuration_;
+     enable_execute_command = enable_execute_command_;
+     propagate_tags = propagate_tags_;
+     enable_ecs_managed_tags = enable_ecs_managed_tags_;
+     tags = tags_;
+     deployment_controller = deployment_controller_;
+     scheduling_strategy = scheduling_strategy_;
+     health_check_grace_period_seconds = health_check_grace_period_seconds_;
+     network_configuration = network_configuration_;
+     placement_strategy = placement_strategy_;
+     placement_constraints = placement_constraints_;
+     deployment_configuration = deployment_configuration_;
+     role = role_;
+     platform_version = platform_version_;
+     capacity_provider_strategy = capacity_provider_strategy_;
+     launch_type = launch_type_;
+     client_token = client_token_;
+     desired_count = desired_count_;
+     service_registries = service_registries_;
+     load_balancers = load_balancers_;
+     availability_zone_rebalancing = availability_zone_rebalancing_;
+     task_definition = task_definition_;
+     service_name = service_name_;
+     cluster = cluster_;
+   }
+    : create_service_request)
+
+let make_create_express_gateway_service_response
+    ?service:(service_ : ecs_express_gateway_service option) () =
+  ({ service = service_ } : create_express_gateway_service_response)
+
+let make_create_express_gateway_service_request
+    ?task_definition_arn:(task_definition_arn_ : string_ option) ?tags:(tags_ : tags option)
+    ?scaling_target:(scaling_target_ : express_gateway_scaling_target option)
+    ?memory:(memory_ : string_ option) ?cpu:(cpu_ : string_ option)
+    ?network_configuration:
+      (network_configuration_ : express_gateway_service_network_configuration option)
+    ?task_role_arn:(task_role_arn_ : string_ option)
+    ?primary_container:(primary_container_ : express_gateway_container option)
+    ?health_check_path:(health_check_path_ : string_ option) ?cluster:(cluster_ : string_ option)
+    ?service_name:(service_name_ : string_ option)
+    ?execution_role_arn:(execution_role_arn_ : string_ option)
+    ~infrastructure_role_arn:(infrastructure_role_arn_ : string_) () =
+  ({
+     task_definition_arn = task_definition_arn_;
+     tags = tags_;
+     scaling_target = scaling_target_;
+     memory = memory_;
+     cpu = cpu_;
+     network_configuration = network_configuration_;
+     task_role_arn = task_role_arn_;
+     primary_container = primary_container_;
+     health_check_path = health_check_path_;
+     cluster = cluster_;
+     service_name = service_name_;
+     infrastructure_role_arn = infrastructure_role_arn_;
+     execution_role_arn = execution_role_arn_;
+   }
+    : create_express_gateway_service_request)
 
 let make_deployment_lifecycle_hook_detail
     ?timeout_action:(timeout_action_ : deployment_lifecycle_hook_action option)
@@ -2273,89 +2644,14 @@ let make_service_deployment ?alarms:(alarms_ : service_deployment_alarms option)
    }
     : service_deployment)
 
-let make_run_task_response ?failures:(failures_ : failures option) ?tasks:(tasks_ : tasks option) ()
-    =
-  ({ failures = failures_; tasks = tasks_ } : run_task_response)
+let make_describe_service_deployments_response ?failures:(failures_ : failures option)
+    ?service_deployments:(service_deployments_ : service_deployments option) () =
+  ({ failures = failures_; service_deployments = service_deployments_ }
+    : describe_service_deployments_response)
 
-let make_run_task_request
-    ?volume_configurations:(volume_configurations_ : task_volume_configurations option)
-    ?client_token:(client_token_ : string_ option) ?tags:(tags_ : tags option)
-    ?started_by:(started_by_ : string_ option) ?reference_id:(reference_id_ : string_ option)
-    ?propagate_tags:(propagate_tags_ : propagate_tags option)
-    ?platform_version:(platform_version_ : string_ option)
-    ?placement_strategy:(placement_strategy_ : placement_strategies option)
-    ?placement_constraints:(placement_constraints_ : placement_constraints option)
-    ?overrides:(overrides_ : task_override option)
-    ?network_configuration:(network_configuration_ : network_configuration option)
-    ?launch_type:(launch_type_ : launch_type option) ?group:(group_ : string_ option)
-    ?enable_execute_command:(enable_execute_command_ : boolean_ option)
-    ?enable_ecs_managed_tags:(enable_ecs_managed_tags_ : boolean_ option)
-    ?count:(count_ : boxed_integer option) ?cluster:(cluster_ : string_ option)
-    ?capacity_provider_strategy:(capacity_provider_strategy_ : capacity_provider_strategy option)
-    ~task_definition:(task_definition_ : string_) () =
-  ({
-     volume_configurations = volume_configurations_;
-     client_token = client_token_;
-     task_definition = task_definition_;
-     tags = tags_;
-     started_by = started_by_;
-     reference_id = reference_id_;
-     propagate_tags = propagate_tags_;
-     platform_version = platform_version_;
-     placement_strategy = placement_strategy_;
-     placement_constraints = placement_constraints_;
-     overrides = overrides_;
-     network_configuration = network_configuration_;
-     launch_type = launch_type_;
-     group = group_;
-     enable_execute_command = enable_execute_command_;
-     enable_ecs_managed_tags = enable_ecs_managed_tags_;
-     count = count_;
-     cluster = cluster_;
-     capacity_provider_strategy = capacity_provider_strategy_;
-   }
-    : run_task_request)
-
-let make_register_task_definition_response ?tags:(tags_ : tags option)
-    ?task_definition:(task_definition_ : task_definition option) () =
-  ({ tags = tags_; task_definition = task_definition_ } : register_task_definition_response)
-
-let make_register_task_definition_request
-    ?enable_fault_injection:(enable_fault_injection_ : boxed_boolean option)
-    ?runtime_platform:(runtime_platform_ : runtime_platform option)
-    ?ephemeral_storage:(ephemeral_storage_ : ephemeral_storage option)
-    ?inference_accelerators:(inference_accelerators_ : inference_accelerators option)
-    ?proxy_configuration:(proxy_configuration_ : proxy_configuration option)
-    ?ipc_mode:(ipc_mode_ : ipc_mode option) ?pid_mode:(pid_mode_ : pid_mode option)
-    ?tags:(tags_ : tags option) ?memory:(memory_ : string_ option) ?cpu:(cpu_ : string_ option)
-    ?requires_compatibilities:(requires_compatibilities_ : compatibility_list option)
-    ?placement_constraints:(placement_constraints_ : task_definition_placement_constraints option)
-    ?volumes:(volumes_ : volume_list option) ?network_mode:(network_mode_ : network_mode option)
-    ?execution_role_arn:(execution_role_arn_ : string_ option)
-    ?task_role_arn:(task_role_arn_ : string_ option)
-    ~container_definitions:(container_definitions_ : container_definitions)
-    ~family:(family_ : string_) () =
-  ({
-     enable_fault_injection = enable_fault_injection_;
-     runtime_platform = runtime_platform_;
-     ephemeral_storage = ephemeral_storage_;
-     inference_accelerators = inference_accelerators_;
-     proxy_configuration = proxy_configuration_;
-     ipc_mode = ipc_mode_;
-     pid_mode = pid_mode_;
-     tags = tags_;
-     memory = memory_;
-     cpu = cpu_;
-     requires_compatibilities = requires_compatibilities_;
-     placement_constraints = placement_constraints_;
-     volumes = volumes_;
-     container_definitions = container_definitions_;
-     network_mode = network_mode_;
-     execution_role_arn = execution_role_arn_;
-     task_role_arn = task_role_arn_;
-     family = family_;
-   }
-    : register_task_definition_request)
+let make_describe_service_deployments_request
+    ~service_deployment_arns:(service_deployment_arns_ : string_list) () =
+  ({ service_deployment_arns = service_deployment_arns_ } : describe_service_deployments_request)
 
 let make_register_daemon_task_definition_response
     ?daemon_task_definition_arn:(daemon_task_definition_arn_ : string_ option) () =
@@ -2547,24 +2843,6 @@ let make_list_tasks_request ?daemon_name:(daemon_name_ : string_ option)
    }
     : list_tasks_request)
 
-let make_list_task_definitions_response ?next_token:(next_token_ : string_ option)
-    ?task_definition_arns:(task_definition_arns_ : string_list option) () =
-  ({ next_token = next_token_; task_definition_arns = task_definition_arns_ }
-    : list_task_definitions_response)
-
-let make_list_task_definitions_request ?max_results:(max_results_ : boxed_integer option)
-    ?next_token:(next_token_ : string_ option) ?sort:(sort_ : sort_order option)
-    ?status:(status_ : task_definition_status option)
-    ?family_prefix:(family_prefix_ : string_ option) () =
-  ({
-     max_results = max_results_;
-     next_token = next_token_;
-     sort = sort_;
-     status = status_;
-     family_prefix = family_prefix_;
-   }
-    : list_task_definitions_request)
-
 let make_list_task_definition_families_response ?next_token:(next_token_ : string_ option)
     ?families:(families_ : string_list option) () =
   ({ next_token = next_token_; families = families_ } : list_task_definition_families_response)
@@ -2587,26 +2865,6 @@ let make_list_tags_for_resource_response ?tags:(tags_ : tags option) () =
 let make_list_tags_for_resource_request ~resource_arn:(resource_arn_ : string_) () =
   ({ resource_arn = resource_arn_ } : list_tags_for_resource_request)
 
-let make_list_services_response ?next_token:(next_token_ : string_ option)
-    ?service_arns:(service_arns_ : string_list option) () =
-  ({ next_token = next_token_; service_arns = service_arns_ } : list_services_response)
-
-let make_list_services_request
-    ?resource_management_type:(resource_management_type_ : resource_management_type option)
-    ?scheduling_strategy:(scheduling_strategy_ : scheduling_strategy option)
-    ?launch_type:(launch_type_ : launch_type option)
-    ?max_results:(max_results_ : boxed_integer option) ?next_token:(next_token_ : string_ option)
-    ?cluster:(cluster_ : string_ option) () =
-  ({
-     resource_management_type = resource_management_type_;
-     scheduling_strategy = scheduling_strategy_;
-     launch_type = launch_type_;
-     max_results = max_results_;
-     next_token = next_token_;
-     cluster = cluster_;
-   }
-    : list_services_request)
-
 let make_list_services_by_namespace_response ?next_token:(next_token_ : string_ option)
     ?service_arns:(service_arns_ : string_list option) () =
   ({ next_token = next_token_; service_arns = service_arns_ } : list_services_by_namespace_response)
@@ -2615,28 +2873,6 @@ let make_list_services_by_namespace_request ?max_results:(max_results_ : boxed_i
     ?next_token:(next_token_ : string_ option) ~namespace:(namespace_ : string_) () =
   ({ max_results = max_results_; next_token = next_token_; namespace = namespace_ }
     : list_services_by_namespace_request)
-
-let make_list_service_deployments_response ?next_token:(next_token_ : string_ option)
-    ?service_deployments:(service_deployments_ : service_deployments_brief option) () =
-  ({ next_token = next_token_; service_deployments = service_deployments_ }
-    : list_service_deployments_response)
-
-let make_created_at ?after:(after_ : timestamp option) ?before:(before_ : timestamp option) () =
-  ({ after = after_; before = before_ } : created_at)
-
-let make_list_service_deployments_request ?max_results:(max_results_ : boxed_integer option)
-    ?next_token:(next_token_ : string_ option) ?created_at:(created_at_ : created_at option)
-    ?status:(status_ : service_deployment_status_list option) ?cluster:(cluster_ : string_ option)
-    ~service:(service_ : string_) () =
-  ({
-     max_results = max_results_;
-     next_token = next_token_;
-     created_at = created_at_;
-     status = status_;
-     cluster = cluster_;
-     service = service_;
-   }
-    : list_service_deployments_request)
 
 let make_daemon_summary ?updated_at:(updated_at_ : timestamp option)
     ?created_at:(created_at_ : timestamp option) ?status:(status_ : daemon_status option)
@@ -2804,14 +3040,6 @@ let make_list_account_settings_request ?max_results:(max_results_ : integer opti
    }
     : list_account_settings_request)
 
-let make_get_task_protection_response ?failures:(failures_ : failures option)
-    ?protected_tasks:(protected_tasks_ : protected_tasks option) () =
-  ({ failures = failures_; protected_tasks = protected_tasks_ } : get_task_protection_response)
-
-let make_get_task_protection_request ?tasks:(tasks_ : string_list option)
-    ~cluster:(cluster_ : string_) () =
-  ({ tasks = tasks_; cluster = cluster_ } : get_task_protection_request)
-
 let make_execute_command_response ?task_arn:(task_arn_ : string_ option)
     ?session:(session_ : session option) ?interactive:(interactive_ : boolean_ option)
     ?container_name:(container_name_ : string_ option)
@@ -2839,28 +3067,6 @@ let make_execute_command_request ?container:(container_ : string_ option)
    }
     : execute_command_request)
 
-let make_ecs_express_gateway_service ?updated_at:(updated_at_ : timestamp option)
-    ?created_at:(created_at_ : timestamp option) ?tags:(tags_ : tags option)
-    ?active_configurations:(active_configurations_ : express_gateway_service_configurations option)
-    ?current_deployment:(current_deployment_ : string_ option)
-    ?status:(status_ : express_gateway_service_status option)
-    ?infrastructure_role_arn:(infrastructure_role_arn_ : string_ option)
-    ?service_arn:(service_arn_ : string_ option) ?service_name:(service_name_ : string_ option)
-    ?cluster:(cluster_ : string_ option) () =
-  ({
-     updated_at = updated_at_;
-     created_at = created_at_;
-     tags = tags_;
-     active_configurations = active_configurations_;
-     current_deployment = current_deployment_;
-     status = status_;
-     infrastructure_role_arn = infrastructure_role_arn_;
-     service_arn = service_arn_;
-     service_name = service_name_;
-     cluster = cluster_;
-   }
-    : ecs_express_gateway_service)
-
 let make_discover_poll_endpoint_response
     ?service_connect_endpoint:(service_connect_endpoint_ : string_ option)
     ?telemetry_endpoint:(telemetry_endpoint_ : string_ option)
@@ -2877,24 +3083,6 @@ let make_discover_poll_endpoint_request ?cluster:(cluster_ : string_ option)
   ({ cluster = cluster_; container_instance = container_instance_ }
     : discover_poll_endpoint_request)
 
-let make_describe_tasks_response ?failures:(failures_ : failures option)
-    ?tasks:(tasks_ : tasks option) () =
-  ({ failures = failures_; tasks = tasks_ } : describe_tasks_response)
-
-let make_describe_tasks_request ?include_:(include__ : task_field_list option)
-    ?cluster:(cluster_ : string_ option) ~tasks:(tasks_ : string_list) () =
-  ({ include_ = include__; tasks = tasks_; cluster = cluster_ } : describe_tasks_request)
-
-let make_describe_task_sets_response ?failures:(failures_ : failures option)
-    ?task_sets:(task_sets_ : task_sets option) () =
-  ({ failures = failures_; task_sets = task_sets_ } : describe_task_sets_response)
-
-let make_describe_task_sets_request ?include_:(include__ : task_set_field_list option)
-    ?task_sets:(task_sets_ : string_list option) ~service:(service_ : string_)
-    ~cluster:(cluster_ : string_) () =
-  ({ include_ = include__; task_sets = task_sets_; service = service_; cluster = cluster_ }
-    : describe_task_sets_request)
-
 let make_describe_task_definition_response ?tags:(tags_ : tags option)
     ?task_definition:(task_definition_ : task_definition option) () =
   ({ tags = tags_; task_definition = task_definition_ } : describe_task_definition_response)
@@ -2902,41 +3090,6 @@ let make_describe_task_definition_response ?tags:(tags_ : tags option)
 let make_describe_task_definition_request ?include_:(include__ : task_definition_field_list option)
     ~task_definition:(task_definition_ : string_) () =
   ({ include_ = include__; task_definition = task_definition_ } : describe_task_definition_request)
-
-let make_describe_services_response ?failures:(failures_ : failures option)
-    ?services:(services_ : services option) () =
-  ({ failures = failures_; services = services_ } : describe_services_response)
-
-let make_describe_services_request ?include_:(include__ : service_field_list option)
-    ?cluster:(cluster_ : string_ option) ~services:(services_ : string_list) () =
-  ({ include_ = include__; services = services_; cluster = cluster_ } : describe_services_request)
-
-let make_describe_service_revisions_response ?failures:(failures_ : failures option)
-    ?service_revisions:(service_revisions_ : service_revisions option) () =
-  ({ failures = failures_; service_revisions = service_revisions_ }
-    : describe_service_revisions_response)
-
-let make_describe_service_revisions_request
-    ~service_revision_arns:(service_revision_arns_ : string_list) () =
-  ({ service_revision_arns = service_revision_arns_ } : describe_service_revisions_request)
-
-let make_describe_service_deployments_response ?failures:(failures_ : failures option)
-    ?service_deployments:(service_deployments_ : service_deployments option) () =
-  ({ failures = failures_; service_deployments = service_deployments_ }
-    : describe_service_deployments_response)
-
-let make_describe_service_deployments_request
-    ~service_deployment_arns:(service_deployment_arns_ : string_list) () =
-  ({ service_deployment_arns = service_deployment_arns_ } : describe_service_deployments_request)
-
-let make_describe_express_gateway_service_response
-    ?service:(service_ : ecs_express_gateway_service option) () =
-  ({ service = service_ } : describe_express_gateway_service_response)
-
-let make_describe_express_gateway_service_request
-    ?include_:(include__ : express_gateway_service_include_list option)
-    ~service_arn:(service_arn_ : string_) () =
-  ({ include_ = include__; service_arn = service_arn_ } : describe_express_gateway_service_request)
 
 let make_daemon_task_definition ?ipc_mode:(ipc_mode_ : daemon_ipc_mode option)
     ?pid_mode:(pid_mode_ : daemon_pid_mode option) ?registered_by:(registered_by_ : string_ option)
@@ -3193,36 +3346,6 @@ let make_deregister_container_instance_request ?force:(force_ : boxed_boolean op
   ({ force = force_; container_instance = container_instance_; cluster = cluster_ }
     : deregister_container_instance_request)
 
-let make_delete_task_set_response ?task_set:(task_set_ : task_set option) () =
-  ({ task_set = task_set_ } : delete_task_set_response)
-
-let make_delete_task_set_request ?force:(force_ : boxed_boolean option)
-    ~task_set:(task_set_ : string_) ~service:(service_ : string_) ~cluster:(cluster_ : string_) () =
-  ({ force = force_; task_set = task_set_; service = service_; cluster = cluster_ }
-    : delete_task_set_request)
-
-let make_delete_task_definitions_response ?failures:(failures_ : failures option)
-    ?task_definitions:(task_definitions_ : task_definition_list option) () =
-  ({ failures = failures_; task_definitions = task_definitions_ }
-    : delete_task_definitions_response)
-
-let make_delete_task_definitions_request ~task_definitions:(task_definitions_ : string_list) () =
-  ({ task_definitions = task_definitions_ } : delete_task_definitions_request)
-
-let make_delete_service_response ?service:(service_ : service option) () =
-  ({ service = service_ } : delete_service_response)
-
-let make_delete_service_request ?force:(force_ : boxed_boolean option)
-    ?cluster:(cluster_ : string_ option) ~service:(service_ : string_) () =
-  ({ force = force_; service = service_; cluster = cluster_ } : delete_service_request)
-
-let make_delete_express_gateway_service_response
-    ?service:(service_ : ecs_express_gateway_service option) () =
-  ({ service = service_ } : delete_express_gateway_service_response)
-
-let make_delete_express_gateway_service_request ~service_arn:(service_arn_ : string_) () =
-  ({ service_arn = service_arn_ } : delete_express_gateway_service_request)
-
 let make_delete_daemon_task_definition_response
     ?daemon_task_definition_arn:(daemon_task_definition_arn_ : string_ option) () =
   ({ daemon_task_definition_arn = daemon_task_definition_arn_ }
@@ -3276,144 +3399,6 @@ let make_delete_account_setting_request ?principal_arn:(principal_arn_ : string_
     ~name:(name_ : setting_name) () =
   ({ principal_arn = principal_arn_; name = name_ } : delete_account_setting_request)
 
-let make_create_task_set_response ?task_set:(task_set_ : task_set option) () =
-  ({ task_set = task_set_ } : create_task_set_response)
-
-let make_create_task_set_request ?tags:(tags_ : tags option)
-    ?client_token:(client_token_ : string_ option) ?scale:(scale_ : scale option)
-    ?platform_version:(platform_version_ : string_ option)
-    ?capacity_provider_strategy:(capacity_provider_strategy_ : capacity_provider_strategy option)
-    ?launch_type:(launch_type_ : launch_type option)
-    ?service_registries:(service_registries_ : service_registries option)
-    ?load_balancers:(load_balancers_ : load_balancers option)
-    ?network_configuration:(network_configuration_ : network_configuration option)
-    ?external_id:(external_id_ : string_ option) ~task_definition:(task_definition_ : string_)
-    ~cluster:(cluster_ : string_) ~service:(service_ : string_) () =
-  ({
-     tags = tags_;
-     client_token = client_token_;
-     scale = scale_;
-     platform_version = platform_version_;
-     capacity_provider_strategy = capacity_provider_strategy_;
-     launch_type = launch_type_;
-     service_registries = service_registries_;
-     load_balancers = load_balancers_;
-     network_configuration = network_configuration_;
-     task_definition = task_definition_;
-     external_id = external_id_;
-     cluster = cluster_;
-     service = service_;
-   }
-    : create_task_set_request)
-
-let make_create_service_response ?service:(service_ : service option) () =
-  ({ service = service_ } : create_service_response)
-
-let make_create_service_request ?monitoring:(monitoring_ : monitoring_configuration option)
-    ?vpc_lattice_configurations:(vpc_lattice_configurations_ : vpc_lattice_configurations option)
-    ?volume_configurations:(volume_configurations_ : service_volume_configurations option)
-    ?service_connect_configuration:
-      (service_connect_configuration_ : service_connect_configuration option)
-    ?enable_execute_command:(enable_execute_command_ : boolean_ option)
-    ?propagate_tags:(propagate_tags_ : propagate_tags option)
-    ?enable_ecs_managed_tags:(enable_ecs_managed_tags_ : boolean_ option)
-    ?tags:(tags_ : tags option)
-    ?deployment_controller:(deployment_controller_ : deployment_controller option)
-    ?scheduling_strategy:(scheduling_strategy_ : scheduling_strategy option)
-    ?health_check_grace_period_seconds:(health_check_grace_period_seconds_ : boxed_integer option)
-    ?network_configuration:(network_configuration_ : network_configuration option)
-    ?placement_strategy:(placement_strategy_ : placement_strategies option)
-    ?placement_constraints:(placement_constraints_ : placement_constraints option)
-    ?deployment_configuration:(deployment_configuration_ : deployment_configuration option)
-    ?role:(role_ : string_ option) ?platform_version:(platform_version_ : string_ option)
-    ?capacity_provider_strategy:(capacity_provider_strategy_ : capacity_provider_strategy option)
-    ?launch_type:(launch_type_ : launch_type option) ?client_token:(client_token_ : string_ option)
-    ?desired_count:(desired_count_ : boxed_integer option)
-    ?service_registries:(service_registries_ : service_registries option)
-    ?load_balancers:(load_balancers_ : load_balancers option)
-    ?availability_zone_rebalancing:
-      (availability_zone_rebalancing_ : availability_zone_rebalancing option)
-    ?task_definition:(task_definition_ : string_ option) ?cluster:(cluster_ : string_ option)
-    ~service_name:(service_name_ : string_) () =
-  ({
-     monitoring = monitoring_;
-     vpc_lattice_configurations = vpc_lattice_configurations_;
-     volume_configurations = volume_configurations_;
-     service_connect_configuration = service_connect_configuration_;
-     enable_execute_command = enable_execute_command_;
-     propagate_tags = propagate_tags_;
-     enable_ecs_managed_tags = enable_ecs_managed_tags_;
-     tags = tags_;
-     deployment_controller = deployment_controller_;
-     scheduling_strategy = scheduling_strategy_;
-     health_check_grace_period_seconds = health_check_grace_period_seconds_;
-     network_configuration = network_configuration_;
-     placement_strategy = placement_strategy_;
-     placement_constraints = placement_constraints_;
-     deployment_configuration = deployment_configuration_;
-     role = role_;
-     platform_version = platform_version_;
-     capacity_provider_strategy = capacity_provider_strategy_;
-     launch_type = launch_type_;
-     client_token = client_token_;
-     desired_count = desired_count_;
-     service_registries = service_registries_;
-     load_balancers = load_balancers_;
-     availability_zone_rebalancing = availability_zone_rebalancing_;
-     task_definition = task_definition_;
-     service_name = service_name_;
-     cluster = cluster_;
-   }
-    : create_service_request)
-
-let make_create_managed_instances_provider_configuration
-    ?auto_repair_configuration:(auto_repair_configuration_ : auto_repair_configuration option)
-    ?infrastructure_optimization:(infrastructure_optimization_ : infrastructure_optimization option)
-    ?propagate_tags:(propagate_tags_ : propagate_mi_tags option)
-    ~instance_launch_template:(instance_launch_template_ : instance_launch_template)
-    ~infrastructure_role_arn:(infrastructure_role_arn_ : string_) () =
-  ({
-     auto_repair_configuration = auto_repair_configuration_;
-     infrastructure_optimization = infrastructure_optimization_;
-     propagate_tags = propagate_tags_;
-     instance_launch_template = instance_launch_template_;
-     infrastructure_role_arn = infrastructure_role_arn_;
-   }
-    : create_managed_instances_provider_configuration)
-
-let make_create_express_gateway_service_response
-    ?service:(service_ : ecs_express_gateway_service option) () =
-  ({ service = service_ } : create_express_gateway_service_response)
-
-let make_create_express_gateway_service_request
-    ?task_definition_arn:(task_definition_arn_ : string_ option) ?tags:(tags_ : tags option)
-    ?scaling_target:(scaling_target_ : express_gateway_scaling_target option)
-    ?memory:(memory_ : string_ option) ?cpu:(cpu_ : string_ option)
-    ?network_configuration:
-      (network_configuration_ : express_gateway_service_network_configuration option)
-    ?task_role_arn:(task_role_arn_ : string_ option)
-    ?primary_container:(primary_container_ : express_gateway_container option)
-    ?health_check_path:(health_check_path_ : string_ option) ?cluster:(cluster_ : string_ option)
-    ?service_name:(service_name_ : string_ option)
-    ?execution_role_arn:(execution_role_arn_ : string_ option)
-    ~infrastructure_role_arn:(infrastructure_role_arn_ : string_) () =
-  ({
-     task_definition_arn = task_definition_arn_;
-     tags = tags_;
-     scaling_target = scaling_target_;
-     memory = memory_;
-     cpu = cpu_;
-     network_configuration = network_configuration_;
-     task_role_arn = task_role_arn_;
-     primary_container = primary_container_;
-     health_check_path = health_check_path_;
-     cluster = cluster_;
-     service_name = service_name_;
-     infrastructure_role_arn = infrastructure_role_arn_;
-     execution_role_arn = execution_role_arn_;
-   }
-    : create_express_gateway_service_request)
-
 let make_create_daemon_response ?deployment_arn:(deployment_arn_ : string_ option)
     ?created_at:(created_at_ : timestamp option) ?status:(status_ : daemon_status option)
     ?daemon_arn:(daemon_arn_ : string_ option) () =
@@ -3447,6 +3432,21 @@ let make_create_daemon_request ?client_token:(client_token_ : string_ option)
      daemon_name = daemon_name_;
    }
     : create_daemon_request)
+
+let make_create_managed_instances_provider_configuration
+    ?auto_repair_configuration:(auto_repair_configuration_ : auto_repair_configuration option)
+    ?infrastructure_optimization:(infrastructure_optimization_ : infrastructure_optimization option)
+    ?propagate_tags:(propagate_tags_ : propagate_mi_tags option)
+    ~instance_launch_template:(instance_launch_template_ : instance_launch_template)
+    ~infrastructure_role_arn:(infrastructure_role_arn_ : string_) () =
+  ({
+     auto_repair_configuration = auto_repair_configuration_;
+     infrastructure_optimization = infrastructure_optimization_;
+     propagate_tags = propagate_tags_;
+     instance_launch_template = instance_launch_template_;
+     infrastructure_role_arn = infrastructure_role_arn_;
+   }
+    : create_managed_instances_provider_configuration)
 
 let make_create_cluster_response ?cluster:(cluster_ : cluster option) () =
   ({ cluster = cluster_ } : create_cluster_response)

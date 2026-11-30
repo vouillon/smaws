@@ -2275,8 +2275,11 @@ end
 module Waiters = struct
   let rec jmespath_of_get_identity_verification_attributes_response
       (x : get_identity_verification_attributes_response) =
-    Smaws_Lib.Jmespath.Object
-      [ ("VerificationAttributes", jmespath_of_verification_attributes x.verification_attributes) ]
+    Smaws_Lib.Waiter.Convert.object_
+      [
+        Smaws_Lib.Waiter.Convert.required "VerificationAttributes"
+          (jmespath_of_verification_attributes x.verification_attributes);
+      ]
 
   and jmespath_of_verification_attributes (x : verification_attributes) =
     Smaws_Lib.Jmespath.Object
@@ -2287,13 +2290,13 @@ module Waiters = struct
          x)
 
   and jmespath_of_identity_verification_attributes (x : identity_verification_attributes) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "VerificationToken",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.verification_token );
-        ("VerificationStatus", jmespath_of_verification_status x.verification_status);
+        Smaws_Lib.Waiter.Convert.optional "VerificationToken"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.verification_token;
+        Smaws_Lib.Waiter.Convert.required "VerificationStatus"
+          (jmespath_of_verification_status x.verification_status);
       ]
 
   and jmespath_of_verification_status (x : verification_status) =

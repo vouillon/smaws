@@ -277,7 +277,8 @@ let create_adapter_version_request_to_yojson (x : create_adapter_version_request
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("AdapterId", Some (adapter_id_to_yojson x.adapter_id));
     ]
 
@@ -291,7 +292,8 @@ let create_adapter_request_to_yojson (x : create_adapter_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("AdapterName", Some (adapter_name_to_yojson x.adapter_name));
     ]
 

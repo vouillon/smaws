@@ -806,6 +806,48 @@ let untag_resource_request_to_yojson (x : untag_resource_request) =
     ]
 
 let transformer_job_id_to_yojson = string_to_yojson
+let page_token_to_yojson = string_to_yojson
+let max_results_to_yojson = int_to_yojson
+
+let list_transformers_request_to_yojson (x : list_transformers_request) =
+  assoc_to_yojson
+    [
+      ("maxResults", option_to_yojson max_results_to_yojson x.max_results);
+      ("nextToken", option_to_yojson page_token_to_yojson x.next_token);
+    ]
+
+let delete_transformer_request_to_yojson (x : delete_transformer_request) =
+  assoc_to_yojson [ ("transformerId", Some (transformer_id_to_yojson x.transformer_id)) ]
+
+let get_transformer_request_to_yojson (x : get_transformer_request) =
+  assoc_to_yojson [ ("transformerId", Some (transformer_id_to_yojson x.transformer_id)) ]
+
+let tag_value_to_yojson = string_to_yojson
+
+let tag_to_yojson (x : tag) =
+  assoc_to_yojson
+    [ ("Value", Some (tag_value_to_yojson x.value)); ("Key", Some (tag_key_to_yojson x.key)) ]
+
+let tag_list_to_yojson tree = list_to_yojson tag_to_yojson tree
+
+let create_transformer_request_to_yojson (x : create_transformer_request) =
+  assoc_to_yojson
+    [
+      ("sampleDocuments", option_to_yojson sample_documents_to_yojson x.sample_documents);
+      ("outputConversion", option_to_yojson output_conversion_to_yojson x.output_conversion);
+      ("mapping", option_to_yojson mapping_to_yojson x.mapping);
+      ("inputConversion", option_to_yojson input_conversion_to_yojson x.input_conversion);
+      ("sampleDocument", option_to_yojson file_location_to_yojson x.sample_document);
+      ("ediType", option_to_yojson edi_type_to_yojson x.edi_type);
+      ("mappingTemplate", option_to_yojson mapping_template_to_yojson x.mapping_template);
+      ("fileFormat", option_to_yojson file_format_to_yojson x.file_format);
+      ("tags", option_to_yojson tag_list_to_yojson x.tags);
+      ( "clientToken",
+        Some
+          (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+      ("name", Some (transformer_name_to_yojson x.name));
+    ]
 
 let test_parsing_request_to_yojson (x : test_parsing_request) =
   assoc_to_yojson
@@ -881,14 +923,6 @@ let template_details_to_yojson (x : template_details) =
   | Unknown_value _ ->
       Stdlib.invalid_arg "template_details: Unknown_value has no value to serialise"
 
-let tag_value_to_yojson = string_to_yojson
-
-let tag_to_yojson (x : tag) =
-  assoc_to_yojson
-    [ ("Value", Some (tag_value_to_yojson x.value)); ("Key", Some (tag_key_to_yojson x.key)) ]
-
-let tag_list_to_yojson tree = list_to_yojson tag_to_yojson tree
-
 let tag_resource_request_to_yojson (x : tag_resource_request) =
   assoc_to_yojson
     [
@@ -902,36 +936,38 @@ let start_transformer_job_request_to_yojson (x : start_transformer_job_request) 
       ( "clientToken",
         Some
           (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("transformerId", Some (transformer_id_to_yojson x.transformer_id));
       ("outputLocation", Some (s3_location_to_yojson x.output_location));
       ("inputFile", Some (s3_location_to_yojson x.input_file));
     ]
-
-let page_token_to_yojson = string_to_yojson
-let max_results_to_yojson = int_to_yojson
-
-let mapping_type_to_yojson (x : mapping_type) =
-  match x with
-  | XSLT -> `String "XSLT"
-  | JSONATA -> `String "JSONATA"
-  | Unknown_value v -> `String v
-
-let list_transformers_request_to_yojson (x : list_transformers_request) =
-  assoc_to_yojson
-    [
-      ("maxResults", option_to_yojson max_results_to_yojson x.max_results);
-      ("nextToken", option_to_yojson page_token_to_yojson x.next_token);
-    ]
-
-let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
-  assoc_to_yojson [ ("ResourceARN", Some (amazon_resource_name_to_yojson x.resource_ar_n)) ]
 
 let list_profiles_request_to_yojson (x : list_profiles_request) =
   assoc_to_yojson
     [
       ("maxResults", option_to_yojson max_results_to_yojson x.max_results);
       ("nextToken", option_to_yojson page_token_to_yojson x.next_token);
+    ]
+
+let delete_profile_request_to_yojson (x : delete_profile_request) =
+  assoc_to_yojson [ ("profileId", Some (profile_id_to_yojson x.profile_id)) ]
+
+let get_profile_request_to_yojson (x : get_profile_request) =
+  assoc_to_yojson [ ("profileId", Some (profile_id_to_yojson x.profile_id)) ]
+
+let create_profile_request_to_yojson (x : create_profile_request) =
+  assoc_to_yojson
+    [
+      ("tags", option_to_yojson tag_list_to_yojson x.tags);
+      ( "clientToken",
+        Some
+          (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+      ("logging", Some (logging_to_yojson x.logging));
+      ("businessName", Some (business_name_to_yojson x.business_name));
+      ("phone", Some (phone_to_yojson x.phone));
+      ("email", option_to_yojson email_to_yojson x.email);
+      ("name", Some (profile_name_to_yojson x.name));
     ]
 
 let list_partnerships_request_to_yojson (x : list_partnerships_request) =
@@ -942,6 +978,37 @@ let list_partnerships_request_to_yojson (x : list_partnerships_request) =
       ("profileId", option_to_yojson profile_id_to_yojson x.profile_id);
     ]
 
+let delete_partnership_request_to_yojson (x : delete_partnership_request) =
+  assoc_to_yojson [ ("partnershipId", Some (partnership_id_to_yojson x.partnership_id)) ]
+
+let get_partnership_request_to_yojson (x : get_partnership_request) =
+  assoc_to_yojson [ ("partnershipId", Some (partnership_id_to_yojson x.partnership_id)) ]
+
+let create_partnership_request_to_yojson (x : create_partnership_request) =
+  assoc_to_yojson
+    [
+      ("tags", option_to_yojson tag_list_to_yojson x.tags);
+      ( "clientToken",
+        Some
+          (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+      ("capabilityOptions", option_to_yojson capability_options_to_yojson x.capability_options);
+      ("capabilities", Some (partnership_capabilities_to_yojson x.capabilities));
+      ("phone", option_to_yojson phone_to_yojson x.phone);
+      ("email", Some (email_to_yojson x.email));
+      ("name", Some (partner_name_to_yojson x.name));
+      ("profileId", Some (profile_id_to_yojson x.profile_id));
+    ]
+
+let mapping_type_to_yojson (x : mapping_type) =
+  match x with
+  | XSLT -> `String "XSLT"
+  | JSONATA -> `String "JSONATA"
+  | Unknown_value v -> `String v
+
+let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
+  assoc_to_yojson [ ("ResourceARN", Some (amazon_resource_name_to_yojson x.resource_ar_n)) ]
+
 let list_capabilities_request_to_yojson (x : list_capabilities_request) =
   assoc_to_yojson
     [
@@ -949,21 +1016,12 @@ let list_capabilities_request_to_yojson (x : list_capabilities_request) =
       ("nextToken", option_to_yojson page_token_to_yojson x.next_token);
     ]
 
-let get_transformer_request_to_yojson (x : get_transformer_request) =
-  assoc_to_yojson [ ("transformerId", Some (transformer_id_to_yojson x.transformer_id)) ]
-
 let get_transformer_job_request_to_yojson (x : get_transformer_job_request) =
   assoc_to_yojson
     [
       ("transformerId", Some (transformer_id_to_yojson x.transformer_id));
       ("transformerJobId", Some (transformer_job_id_to_yojson x.transformer_job_id));
     ]
-
-let get_profile_request_to_yojson (x : get_profile_request) =
-  assoc_to_yojson [ ("profileId", Some (profile_id_to_yojson x.profile_id)) ]
-
-let get_partnership_request_to_yojson (x : get_partnership_request) =
-  assoc_to_yojson [ ("partnershipId", Some (partnership_id_to_yojson x.partnership_id)) ]
 
 let get_capability_request_to_yojson (x : get_capability_request) =
   assoc_to_yojson [ ("capabilityId", Some (capability_id_to_yojson x.capability_id)) ]
@@ -980,36 +1038,8 @@ let generate_mapping_request_to_yojson (x : generate_mapping_request) =
       ("inputFileContent", Some (generate_mapping_input_file_content_to_yojson x.input_file_content));
     ]
 
-let delete_transformer_request_to_yojson (x : delete_transformer_request) =
-  assoc_to_yojson [ ("transformerId", Some (transformer_id_to_yojson x.transformer_id)) ]
-
-let delete_profile_request_to_yojson (x : delete_profile_request) =
-  assoc_to_yojson [ ("profileId", Some (profile_id_to_yojson x.profile_id)) ]
-
-let delete_partnership_request_to_yojson (x : delete_partnership_request) =
-  assoc_to_yojson [ ("partnershipId", Some (partnership_id_to_yojson x.partnership_id)) ]
-
 let delete_capability_request_to_yojson (x : delete_capability_request) =
   assoc_to_yojson [ ("capabilityId", Some (capability_id_to_yojson x.capability_id)) ]
-
-let create_transformer_request_to_yojson (x : create_transformer_request) =
-  assoc_to_yojson
-    [
-      ("sampleDocuments", option_to_yojson sample_documents_to_yojson x.sample_documents);
-      ("outputConversion", option_to_yojson output_conversion_to_yojson x.output_conversion);
-      ("mapping", option_to_yojson mapping_to_yojson x.mapping);
-      ("inputConversion", option_to_yojson input_conversion_to_yojson x.input_conversion);
-      ("sampleDocument", option_to_yojson file_location_to_yojson x.sample_document);
-      ("ediType", option_to_yojson edi_type_to_yojson x.edi_type);
-      ("mappingTemplate", option_to_yojson mapping_template_to_yojson x.mapping_template);
-      ("fileFormat", option_to_yojson file_format_to_yojson x.file_format);
-      ("tags", option_to_yojson tag_list_to_yojson x.tags);
-      ( "clientToken",
-        Some
-          (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-      ("name", Some (transformer_name_to_yojson x.name));
-    ]
 
 let create_starter_mapping_template_request_to_yojson (x : create_starter_mapping_template_request)
     =
@@ -1020,37 +1050,6 @@ let create_starter_mapping_template_request_to_yojson (x : create_starter_mappin
       ("outputSampleLocation", option_to_yojson s3_location_to_yojson x.output_sample_location);
     ]
 
-let create_profile_request_to_yojson (x : create_profile_request) =
-  assoc_to_yojson
-    [
-      ("tags", option_to_yojson tag_list_to_yojson x.tags);
-      ( "clientToken",
-        Some
-          (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-      ("logging", Some (logging_to_yojson x.logging));
-      ("businessName", Some (business_name_to_yojson x.business_name));
-      ("phone", Some (phone_to_yojson x.phone));
-      ("email", option_to_yojson email_to_yojson x.email);
-      ("name", Some (profile_name_to_yojson x.name));
-    ]
-
-let create_partnership_request_to_yojson (x : create_partnership_request) =
-  assoc_to_yojson
-    [
-      ("tags", option_to_yojson tag_list_to_yojson x.tags);
-      ( "clientToken",
-        Some
-          (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-      ("capabilityOptions", option_to_yojson capability_options_to_yojson x.capability_options);
-      ("capabilities", Some (partnership_capabilities_to_yojson x.capabilities));
-      ("phone", option_to_yojson phone_to_yojson x.phone);
-      ("email", Some (email_to_yojson x.email));
-      ("name", Some (partner_name_to_yojson x.name));
-      ("profileId", Some (profile_id_to_yojson x.profile_id));
-    ]
-
 let create_capability_request_to_yojson (x : create_capability_request) =
   assoc_to_yojson
     [
@@ -1058,7 +1057,7 @@ let create_capability_request_to_yojson (x : create_capability_request) =
       ( "clientToken",
         Some
           (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ( "instructionsDocuments",
         option_to_yojson instructions_documents_to_yojson x.instructions_documents );
       ("configuration", Some (capability_configuration_to_yojson x.configuration));

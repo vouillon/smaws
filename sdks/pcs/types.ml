@@ -932,9 +932,94 @@ type nonrec queue_slurm_configuration_request = {
 }
 [@@ocaml.doc "Additional options related to the Slurm scheduler."]
 
-type nonrec queue_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
 type nonrec queue_list = queue_summary list [@@ocaml.doc ""]
+
+type nonrec list_queues_response = {
+  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc
+        "The value of {!type-list_queues_response.next_token} is a unique pagination token for \
+         each page of results returned. If {!type-list_queues_response.next_token} is returned, \
+         there are more results available. Make the call again using the returned token to \
+         retrieve the next page. Keep all other arguments unchanged. Each pagination token expires \
+         after 24 hours. Using an expired pagination token returns an [HTTP 400 InvalidToken] \
+         error."]
+  queues : queue_list; [@ocaml.doc "The list of queues associated with the cluster."]
+}
+[@@ocaml.doc ""]
+
+type nonrec max_results = int [@@ocaml.doc ""]
+
+type nonrec list_queues_request = {
+  max_results : max_results option;
+      [@ocaml.doc
+        "The maximum number of results that are returned per call. You can use \
+         {!type-list_queues_request.next_token} to obtain further pages of results. The default is \
+         10 results, and the maximum allowed page size is 100 results. A value of 0 uses the \
+         default."]
+  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc
+        "The value of {!type-list_queues_request.next_token} is a unique pagination token for each \
+         page of results returned. If {!type-list_queues_request.next_token} is returned, there \
+         are more results available. Make the call again using the returned token to retrieve the \
+         next page. Keep all other arguments unchanged. Each pagination token expires after 24 \
+         hours. Using an expired pagination token returns an [HTTP 400 InvalidToken] error."]
+  cluster_identifier : cluster_identifier;
+      [@ocaml.doc "The name or ID of the cluster to list queues for."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_queue_response = { queue : queue option [@ocaml.doc ""] } [@@ocaml.doc ""]
+
+type nonrec get_queue_request = {
+  queue_identifier : queue_identifier; [@ocaml.doc "The name or ID of the queue."]
+  cluster_identifier : cluster_identifier; [@ocaml.doc "The name or ID of the cluster of the queue."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_queue_response = unit [@@ocaml.doc ""]
+
+type nonrec delete_queue_request = {
+  client_token : sb_client_token option;
+      [@ocaml.doc
+        "A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
+         request. Idempotency ensures that an API request completes only once. With an idempotent \
+         request, if the original request completes successfully, the subsequent retries with the \
+         same client token return the result from the original successful request and they have no \
+         additional effect. If you don't specify a client token, the CLI and SDK automatically \
+         generate 1 for you."]
+  queue_identifier : queue_identifier; [@ocaml.doc "The name or ID of the queue to delete."]
+  cluster_identifier : cluster_identifier; [@ocaml.doc "The name or ID of the cluster of the queue."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_queue_response = { queue : queue option [@ocaml.doc ""] } [@@ocaml.doc ""]
+
+type nonrec create_queue_request = {
+  tags : request_tag_map option;
+      [@ocaml.doc
+        "1 or more tags added to the resource. Each tag consists of a tag key and tag value. The \
+         tag value is optional and can be an empty string."]
+  client_token : sb_client_token option;
+      [@ocaml.doc
+        "A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
+         request. Idempotency ensures that an API request completes only once. With an idempotent \
+         request, if the original request completes successfully, the subsequent retries with the \
+         same client token return the result from the original successful request and they have no \
+         additional effect. If you don't specify a client token, the CLI and SDK automatically \
+         generate 1 for you."]
+  slurm_configuration : queue_slurm_configuration_request option;
+      [@ocaml.doc "Additional options related to the Slurm scheduler."]
+  compute_node_group_configurations : compute_node_group_configuration_list option;
+      [@ocaml.doc
+        "The list of compute node group configurations to associate with the queue. Queues assign \
+         jobs to associated compute node groups."]
+  queue_name : queue_name; [@ocaml.doc "A name to identify the queue."]
+  cluster_identifier : cluster_identifier;
+      [@ocaml.doc "The name or ID of the cluster for which to create a queue."]
+}
+[@@ocaml.doc ""]
+
+type nonrec queue_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec networking_request = {
   network_type : network_type option;
@@ -953,8 +1038,6 @@ type nonrec networking_request = {
 }
 [@@ocaml.doc "The networking configuration for the cluster's control plane."]
 
-type nonrec max_results = int [@@ocaml.doc ""]
-
 type nonrec list_tags_for_resource_response = {
   tags : response_tag_map option;
       [@ocaml.doc
@@ -966,38 +1049,6 @@ type nonrec list_tags_for_resource_response = {
 type nonrec list_tags_for_resource_request = {
   resource_arn : arn;
       [@ocaml.doc "The Amazon Resource Name (ARN) of the resource for which to list tags."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_queues_response = {
-  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc
-        "The value of {!type-list_queues_response.next_token} is a unique pagination token for \
-         each page of results returned. If {!type-list_queues_response.next_token} is returned, \
-         there are more results available. Make the call again using the returned token to \
-         retrieve the next page. Keep all other arguments unchanged. Each pagination token expires \
-         after 24 hours. Using an expired pagination token returns an [HTTP 400 InvalidToken] \
-         error."]
-  queues : queue_list; [@ocaml.doc "The list of queues associated with the cluster."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_queues_request = {
-  max_results : max_results option;
-      [@ocaml.doc
-        "The maximum number of results that are returned per call. You can use \
-         {!type-list_queues_request.next_token} to obtain further pages of results. The default is \
-         10 results, and the maximum allowed page size is 100 results. A value of 0 uses the \
-         default."]
-  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc
-        "The value of {!type-list_queues_request.next_token} is a unique pagination token for each \
-         page of results returned. If {!type-list_queues_request.next_token} is returned, there \
-         are more results available. Make the call again using the returned token to retrieve the \
-         next page. Keep all other arguments unchanged. Each pagination token expires after 24 \
-         hours. Using an expired pagination token returns an [HTTP 400 InvalidToken] error."]
-  cluster_identifier : cluster_identifier;
-      [@ocaml.doc "The name or ID of the cluster to list queues for."]
 }
 [@@ocaml.doc ""]
 
@@ -1119,14 +1170,6 @@ type nonrec list_clusters_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec get_queue_response = { queue : queue option [@ocaml.doc ""] } [@@ocaml.doc ""]
-
-type nonrec get_queue_request = {
-  queue_identifier : queue_identifier; [@ocaml.doc "The name or ID of the queue."]
-  cluster_identifier : cluster_identifier; [@ocaml.doc "The name or ID of the cluster of the queue."]
-}
-[@@ocaml.doc ""]
-
 type nonrec get_compute_node_group_response = {
   compute_node_group : compute_node_group option; [@ocaml.doc ""]
 }
@@ -1144,22 +1187,6 @@ type nonrec get_cluster_response = { cluster : cluster option [@ocaml.doc "The c
 
 type nonrec get_cluster_request = {
   cluster_identifier : cluster_identifier; [@ocaml.doc "The name or ID of the cluster."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_queue_response = unit [@@ocaml.doc ""]
-
-type nonrec delete_queue_request = {
-  client_token : sb_client_token option;
-      [@ocaml.doc
-        "A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
-         request. Idempotency ensures that an API request completes only once. With an idempotent \
-         request, if the original request completes successfully, the subsequent retries with the \
-         same client token return the result from the original successful request and they have no \
-         additional effect. If you don't specify a client token, the CLI and SDK automatically \
-         generate 1 for you."]
-  queue_identifier : queue_identifier; [@ocaml.doc "The name or ID of the queue to delete."]
-  cluster_identifier : cluster_identifier; [@ocaml.doc "The name or ID of the cluster of the queue."]
 }
 [@@ocaml.doc ""]
 
@@ -1193,33 +1220,6 @@ type nonrec delete_cluster_request = {
          additional effect. If you don't specify a client token, the CLI and SDK automatically \
          generate 1 for you."]
   cluster_identifier : cluster_identifier; [@ocaml.doc "The name or ID of the cluster to delete."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_queue_response = { queue : queue option [@ocaml.doc ""] } [@@ocaml.doc ""]
-
-type nonrec create_queue_request = {
-  tags : request_tag_map option;
-      [@ocaml.doc
-        "1 or more tags added to the resource. Each tag consists of a tag key and tag value. The \
-         tag value is optional and can be an empty string."]
-  client_token : sb_client_token option;
-      [@ocaml.doc
-        "A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
-         request. Idempotency ensures that an API request completes only once. With an idempotent \
-         request, if the original request completes successfully, the subsequent retries with the \
-         same client token return the result from the original successful request and they have no \
-         additional effect. If you don't specify a client token, the CLI and SDK automatically \
-         generate 1 for you."]
-  slurm_configuration : queue_slurm_configuration_request option;
-      [@ocaml.doc "Additional options related to the Slurm scheduler."]
-  compute_node_group_configurations : compute_node_group_configuration_list option;
-      [@ocaml.doc
-        "The list of compute node group configurations to associate with the queue. Queues assign \
-         jobs to associated compute node groups."]
-  queue_name : queue_name; [@ocaml.doc "A name to identify the queue."]
-  cluster_identifier : cluster_identifier;
-      [@ocaml.doc "The name or ID of the cluster for which to create a queue."]
 }
 [@@ocaml.doc ""]
 

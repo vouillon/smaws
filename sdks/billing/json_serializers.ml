@@ -186,7 +186,7 @@ let create_billing_view_request_to_yojson (x : create_billing_view_request) =
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("dataFilterExpression", option_to_yojson expression_to_yojson x.data_filter_expression);
       ("sourceViews", Some (billing_view_source_views_list_to_yojson x.source_views));
       ("description", option_to_yojson billing_view_description_to_yojson x.description);

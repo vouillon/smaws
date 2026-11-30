@@ -282,18 +282,6 @@ val make_queue_summary :
 val make_queue_slurm_configuration_request :
   ?slurm_custom_settings:slurm_custom_settings -> unit -> queue_slurm_configuration_request
 
-val make_networking_request :
-  ?network_type:network_type ->
-  ?security_group_ids:security_group_id_list ->
-  ?subnet_ids:subnet_id_list ->
-  unit ->
-  networking_request
-
-val make_list_tags_for_resource_response :
-  ?tags:response_tag_map -> unit -> list_tags_for_resource_response
-
-val make_list_tags_for_resource_request : resource_arn:arn -> unit -> list_tags_for_resource_request
-
 val make_list_queues_response :
   ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
   queues:queue_list ->
@@ -306,6 +294,47 @@ val make_list_queues_request :
   cluster_identifier:cluster_identifier ->
   unit ->
   list_queues_request
+
+val make_get_queue_response : ?queue:queue -> unit -> get_queue_response
+
+val make_get_queue_request :
+  queue_identifier:queue_identifier ->
+  cluster_identifier:cluster_identifier ->
+  unit ->
+  get_queue_request
+
+val make_delete_queue_response : unit -> unit
+
+val make_delete_queue_request :
+  ?client_token:sb_client_token ->
+  queue_identifier:queue_identifier ->
+  cluster_identifier:cluster_identifier ->
+  unit ->
+  delete_queue_request
+
+val make_create_queue_response : ?queue:queue -> unit -> create_queue_response
+
+val make_create_queue_request :
+  ?tags:request_tag_map ->
+  ?client_token:sb_client_token ->
+  ?slurm_configuration:queue_slurm_configuration_request ->
+  ?compute_node_group_configurations:compute_node_group_configuration_list ->
+  queue_name:queue_name ->
+  cluster_identifier:cluster_identifier ->
+  unit ->
+  create_queue_request
+
+val make_networking_request :
+  ?network_type:network_type ->
+  ?security_group_ids:security_group_id_list ->
+  ?subnet_ids:subnet_id_list ->
+  unit ->
+  networking_request
+
+val make_list_tags_for_resource_response :
+  ?tags:response_tag_map -> unit -> list_tags_for_resource_response
+
+val make_list_tags_for_resource_request : resource_arn:arn -> unit -> list_tags_for_resource_request
 
 val make_compute_node_group_summary :
   status:compute_node_group_status ->
@@ -353,14 +382,6 @@ val make_list_clusters_request :
   unit ->
   list_clusters_request
 
-val make_get_queue_response : ?queue:queue -> unit -> get_queue_response
-
-val make_get_queue_request :
-  queue_identifier:queue_identifier ->
-  cluster_identifier:cluster_identifier ->
-  unit ->
-  get_queue_request
-
 val make_get_compute_node_group_response :
   ?compute_node_group:compute_node_group -> unit -> get_compute_node_group_response
 
@@ -372,15 +393,6 @@ val make_get_compute_node_group_request :
 
 val make_get_cluster_response : ?cluster:cluster -> unit -> get_cluster_response
 val make_get_cluster_request : cluster_identifier:cluster_identifier -> unit -> get_cluster_request
-val make_delete_queue_response : unit -> unit
-
-val make_delete_queue_request :
-  ?client_token:sb_client_token ->
-  queue_identifier:queue_identifier ->
-  cluster_identifier:cluster_identifier ->
-  unit ->
-  delete_queue_request
-
 val make_delete_compute_node_group_response : unit -> unit
 
 val make_delete_compute_node_group_request :
@@ -397,18 +409,6 @@ val make_delete_cluster_request :
   cluster_identifier:cluster_identifier ->
   unit ->
   delete_cluster_request
-
-val make_create_queue_response : ?queue:queue -> unit -> create_queue_response
-
-val make_create_queue_request :
-  ?tags:request_tag_map ->
-  ?client_token:sb_client_token ->
-  ?slurm_configuration:queue_slurm_configuration_request ->
-  ?compute_node_group_configurations:compute_node_group_configuration_list ->
-  queue_name:queue_name ->
-  cluster_identifier:cluster_identifier ->
-  unit ->
-  create_queue_request
 
 val make_create_compute_node_group_response :
   ?compute_node_group:compute_node_group -> unit -> create_compute_node_group_response

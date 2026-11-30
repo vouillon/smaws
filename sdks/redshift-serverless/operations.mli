@@ -3,18 +3,18 @@ open Types
 module Errors : sig
   type t =
     [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
     | `ConflictException of conflict_exception
     | `InternalServerException of internal_server_exception
     | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception
+    | `DryRunException of dry_run_exception
+    | `InvalidPaginationException of invalid_pagination_exception
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `TooManyTagsException of too_many_tags_exception
-    | `ValidationException of validation_exception
-    | `AccessDeniedException of access_denied_exception
-    | `ThrottlingException of throttling_exception
     | `InsufficientCapacityException of insufficient_capacity_exception
-    | `Ipv6CidrBlockNotFoundException of ipv6_cidr_block_not_found_exception
-    | `InvalidPaginationException of invalid_pagination_exception
-    | `DryRunException of dry_run_exception ]
+    | `Ipv6CidrBlockNotFoundException of ipv6_cidr_block_not_found_exception ]
 
   val error_to_string : t -> string
 end
@@ -792,6 +792,31 @@ module CreateNamespace : sig
 end
 [@@ocaml.doc "Creates a namespace in Amazon Redshift Serverless."]
 
+module GetNamespace : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (get_namespace_request, get_namespace_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_namespace_request ->
+    (get_namespace_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_namespace_request ->
+    (get_namespace_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc "Returns information about a namespace in Amazon Redshift Serverless."]
+
 module DeleteNamespace : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -822,31 +847,6 @@ end
 [@@ocaml.doc
   "Deletes a namespace from Amazon Redshift Serverless. Before you delete the namespace, you can \
    create a final snapshot that has all of the data within the namespace."]
-
-module GetNamespace : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation : (get_namespace_request, get_namespace_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_namespace_request ->
-    (get_namespace_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_namespace_request ->
-    (get_namespace_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc "Returns information about a namespace in Amazon Redshift Serverless."]
 
 module ListNamespaces : sig
   type errors =
@@ -2196,35 +2196,6 @@ end
    https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html }Block public access to \
    VPCs and subnets} in the {i Amazon VPC User Guide}."]
 
-module DeleteWorkgroup : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (delete_workgroup_request, delete_workgroup_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_workgroup_request ->
-    (delete_workgroup_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_workgroup_request ->
-    ( delete_workgroup_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Deletes a workgroup."]
-
 module GetWorkgroup : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2249,49 +2220,6 @@ module GetWorkgroup : sig
     (get_workgroup_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Returns information about a specific workgroup."]
-
-module ListWorkgroups : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServerException of internal_server_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (list_workgroups_request, list_workgroups_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_workgroups_request ->
-    (list_workgroups_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    list_workgroups_request ->
-    ( list_workgroups_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-
-  val paginator :
-    (list_workgroups_request, list_workgroups_response, [> errors ]) Smaws_Lib.Paginator.t
-  [@@ocaml.doc
-    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
-
-  val pages :
-    'http_type Smaws_Lib.Context.t ->
-    list_workgroups_request ->
-    (list_workgroups_response, [> errors ]) result Seq.t
-  [@@ocaml.doc
-    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
-    \        element "]
-
-  val items : list_workgroups_response -> workgroup_list
-  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
-end
-[@@ocaml.doc "Returns information about a list of specified workgroups."]
 
 module UpdateWorkgroup : sig
   type errors =
@@ -2338,3 +2266,75 @@ end
   \ For more information about VPC BPA, see {{: \
    https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html }Block public access to \
    VPCs and subnets} in the {i Amazon VPC User Guide}."]
+
+module DeleteWorkgroup : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (delete_workgroup_request, delete_workgroup_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_workgroup_request ->
+    (delete_workgroup_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_workgroup_request ->
+    ( delete_workgroup_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Deletes a workgroup."]
+
+module ListWorkgroups : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (list_workgroups_request, list_workgroups_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    list_workgroups_request ->
+    (list_workgroups_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    list_workgroups_request ->
+    ( list_workgroups_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+
+  val paginator :
+    (list_workgroups_request, list_workgroups_response, [> errors ]) Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_workgroups_request ->
+    (list_workgroups_response, [> errors ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_workgroups_response -> workgroup_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
+end
+[@@ocaml.doc "Returns information about a list of specified workgroups."]

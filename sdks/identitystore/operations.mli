@@ -3,10 +3,10 @@ open Types
 module Errors : sig
   type t =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ValidationException of validation_exception ]
+    | `ValidationException of validation_exception
+    | `ConflictException of conflict_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
 
   val error_to_string : t -> string
 end
@@ -239,39 +239,6 @@ end
    {!Types.type-create_group_membership_request.identity_store_id}, and \
    {!Types.type-create_group_membership_request.member_id}."]
 
-module DeleteGroupMembership : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( delete_group_membership_request,
-      delete_group_membership_response,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_group_membership_request ->
-    (delete_group_membership_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_group_membership_request ->
-    ( delete_group_membership_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Delete a membership within a group given \
-   {!Types.type-delete_group_membership_request.membership_id}."]
-
 module DescribeGroupMembership : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -308,6 +275,39 @@ end
    https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-accounts.html#limiting-access-from-member-accounts \
    }Limiting access to the identity store from member accounts} in the {i  IAM Identity Center \
    User Guide}."]
+
+module DeleteGroupMembership : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( delete_group_membership_request,
+      delete_group_membership_response,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_group_membership_request ->
+    (delete_group_membership_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_group_membership_request ->
+    ( delete_group_membership_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Delete a membership within a group given \
+   {!Types.type-delete_group_membership_request.membership_id}."]
 
 module ListGroupMemberships : sig
   type errors =
@@ -393,32 +393,6 @@ module CreateGroup : sig
 end
 [@@ocaml.doc "Creates a group within the specified identity store."]
 
-module DeleteGroup : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation : (delete_group_request, delete_group_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_group_request ->
-    (delete_group_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_group_request ->
-    (delete_group_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc
-  "Delete a group within an identity store given {!Types.type-delete_group_request.group_id}."]
-
 module DescribeGroup : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -450,6 +424,32 @@ end
    https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-accounts.html#limiting-access-from-member-accounts \
    }Limiting access to the identity store from member accounts} in the {i  IAM Identity Center \
    User Guide}."]
+
+module DeleteGroup : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (delete_group_request, delete_group_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_group_request ->
+    (delete_group_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_group_request ->
+    (delete_group_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc
+  "Delete a group within an identity store given {!Types.type-delete_group_request.group_id}."]
 
 module ListGroups : sig
   type errors =
@@ -552,32 +552,6 @@ module CreateUser : sig
 end
 [@@ocaml.doc "Creates a user within the specified identity store."]
 
-module DeleteUser : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation : (delete_user_request, delete_user_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_user_request ->
-    (delete_user_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_user_request ->
-    (delete_user_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc
-  "Deletes a user within an identity store given {!Types.type-delete_user_request.user_id}."]
-
 module DescribeUser : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -608,6 +582,58 @@ end
    https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-accounts.html#limiting-access-from-member-accounts \
    }Limiting access to the identity store from member accounts} in the {i  IAM Identity Center \
    User Guide}."]
+
+module UpdateUser : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (update_user_request, update_user_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    update_user_request ->
+    (update_user_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    update_user_request ->
+    (update_user_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc "Updates the specified user metadata and attributes in the specified identity store."]
+
+module DeleteUser : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (delete_user_request, delete_user_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_user_request ->
+    (delete_user_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_user_request ->
+    (delete_user_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc
+  "Deletes a user within an identity store given {!Types.type-delete_user_request.user_id}."]
 
 module ListUsers : sig
   type errors =
@@ -655,29 +681,3 @@ end
    https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-accounts.html#limiting-access-from-member-accounts \
    }Limiting access to the identity store from member accounts} in the {i  IAM Identity Center \
    User Guide}."]
-
-module UpdateUser : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation : (update_user_request, update_user_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    update_user_request ->
-    (update_user_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    update_user_request ->
-    (update_user_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc "Updates the specified user metadata and attributes in the specified identity store."]

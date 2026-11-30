@@ -194,7 +194,7 @@ let start_fhir_import_job_request_to_yojson (x : start_fhir_import_job_request) 
       ( "ClientToken",
         Some
           (client_token_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("DataAccessRoleArn", Some (iam_role_arn_to_yojson x.data_access_role_arn));
       ("DatastoreId", Some (datastore_id_to_yojson x.datastore_id));
       ("JobOutputDataConfig", Some (output_data_config_to_yojson x.job_output_data_config));
@@ -208,7 +208,7 @@ let start_fhir_export_job_request_to_yojson (x : start_fhir_export_job_request) 
       ( "ClientToken",
         Some
           (client_token_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("DataAccessRoleArn", Some (iam_role_arn_to_yojson x.data_access_role_arn));
       ("DatastoreId", Some (datastore_id_to_yojson x.datastore_id));
       ("OutputDataConfig", Some (output_data_config_to_yojson x.output_data_config));
@@ -297,7 +297,7 @@ let create_fhir_datastore_request_to_yojson (x : create_fhir_datastore_request) 
       ( "ClientToken",
         Some
           (client_token_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("PreloadDataConfig", option_to_yojson preload_data_config_to_yojson x.preload_data_config);
       ("SseConfiguration", option_to_yojson sse_configuration_to_yojson x.sse_configuration);
       ("DatastoreTypeVersion", Some (fhir_version_to_yojson x.datastore_type_version));

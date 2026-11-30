@@ -1566,148 +1566,135 @@ end
 
 module Waiters = struct
   let rec jmespath_of_environment_descriptions_message (x : environment_descriptions_message) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "NextToken",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.next_token );
-        ( "Environments",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_environment_descriptions_list v)
-            x.environments );
+        Smaws_Lib.Waiter.Convert.optional "NextToken"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.next_token;
+        Smaws_Lib.Waiter.Convert.optional "Environments"
+          (fun v -> jmespath_of_environment_descriptions_list v)
+          x.environments;
       ]
 
   and jmespath_of_environment_descriptions_list (x : environment_descriptions_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_environment_description v) x)
 
   and jmespath_of_environment_description (x : environment_description) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "OperationsRole",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.operations_role );
-        ( "EnvironmentArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.environment_arn );
-        ( "EnvironmentLinks",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_environment_links v)
-            x.environment_links );
-        ("Tier", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_environment_tier v) x.tier);
-        ( "Resources",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_environment_resources_description v)
-            x.resources );
-        ( "HealthStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_environment_health_status v)
-            x.health_status );
-        ( "Health",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_environment_health v) x.health );
-        ( "AbortableOperationInProgress",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.abortable_operation_in_progress );
-        ( "Status",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_environment_status v) x.status );
-        ( "DateUpdated",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.date_updated );
-        ( "DateCreated",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.date_created );
-        ("CNAME", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.cnam_e);
-        ( "EndpointURL",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.endpoint_ur_l
-        );
-        ( "Description",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.description );
-        ( "TemplateName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.template_name
-        );
-        ( "PlatformArn",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.platform_arn
-        );
-        ( "SolutionStackName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.solution_stack_name );
-        ( "VersionLabel",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.version_label
-        );
-        ( "ApplicationName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.application_name );
-        ( "EnvironmentId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.environment_id
-        );
-        ( "EnvironmentName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.environment_name );
+        Smaws_Lib.Waiter.Convert.optional "OperationsRole"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.operations_role;
+        Smaws_Lib.Waiter.Convert.optional "EnvironmentArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.environment_arn;
+        Smaws_Lib.Waiter.Convert.optional "EnvironmentLinks"
+          (fun v -> jmespath_of_environment_links v)
+          x.environment_links;
+        Smaws_Lib.Waiter.Convert.optional "Tier" (fun v -> jmespath_of_environment_tier v) x.tier;
+        Smaws_Lib.Waiter.Convert.optional "Resources"
+          (fun v -> jmespath_of_environment_resources_description v)
+          x.resources;
+        Smaws_Lib.Waiter.Convert.optional "HealthStatus"
+          (fun v -> jmespath_of_environment_health_status v)
+          x.health_status;
+        Smaws_Lib.Waiter.Convert.optional "Health"
+          (fun v -> jmespath_of_environment_health v)
+          x.health;
+        Smaws_Lib.Waiter.Convert.optional "AbortableOperationInProgress"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.abortable_operation_in_progress;
+        Smaws_Lib.Waiter.Convert.optional "Status"
+          (fun v -> jmespath_of_environment_status v)
+          x.status;
+        Smaws_Lib.Waiter.Convert.optional "DateUpdated"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.date_updated;
+        Smaws_Lib.Waiter.Convert.optional "DateCreated"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.date_created;
+        Smaws_Lib.Waiter.Convert.optional "CNAME" (fun v -> Smaws_Lib.Jmespath.String v) x.cnam_e;
+        Smaws_Lib.Waiter.Convert.optional "EndpointURL"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.endpoint_ur_l;
+        Smaws_Lib.Waiter.Convert.optional "Description"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.description;
+        Smaws_Lib.Waiter.Convert.optional "TemplateName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.template_name;
+        Smaws_Lib.Waiter.Convert.optional "PlatformArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.platform_arn;
+        Smaws_Lib.Waiter.Convert.optional "SolutionStackName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.solution_stack_name;
+        Smaws_Lib.Waiter.Convert.optional "VersionLabel"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.version_label;
+        Smaws_Lib.Waiter.Convert.optional "ApplicationName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.application_name;
+        Smaws_Lib.Waiter.Convert.optional "EnvironmentId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.environment_id;
+        Smaws_Lib.Waiter.Convert.optional "EnvironmentName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.environment_name;
       ]
 
   and jmespath_of_environment_links (x : environment_links) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_environment_link v) x)
 
   and jmespath_of_environment_link (x : environment_link) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "EnvironmentName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.environment_name );
-        ( "LinkName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.link_name );
+        Smaws_Lib.Waiter.Convert.optional "EnvironmentName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.environment_name;
+        Smaws_Lib.Waiter.Convert.optional "LinkName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.link_name;
       ]
 
   and jmespath_of_environment_tier (x : environment_tier) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Version",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.version );
-        ("Type", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.type_);
-        ("Name", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.name);
+        Smaws_Lib.Waiter.Convert.optional "Version" (fun v -> Smaws_Lib.Jmespath.String v) x.version;
+        Smaws_Lib.Waiter.Convert.optional "Type" (fun v -> Smaws_Lib.Jmespath.String v) x.type_;
+        Smaws_Lib.Waiter.Convert.optional "Name" (fun v -> Smaws_Lib.Jmespath.String v) x.name;
       ]
 
   and jmespath_of_environment_resources_description (x : environment_resources_description) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "LoadBalancer",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_load_balancer_description v)
-            x.load_balancer );
+        Smaws_Lib.Waiter.Convert.optional "LoadBalancer"
+          (fun v -> jmespath_of_load_balancer_description v)
+          x.load_balancer;
       ]
 
   and jmespath_of_load_balancer_description (x : load_balancer_description) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Listeners",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_load_balancer_listeners_description v)
-            x.listeners );
-        ( "Domain",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.domain );
-        ( "LoadBalancerName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.load_balancer_name );
+        Smaws_Lib.Waiter.Convert.optional "Listeners"
+          (fun v -> jmespath_of_load_balancer_listeners_description v)
+          x.listeners;
+        Smaws_Lib.Waiter.Convert.optional "Domain" (fun v -> Smaws_Lib.Jmespath.String v) x.domain;
+        Smaws_Lib.Waiter.Convert.optional "LoadBalancerName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.load_balancer_name;
       ]
 
   and jmespath_of_load_balancer_listeners_description (x : load_balancer_listeners_description) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_listener v) x)
 
   and jmespath_of_listener (x : listener) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Port",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.port );
-        ( "Protocol",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.protocol );
+        Smaws_Lib.Waiter.Convert.optional "Port" (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.port;
+        Smaws_Lib.Waiter.Convert.optional "Protocol"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.protocol;
       ]
 
   and jmespath_of_environment_health_status (x : environment_health_status) =

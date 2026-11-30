@@ -121,17 +121,49 @@ val make_vehicle_status :
   unit ->
   vehicle_status
 
-val make_vehicle_middleware :
-  protocol_name:vehicle_middleware_protocol ->
-  name:vehicle_middleware_name ->
-  unit ->
-  vehicle_middleware
-
 val make_validation_exception_field :
   message:Smaws_Lib.Smithy_api.Types.string_ ->
   name:Smaws_Lib.Smithy_api.Types.string_ ->
   unit ->
   validation_exception_field
+
+val make_list_fleets_for_vehicle_response :
+  ?next_token:next_token -> ?fleets:fleets -> unit -> list_fleets_for_vehicle_response
+
+val make_list_fleets_for_vehicle_request :
+  ?max_results:max_results ->
+  ?next_token:next_token ->
+  vehicle_name:vehicle_name ->
+  unit ->
+  list_fleets_for_vehicle_request
+
+val make_disassociate_vehicle_fleet_response : unit -> unit
+
+val make_disassociate_vehicle_fleet_request :
+  fleet_id:fleet_id -> vehicle_name:vehicle_name -> unit -> disassociate_vehicle_fleet_request
+
+val make_associate_vehicle_fleet_response : unit -> unit
+
+val make_associate_vehicle_fleet_request :
+  fleet_id:fleet_id -> vehicle_name:vehicle_name -> unit -> associate_vehicle_fleet_request
+
+val make_list_vehicles_response :
+  ?next_token:next_token -> ?vehicle_summaries:vehicle_summaries -> unit -> list_vehicles_response
+
+val make_list_vehicles_request :
+  ?list_response_scope:list_response_scope ->
+  ?max_results:list_vehicles_max_results ->
+  ?next_token:next_token ->
+  ?attribute_values:attribute_values_list ->
+  ?attribute_names:attribute_names_list ->
+  ?model_manifest_arn:arn ->
+  unit ->
+  list_vehicles_request
+
+val make_delete_vehicle_response :
+  arn:arn -> vehicle_name:vehicle_name -> unit -> delete_vehicle_response
+
+val make_delete_vehicle_request : vehicle_name:vehicle_name -> unit -> delete_vehicle_request
 
 val make_update_vehicle_response :
   ?arn:arn -> ?vehicle_name:vehicle_name -> unit -> update_vehicle_response
@@ -147,6 +179,50 @@ val make_update_vehicle_request :
   vehicle_name:vehicle_name ->
   unit ->
   update_vehicle_request
+
+val make_get_vehicle_response :
+  ?last_modification_time:timestamp ->
+  ?creation_time:timestamp ->
+  ?state_templates:state_template_associations ->
+  ?attributes:attributes_map ->
+  ?decoder_manifest_arn:arn ->
+  ?model_manifest_arn:arn ->
+  ?arn:arn ->
+  ?vehicle_name:vehicle_name ->
+  unit ->
+  get_vehicle_response
+
+val make_get_vehicle_request : vehicle_name:vehicle_name -> unit -> get_vehicle_request
+
+val make_create_vehicle_response :
+  ?thing_arn:arn -> ?arn:arn -> ?vehicle_name:vehicle_name -> unit -> create_vehicle_response
+
+val make_create_vehicle_request :
+  ?state_templates:state_template_associations ->
+  ?tags:tag_list ->
+  ?association_behavior:vehicle_association_behavior ->
+  ?attributes:attributes_map ->
+  decoder_manifest_arn:arn ->
+  model_manifest_arn:arn ->
+  vehicle_name:vehicle_name ->
+  unit ->
+  create_vehicle_request
+
+val make_vehicle_middleware :
+  protocol_name:vehicle_middleware_protocol ->
+  name:vehicle_middleware_name ->
+  unit ->
+  vehicle_middleware
+
+val make_list_vehicles_in_fleet_response :
+  ?next_token:next_token -> ?vehicles:vehicles -> unit -> list_vehicles_in_fleet_response
+
+val make_list_vehicles_in_fleet_request :
+  ?max_results:max_results ->
+  ?next_token:next_token ->
+  fleet_id:fleet_id ->
+  unit ->
+  list_vehicles_in_fleet_request
 
 val make_update_state_template_response :
   ?id:resource_unique_id ->
@@ -470,6 +546,64 @@ val make_state_template_summary :
   unit ->
   state_template_summary
 
+val make_list_state_templates_response :
+  ?next_token:next_token ->
+  ?summaries:state_template_summaries ->
+  unit ->
+  list_state_templates_response
+
+val make_list_state_templates_request :
+  ?list_response_scope:list_response_scope ->
+  ?max_results:max_results ->
+  ?next_token:next_token ->
+  unit ->
+  list_state_templates_request
+
+val make_delete_state_template_response :
+  ?id:resource_unique_id ->
+  ?arn:arn ->
+  ?name:resource_name ->
+  unit ->
+  delete_state_template_response
+
+val make_delete_state_template_request :
+  identifier:resource_identifier -> unit -> delete_state_template_request
+
+val make_get_state_template_response :
+  ?id:resource_unique_id ->
+  ?last_modification_time:timestamp ->
+  ?creation_time:timestamp ->
+  ?metadata_extra_dimensions:state_template_metadata_extra_dimension_node_path_list ->
+  ?data_extra_dimensions:state_template_data_extra_dimension_node_path_list ->
+  ?state_template_properties:state_template_properties ->
+  ?signal_catalog_arn:arn ->
+  ?description:description ->
+  ?arn:arn ->
+  ?name:resource_name ->
+  unit ->
+  get_state_template_response
+
+val make_get_state_template_request :
+  identifier:resource_identifier -> unit -> get_state_template_request
+
+val make_create_state_template_response :
+  ?id:resource_unique_id ->
+  ?arn:arn ->
+  ?name:resource_name ->
+  unit ->
+  create_state_template_response
+
+val make_create_state_template_request :
+  ?tags:tag_list ->
+  ?metadata_extra_dimensions:state_template_metadata_extra_dimension_node_path_list ->
+  ?data_extra_dimensions:state_template_data_extra_dimension_node_path_list ->
+  ?description:description ->
+  state_template_properties:state_template_properties ->
+  signal_catalog_arn:arn ->
+  name:resource_name ->
+  unit ->
+  create_state_template_request
+
 val make_signal_information :
   ?data_partition_id:data_partition_id ->
   ?minimum_sampling_interval_ms:uint32 ->
@@ -491,6 +625,76 @@ val make_signal_fetch_information :
   fully_qualified_name:node_path ->
   unit ->
   signal_fetch_information
+
+val make_list_signal_catalog_nodes_response :
+  ?next_token:next_token -> ?nodes:nodes -> unit -> list_signal_catalog_nodes_response
+
+val make_list_signal_catalog_nodes_request :
+  ?signal_node_type:signal_node_type ->
+  ?max_results:max_results ->
+  ?next_token:next_token ->
+  name:resource_name ->
+  unit ->
+  list_signal_catalog_nodes_request
+
+val make_import_signal_catalog_response :
+  arn:arn -> name:resource_name -> unit -> import_signal_catalog_response
+
+val make_import_signal_catalog_request :
+  ?tags:tag_list ->
+  ?vss:formatted_vss ->
+  ?description:description ->
+  name:resource_name ->
+  unit ->
+  import_signal_catalog_request
+
+val make_list_signal_catalogs_response :
+  ?next_token:next_token ->
+  ?summaries:signal_catalog_summaries ->
+  unit ->
+  list_signal_catalogs_response
+
+val make_list_signal_catalogs_request :
+  ?max_results:max_results -> ?next_token:next_token -> unit -> list_signal_catalogs_request
+
+val make_delete_signal_catalog_response :
+  arn:arn -> name:resource_name -> unit -> delete_signal_catalog_response
+
+val make_delete_signal_catalog_request : name:resource_name -> unit -> delete_signal_catalog_request
+
+val make_node_counts :
+  ?total_properties:number ->
+  ?total_structs:number ->
+  ?total_actuators:number ->
+  ?total_attributes:number ->
+  ?total_sensors:number ->
+  ?total_branches:number ->
+  ?total_nodes:number ->
+  unit ->
+  node_counts
+
+val make_get_signal_catalog_response :
+  ?node_counts:node_counts ->
+  ?description:description ->
+  last_modification_time:timestamp ->
+  creation_time:timestamp ->
+  arn:arn ->
+  name:resource_name ->
+  unit ->
+  get_signal_catalog_response
+
+val make_get_signal_catalog_request : name:resource_name -> unit -> get_signal_catalog_request
+
+val make_create_signal_catalog_response :
+  arn:arn -> name:resource_name -> unit -> create_signal_catalog_response
+
+val make_create_signal_catalog_request :
+  ?tags:tag_list ->
+  ?nodes:nodes ->
+  ?description:description ->
+  name:resource_name ->
+  unit ->
+  create_signal_catalog_request
 
 val make_s3_config :
   ?prefix:prefix ->
@@ -541,17 +745,6 @@ val make_put_encryption_configuration_request :
   unit ->
   put_encryption_configuration_request
 
-val make_node_counts :
-  ?total_properties:number ->
-  ?total_structs:number ->
-  ?total_actuators:number ->
-  ?total_attributes:number ->
-  ?total_sensors:number ->
-  ?total_branches:number ->
-  ?total_nodes:number ->
-  unit ->
-  node_counts
-
 val make_can_dbc_definition :
   ?signals_map:model_signals_map ->
   can_dbc_files:network_files_list ->
@@ -562,66 +755,15 @@ val make_can_dbc_definition :
 val make_mqtt_topic_config :
   execution_role_arn:iam_role_arn -> mqtt_topic_arn:mqtt_topic_arn -> unit -> mqtt_topic_config
 
-val make_list_vehicles_response :
-  ?next_token:next_token -> ?vehicle_summaries:vehicle_summaries -> unit -> list_vehicles_response
+val make_list_model_manifest_nodes_response :
+  ?next_token:next_token -> ?nodes:nodes -> unit -> list_model_manifest_nodes_response
 
-val make_list_vehicles_request :
-  ?list_response_scope:list_response_scope ->
-  ?max_results:list_vehicles_max_results ->
-  ?next_token:next_token ->
-  ?attribute_values:attribute_values_list ->
-  ?attribute_names:attribute_names_list ->
-  ?model_manifest_arn:arn ->
-  unit ->
-  list_vehicles_request
-
-val make_list_vehicles_in_fleet_response :
-  ?next_token:next_token -> ?vehicles:vehicles -> unit -> list_vehicles_in_fleet_response
-
-val make_list_vehicles_in_fleet_request :
-  ?max_results:max_results ->
-  ?next_token:next_token ->
-  fleet_id:fleet_id ->
-  unit ->
-  list_vehicles_in_fleet_request
-
-val make_list_tags_for_resource_response : ?tags:tag_list -> unit -> list_tags_for_resource_response
-
-val make_list_tags_for_resource_request :
-  resource_ar_n:amazon_resource_name -> unit -> list_tags_for_resource_request
-
-val make_list_state_templates_response :
-  ?next_token:next_token ->
-  ?summaries:state_template_summaries ->
-  unit ->
-  list_state_templates_response
-
-val make_list_state_templates_request :
-  ?list_response_scope:list_response_scope ->
-  ?max_results:max_results ->
-  ?next_token:next_token ->
-  unit ->
-  list_state_templates_request
-
-val make_list_signal_catalogs_response :
-  ?next_token:next_token ->
-  ?summaries:signal_catalog_summaries ->
-  unit ->
-  list_signal_catalogs_response
-
-val make_list_signal_catalogs_request :
-  ?max_results:max_results -> ?next_token:next_token -> unit -> list_signal_catalogs_request
-
-val make_list_signal_catalog_nodes_response :
-  ?next_token:next_token -> ?nodes:nodes -> unit -> list_signal_catalog_nodes_response
-
-val make_list_signal_catalog_nodes_request :
-  ?signal_node_type:signal_node_type ->
+val make_list_model_manifest_nodes_request :
   ?max_results:max_results ->
   ?next_token:next_token ->
   name:resource_name ->
   unit ->
-  list_signal_catalog_nodes_request
+  list_model_manifest_nodes_request
 
 val make_list_model_manifests_response :
   ?next_token:next_token ->
@@ -637,15 +779,40 @@ val make_list_model_manifests_request :
   unit ->
   list_model_manifests_request
 
-val make_list_model_manifest_nodes_response :
-  ?next_token:next_token -> ?nodes:nodes -> unit -> list_model_manifest_nodes_response
+val make_delete_model_manifest_response :
+  arn:arn -> name:resource_name -> unit -> delete_model_manifest_response
 
-val make_list_model_manifest_nodes_request :
-  ?max_results:max_results ->
-  ?next_token:next_token ->
+val make_delete_model_manifest_request : name:resource_name -> unit -> delete_model_manifest_request
+
+val make_get_model_manifest_response :
+  ?status:manifest_status ->
+  ?signal_catalog_arn:arn ->
+  ?description:description ->
+  last_modification_time:timestamp ->
+  creation_time:timestamp ->
+  arn:arn ->
   name:resource_name ->
   unit ->
-  list_model_manifest_nodes_request
+  get_model_manifest_response
+
+val make_get_model_manifest_request : name:resource_name -> unit -> get_model_manifest_request
+
+val make_create_model_manifest_response :
+  arn:arn -> name:resource_name -> unit -> create_model_manifest_response
+
+val make_create_model_manifest_request :
+  ?tags:tag_list ->
+  ?description:description ->
+  signal_catalog_arn:arn ->
+  nodes:list_of_strings ->
+  name:resource_name ->
+  unit ->
+  create_model_manifest_request
+
+val make_list_tags_for_resource_response : ?tags:tag_list -> unit -> list_tags_for_resource_response
+
+val make_list_tags_for_resource_request :
+  resource_ar_n:amazon_resource_name -> unit -> list_tags_for_resource_request
 
 val make_list_fleets_response :
   ?next_token:next_token -> ?fleet_summaries:fleet_summaries -> unit -> list_fleets_response
@@ -656,16 +823,6 @@ val make_list_fleets_request :
   ?next_token:next_token ->
   unit ->
   list_fleets_request
-
-val make_list_fleets_for_vehicle_response :
-  ?next_token:next_token -> ?fleets:fleets -> unit -> list_fleets_for_vehicle_response
-
-val make_list_fleets_for_vehicle_request :
-  ?max_results:max_results ->
-  ?next_token:next_token ->
-  vehicle_name:vehicle_name ->
-  unit ->
-  list_fleets_for_vehicle_request
 
 val make_list_decoder_manifests_response :
   ?next_token:next_token ->
@@ -720,6 +877,158 @@ val make_list_campaigns_request :
   ?next_token:next_token ->
   unit ->
   list_campaigns_request
+
+val make_delete_fleet_response : ?arn:arn -> ?id:fleet_id -> unit -> delete_fleet_response
+val make_delete_fleet_request : fleet_id:fleet_id -> unit -> delete_fleet_request
+
+val make_get_fleet_response :
+  ?description:description ->
+  last_modification_time:timestamp ->
+  creation_time:timestamp ->
+  signal_catalog_arn:arn ->
+  arn:arn ->
+  id:fleet_id ->
+  unit ->
+  get_fleet_response
+
+val make_get_fleet_request : fleet_id:fleet_id -> unit -> get_fleet_request
+val make_create_fleet_response : arn:arn -> id:fleet_id -> unit -> create_fleet_response
+
+val make_create_fleet_request :
+  ?tags:tag_list ->
+  ?description:description ->
+  signal_catalog_arn:arn ->
+  fleet_id:fleet_id ->
+  unit ->
+  create_fleet_request
+
+val make_import_decoder_manifest_response :
+  arn:arn -> name:resource_name -> unit -> import_decoder_manifest_response
+
+val make_import_decoder_manifest_request :
+  network_file_definitions:network_file_definitions ->
+  name:resource_name ->
+  unit ->
+  import_decoder_manifest_request
+
+val make_delete_decoder_manifest_response :
+  arn:arn -> name:resource_name -> unit -> delete_decoder_manifest_response
+
+val make_delete_decoder_manifest_request :
+  name:resource_name -> unit -> delete_decoder_manifest_request
+
+val make_get_decoder_manifest_response :
+  ?message:message ->
+  ?status:manifest_status ->
+  ?model_manifest_arn:arn ->
+  ?description:description ->
+  last_modification_time:timestamp ->
+  creation_time:timestamp ->
+  arn:arn ->
+  name:string_ ->
+  unit ->
+  get_decoder_manifest_response
+
+val make_get_decoder_manifest_request : name:resource_name -> unit -> get_decoder_manifest_request
+
+val make_create_decoder_manifest_response :
+  arn:arn -> name:resource_name -> unit -> create_decoder_manifest_response
+
+val make_create_decoder_manifest_request :
+  ?tags:tag_list ->
+  ?default_for_unmapped_signals:default_for_unmapped_signals_type ->
+  ?network_interfaces:network_interfaces ->
+  ?signal_decoders:signal_decoders ->
+  ?description:description ->
+  model_manifest_arn:arn ->
+  name:resource_name ->
+  unit ->
+  create_decoder_manifest_request
+
+val make_delete_campaign_response :
+  ?arn:campaign_arn -> ?name:campaign_name -> unit -> delete_campaign_response
+
+val make_delete_campaign_request : name:campaign_name -> unit -> delete_campaign_request
+
+val make_condition_based_collection_scheme :
+  ?condition_language_version:language_version ->
+  ?trigger_mode:trigger_mode ->
+  ?minimum_trigger_interval_ms:uint32 ->
+  expression:event_expression ->
+  unit ->
+  condition_based_collection_scheme
+
+val make_data_partition_storage_options :
+  minimum_time_to_live:storage_minimum_time_to_live ->
+  storage_location:storage_location ->
+  maximum_size:storage_maximum_size ->
+  unit ->
+  data_partition_storage_options
+
+val make_data_partition_upload_options :
+  ?condition_language_version:language_version ->
+  expression:event_expression ->
+  unit ->
+  data_partition_upload_options
+
+val make_data_partition :
+  ?upload_options:data_partition_upload_options ->
+  storage_options:data_partition_storage_options ->
+  id:data_partition_id ->
+  unit ->
+  data_partition
+
+val make_get_campaign_response :
+  ?signals_to_fetch:signal_fetch_information_list ->
+  ?data_partitions:data_partitions ->
+  ?data_destination_configs:data_destination_configs ->
+  ?last_modification_time:timestamp ->
+  ?creation_time:timestamp ->
+  ?data_extra_dimensions:data_extra_dimension_node_path_list ->
+  ?collection_scheme:collection_scheme ->
+  ?signals_to_collect:signal_information_list ->
+  ?priority:priority ->
+  ?compression:compression ->
+  ?spooling_mode:spooling_mode ->
+  ?diagnostics_mode:diagnostics_mode ->
+  ?post_trigger_collection_duration:uint32 ->
+  ?expiry_time:timestamp ->
+  ?start_time:timestamp ->
+  ?status:campaign_status ->
+  ?target_arn:arn ->
+  ?signal_catalog_arn:arn ->
+  ?description:description ->
+  ?arn:campaign_arn ->
+  ?name:campaign_name ->
+  unit ->
+  get_campaign_response
+
+val make_get_campaign_request : name:campaign_name -> unit -> get_campaign_request
+
+val make_create_campaign_response :
+  ?arn:campaign_arn -> ?name:campaign_name -> unit -> create_campaign_response
+
+val make_create_campaign_request :
+  ?signals_to_fetch:signal_fetch_information_list ->
+  ?data_partitions:data_partitions ->
+  ?data_destination_configs:data_destination_configs ->
+  ?tags:tag_list ->
+  ?data_extra_dimensions:data_extra_dimension_node_path_list ->
+  ?signals_to_collect:signal_information_list ->
+  ?priority:priority ->
+  ?compression:compression ->
+  ?spooling_mode:spooling_mode ->
+  ?diagnostics_mode:diagnostics_mode ->
+  ?post_trigger_collection_duration:uint32 ->
+  ?expiry_time:timestamp ->
+  ?start_time:timestamp ->
+  ?description:description ->
+  collection_scheme:collection_scheme ->
+  target_arn:arn ->
+  signal_catalog_arn:arn ->
+  name:campaign_name ->
+  unit ->
+  create_campaign_request
 
 val make_get_vehicle_status_response :
   ?next_token:next_token -> ?campaigns:vehicle_status_list -> unit -> get_vehicle_status_response
@@ -784,311 +1093,3 @@ val make_batch_create_vehicle_response :
 
 val make_batch_create_vehicle_request :
   vehicles:create_vehicle_request_items -> unit -> batch_create_vehicle_request
-
-val make_import_signal_catalog_response :
-  arn:arn -> name:resource_name -> unit -> import_signal_catalog_response
-
-val make_import_signal_catalog_request :
-  ?tags:tag_list ->
-  ?vss:formatted_vss ->
-  ?description:description ->
-  name:resource_name ->
-  unit ->
-  import_signal_catalog_request
-
-val make_import_decoder_manifest_response :
-  arn:arn -> name:resource_name -> unit -> import_decoder_manifest_response
-
-val make_import_decoder_manifest_request :
-  network_file_definitions:network_file_definitions ->
-  name:resource_name ->
-  unit ->
-  import_decoder_manifest_request
-
-val make_get_vehicle_response :
-  ?last_modification_time:timestamp ->
-  ?creation_time:timestamp ->
-  ?state_templates:state_template_associations ->
-  ?attributes:attributes_map ->
-  ?decoder_manifest_arn:arn ->
-  ?model_manifest_arn:arn ->
-  ?arn:arn ->
-  ?vehicle_name:vehicle_name ->
-  unit ->
-  get_vehicle_response
-
-val make_get_vehicle_request : vehicle_name:vehicle_name -> unit -> get_vehicle_request
-
-val make_get_state_template_response :
-  ?id:resource_unique_id ->
-  ?last_modification_time:timestamp ->
-  ?creation_time:timestamp ->
-  ?metadata_extra_dimensions:state_template_metadata_extra_dimension_node_path_list ->
-  ?data_extra_dimensions:state_template_data_extra_dimension_node_path_list ->
-  ?state_template_properties:state_template_properties ->
-  ?signal_catalog_arn:arn ->
-  ?description:description ->
-  ?arn:arn ->
-  ?name:resource_name ->
-  unit ->
-  get_state_template_response
-
-val make_get_state_template_request :
-  identifier:resource_identifier -> unit -> get_state_template_request
-
-val make_get_signal_catalog_response :
-  ?node_counts:node_counts ->
-  ?description:description ->
-  last_modification_time:timestamp ->
-  creation_time:timestamp ->
-  arn:arn ->
-  name:resource_name ->
-  unit ->
-  get_signal_catalog_response
-
-val make_get_signal_catalog_request : name:resource_name -> unit -> get_signal_catalog_request
-
-val make_get_model_manifest_response :
-  ?status:manifest_status ->
-  ?signal_catalog_arn:arn ->
-  ?description:description ->
-  last_modification_time:timestamp ->
-  creation_time:timestamp ->
-  arn:arn ->
-  name:resource_name ->
-  unit ->
-  get_model_manifest_response
-
-val make_get_model_manifest_request : name:resource_name -> unit -> get_model_manifest_request
-
-val make_get_fleet_response :
-  ?description:description ->
-  last_modification_time:timestamp ->
-  creation_time:timestamp ->
-  signal_catalog_arn:arn ->
-  arn:arn ->
-  id:fleet_id ->
-  unit ->
-  get_fleet_response
-
-val make_get_fleet_request : fleet_id:fleet_id -> unit -> get_fleet_request
-
-val make_get_decoder_manifest_response :
-  ?message:message ->
-  ?status:manifest_status ->
-  ?model_manifest_arn:arn ->
-  ?description:description ->
-  last_modification_time:timestamp ->
-  creation_time:timestamp ->
-  arn:arn ->
-  name:string_ ->
-  unit ->
-  get_decoder_manifest_response
-
-val make_get_decoder_manifest_request : name:resource_name -> unit -> get_decoder_manifest_request
-
-val make_condition_based_collection_scheme :
-  ?condition_language_version:language_version ->
-  ?trigger_mode:trigger_mode ->
-  ?minimum_trigger_interval_ms:uint32 ->
-  expression:event_expression ->
-  unit ->
-  condition_based_collection_scheme
-
-val make_data_partition_storage_options :
-  minimum_time_to_live:storage_minimum_time_to_live ->
-  storage_location:storage_location ->
-  maximum_size:storage_maximum_size ->
-  unit ->
-  data_partition_storage_options
-
-val make_data_partition_upload_options :
-  ?condition_language_version:language_version ->
-  expression:event_expression ->
-  unit ->
-  data_partition_upload_options
-
-val make_data_partition :
-  ?upload_options:data_partition_upload_options ->
-  storage_options:data_partition_storage_options ->
-  id:data_partition_id ->
-  unit ->
-  data_partition
-
-val make_get_campaign_response :
-  ?signals_to_fetch:signal_fetch_information_list ->
-  ?data_partitions:data_partitions ->
-  ?data_destination_configs:data_destination_configs ->
-  ?last_modification_time:timestamp ->
-  ?creation_time:timestamp ->
-  ?data_extra_dimensions:data_extra_dimension_node_path_list ->
-  ?collection_scheme:collection_scheme ->
-  ?signals_to_collect:signal_information_list ->
-  ?priority:priority ->
-  ?compression:compression ->
-  ?spooling_mode:spooling_mode ->
-  ?diagnostics_mode:diagnostics_mode ->
-  ?post_trigger_collection_duration:uint32 ->
-  ?expiry_time:timestamp ->
-  ?start_time:timestamp ->
-  ?status:campaign_status ->
-  ?target_arn:arn ->
-  ?signal_catalog_arn:arn ->
-  ?description:description ->
-  ?arn:campaign_arn ->
-  ?name:campaign_name ->
-  unit ->
-  get_campaign_response
-
-val make_get_campaign_request : name:campaign_name -> unit -> get_campaign_request
-val make_disassociate_vehicle_fleet_response : unit -> unit
-
-val make_disassociate_vehicle_fleet_request :
-  fleet_id:fleet_id -> vehicle_name:vehicle_name -> unit -> disassociate_vehicle_fleet_request
-
-val make_delete_vehicle_response :
-  arn:arn -> vehicle_name:vehicle_name -> unit -> delete_vehicle_response
-
-val make_delete_vehicle_request : vehicle_name:vehicle_name -> unit -> delete_vehicle_request
-
-val make_delete_state_template_response :
-  ?id:resource_unique_id ->
-  ?arn:arn ->
-  ?name:resource_name ->
-  unit ->
-  delete_state_template_response
-
-val make_delete_state_template_request :
-  identifier:resource_identifier -> unit -> delete_state_template_request
-
-val make_delete_signal_catalog_response :
-  arn:arn -> name:resource_name -> unit -> delete_signal_catalog_response
-
-val make_delete_signal_catalog_request : name:resource_name -> unit -> delete_signal_catalog_request
-
-val make_delete_model_manifest_response :
-  arn:arn -> name:resource_name -> unit -> delete_model_manifest_response
-
-val make_delete_model_manifest_request : name:resource_name -> unit -> delete_model_manifest_request
-val make_delete_fleet_response : ?arn:arn -> ?id:fleet_id -> unit -> delete_fleet_response
-val make_delete_fleet_request : fleet_id:fleet_id -> unit -> delete_fleet_request
-
-val make_delete_decoder_manifest_response :
-  arn:arn -> name:resource_name -> unit -> delete_decoder_manifest_response
-
-val make_delete_decoder_manifest_request :
-  name:resource_name -> unit -> delete_decoder_manifest_request
-
-val make_delete_campaign_response :
-  ?arn:campaign_arn -> ?name:campaign_name -> unit -> delete_campaign_response
-
-val make_delete_campaign_request : name:campaign_name -> unit -> delete_campaign_request
-
-val make_create_vehicle_response :
-  ?thing_arn:arn -> ?arn:arn -> ?vehicle_name:vehicle_name -> unit -> create_vehicle_response
-
-val make_create_vehicle_request :
-  ?state_templates:state_template_associations ->
-  ?tags:tag_list ->
-  ?association_behavior:vehicle_association_behavior ->
-  ?attributes:attributes_map ->
-  decoder_manifest_arn:arn ->
-  model_manifest_arn:arn ->
-  vehicle_name:vehicle_name ->
-  unit ->
-  create_vehicle_request
-
-val make_create_state_template_response :
-  ?id:resource_unique_id ->
-  ?arn:arn ->
-  ?name:resource_name ->
-  unit ->
-  create_state_template_response
-
-val make_create_state_template_request :
-  ?tags:tag_list ->
-  ?metadata_extra_dimensions:state_template_metadata_extra_dimension_node_path_list ->
-  ?data_extra_dimensions:state_template_data_extra_dimension_node_path_list ->
-  ?description:description ->
-  state_template_properties:state_template_properties ->
-  signal_catalog_arn:arn ->
-  name:resource_name ->
-  unit ->
-  create_state_template_request
-
-val make_create_signal_catalog_response :
-  arn:arn -> name:resource_name -> unit -> create_signal_catalog_response
-
-val make_create_signal_catalog_request :
-  ?tags:tag_list ->
-  ?nodes:nodes ->
-  ?description:description ->
-  name:resource_name ->
-  unit ->
-  create_signal_catalog_request
-
-val make_create_model_manifest_response :
-  arn:arn -> name:resource_name -> unit -> create_model_manifest_response
-
-val make_create_model_manifest_request :
-  ?tags:tag_list ->
-  ?description:description ->
-  signal_catalog_arn:arn ->
-  nodes:list_of_strings ->
-  name:resource_name ->
-  unit ->
-  create_model_manifest_request
-
-val make_create_fleet_response : arn:arn -> id:fleet_id -> unit -> create_fleet_response
-
-val make_create_fleet_request :
-  ?tags:tag_list ->
-  ?description:description ->
-  signal_catalog_arn:arn ->
-  fleet_id:fleet_id ->
-  unit ->
-  create_fleet_request
-
-val make_create_decoder_manifest_response :
-  arn:arn -> name:resource_name -> unit -> create_decoder_manifest_response
-
-val make_create_decoder_manifest_request :
-  ?tags:tag_list ->
-  ?default_for_unmapped_signals:default_for_unmapped_signals_type ->
-  ?network_interfaces:network_interfaces ->
-  ?signal_decoders:signal_decoders ->
-  ?description:description ->
-  model_manifest_arn:arn ->
-  name:resource_name ->
-  unit ->
-  create_decoder_manifest_request
-
-val make_create_campaign_response :
-  ?arn:campaign_arn -> ?name:campaign_name -> unit -> create_campaign_response
-
-val make_create_campaign_request :
-  ?signals_to_fetch:signal_fetch_information_list ->
-  ?data_partitions:data_partitions ->
-  ?data_destination_configs:data_destination_configs ->
-  ?tags:tag_list ->
-  ?data_extra_dimensions:data_extra_dimension_node_path_list ->
-  ?signals_to_collect:signal_information_list ->
-  ?priority:priority ->
-  ?compression:compression ->
-  ?spooling_mode:spooling_mode ->
-  ?diagnostics_mode:diagnostics_mode ->
-  ?post_trigger_collection_duration:uint32 ->
-  ?expiry_time:timestamp ->
-  ?start_time:timestamp ->
-  ?description:description ->
-  collection_scheme:collection_scheme ->
-  target_arn:arn ->
-  signal_catalog_arn:arn ->
-  name:campaign_name ->
-  unit ->
-  create_campaign_request
-
-val make_associate_vehicle_fleet_response : unit -> unit
-
-val make_associate_vehicle_fleet_request :
-  fleet_id:fleet_id -> vehicle_name:vehicle_name -> unit -> associate_vehicle_fleet_request

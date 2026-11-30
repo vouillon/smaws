@@ -576,6 +576,31 @@ let make_solution_base
    }
     : solution_base)
 
+let make_list_solutions_response
+    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ~solution_summaries:(solution_summaries_ : solution_list) () =
+  ({ next_token = next_token_; solution_summaries = solution_summaries_ } : list_solutions_response)
+
+let make_list_solutions_request
+    ?aws_marketplace_solution_arn:
+      (aws_marketplace_solution_arn_ : aws_marketplace_solution_arn_list option)
+    ?category:(category_ : string_list option)
+    ?identifier:(identifier_ : solution_identifiers option) ?status:(status_ : filter_status option)
+    ?sort:(sort_ : solution_sort option)
+    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?max_results:(max_results_ : page_size option) ~catalog:(catalog_ : catalog_identifier) () =
+  ({
+     aws_marketplace_solution_arn = aws_marketplace_solution_arn_;
+     category = category_;
+     identifier = identifier_;
+     status = status_;
+     sort = sort_;
+     next_token = next_token_;
+     max_results = max_results_;
+     catalog = catalog_;
+   }
+    : list_solutions_request)
+
 let make_sender_contact ?phone:(phone_ : phone_number option)
     ?business_title:(business_title_ : job_title option) ?last_name:(last_name_ : name option)
     ?first_name:(first_name_ : name option) ~email:(email_ : sender_contact_email) () =
@@ -829,6 +854,229 @@ let make_resource_snapshot_job_summary ?status:(status_ : resource_snapshot_job_
   ({ status = status_; engagement_id = engagement_id_; arn = arn_; id = id_ }
     : resource_snapshot_job_summary)
 
+let make_list_resource_snapshot_jobs_response
+    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ~resource_snapshot_job_summaries:
+      (resource_snapshot_job_summaries_ : resource_snapshot_job_summary_list) () =
+  ({ next_token = next_token_; resource_snapshot_job_summaries = resource_snapshot_job_summaries_ }
+    : list_resource_snapshot_jobs_response)
+
+let make_list_resource_snapshot_jobs_request ?sort:(sort_ : sort_object option)
+    ?status:(status_ : resource_snapshot_job_status option)
+    ?engagement_identifier:(engagement_identifier_ : engagement_identifier option)
+    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?max_results:(max_results_ : page_size option) ~catalog:(catalog_ : catalog_identifier) () =
+  ({
+     sort = sort_;
+     status = status_;
+     engagement_identifier = engagement_identifier_;
+     next_token = next_token_;
+     max_results = max_results_;
+     catalog = catalog_;
+   }
+    : list_resource_snapshot_jobs_request)
+
+let make_delete_resource_snapshot_job_request
+    ~resource_snapshot_job_identifier:
+      (resource_snapshot_job_identifier_ : resource_snapshot_job_identifier)
+    ~catalog:(catalog_ : catalog_identifier) () =
+  ({ resource_snapshot_job_identifier = resource_snapshot_job_identifier_; catalog = catalog_ }
+    : delete_resource_snapshot_job_request)
+
+let make_get_resource_snapshot_job_response
+    ?last_failure:(last_failure_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?last_successful_execution_date:(last_successful_execution_date_ : date_time option)
+    ?status:(status_ : resource_snapshot_job_status option)
+    ?created_at:(created_at_ : date_time option)
+    ?resource_snapshot_template_name:
+      (resource_snapshot_template_name_ : resource_template_name option)
+    ?resource_arn:(resource_arn_ : resource_arn option)
+    ?resource_id:(resource_id_ : resource_identifier option)
+    ?resource_type:(resource_type_ : resource_type option)
+    ?engagement_id:(engagement_id_ : engagement_identifier option)
+    ?arn:(arn_ : resource_snapshot_job_arn option)
+    ?id:(id_ : resource_snapshot_job_identifier option) ~catalog:(catalog_ : catalog_identifier) ()
+    =
+  ({
+     last_failure = last_failure_;
+     last_successful_execution_date = last_successful_execution_date_;
+     status = status_;
+     created_at = created_at_;
+     resource_snapshot_template_name = resource_snapshot_template_name_;
+     resource_arn = resource_arn_;
+     resource_id = resource_id_;
+     resource_type = resource_type_;
+     engagement_id = engagement_id_;
+     arn = arn_;
+     id = id_;
+     catalog = catalog_;
+   }
+    : get_resource_snapshot_job_response)
+
+let make_get_resource_snapshot_job_request
+    ~resource_snapshot_job_identifier:
+      (resource_snapshot_job_identifier_ : resource_snapshot_job_identifier)
+    ~catalog:(catalog_ : catalog_identifier) () =
+  ({ resource_snapshot_job_identifier = resource_snapshot_job_identifier_; catalog = catalog_ }
+    : get_resource_snapshot_job_request)
+
+let make_create_resource_snapshot_job_response ?arn:(arn_ : resource_snapshot_job_arn option)
+    ?id:(id_ : resource_snapshot_job_identifier option) () =
+  ({ arn = arn_; id = id_ } : create_resource_snapshot_job_response)
+
+let make_create_resource_snapshot_job_request ?tags:(tags_ : tag_list option)
+    ~resource_snapshot_template_identifier:
+      (resource_snapshot_template_identifier_ : resource_template_name)
+    ~resource_identifier:(resource_identifier_ : resource_identifier)
+    ~resource_type:(resource_type_ : resource_type)
+    ~engagement_identifier:(engagement_identifier_ : engagement_identifier)
+    ~client_token:(client_token_ : client_token) ~catalog:(catalog_ : catalog_identifier) () =
+  ({
+     tags = tags_;
+     resource_snapshot_template_identifier = resource_snapshot_template_identifier_;
+     resource_identifier = resource_identifier_;
+     resource_type = resource_type_;
+     engagement_identifier = engagement_identifier_;
+     client_token = client_token_;
+     catalog = catalog_;
+   }
+    : create_resource_snapshot_job_request)
+
+let make_list_resource_snapshots_response
+    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ~resource_snapshot_summaries:(resource_snapshot_summaries_ : resource_snapshot_summary_list) ()
+    =
+  ({ next_token = next_token_; resource_snapshot_summaries = resource_snapshot_summaries_ }
+    : list_resource_snapshots_response)
+
+let make_list_resource_snapshots_request ?created_by:(created_by_ : aws_account option)
+    ?resource_snapshot_template_identifier:
+      (resource_snapshot_template_identifier_ : resource_template_name option)
+    ?resource_identifier:(resource_identifier_ : resource_identifier option)
+    ?resource_type:(resource_type_ : resource_type option)
+    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?max_results:(max_results_ : page_size option)
+    ~engagement_identifier:(engagement_identifier_ : engagement_identifier)
+    ~catalog:(catalog_ : catalog_identifier) () =
+  ({
+     created_by = created_by_;
+     resource_snapshot_template_identifier = resource_snapshot_template_identifier_;
+     resource_identifier = resource_identifier_;
+     resource_type = resource_type_;
+     engagement_identifier = engagement_identifier_;
+     next_token = next_token_;
+     max_results = max_results_;
+     catalog = catalog_;
+   }
+    : list_resource_snapshots_request)
+
+let make_engagement_resource_association_summary ?created_by:(created_by_ : aws_account option)
+    ?resource_id:(resource_id_ : resource_identifier option)
+    ?resource_type:(resource_type_ : resource_type option)
+    ?engagement_id:(engagement_id_ : engagement_identifier option)
+    ~catalog:(catalog_ : catalog_identifier) () =
+  ({
+     created_by = created_by_;
+     resource_id = resource_id_;
+     resource_type = resource_type_;
+     engagement_id = engagement_id_;
+     catalog = catalog_;
+   }
+    : engagement_resource_association_summary)
+
+let make_list_engagement_resource_associations_response
+    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ~engagement_resource_association_summaries:
+      (engagement_resource_association_summaries_ : engagement_resource_association_summary_list) ()
+    =
+  ({
+     next_token = next_token_;
+     engagement_resource_association_summaries = engagement_resource_association_summaries_;
+   }
+    : list_engagement_resource_associations_response)
+
+let make_list_engagement_resource_associations_request
+    ?created_by:(created_by_ : aws_account option)
+    ?resource_identifier:(resource_identifier_ : resource_identifier option)
+    ?resource_type:(resource_type_ : resource_type option)
+    ?engagement_identifier:(engagement_identifier_ : engagement_identifier option)
+    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?max_results:(max_results_ : page_size option) ~catalog:(catalog_ : catalog_identifier) () =
+  ({
+     created_by = created_by_;
+     resource_identifier = resource_identifier_;
+     resource_type = resource_type_;
+     engagement_identifier = engagement_identifier_;
+     next_token = next_token_;
+     max_results = max_results_;
+     catalog = catalog_;
+   }
+    : list_engagement_resource_associations_request)
+
+let make_get_resource_snapshot_response
+    ?target_member_accounts:(target_member_accounts_ : aws_account_id_or_alias_list option)
+    ?payload:(payload_ : resource_snapshot_payload option)
+    ?revision:(revision_ : resource_snapshot_revision option)
+    ?resource_snapshot_template_name:
+      (resource_snapshot_template_name_ : resource_template_name option)
+    ?resource_id:(resource_id_ : resource_identifier option)
+    ?resource_type:(resource_type_ : resource_type option)
+    ?engagement_id:(engagement_id_ : engagement_identifier option)
+    ?created_at:(created_at_ : date_time option) ?created_by:(created_by_ : aws_account option)
+    ?arn:(arn_ : resource_arn option) ~catalog:(catalog_ : catalog_identifier) () =
+  ({
+     target_member_accounts = target_member_accounts_;
+     payload = payload_;
+     revision = revision_;
+     resource_snapshot_template_name = resource_snapshot_template_name_;
+     resource_id = resource_id_;
+     resource_type = resource_type_;
+     engagement_id = engagement_id_;
+     created_at = created_at_;
+     created_by = created_by_;
+     arn = arn_;
+     catalog = catalog_;
+   }
+    : get_resource_snapshot_response)
+
+let make_get_resource_snapshot_request ?revision:(revision_ : resource_snapshot_revision option)
+    ~resource_snapshot_template_identifier:
+      (resource_snapshot_template_identifier_ : resource_template_name)
+    ~resource_identifier:(resource_identifier_ : resource_identifier)
+    ~resource_type:(resource_type_ : resource_type)
+    ~engagement_identifier:(engagement_identifier_ : engagement_identifier)
+    ~catalog:(catalog_ : catalog_identifier) () =
+  ({
+     revision = revision_;
+     resource_snapshot_template_identifier = resource_snapshot_template_identifier_;
+     resource_identifier = resource_identifier_;
+     resource_type = resource_type_;
+     engagement_identifier = engagement_identifier_;
+     catalog = catalog_;
+   }
+    : get_resource_snapshot_request)
+
+let make_create_resource_snapshot_response ?revision:(revision_ : resource_snapshot_revision option)
+    ?arn:(arn_ : resource_arn option) () =
+  ({ revision = revision_; arn = arn_ } : create_resource_snapshot_response)
+
+let make_create_resource_snapshot_request ~client_token:(client_token_ : client_token)
+    ~resource_snapshot_template_identifier:
+      (resource_snapshot_template_identifier_ : resource_template_name)
+    ~resource_identifier:(resource_identifier_ : resource_identifier)
+    ~resource_type:(resource_type_ : resource_type)
+    ~engagement_identifier:(engagement_identifier_ : engagement_identifier)
+    ~catalog:(catalog_ : catalog_identifier) () =
+  ({
+     client_token = client_token_;
+     resource_snapshot_template_identifier = resource_snapshot_template_identifier_;
+     resource_identifier = resource_identifier_;
+     resource_type = resource_type_;
+     engagement_identifier = engagement_identifier_;
+     catalog = catalog_;
+   }
+    : create_resource_snapshot_request)
+
 let make_reject_engagement_invitation_request
     ?rejection_reason:(rejection_reason_ : rejection_reason_string option)
     ~identifier:(identifier_ : engagement_invitation_arn_or_identifier)
@@ -880,6 +1128,52 @@ let make_prospecting_from_engagement_task_sort
     ~sort_by:(sort_by_ : prospecting_from_engagement_task_sort_name)
     ~sort_order:(sort_order_ : sort_order) () =
   ({ sort_by = sort_by_; sort_order = sort_order_ } : prospecting_from_engagement_task_sort)
+
+let make_list_prospecting_from_engagement_tasks_response
+    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ~task_summaries:(task_summaries_ : prospecting_task_summary_list) () =
+  ({ task_summaries = task_summaries_; next_token = next_token_ }
+    : list_prospecting_from_engagement_tasks_response)
+
+let make_list_prospecting_from_engagement_tasks_request
+    ?sort:(sort_ : prospecting_from_engagement_task_sort option)
+    ?start_before:(start_before_ : date_time option) ?start_after:(start_after_ : date_time option)
+    ?task_name:(task_name_ : task_name_list option)
+    ?task_identifier:(task_identifier_ : task_identifier_list option)
+    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?max_results:(max_results_ : page_size option) ~catalog:(catalog_ : catalog_identifier) () =
+  ({
+     sort = sort_;
+     start_before = start_before_;
+     start_after = start_after_;
+     task_name = task_name_;
+     task_identifier = task_identifier_;
+     next_token = next_token_;
+     max_results = max_results_;
+     catalog = catalog_;
+   }
+    : list_prospecting_from_engagement_tasks_request)
+
+let make_get_prospecting_from_engagement_task_response ?end_time:(end_time_ : date_time option)
+    ~engagements:(engagements_ : engagement_prospecting_result_list)
+    ~start_time:(start_time_ : date_time) ~task_name:(task_name_ : task_name)
+    ~task_arn:(task_arn_ : prospecting_task_arn) ~task_id:(task_id_ : prospecting_task_identifier)
+    () =
+  ({
+     engagements = engagements_;
+     end_time = end_time_;
+     start_time = start_time_;
+     task_name = task_name_;
+     task_arn = task_arn_;
+     task_id = task_id_;
+   }
+    : get_prospecting_from_engagement_task_response)
+
+let make_get_prospecting_from_engagement_task_request
+    ~task_identifier:(task_identifier_ : prospecting_task_identifier)
+    ~catalog:(catalog_ : catalog_identifier) () =
+  ({ task_identifier = task_identifier_; catalog = catalog_ }
+    : get_prospecting_from_engagement_task_request)
 
 let make_project_summary
     ?expected_contract_duration:(expected_contract_duration_ : expected_contract_duration option)
@@ -1011,121 +1305,6 @@ let make_opportunity_sort ~sort_by:(sort_by_ : opportunity_sort_name)
     ~sort_order:(sort_order_ : sort_order) () =
   ({ sort_by = sort_by_; sort_order = sort_order_ } : opportunity_sort)
 
-let make_opportunity_engagement_invitation_sort
-    ~sort_by:(sort_by_ : opportunity_engagement_invitation_sort_name)
-    ~sort_order:(sort_order_ : sort_order) () =
-  ({ sort_by = sort_by_; sort_order = sort_order_ } : opportunity_engagement_invitation_sort)
-
-let make_list_tasks_sort_base ~sort_by:(sort_by_ : list_tasks_sort_name)
-    ~sort_order:(sort_order_ : sort_order) () =
-  ({ sort_by = sort_by_; sort_order = sort_order_ } : list_tasks_sort_base)
-
-let make_list_tags_for_resource_response ~tags:(tags_ : tag_list) () =
-  ({ tags = tags_ } : list_tags_for_resource_response)
-
-let make_list_tags_for_resource_request ~resource_arn:(resource_arn_ : taggable_resource_arn) () =
-  ({ resource_arn = resource_arn_ } : list_tags_for_resource_request)
-
-let make_list_solutions_response
-    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ~solution_summaries:(solution_summaries_ : solution_list) () =
-  ({ next_token = next_token_; solution_summaries = solution_summaries_ } : list_solutions_response)
-
-let make_list_solutions_request
-    ?aws_marketplace_solution_arn:
-      (aws_marketplace_solution_arn_ : aws_marketplace_solution_arn_list option)
-    ?category:(category_ : string_list option)
-    ?identifier:(identifier_ : solution_identifiers option) ?status:(status_ : filter_status option)
-    ?sort:(sort_ : solution_sort option)
-    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?max_results:(max_results_ : page_size option) ~catalog:(catalog_ : catalog_identifier) () =
-  ({
-     aws_marketplace_solution_arn = aws_marketplace_solution_arn_;
-     category = category_;
-     identifier = identifier_;
-     status = status_;
-     sort = sort_;
-     next_token = next_token_;
-     max_results = max_results_;
-     catalog = catalog_;
-   }
-    : list_solutions_request)
-
-let make_list_resource_snapshots_response
-    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ~resource_snapshot_summaries:(resource_snapshot_summaries_ : resource_snapshot_summary_list) ()
-    =
-  ({ next_token = next_token_; resource_snapshot_summaries = resource_snapshot_summaries_ }
-    : list_resource_snapshots_response)
-
-let make_list_resource_snapshots_request ?created_by:(created_by_ : aws_account option)
-    ?resource_snapshot_template_identifier:
-      (resource_snapshot_template_identifier_ : resource_template_name option)
-    ?resource_identifier:(resource_identifier_ : resource_identifier option)
-    ?resource_type:(resource_type_ : resource_type option)
-    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?max_results:(max_results_ : page_size option)
-    ~engagement_identifier:(engagement_identifier_ : engagement_identifier)
-    ~catalog:(catalog_ : catalog_identifier) () =
-  ({
-     created_by = created_by_;
-     resource_snapshot_template_identifier = resource_snapshot_template_identifier_;
-     resource_identifier = resource_identifier_;
-     resource_type = resource_type_;
-     engagement_identifier = engagement_identifier_;
-     next_token = next_token_;
-     max_results = max_results_;
-     catalog = catalog_;
-   }
-    : list_resource_snapshots_request)
-
-let make_list_resource_snapshot_jobs_response
-    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ~resource_snapshot_job_summaries:
-      (resource_snapshot_job_summaries_ : resource_snapshot_job_summary_list) () =
-  ({ next_token = next_token_; resource_snapshot_job_summaries = resource_snapshot_job_summaries_ }
-    : list_resource_snapshot_jobs_response)
-
-let make_list_resource_snapshot_jobs_request ?sort:(sort_ : sort_object option)
-    ?status:(status_ : resource_snapshot_job_status option)
-    ?engagement_identifier:(engagement_identifier_ : engagement_identifier option)
-    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?max_results:(max_results_ : page_size option) ~catalog:(catalog_ : catalog_identifier) () =
-  ({
-     sort = sort_;
-     status = status_;
-     engagement_identifier = engagement_identifier_;
-     next_token = next_token_;
-     max_results = max_results_;
-     catalog = catalog_;
-   }
-    : list_resource_snapshot_jobs_request)
-
-let make_list_prospecting_from_engagement_tasks_response
-    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ~task_summaries:(task_summaries_ : prospecting_task_summary_list) () =
-  ({ task_summaries = task_summaries_; next_token = next_token_ }
-    : list_prospecting_from_engagement_tasks_response)
-
-let make_list_prospecting_from_engagement_tasks_request
-    ?sort:(sort_ : prospecting_from_engagement_task_sort option)
-    ?start_before:(start_before_ : date_time option) ?start_after:(start_after_ : date_time option)
-    ?task_name:(task_name_ : task_name_list option)
-    ?task_identifier:(task_identifier_ : task_identifier_list option)
-    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?max_results:(max_results_ : page_size option) ~catalog:(catalog_ : catalog_identifier) () =
-  ({
-     sort = sort_;
-     start_before = start_before_;
-     start_after = start_after_;
-     task_name = task_name_;
-     task_identifier = task_identifier_;
-     next_token = next_token_;
-     max_results = max_results_;
-     catalog = catalog_;
-   }
-    : list_prospecting_from_engagement_tasks_request)
-
 let make_list_opportunity_from_engagement_task_summary
     ?context_id:(context_id_ : context_identifier option)
     ?engagement_id:(engagement_id_ : engagement_identifier option)
@@ -1155,6 +1334,10 @@ let make_list_opportunity_from_engagement_tasks_response
   ({ next_token = next_token_; task_summaries = task_summaries_ }
     : list_opportunity_from_engagement_tasks_response)
 
+let make_list_tasks_sort_base ~sort_by:(sort_by_ : list_tasks_sort_name)
+    ~sort_order:(sort_order_ : sort_order) () =
+  ({ sort_by = sort_by_; sort_order = sort_order_ } : list_tasks_sort_base)
+
 let make_list_opportunity_from_engagement_tasks_request
     ?context_identifier:(context_identifier_ : context_identifiers option)
     ?engagement_identifier:(engagement_identifier_ : engagement_identifiers option)
@@ -1176,6 +1359,92 @@ let make_list_opportunity_from_engagement_tasks_request
      max_results = max_results_;
    }
     : list_opportunity_from_engagement_tasks_request)
+
+let make_opportunity_engagement_invitation_sort
+    ~sort_by:(sort_by_ : opportunity_engagement_invitation_sort_name)
+    ~sort_order:(sort_order_ : sort_order) () =
+  ({ sort_by = sort_by_; sort_order = sort_order_ } : opportunity_engagement_invitation_sort)
+
+let make_get_aws_opportunity_summary_response
+    ?cosell_motion:(cosell_motion_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?project:(project_ : aws_opportunity_project option)
+    ?customer:(customer_ : aws_opportunity_customer option)
+    ?related_entity_ids:(related_entity_ids_ : aws_opportunity_related_entities option)
+    ?involvement_type_change_reason:
+      (involvement_type_change_reason_ : involvement_type_change_reason option)
+    ?insights:(insights_ : aws_opportunity_insights option)
+    ?opportunity_team:(opportunity_team_ : aws_opportunity_team_members_list option)
+    ?life_cycle:(life_cycle_ : aws_opportunity_life_cycle option)
+    ?visibility:(visibility_ : visibility option)
+    ?involvement_type:(involvement_type_ : sales_involvement_type option)
+    ?origin:(origin_ : opportunity_origin option)
+    ?related_opportunity_id:(related_opportunity_id_ : opportunity_identifier option)
+    ~catalog:(catalog_ : catalog_identifier) () =
+  ({
+     catalog = catalog_;
+     cosell_motion = cosell_motion_;
+     project = project_;
+     customer = customer_;
+     related_entity_ids = related_entity_ids_;
+     involvement_type_change_reason = involvement_type_change_reason_;
+     insights = insights_;
+     opportunity_team = opportunity_team_;
+     life_cycle = life_cycle_;
+     visibility = visibility_;
+     involvement_type = involvement_type_;
+     origin = origin_;
+     related_opportunity_id = related_opportunity_id_;
+   }
+    : get_aws_opportunity_summary_response)
+
+let make_get_aws_opportunity_summary_request
+    ~related_opportunity_identifier:(related_opportunity_identifier_ : opportunity_identifier)
+    ~catalog:(catalog_ : catalog_identifier) () =
+  ({ related_opportunity_identifier = related_opportunity_identifier_; catalog = catalog_ }
+    : get_aws_opportunity_summary_request)
+
+let make_disassociate_opportunity_request
+    ~related_entity_identifier:(related_entity_identifier_ : Smaws_Lib.Smithy_api.Types.string_)
+    ~related_entity_type:(related_entity_type_ : related_entity_type)
+    ~opportunity_identifier:(opportunity_identifier_ : opportunity_identifier)
+    ~catalog:(catalog_ : catalog_identifier) () =
+  ({
+     related_entity_identifier = related_entity_identifier_;
+     related_entity_type = related_entity_type_;
+     opportunity_identifier = opportunity_identifier_;
+     catalog = catalog_;
+   }
+    : disassociate_opportunity_request)
+
+let make_associate_opportunity_request
+    ~related_entity_identifier:(related_entity_identifier_ : Smaws_Lib.Smithy_api.Types.string_)
+    ~related_entity_type:(related_entity_type_ : related_entity_type)
+    ~opportunity_identifier:(opportunity_identifier_ : opportunity_identifier)
+    ~catalog:(catalog_ : catalog_identifier) () =
+  ({
+     related_entity_identifier = related_entity_identifier_;
+     related_entity_type = related_entity_type_;
+     opportunity_identifier = opportunity_identifier_;
+     catalog = catalog_;
+   }
+    : associate_opportunity_request)
+
+let make_assignee_contact ?phone:(phone_ : phone_number option)
+    ~business_title:(business_title_ : job_title) ~last_name:(last_name_ : name)
+    ~first_name:(first_name_ : name) ~email:(email_ : email) () =
+  ({
+     business_title = business_title_;
+     phone = phone_;
+     last_name = last_name_;
+     first_name = first_name_;
+     email = email_;
+   }
+    : assignee_contact)
+
+let make_assign_opportunity_request ~assignee:(assignee_ : assignee_contact)
+    ~identifier:(identifier_ : opportunity_identifier) ~catalog:(catalog_ : catalog_identifier) () =
+  ({ assignee = assignee_; identifier = identifier_; catalog = catalog_ }
+    : assign_opportunity_request)
 
 let make_list_opportunities_response
     ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
@@ -1222,6 +1491,91 @@ let make_list_opportunities_request
      catalog = catalog_;
    }
     : list_opportunities_request)
+
+let make_get_opportunity_response
+    ?opportunity_team:(opportunity_team_ : partner_opportunity_team_members_list option)
+    ?life_cycle:(life_cycle_ : life_cycle option) ?arn:(arn_ : opportunity_arn option)
+    ?software_revenue:(software_revenue_ : software_revenue option)
+    ?marketing:(marketing_ : marketing option)
+    ?opportunity_type:(opportunity_type_ : opportunity_type option)
+    ?project:(project_ : project option) ?customer:(customer_ : customer option)
+    ?partner_opportunity_identifier:
+      (partner_opportunity_identifier_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?national_security:(national_security_ : national_security option)
+    ?primary_needs_from_aws:(primary_needs_from_aws_ : primary_needs_from_aws option)
+    ~related_entity_identifiers:(related_entity_identifiers_ : related_entity_identifiers)
+    ~created_date:(created_date_ : date_time) ~last_modified_date:(last_modified_date_ : date_time)
+    ~id:(id_ : opportunity_identifier) ~catalog:(catalog_ : catalog_identifier) () =
+  ({
+     opportunity_team = opportunity_team_;
+     life_cycle = life_cycle_;
+     related_entity_identifiers = related_entity_identifiers_;
+     created_date = created_date_;
+     last_modified_date = last_modified_date_;
+     arn = arn_;
+     id = id_;
+     software_revenue = software_revenue_;
+     marketing = marketing_;
+     opportunity_type = opportunity_type_;
+     project = project_;
+     customer = customer_;
+     partner_opportunity_identifier = partner_opportunity_identifier_;
+     national_security = national_security_;
+     primary_needs_from_aws = primary_needs_from_aws_;
+     catalog = catalog_;
+   }
+    : get_opportunity_response)
+
+let make_get_opportunity_request ~identifier:(identifier_ : opportunity_identifier)
+    ~catalog:(catalog_ : catalog_identifier) () =
+  ({ identifier = identifier_; catalog = catalog_ } : get_opportunity_request)
+
+let make_create_opportunity_response ?last_modified_date:(last_modified_date_ : date_time option)
+    ?partner_opportunity_identifier:
+      (partner_opportunity_identifier_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ~id:(id_ : opportunity_identifier) () =
+  ({
+     last_modified_date = last_modified_date_;
+     partner_opportunity_identifier = partner_opportunity_identifier_;
+     id = id_;
+   }
+    : create_opportunity_response)
+
+let make_create_opportunity_request ?tags:(tags_ : tag_list option)
+    ?opportunity_team:(opportunity_team_ : partner_opportunity_team_members_list option)
+    ?origin:(origin_ : opportunity_origin option) ?life_cycle:(life_cycle_ : life_cycle option)
+    ?software_revenue:(software_revenue_ : software_revenue option)
+    ?marketing:(marketing_ : marketing option)
+    ?opportunity_type:(opportunity_type_ : opportunity_type option)
+    ?project:(project_ : project option) ?customer:(customer_ : customer option)
+    ?partner_opportunity_identifier:
+      (partner_opportunity_identifier_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?national_security:(national_security_ : national_security option)
+    ?primary_needs_from_aws:(primary_needs_from_aws_ : primary_needs_from_aws option)
+    ~client_token:(client_token_ : client_token) ~catalog:(catalog_ : catalog_identifier) () =
+  ({
+     tags = tags_;
+     opportunity_team = opportunity_team_;
+     origin = origin_;
+     life_cycle = life_cycle_;
+     client_token = client_token_;
+     software_revenue = software_revenue_;
+     marketing = marketing_;
+     opportunity_type = opportunity_type_;
+     project = project_;
+     customer = customer_;
+     partner_opportunity_identifier = partner_opportunity_identifier_;
+     national_security = national_security_;
+     primary_needs_from_aws = primary_needs_from_aws_;
+     catalog = catalog_;
+   }
+    : create_opportunity_request)
+
+let make_list_tags_for_resource_response ~tags:(tags_ : tag_list) () =
+  ({ tags = tags_ } : list_tags_for_resource_response)
+
+let make_list_tags_for_resource_request ~resource_arn:(resource_arn_ : taggable_resource_arn) () =
+  ({ resource_arn = resource_arn_ } : list_tags_for_resource_request)
 
 let make_engagement_summary ?context_types:(context_types_ : engagement_context_type_list option)
     ?modified_by:(modified_by_ : aws_account option) ?modified_at:(modified_at_ : date_time option)
@@ -1273,49 +1627,6 @@ let make_list_engagements_request
      catalog = catalog_;
    }
     : list_engagements_request)
-
-let make_engagement_resource_association_summary ?created_by:(created_by_ : aws_account option)
-    ?resource_id:(resource_id_ : resource_identifier option)
-    ?resource_type:(resource_type_ : resource_type option)
-    ?engagement_id:(engagement_id_ : engagement_identifier option)
-    ~catalog:(catalog_ : catalog_identifier) () =
-  ({
-     created_by = created_by_;
-     resource_id = resource_id_;
-     resource_type = resource_type_;
-     engagement_id = engagement_id_;
-     catalog = catalog_;
-   }
-    : engagement_resource_association_summary)
-
-let make_list_engagement_resource_associations_response
-    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ~engagement_resource_association_summaries:
-      (engagement_resource_association_summaries_ : engagement_resource_association_summary_list) ()
-    =
-  ({
-     next_token = next_token_;
-     engagement_resource_association_summaries = engagement_resource_association_summaries_;
-   }
-    : list_engagement_resource_associations_response)
-
-let make_list_engagement_resource_associations_request
-    ?created_by:(created_by_ : aws_account option)
-    ?resource_identifier:(resource_identifier_ : resource_identifier option)
-    ?resource_type:(resource_type_ : resource_type option)
-    ?engagement_identifier:(engagement_identifier_ : engagement_identifier option)
-    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?max_results:(max_results_ : page_size option) ~catalog:(catalog_ : catalog_identifier) () =
-  ({
-     created_by = created_by_;
-     resource_identifier = resource_identifier_;
-     resource_type = resource_type_;
-     engagement_identifier = engagement_identifier_;
-     next_token = next_token_;
-     max_results = max_results_;
-     catalog = catalog_;
-   }
-    : list_engagement_resource_associations_request)
 
 let make_engagement_member ?account_id:(account_id_ : aws_account option)
     ?website_url:(website_url_ : Smaws_Lib.Smithy_api.Types.string_ option)
@@ -1526,145 +1837,6 @@ let make_get_selling_system_settings_response
 let make_get_selling_system_settings_request ~catalog:(catalog_ : catalog_identifier) () =
   ({ catalog = catalog_ } : get_selling_system_settings_request)
 
-let make_get_resource_snapshot_response
-    ?target_member_accounts:(target_member_accounts_ : aws_account_id_or_alias_list option)
-    ?payload:(payload_ : resource_snapshot_payload option)
-    ?revision:(revision_ : resource_snapshot_revision option)
-    ?resource_snapshot_template_name:
-      (resource_snapshot_template_name_ : resource_template_name option)
-    ?resource_id:(resource_id_ : resource_identifier option)
-    ?resource_type:(resource_type_ : resource_type option)
-    ?engagement_id:(engagement_id_ : engagement_identifier option)
-    ?created_at:(created_at_ : date_time option) ?created_by:(created_by_ : aws_account option)
-    ?arn:(arn_ : resource_arn option) ~catalog:(catalog_ : catalog_identifier) () =
-  ({
-     target_member_accounts = target_member_accounts_;
-     payload = payload_;
-     revision = revision_;
-     resource_snapshot_template_name = resource_snapshot_template_name_;
-     resource_id = resource_id_;
-     resource_type = resource_type_;
-     engagement_id = engagement_id_;
-     created_at = created_at_;
-     created_by = created_by_;
-     arn = arn_;
-     catalog = catalog_;
-   }
-    : get_resource_snapshot_response)
-
-let make_get_resource_snapshot_request ?revision:(revision_ : resource_snapshot_revision option)
-    ~resource_snapshot_template_identifier:
-      (resource_snapshot_template_identifier_ : resource_template_name)
-    ~resource_identifier:(resource_identifier_ : resource_identifier)
-    ~resource_type:(resource_type_ : resource_type)
-    ~engagement_identifier:(engagement_identifier_ : engagement_identifier)
-    ~catalog:(catalog_ : catalog_identifier) () =
-  ({
-     revision = revision_;
-     resource_snapshot_template_identifier = resource_snapshot_template_identifier_;
-     resource_identifier = resource_identifier_;
-     resource_type = resource_type_;
-     engagement_identifier = engagement_identifier_;
-     catalog = catalog_;
-   }
-    : get_resource_snapshot_request)
-
-let make_get_resource_snapshot_job_response
-    ?last_failure:(last_failure_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?last_successful_execution_date:(last_successful_execution_date_ : date_time option)
-    ?status:(status_ : resource_snapshot_job_status option)
-    ?created_at:(created_at_ : date_time option)
-    ?resource_snapshot_template_name:
-      (resource_snapshot_template_name_ : resource_template_name option)
-    ?resource_arn:(resource_arn_ : resource_arn option)
-    ?resource_id:(resource_id_ : resource_identifier option)
-    ?resource_type:(resource_type_ : resource_type option)
-    ?engagement_id:(engagement_id_ : engagement_identifier option)
-    ?arn:(arn_ : resource_snapshot_job_arn option)
-    ?id:(id_ : resource_snapshot_job_identifier option) ~catalog:(catalog_ : catalog_identifier) ()
-    =
-  ({
-     last_failure = last_failure_;
-     last_successful_execution_date = last_successful_execution_date_;
-     status = status_;
-     created_at = created_at_;
-     resource_snapshot_template_name = resource_snapshot_template_name_;
-     resource_arn = resource_arn_;
-     resource_id = resource_id_;
-     resource_type = resource_type_;
-     engagement_id = engagement_id_;
-     arn = arn_;
-     id = id_;
-     catalog = catalog_;
-   }
-    : get_resource_snapshot_job_response)
-
-let make_get_resource_snapshot_job_request
-    ~resource_snapshot_job_identifier:
-      (resource_snapshot_job_identifier_ : resource_snapshot_job_identifier)
-    ~catalog:(catalog_ : catalog_identifier) () =
-  ({ resource_snapshot_job_identifier = resource_snapshot_job_identifier_; catalog = catalog_ }
-    : get_resource_snapshot_job_request)
-
-let make_get_prospecting_from_engagement_task_response ?end_time:(end_time_ : date_time option)
-    ~engagements:(engagements_ : engagement_prospecting_result_list)
-    ~start_time:(start_time_ : date_time) ~task_name:(task_name_ : task_name)
-    ~task_arn:(task_arn_ : prospecting_task_arn) ~task_id:(task_id_ : prospecting_task_identifier)
-    () =
-  ({
-     engagements = engagements_;
-     end_time = end_time_;
-     start_time = start_time_;
-     task_name = task_name_;
-     task_arn = task_arn_;
-     task_id = task_id_;
-   }
-    : get_prospecting_from_engagement_task_response)
-
-let make_get_prospecting_from_engagement_task_request
-    ~task_identifier:(task_identifier_ : prospecting_task_identifier)
-    ~catalog:(catalog_ : catalog_identifier) () =
-  ({ task_identifier = task_identifier_; catalog = catalog_ }
-    : get_prospecting_from_engagement_task_request)
-
-let make_get_opportunity_response
-    ?opportunity_team:(opportunity_team_ : partner_opportunity_team_members_list option)
-    ?life_cycle:(life_cycle_ : life_cycle option) ?arn:(arn_ : opportunity_arn option)
-    ?software_revenue:(software_revenue_ : software_revenue option)
-    ?marketing:(marketing_ : marketing option)
-    ?opportunity_type:(opportunity_type_ : opportunity_type option)
-    ?project:(project_ : project option) ?customer:(customer_ : customer option)
-    ?partner_opportunity_identifier:
-      (partner_opportunity_identifier_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?national_security:(national_security_ : national_security option)
-    ?primary_needs_from_aws:(primary_needs_from_aws_ : primary_needs_from_aws option)
-    ~related_entity_identifiers:(related_entity_identifiers_ : related_entity_identifiers)
-    ~created_date:(created_date_ : date_time) ~last_modified_date:(last_modified_date_ : date_time)
-    ~id:(id_ : opportunity_identifier) ~catalog:(catalog_ : catalog_identifier) () =
-  ({
-     opportunity_team = opportunity_team_;
-     life_cycle = life_cycle_;
-     related_entity_identifiers = related_entity_identifiers_;
-     created_date = created_date_;
-     last_modified_date = last_modified_date_;
-     arn = arn_;
-     id = id_;
-     software_revenue = software_revenue_;
-     marketing = marketing_;
-     opportunity_type = opportunity_type_;
-     project = project_;
-     customer = customer_;
-     partner_opportunity_identifier = partner_opportunity_identifier_;
-     national_security = national_security_;
-     primary_needs_from_aws = primary_needs_from_aws_;
-     catalog = catalog_;
-   }
-    : get_opportunity_response)
-
-let make_get_opportunity_request ~identifier:(identifier_ : opportunity_identifier)
-    ~catalog:(catalog_ : catalog_identifier) () =
-  ({ identifier = identifier_; catalog = catalog_ } : get_opportunity_request)
-
 let make_engagement_context_details ?payload:(payload_ : engagement_context_payload option)
     ?id:(id_ : engagement_context_identifier option) ~type_:(type__ : engagement_context_type) () =
   ({ payload = payload_; type_ = type__; id = id_ } : engagement_context_details)
@@ -1742,147 +1914,25 @@ let make_get_engagement_invitation_request
     ~catalog:(catalog_ : catalog_identifier) () =
   ({ identifier = identifier_; catalog = catalog_ } : get_engagement_invitation_request)
 
-let make_get_aws_opportunity_summary_response
-    ?cosell_motion:(cosell_motion_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?project:(project_ : aws_opportunity_project option)
-    ?customer:(customer_ : aws_opportunity_customer option)
-    ?related_entity_ids:(related_entity_ids_ : aws_opportunity_related_entities option)
-    ?involvement_type_change_reason:
-      (involvement_type_change_reason_ : involvement_type_change_reason option)
-    ?insights:(insights_ : aws_opportunity_insights option)
-    ?opportunity_team:(opportunity_team_ : aws_opportunity_team_members_list option)
-    ?life_cycle:(life_cycle_ : aws_opportunity_life_cycle option)
-    ?visibility:(visibility_ : visibility option)
-    ?involvement_type:(involvement_type_ : sales_involvement_type option)
-    ?origin:(origin_ : opportunity_origin option)
-    ?related_opportunity_id:(related_opportunity_id_ : opportunity_identifier option)
+let make_accept_engagement_invitation_request
+    ~identifier:(identifier_ : engagement_invitation_arn_or_identifier)
     ~catalog:(catalog_ : catalog_identifier) () =
-  ({
-     catalog = catalog_;
-     cosell_motion = cosell_motion_;
-     project = project_;
-     customer = customer_;
-     related_entity_ids = related_entity_ids_;
-     involvement_type_change_reason = involvement_type_change_reason_;
-     insights = insights_;
-     opportunity_team = opportunity_team_;
-     life_cycle = life_cycle_;
-     visibility = visibility_;
-     involvement_type = involvement_type_;
-     origin = origin_;
-     related_opportunity_id = related_opportunity_id_;
-   }
-    : get_aws_opportunity_summary_response)
+  ({ identifier = identifier_; catalog = catalog_ } : accept_engagement_invitation_request)
 
-let make_get_aws_opportunity_summary_request
-    ~related_opportunity_identifier:(related_opportunity_identifier_ : opportunity_identifier)
-    ~catalog:(catalog_ : catalog_identifier) () =
-  ({ related_opportunity_identifier = related_opportunity_identifier_; catalog = catalog_ }
-    : get_aws_opportunity_summary_request)
+let make_create_engagement_invitation_response ~arn:(arn_ : engagement_invitation_arn)
+    ~id:(id_ : engagement_invitation_identifier) () =
+  ({ arn = arn_; id = id_ } : create_engagement_invitation_response)
 
-let make_disassociate_opportunity_request
-    ~related_entity_identifier:(related_entity_identifier_ : Smaws_Lib.Smithy_api.Types.string_)
-    ~related_entity_type:(related_entity_type_ : related_entity_type)
-    ~opportunity_identifier:(opportunity_identifier_ : opportunity_identifier)
-    ~catalog:(catalog_ : catalog_identifier) () =
-  ({
-     related_entity_identifier = related_entity_identifier_;
-     related_entity_type = related_entity_type_;
-     opportunity_identifier = opportunity_identifier_;
-     catalog = catalog_;
-   }
-    : disassociate_opportunity_request)
-
-let make_delete_resource_snapshot_job_request
-    ~resource_snapshot_job_identifier:
-      (resource_snapshot_job_identifier_ : resource_snapshot_job_identifier)
-    ~catalog:(catalog_ : catalog_identifier) () =
-  ({ resource_snapshot_job_identifier = resource_snapshot_job_identifier_; catalog = catalog_ }
-    : delete_resource_snapshot_job_request)
-
-let make_create_resource_snapshot_response ?revision:(revision_ : resource_snapshot_revision option)
-    ?arn:(arn_ : resource_arn option) () =
-  ({ revision = revision_; arn = arn_ } : create_resource_snapshot_response)
-
-let make_create_resource_snapshot_request ~client_token:(client_token_ : client_token)
-    ~resource_snapshot_template_identifier:
-      (resource_snapshot_template_identifier_ : resource_template_name)
-    ~resource_identifier:(resource_identifier_ : resource_identifier)
-    ~resource_type:(resource_type_ : resource_type)
-    ~engagement_identifier:(engagement_identifier_ : engagement_identifier)
-    ~catalog:(catalog_ : catalog_identifier) () =
-  ({
-     client_token = client_token_;
-     resource_snapshot_template_identifier = resource_snapshot_template_identifier_;
-     resource_identifier = resource_identifier_;
-     resource_type = resource_type_;
-     engagement_identifier = engagement_identifier_;
-     catalog = catalog_;
-   }
-    : create_resource_snapshot_request)
-
-let make_create_resource_snapshot_job_response ?arn:(arn_ : resource_snapshot_job_arn option)
-    ?id:(id_ : resource_snapshot_job_identifier option) () =
-  ({ arn = arn_; id = id_ } : create_resource_snapshot_job_response)
-
-let make_create_resource_snapshot_job_request ?tags:(tags_ : tag_list option)
-    ~resource_snapshot_template_identifier:
-      (resource_snapshot_template_identifier_ : resource_template_name)
-    ~resource_identifier:(resource_identifier_ : resource_identifier)
-    ~resource_type:(resource_type_ : resource_type)
+let make_create_engagement_invitation_request ~invitation:(invitation_ : invitation)
     ~engagement_identifier:(engagement_identifier_ : engagement_identifier)
     ~client_token:(client_token_ : client_token) ~catalog:(catalog_ : catalog_identifier) () =
   ({
-     tags = tags_;
-     resource_snapshot_template_identifier = resource_snapshot_template_identifier_;
-     resource_identifier = resource_identifier_;
-     resource_type = resource_type_;
+     invitation = invitation_;
      engagement_identifier = engagement_identifier_;
      client_token = client_token_;
      catalog = catalog_;
    }
-    : create_resource_snapshot_job_request)
-
-let make_create_opportunity_response ?last_modified_date:(last_modified_date_ : date_time option)
-    ?partner_opportunity_identifier:
-      (partner_opportunity_identifier_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ~id:(id_ : opportunity_identifier) () =
-  ({
-     last_modified_date = last_modified_date_;
-     partner_opportunity_identifier = partner_opportunity_identifier_;
-     id = id_;
-   }
-    : create_opportunity_response)
-
-let make_create_opportunity_request ?tags:(tags_ : tag_list option)
-    ?opportunity_team:(opportunity_team_ : partner_opportunity_team_members_list option)
-    ?origin:(origin_ : opportunity_origin option) ?life_cycle:(life_cycle_ : life_cycle option)
-    ?software_revenue:(software_revenue_ : software_revenue option)
-    ?marketing:(marketing_ : marketing option)
-    ?opportunity_type:(opportunity_type_ : opportunity_type option)
-    ?project:(project_ : project option) ?customer:(customer_ : customer option)
-    ?partner_opportunity_identifier:
-      (partner_opportunity_identifier_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?national_security:(national_security_ : national_security option)
-    ?primary_needs_from_aws:(primary_needs_from_aws_ : primary_needs_from_aws option)
-    ~client_token:(client_token_ : client_token) ~catalog:(catalog_ : catalog_identifier) () =
-  ({
-     tags = tags_;
-     opportunity_team = opportunity_team_;
-     origin = origin_;
-     life_cycle = life_cycle_;
-     client_token = client_token_;
-     software_revenue = software_revenue_;
-     marketing = marketing_;
-     opportunity_type = opportunity_type_;
-     project = project_;
-     customer = customer_;
-     partner_opportunity_identifier = partner_opportunity_identifier_;
-     national_security = national_security_;
-     primary_needs_from_aws = primary_needs_from_aws_;
-     catalog = catalog_;
-   }
-    : create_opportunity_request)
+    : create_engagement_invitation_request)
 
 let make_create_engagement_response ?modified_at:(modified_at_ : date_time option)
     ?arn:(arn_ : engagement_arn option) ?id:(id_ : engagement_identifier option) () =
@@ -1899,21 +1949,6 @@ let make_create_engagement_request ?contexts:(contexts_ : engagement_contexts op
      catalog = catalog_;
    }
     : create_engagement_request)
-
-let make_create_engagement_invitation_response ~arn:(arn_ : engagement_invitation_arn)
-    ~id:(id_ : engagement_invitation_identifier) () =
-  ({ arn = arn_; id = id_ } : create_engagement_invitation_response)
-
-let make_create_engagement_invitation_request ~invitation:(invitation_ : invitation)
-    ~engagement_identifier:(engagement_identifier_ : engagement_identifier)
-    ~client_token:(client_token_ : client_token) ~catalog:(catalog_ : catalog_identifier) () =
-  ({
-     invitation = invitation_;
-     engagement_identifier = engagement_identifier_;
-     client_token = client_token_;
-     catalog = catalog_;
-   }
-    : create_engagement_invitation_request)
 
 let make_create_engagement_context_response
     ?context_id:(context_id_ : engagement_context_identifier option)
@@ -1940,38 +1975,3 @@ let make_create_engagement_context_request ~payload:(payload_ : engagement_conte
      catalog = catalog_;
    }
     : create_engagement_context_request)
-
-let make_associate_opportunity_request
-    ~related_entity_identifier:(related_entity_identifier_ : Smaws_Lib.Smithy_api.Types.string_)
-    ~related_entity_type:(related_entity_type_ : related_entity_type)
-    ~opportunity_identifier:(opportunity_identifier_ : opportunity_identifier)
-    ~catalog:(catalog_ : catalog_identifier) () =
-  ({
-     related_entity_identifier = related_entity_identifier_;
-     related_entity_type = related_entity_type_;
-     opportunity_identifier = opportunity_identifier_;
-     catalog = catalog_;
-   }
-    : associate_opportunity_request)
-
-let make_assignee_contact ?phone:(phone_ : phone_number option)
-    ~business_title:(business_title_ : job_title) ~last_name:(last_name_ : name)
-    ~first_name:(first_name_ : name) ~email:(email_ : email) () =
-  ({
-     business_title = business_title_;
-     phone = phone_;
-     last_name = last_name_;
-     first_name = first_name_;
-     email = email_;
-   }
-    : assignee_contact)
-
-let make_assign_opportunity_request ~assignee:(assignee_ : assignee_contact)
-    ~identifier:(identifier_ : opportunity_identifier) ~catalog:(catalog_ : catalog_identifier) () =
-  ({ assignee = assignee_; identifier = identifier_; catalog = catalog_ }
-    : assign_opportunity_request)
-
-let make_accept_engagement_invitation_request
-    ~identifier:(identifier_ : engagement_invitation_arn_or_identifier)
-    ~catalog:(catalog_ : catalog_identifier) () =
-  ({ identifier = identifier_; catalog = catalog_ } : accept_engagement_invitation_request)

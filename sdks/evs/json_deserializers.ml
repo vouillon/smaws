@@ -777,11 +777,6 @@ let disassociate_eip_from_vlan_response_of_yojson tree path =
   ({ vlan = option_of_yojson (value_for_key vlan_of_yojson "vlan") _list path }
     : disassociate_eip_from_vlan_response)
 
-let delete_environment_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ environment = option_of_yojson (value_for_key environment_of_yojson "environment") _list path }
-    : delete_environment_response)
-
 let delete_environment_host_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -812,11 +807,6 @@ let delete_entitlement_response_of_yojson tree path =
    }
     : delete_entitlement_response)
 
-let create_environment_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ environment = option_of_yojson (value_for_key environment_of_yojson "environment") _list path }
-    : create_environment_response)
-
 let create_environment_host_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -845,3 +835,13 @@ let associate_eip_to_vlan_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ vlan = option_of_yojson (value_for_key vlan_of_yojson "vlan") _list path }
     : associate_eip_to_vlan_response)
+
+let delete_environment_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ environment = option_of_yojson (value_for_key environment_of_yojson "environment") _list path }
+    : delete_environment_response)
+
+let create_environment_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ environment = option_of_yojson (value_for_key environment_of_yojson "environment") _list path }
+    : create_environment_response)

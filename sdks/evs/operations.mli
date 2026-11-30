@@ -3,9 +3,9 @@ open Types
 module Errors : sig
   type t =
     [ Smaws_Lib.Protocols.AwsJson.error
+    | `ValidationException of validation_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception
     | `InternalServerException of internal_server_exception
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `TagPolicyException of tag_policy_exception
@@ -133,6 +133,85 @@ end
 
 [@@@ocaml.text "{2:resource-environment Environment}"]
 
+module CreateEnvironment : sig
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (create_environment_request, create_environment_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    create_environment_request ->
+    (create_environment_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    create_environment_request ->
+    ( create_environment_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Creates an Amazon EVS environment that runs VCF software, such as SDDC Manager, NSX Manager, \
+   and vCenter Server.\n\n\
+  \  When you specify [SELF_DEPLOYED] for {!Types.type-create_environment_request.vcf_version}, \
+   Amazon EVS provisions only the VLAN subnets; no hosts are added and no VCF installation is \
+   performed. After the environment is created, you can add hosts with \
+   {!module-CreateEnvironmentHost} and install VCF yourself. The \
+   {!Types.type-create_environment_request.license_info}, \
+   {!Types.type-create_environment_request.hosts}, \
+   {!Types.type-create_environment_request.vcf_hostnames}, \
+   {!Types.type-create_environment_request.site_id}, and \
+   {!Types.type-create_environment_request.connectivity_info} parameters are not supported in this \
+   mode.\n\n\
+  \  When you specify any other VCF version, Amazon EVS installs and configures VCF for you. For \
+   more information, see {{: \
+   https://docs.aws.amazon.com/evs/latest/userguide/getting-started-self-deployed.html \
+   }Self-deployed mode} in the {i Amazon EVS User Guide}.\n\n\
+  \  When Amazon EVS installs VCF, the default ESX version for the selected VCF version will be \
+   used. After a host is added with a specific ESX version, it can only be upgraded using vCenter \
+   Lifecycle Manager.\n\n\
+  \   You cannot use the [dedicatedHostId] and [placementGroupId] parameters together in the same \
+   {!module-CreateEnvironment} action. This results in a {!Types.type-validation_exception} \
+   response."]
+
+module DeleteEnvironment : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (delete_environment_request, delete_environment_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_environment_request ->
+    (delete_environment_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_environment_request ->
+    ( delete_environment_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Deletes an Amazon EVS environment.\n\n\
+  \ Amazon EVS environments will only be enabled for deletion once the hosts are deleted. You can \
+   delete hosts using the {!module-DeleteEnvironmentHost} action.\n\n\
+  \ Environment deletion also deletes the associated Amazon EVS VLAN subnets and Amazon Web \
+   Services Secrets Manager secrets that Amazon EVS created. Amazon Web Services resources that \
+   you create are not deleted. These resources may continue to incur costs."]
+
 module AssociateEipToVlan : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -196,52 +275,6 @@ end
   "Creates a Windows Server License entitlement for virtual machines in an Amazon EVS environment \
    using the provided vCenter Server connector. This is an asynchronous operation. Amazon EVS \
    validates the specified virtual machines before starting usage tracking."]
-
-module CreateEnvironment : sig
-  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (create_environment_request, create_environment_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    create_environment_request ->
-    (create_environment_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    create_environment_request ->
-    ( create_environment_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Creates an Amazon EVS environment that runs VCF software, such as SDDC Manager, NSX Manager, \
-   and vCenter Server.\n\n\
-  \  When you specify [SELF_DEPLOYED] for {!Types.type-create_environment_request.vcf_version}, \
-   Amazon EVS provisions only the VLAN subnets; no hosts are added and no VCF installation is \
-   performed. After the environment is created, you can add hosts with \
-   {!module-CreateEnvironmentHost} and install VCF yourself. The \
-   {!Types.type-create_environment_request.license_info}, \
-   {!Types.type-create_environment_request.hosts}, \
-   {!Types.type-create_environment_request.vcf_hostnames}, \
-   {!Types.type-create_environment_request.site_id}, and \
-   {!Types.type-create_environment_request.connectivity_info} parameters are not supported in this \
-   mode.\n\n\
-  \  When you specify any other VCF version, Amazon EVS installs and configures VCF for you. For \
-   more information, see {{: \
-   https://docs.aws.amazon.com/evs/latest/userguide/getting-started-self-deployed.html \
-   }Self-deployed mode} in the {i Amazon EVS User Guide}.\n\n\
-  \  When Amazon EVS installs VCF, the default ESX version for the selected VCF version will be \
-   used. After a host is added with a specific ESX version, it can only be upgraded using vCenter \
-   Lifecycle Manager.\n\n\
-  \   You cannot use the [dedicatedHostId] and [placementGroupId] parameters together in the same \
-   {!module-CreateEnvironment} action. This results in a {!Types.type-validation_exception} \
-   response."]
 
 module CreateEnvironmentConnector : sig
   type errors =
@@ -352,39 +385,6 @@ end
 [@@ocaml.doc
   "Deletes a Windows Server License entitlement for virtual machines in an Amazon EVS environment. \
    Deleting an entitlement stops usage tracking for the specified virtual machines."]
-
-module DeleteEnvironment : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (delete_environment_request, delete_environment_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_environment_request ->
-    (delete_environment_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_environment_request ->
-    ( delete_environment_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Deletes an Amazon EVS environment.\n\n\
-  \ Amazon EVS environments will only be enabled for deletion once the hosts are deleted. You can \
-   delete hosts using the {!module-DeleteEnvironmentHost} action.\n\n\
-  \ Environment deletion also deletes the associated Amazon EVS VLAN subnets and Amazon Web \
-   Services Secrets Manager secrets that Amazon EVS created. Amazon Web Services resources that \
-   you create are not deleted. These resources may continue to incur costs."]
 
 module DeleteEnvironmentConnector : sig
   type errors =

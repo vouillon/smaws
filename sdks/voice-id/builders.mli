@@ -25,6 +25,80 @@ val make_watchlist :
   watchlist
 
 val make_voice_spoofing_risk : risk_score:score -> unit -> voice_spoofing_risk
+
+val make_server_side_encryption_configuration :
+  kms_key_id:kms_key_id -> unit -> server_side_encryption_configuration
+
+val make_server_side_encryption_update_details :
+  ?message:string_ ->
+  ?update_status:server_side_encryption_update_status ->
+  ?old_kms_key_id:kms_key_id ->
+  unit ->
+  server_side_encryption_update_details
+
+val make_domain_summary :
+  ?watchlist_details:watchlist_details ->
+  ?server_side_encryption_update_details:server_side_encryption_update_details ->
+  ?updated_at:timestamp ->
+  ?created_at:timestamp ->
+  ?server_side_encryption_configuration:server_side_encryption_configuration ->
+  ?domain_status:domain_status ->
+  ?description:description ->
+  ?name:domain_name ->
+  ?arn:arn ->
+  ?domain_id:domain_id ->
+  unit ->
+  domain_summary
+
+val make_list_domains_response :
+  ?next_token:string_ -> ?domain_summaries:domain_summaries -> unit -> list_domains_response
+
+val make_list_domains_request :
+  ?next_token:next_token ->
+  ?max_results:max_results_for_list_domain_fe ->
+  unit ->
+  list_domains_request
+
+val make_delete_domain_request : domain_id:domain_id -> unit -> delete_domain_request
+
+val make_domain :
+  ?watchlist_details:watchlist_details ->
+  ?server_side_encryption_update_details:server_side_encryption_update_details ->
+  ?updated_at:timestamp ->
+  ?created_at:timestamp ->
+  ?server_side_encryption_configuration:server_side_encryption_configuration ->
+  ?domain_status:domain_status ->
+  ?description:description ->
+  ?name:domain_name ->
+  ?arn:arn ->
+  ?domain_id:domain_id ->
+  unit ->
+  domain
+
+val make_update_domain_response : ?domain:domain -> unit -> update_domain_response
+
+val make_update_domain_request :
+  ?description:description ->
+  server_side_encryption_configuration:server_side_encryption_configuration ->
+  name:domain_name ->
+  domain_id:domain_id ->
+  unit ->
+  update_domain_request
+
+val make_describe_domain_response : ?domain:domain -> unit -> describe_domain_response
+val make_describe_domain_request : domain_id:domain_id -> unit -> describe_domain_request
+val make_create_domain_response : ?domain:domain -> unit -> create_domain_response
+val make_tag : value:tag_value -> key:tag_key -> unit -> tag
+
+val make_create_domain_request :
+  ?tags:tag_list ->
+  ?client_token:client_token_string ->
+  ?description:description ->
+  server_side_encryption_configuration:server_side_encryption_configuration ->
+  name:domain_name ->
+  unit ->
+  create_domain_request
+
 val make_update_watchlist_response : ?watchlist:watchlist -> unit -> update_watchlist_response
 
 val make_update_watchlist_request :
@@ -41,7 +115,6 @@ val make_untag_resource_request :
   tag_keys:tag_key_list -> resource_arn:amazon_resource_name -> unit -> untag_resource_request
 
 val make_tag_resource_response : unit -> unit
-val make_tag : value:tag_value -> key:tag_key -> unit -> tag
 
 val make_tag_resource_request :
   tags:tag_list -> resource_arn:amazon_resource_name -> unit -> tag_resource_request
@@ -360,74 +433,3 @@ val make_associate_fraudster_request :
   domain_id:domain_id ->
   unit ->
   associate_fraudster_request
-
-val make_server_side_encryption_configuration :
-  kms_key_id:kms_key_id -> unit -> server_side_encryption_configuration
-
-val make_server_side_encryption_update_details :
-  ?message:string_ ->
-  ?update_status:server_side_encryption_update_status ->
-  ?old_kms_key_id:kms_key_id ->
-  unit ->
-  server_side_encryption_update_details
-
-val make_domain :
-  ?watchlist_details:watchlist_details ->
-  ?server_side_encryption_update_details:server_side_encryption_update_details ->
-  ?updated_at:timestamp ->
-  ?created_at:timestamp ->
-  ?server_side_encryption_configuration:server_side_encryption_configuration ->
-  ?domain_status:domain_status ->
-  ?description:description ->
-  ?name:domain_name ->
-  ?arn:arn ->
-  ?domain_id:domain_id ->
-  unit ->
-  domain
-
-val make_update_domain_response : ?domain:domain -> unit -> update_domain_response
-
-val make_update_domain_request :
-  ?description:description ->
-  server_side_encryption_configuration:server_side_encryption_configuration ->
-  name:domain_name ->
-  domain_id:domain_id ->
-  unit ->
-  update_domain_request
-
-val make_domain_summary :
-  ?watchlist_details:watchlist_details ->
-  ?server_side_encryption_update_details:server_side_encryption_update_details ->
-  ?updated_at:timestamp ->
-  ?created_at:timestamp ->
-  ?server_side_encryption_configuration:server_side_encryption_configuration ->
-  ?domain_status:domain_status ->
-  ?description:description ->
-  ?name:domain_name ->
-  ?arn:arn ->
-  ?domain_id:domain_id ->
-  unit ->
-  domain_summary
-
-val make_list_domains_response :
-  ?next_token:string_ -> ?domain_summaries:domain_summaries -> unit -> list_domains_response
-
-val make_list_domains_request :
-  ?next_token:next_token ->
-  ?max_results:max_results_for_list_domain_fe ->
-  unit ->
-  list_domains_request
-
-val make_describe_domain_response : ?domain:domain -> unit -> describe_domain_response
-val make_describe_domain_request : domain_id:domain_id -> unit -> describe_domain_request
-val make_delete_domain_request : domain_id:domain_id -> unit -> delete_domain_request
-val make_create_domain_response : ?domain:domain -> unit -> create_domain_response
-
-val make_create_domain_request :
-  ?tags:tag_list ->
-  ?client_token:client_token_string ->
-  ?description:description ->
-  server_side_encryption_configuration:server_side_encryption_configuration ->
-  name:domain_name ->
-  unit ->
-  create_domain_request

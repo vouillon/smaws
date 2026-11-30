@@ -63,7 +63,45 @@ type nonrec virtual_machine = {
 
 type nonrec virtual_machines = virtual_machine list [@@ocaml.doc ""]
 
-type nonrec virtual_machine_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+type nonrec next_token = string [@@ocaml.doc ""]
+
+type nonrec list_virtual_machines_output = {
+  next_token : next_token option;
+      [@ocaml.doc
+        "The next item following a partial list of returned resources. For example, if a request \
+         is made to return [maxResults] number of resources, \
+         {!type-list_virtual_machines_output.next_token} allows you to return more items in your \
+         list starting at the location pointed to by the next token."]
+  virtual_machines : virtual_machines option;
+      [@ocaml.doc
+        "A list of your {!type-virtual_machine} objects, ordered by their Amazon Resource Names \
+         (ARNs)."]
+}
+[@@ocaml.doc ""]
+
+type nonrec server_arn = string [@@ocaml.doc ""]
+
+type nonrec max_results = int [@@ocaml.doc ""]
+
+type nonrec list_virtual_machines_input = {
+  next_token : next_token option;
+      [@ocaml.doc
+        "The next item following a partial list of returned resources. For example, if a request \
+         is made to return [maxResults] number of resources, \
+         {!type-list_virtual_machines_input.next_token} allows you to return more items in your \
+         list starting at the location pointed to by the next token."]
+  max_results : max_results option; [@ocaml.doc "The maximum number of virtual machines to list."]
+  hypervisor_arn : server_arn option;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the hypervisor connected to your virtual machine."]
+}
+[@@ocaml.doc ""]
+
+type nonrec resource_not_found_exception = {
+  message : string_ option; [@ocaml.doc ""]
+  error_code : string_ option; [@ocaml.doc "A description of which resource wasn't found."]
+}
+[@@ocaml.doc "A resource that is required for the action wasn't found."]
 
 type nonrec virtual_machine_details = {
   vmware_tags : vmware_tags option;
@@ -83,6 +121,22 @@ type nonrec virtual_machine_details = {
 }
 [@@ocaml.doc "Your {!type-virtual_machine} objects, ordered by their Amazon Resource Names (ARNs)."]
 
+type nonrec get_virtual_machine_output = {
+  virtual_machine : virtual_machine_details option;
+      [@ocaml.doc
+        "This object contains the basic attributes of \
+         {!type-get_virtual_machine_output.virtual_machine} contained by the output of \
+         [GetVirtualMachine]"]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_virtual_machine_input = {
+  resource_arn : resource_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the virtual machine."]
+}
+[@@ocaml.doc ""]
+
+type nonrec virtual_machine_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
 type nonrec validation_exception = {
   message : string_ option; [@ocaml.doc ""]
   error_code : string_ option; [@ocaml.doc "A description of what caused the validation error."]
@@ -90,8 +144,6 @@ type nonrec validation_exception = {
 [@@ocaml.doc "The operation did not succeed because a validation error occurred."]
 
 type nonrec username = string [@@ocaml.doc ""]
-
-type nonrec server_arn = string [@@ocaml.doc ""]
 
 type nonrec update_hypervisor_output = {
   hypervisor_arn : server_arn option;
@@ -120,12 +172,6 @@ type nonrec update_hypervisor_input = {
       [@ocaml.doc "The Amazon Resource Name (ARN) of the hypervisor to update."]
 }
 [@@ocaml.doc ""]
-
-type nonrec resource_not_found_exception = {
-  message : string_ option; [@ocaml.doc ""]
-  error_code : string_ option; [@ocaml.doc "A description of which resource wasn't found."]
-}
-[@@ocaml.doc "A resource that is required for the action wasn't found."]
 
 type nonrec conflict_exception = {
   message : string_ option; [@ocaml.doc ""]
@@ -357,10 +403,6 @@ type nonrec put_bandwidth_rate_limit_schedule_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec next_token = string [@@ocaml.doc ""]
-
-type nonrec max_results = int [@@ocaml.doc ""]
-
 type nonrec maintenance_start_time = {
   minute_of_hour : minute_of_hour;
       [@ocaml.doc
@@ -383,34 +425,6 @@ type nonrec maintenance_start_time = {
 [@@ocaml.doc
   "This is your gateway's weekly maintenance start time including the day and time of the week. \
    Note that values are in terms of the gateway's time zone. Can be weekly or monthly."]
-
-type nonrec list_virtual_machines_output = {
-  next_token : next_token option;
-      [@ocaml.doc
-        "The next item following a partial list of returned resources. For example, if a request \
-         is made to return [maxResults] number of resources, \
-         {!type-list_virtual_machines_output.next_token} allows you to return more items in your \
-         list starting at the location pointed to by the next token."]
-  virtual_machines : virtual_machines option;
-      [@ocaml.doc
-        "A list of your {!type-virtual_machine} objects, ordered by their Amazon Resource Names \
-         (ARNs)."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_virtual_machines_input = {
-  next_token : next_token option;
-      [@ocaml.doc
-        "The next item following a partial list of returned resources. For example, if a request \
-         is made to return [maxResults] number of resources, \
-         {!type-list_virtual_machines_input.next_token} allows you to return more items in your \
-         list starting at the location pointed to by the next token."]
-  max_results : max_results option; [@ocaml.doc "The maximum number of virtual machines to list."]
-  hypervisor_arn : server_arn option;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the hypervisor connected to your virtual machine."]
-}
-[@@ocaml.doc ""]
 
 type nonrec list_tags_for_resource_output = {
   tags : tags option; [@ocaml.doc "A list of the resource's tags."]
@@ -552,9 +566,34 @@ type nonrec import_hypervisor_configuration_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec hypervisor_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+type nonrec get_hypervisor_property_mappings_output = {
+  iam_role_arn : iam_role_arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the IAM role."]
+  vmware_to_aws_tag_mappings : vmware_to_aws_tag_mappings option;
+      [@ocaml.doc
+        "This is a display of the mappings of VMware tags to the Amazon Web Services tags."]
+  hypervisor_arn : server_arn option;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the hypervisor."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_hypervisor_property_mappings_input = {
+  hypervisor_arn : server_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the hypervisor."]
+}
+[@@ocaml.doc ""]
 
 type nonrec hypervisor_property_mapping_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec delete_hypervisor_output = {
+  hypervisor_arn : server_arn option;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the hypervisor you deleted."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_hypervisor_input = {
+  hypervisor_arn : server_arn;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the hypervisor to delete."]
+}
+[@@ocaml.doc ""]
 
 type nonrec hypervisor_details = {
   latest_metadata_sync_status : sync_metadata_status option;
@@ -584,35 +623,6 @@ type nonrec hypervisor_details = {
   "These are the details of the specified hypervisor. A hypervisor is hardware, software, or \
    firmware that creates and manages virtual machines, and allocates resources to them."]
 
-type nonrec get_virtual_machine_output = {
-  virtual_machine : virtual_machine_details option;
-      [@ocaml.doc
-        "This object contains the basic attributes of \
-         {!type-get_virtual_machine_output.virtual_machine} contained by the output of \
-         [GetVirtualMachine]"]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_virtual_machine_input = {
-  resource_arn : resource_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the virtual machine."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_hypervisor_property_mappings_output = {
-  iam_role_arn : iam_role_arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the IAM role."]
-  vmware_to_aws_tag_mappings : vmware_to_aws_tag_mappings option;
-      [@ocaml.doc
-        "This is a display of the mappings of VMware tags to the Amazon Web Services tags."]
-  hypervisor_arn : server_arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the hypervisor."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_hypervisor_property_mappings_input = {
-  hypervisor_arn : server_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the hypervisor."]
-}
-[@@ocaml.doc ""]
-
 type nonrec get_hypervisor_output = {
   hypervisor : hypervisor_details option; [@ocaml.doc "Details about the requested hypervisor."]
 }
@@ -622,6 +632,8 @@ type nonrec get_hypervisor_input = {
   hypervisor_arn : server_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the hypervisor."]
 }
 [@@ocaml.doc ""]
+
+type nonrec hypervisor_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec gateway_details = {
   software_version : name option;
@@ -689,7 +701,7 @@ type nonrec get_bandwidth_rate_limit_schedule_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec gateway_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+type nonrec bandwidth_rate_limit_schedule_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec disassociate_gateway_from_server_output = {
   gateway_arn : gateway_arn option;
@@ -703,15 +715,18 @@ type nonrec disassociate_gateway_from_server_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec delete_hypervisor_output = {
-  hypervisor_arn : server_arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the hypervisor you deleted."]
+type nonrec associate_gateway_to_server_output = {
+  gateway_arn : gateway_arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of a gateway."]
 }
 [@@ocaml.doc ""]
 
-type nonrec delete_hypervisor_input = {
-  hypervisor_arn : server_arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the hypervisor to delete."]
+type nonrec associate_gateway_to_server_input = {
+  server_arn : server_arn;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the server that hosts your virtual machines."]
+  gateway_arn : gateway_arn;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the gateway. Use the [ListGateways] operation to return \
+         a list of gateways for your account and Amazon Web Services Region."]
 }
 [@@ocaml.doc ""]
 
@@ -743,19 +758,4 @@ type nonrec create_gateway_input = {
 }
 [@@ocaml.doc ""]
 
-type nonrec bandwidth_rate_limit_schedule_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec associate_gateway_to_server_output = {
-  gateway_arn : gateway_arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of a gateway."]
-}
-[@@ocaml.doc ""]
-
-type nonrec associate_gateway_to_server_input = {
-  server_arn : server_arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the server that hosts your virtual machines."]
-  gateway_arn : gateway_arn;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the gateway. Use the [ListGateways] operation to return \
-         a list of gateways for your account and Amazon Web Services Region."]
-}
-[@@ocaml.doc ""]
+type nonrec gateway_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]

@@ -255,6 +255,69 @@ val make_transformer_summary :
   unit ->
   transformer_summary
 
+val make_list_transformers_response :
+  ?next_token:page_token -> transformers:transformer_list -> unit -> list_transformers_response
+
+val make_list_transformers_request :
+  ?max_results:max_results -> ?next_token:page_token -> unit -> list_transformers_request
+
+val make_delete_transformer_request :
+  transformer_id:transformer_id -> unit -> delete_transformer_request
+
+val make_get_transformer_response :
+  ?sample_documents:sample_documents ->
+  ?output_conversion:output_conversion ->
+  ?mapping:mapping ->
+  ?input_conversion:input_conversion ->
+  ?sample_document:file_location ->
+  ?edi_type:edi_type ->
+  ?mapping_template:mapping_template ->
+  ?file_format:file_format ->
+  ?modified_at:modified_date ->
+  created_at:created_date ->
+  status:transformer_status ->
+  name:transformer_name ->
+  transformer_arn:resource_arn ->
+  transformer_id:transformer_id ->
+  unit ->
+  get_transformer_response
+
+val make_get_transformer_request : transformer_id:transformer_id -> unit -> get_transformer_request
+
+val make_create_transformer_response :
+  ?sample_documents:sample_documents ->
+  ?output_conversion:output_conversion ->
+  ?mapping:mapping ->
+  ?input_conversion:input_conversion ->
+  ?sample_document:file_location ->
+  ?edi_type:edi_type ->
+  ?mapping_template:mapping_template ->
+  ?file_format:file_format ->
+  created_at:created_date ->
+  status:transformer_status ->
+  name:transformer_name ->
+  transformer_arn:resource_arn ->
+  transformer_id:transformer_id ->
+  unit ->
+  create_transformer_response
+
+val make_tag : value:tag_value -> key:tag_key -> unit -> tag
+
+val make_create_transformer_request :
+  ?sample_documents:sample_documents ->
+  ?output_conversion:output_conversion ->
+  ?mapping:mapping ->
+  ?input_conversion:input_conversion ->
+  ?sample_document:file_location ->
+  ?edi_type:edi_type ->
+  ?mapping_template:mapping_template ->
+  ?file_format:file_format ->
+  ?tags:tag_list ->
+  ?client_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  name:transformer_name ->
+  unit ->
+  create_transformer_request
+
 val make_test_parsing_response :
   ?validation_messages:validation_messages ->
   ?parsed_split_file_contents:parsed_split_file_contents_list ->
@@ -300,8 +363,6 @@ val make_conversion_target :
 val make_test_conversion_request :
   target:conversion_target -> source:conversion_source -> unit -> test_conversion_request
 
-val make_tag : value:tag_value -> key:tag_key -> unit -> tag
-
 val make_tag_resource_request :
   tags:tag_list -> resource_ar_n:amazon_resource_name -> unit -> tag_resource_request
 
@@ -327,92 +388,13 @@ val make_profile_summary :
   unit ->
   profile_summary
 
-val make_partnership_summary :
-  ?modified_at:modified_date ->
-  ?trading_partner_id:trading_partner_id ->
-  ?capability_options:capability_options ->
-  ?capabilities:partnership_capabilities ->
-  ?name:partner_name ->
-  created_at:created_date ->
-  partnership_id:partnership_id ->
-  profile_id:profile_id ->
-  unit ->
-  partnership_summary
-
-val make_list_transformers_response :
-  ?next_token:page_token -> transformers:transformer_list -> unit -> list_transformers_response
-
-val make_list_transformers_request :
-  ?max_results:max_results -> ?next_token:page_token -> unit -> list_transformers_request
-
-val make_list_tags_for_resource_response : ?tags:tag_list -> unit -> list_tags_for_resource_response
-
-val make_list_tags_for_resource_request :
-  resource_ar_n:amazon_resource_name -> unit -> list_tags_for_resource_request
-
 val make_list_profiles_response :
   ?next_token:page_token -> profiles:profile_list -> unit -> list_profiles_response
 
 val make_list_profiles_request :
   ?max_results:max_results -> ?next_token:page_token -> unit -> list_profiles_request
 
-val make_list_partnerships_response :
-  ?next_token:page_token -> partnerships:partnership_list -> unit -> list_partnerships_response
-
-val make_list_partnerships_request :
-  ?max_results:max_results ->
-  ?next_token:page_token ->
-  ?profile_id:profile_id ->
-  unit ->
-  list_partnerships_request
-
-val make_capability_summary :
-  ?modified_at:modified_date ->
-  created_at:created_date ->
-  type_:capability_type ->
-  name:capability_name ->
-  capability_id:capability_id ->
-  unit ->
-  capability_summary
-
-val make_list_capabilities_response :
-  ?next_token:page_token -> capabilities:capability_list -> unit -> list_capabilities_response
-
-val make_list_capabilities_request :
-  ?max_results:max_results -> ?next_token:page_token -> unit -> list_capabilities_request
-
-val make_get_transformer_response :
-  ?sample_documents:sample_documents ->
-  ?output_conversion:output_conversion ->
-  ?mapping:mapping ->
-  ?input_conversion:input_conversion ->
-  ?sample_document:file_location ->
-  ?edi_type:edi_type ->
-  ?mapping_template:mapping_template ->
-  ?file_format:file_format ->
-  ?modified_at:modified_date ->
-  created_at:created_date ->
-  status:transformer_status ->
-  name:transformer_name ->
-  transformer_arn:resource_arn ->
-  transformer_id:transformer_id ->
-  unit ->
-  get_transformer_response
-
-val make_get_transformer_request : transformer_id:transformer_id -> unit -> get_transformer_request
-
-val make_get_transformer_job_response :
-  ?message:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?output_files:s3_location_list ->
-  status:transformer_job_status ->
-  unit ->
-  get_transformer_job_response
-
-val make_get_transformer_job_request :
-  transformer_id:transformer_id ->
-  transformer_job_id:transformer_job_id ->
-  unit ->
-  get_transformer_job_request
+val make_delete_profile_request : profile_id:profile_id -> unit -> delete_profile_request
 
 val make_get_profile_response :
   ?modified_at:modified_date ->
@@ -430,6 +412,55 @@ val make_get_profile_response :
 
 val make_get_profile_request : profile_id:profile_id -> unit -> get_profile_request
 
+val make_create_profile_response :
+  ?log_group_name:log_group_name ->
+  ?logging:logging ->
+  ?email:email ->
+  created_at:created_date ->
+  phone:phone ->
+  business_name:business_name ->
+  name:profile_name ->
+  profile_arn:resource_arn ->
+  profile_id:profile_id ->
+  unit ->
+  create_profile_response
+
+val make_create_profile_request :
+  ?tags:tag_list ->
+  ?client_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?email:email ->
+  logging:logging ->
+  business_name:business_name ->
+  phone:phone ->
+  name:profile_name ->
+  unit ->
+  create_profile_request
+
+val make_partnership_summary :
+  ?modified_at:modified_date ->
+  ?trading_partner_id:trading_partner_id ->
+  ?capability_options:capability_options ->
+  ?capabilities:partnership_capabilities ->
+  ?name:partner_name ->
+  created_at:created_date ->
+  partnership_id:partnership_id ->
+  profile_id:profile_id ->
+  unit ->
+  partnership_summary
+
+val make_list_partnerships_response :
+  ?next_token:page_token -> partnerships:partnership_list -> unit -> list_partnerships_response
+
+val make_list_partnerships_request :
+  ?max_results:max_results ->
+  ?next_token:page_token ->
+  ?profile_id:profile_id ->
+  unit ->
+  list_partnerships_request
+
+val make_delete_partnership_request :
+  partnership_id:partnership_id -> unit -> delete_partnership_request
+
 val make_get_partnership_response :
   ?modified_at:modified_date ->
   ?trading_partner_id:trading_partner_id ->
@@ -446,6 +477,65 @@ val make_get_partnership_response :
   get_partnership_response
 
 val make_get_partnership_request : partnership_id:partnership_id -> unit -> get_partnership_request
+
+val make_create_partnership_response :
+  ?trading_partner_id:trading_partner_id ->
+  ?capability_options:capability_options ->
+  ?capabilities:partnership_capabilities ->
+  ?phone:phone ->
+  ?email:email ->
+  ?name:partner_name ->
+  created_at:created_date ->
+  partnership_arn:resource_arn ->
+  partnership_id:partnership_id ->
+  profile_id:profile_id ->
+  unit ->
+  create_partnership_response
+
+val make_create_partnership_request :
+  ?tags:tag_list ->
+  ?client_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?capability_options:capability_options ->
+  ?phone:phone ->
+  capabilities:partnership_capabilities ->
+  email:email ->
+  name:partner_name ->
+  profile_id:profile_id ->
+  unit ->
+  create_partnership_request
+
+val make_list_tags_for_resource_response : ?tags:tag_list -> unit -> list_tags_for_resource_response
+
+val make_list_tags_for_resource_request :
+  resource_ar_n:amazon_resource_name -> unit -> list_tags_for_resource_request
+
+val make_capability_summary :
+  ?modified_at:modified_date ->
+  created_at:created_date ->
+  type_:capability_type ->
+  name:capability_name ->
+  capability_id:capability_id ->
+  unit ->
+  capability_summary
+
+val make_list_capabilities_response :
+  ?next_token:page_token -> capabilities:capability_list -> unit -> list_capabilities_response
+
+val make_list_capabilities_request :
+  ?max_results:max_results -> ?next_token:page_token -> unit -> list_capabilities_request
+
+val make_get_transformer_job_response :
+  ?message:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?output_files:s3_location_list ->
+  status:transformer_job_status ->
+  unit ->
+  get_transformer_job_response
+
+val make_get_transformer_job_request :
+  transformer_id:transformer_id ->
+  transformer_job_id:transformer_job_id ->
+  unit ->
+  get_transformer_job_request
 
 val make_get_capability_response :
   ?modified_at:modified_date ->
@@ -474,48 +564,8 @@ val make_generate_mapping_request :
   unit ->
   generate_mapping_request
 
-val make_delete_transformer_request :
-  transformer_id:transformer_id -> unit -> delete_transformer_request
-
-val make_delete_profile_request : profile_id:profile_id -> unit -> delete_profile_request
-
-val make_delete_partnership_request :
-  partnership_id:partnership_id -> unit -> delete_partnership_request
-
 val make_delete_capability_request :
   capability_id:capability_id -> unit -> delete_capability_request
-
-val make_create_transformer_response :
-  ?sample_documents:sample_documents ->
-  ?output_conversion:output_conversion ->
-  ?mapping:mapping ->
-  ?input_conversion:input_conversion ->
-  ?sample_document:file_location ->
-  ?edi_type:edi_type ->
-  ?mapping_template:mapping_template ->
-  ?file_format:file_format ->
-  created_at:created_date ->
-  status:transformer_status ->
-  name:transformer_name ->
-  transformer_arn:resource_arn ->
-  transformer_id:transformer_id ->
-  unit ->
-  create_transformer_response
-
-val make_create_transformer_request :
-  ?sample_documents:sample_documents ->
-  ?output_conversion:output_conversion ->
-  ?mapping:mapping ->
-  ?input_conversion:input_conversion ->
-  ?sample_document:file_location ->
-  ?edi_type:edi_type ->
-  ?mapping_template:mapping_template ->
-  ?file_format:file_format ->
-  ?tags:tag_list ->
-  ?client_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  name:transformer_name ->
-  unit ->
-  create_transformer_request
 
 val make_create_starter_mapping_template_response :
   mapping_template:Smaws_Lib.Smithy_api.Types.string_ ->
@@ -528,56 +578,6 @@ val make_create_starter_mapping_template_request :
   mapping_type:mapping_type ->
   unit ->
   create_starter_mapping_template_request
-
-val make_create_profile_response :
-  ?log_group_name:log_group_name ->
-  ?logging:logging ->
-  ?email:email ->
-  created_at:created_date ->
-  phone:phone ->
-  business_name:business_name ->
-  name:profile_name ->
-  profile_arn:resource_arn ->
-  profile_id:profile_id ->
-  unit ->
-  create_profile_response
-
-val make_create_profile_request :
-  ?tags:tag_list ->
-  ?client_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?email:email ->
-  logging:logging ->
-  business_name:business_name ->
-  phone:phone ->
-  name:profile_name ->
-  unit ->
-  create_profile_request
-
-val make_create_partnership_response :
-  ?trading_partner_id:trading_partner_id ->
-  ?capability_options:capability_options ->
-  ?capabilities:partnership_capabilities ->
-  ?phone:phone ->
-  ?email:email ->
-  ?name:partner_name ->
-  created_at:created_date ->
-  partnership_arn:resource_arn ->
-  partnership_id:partnership_id ->
-  profile_id:profile_id ->
-  unit ->
-  create_partnership_response
-
-val make_create_partnership_request :
-  ?tags:tag_list ->
-  ?client_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?capability_options:capability_options ->
-  ?phone:phone ->
-  capabilities:partnership_capabilities ->
-  email:email ->
-  name:partner_name ->
-  profile_id:profile_id ->
-  unit ->
-  create_partnership_request
 
 val make_create_capability_response :
   ?instructions_documents:instructions_documents ->

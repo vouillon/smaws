@@ -14,10 +14,81 @@ let definition_s3_location_to_yojson (x : definition_s3_location) =
     ]
 
 let generic_string_to_yojson = string_to_yojson
+
+let list_workflow_versions_request_to_yojson (x : list_workflow_versions_request) =
+  assoc_to_yojson
+    [
+      ("WorkflowArn", Some (workflow_arn_to_yojson x.workflow_arn));
+      ( "NextToken",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
+      ( "MaxResults",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
+    ]
+
 let name_string_to_yojson = string_to_yojson
 let description_string_to_yojson = string_to_yojson
 let id_string_to_yojson = string_to_yojson
 let version_id_to_yojson = string_to_yojson
+
+let list_workflow_runs_request_to_yojson (x : list_workflow_runs_request) =
+  assoc_to_yojson
+    [
+      ("WorkflowVersion", option_to_yojson version_id_to_yojson x.workflow_version);
+      ("WorkflowArn", Some (workflow_arn_to_yojson x.workflow_arn));
+      ( "NextToken",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
+      ( "MaxResults",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
+    ]
+
+let stop_workflow_run_request_to_yojson (x : stop_workflow_run_request) =
+  assoc_to_yojson
+    [
+      ("RunId", Some (id_string_to_yojson x.run_id));
+      ("WorkflowArn", Some (workflow_arn_to_yojson x.workflow_arn));
+    ]
+
+let object_map_to_yojson tree =
+  map_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
+    Smaws_Lib.Smithy_api.Json_serializers.document_to_yojson tree
+
+let get_workflow_run_request_to_yojson (x : get_workflow_run_request) =
+  assoc_to_yojson
+    [
+      ("RunId", Some (id_string_to_yojson x.run_id));
+      ("WorkflowArn", Some (workflow_arn_to_yojson x.workflow_arn));
+    ]
+
+let idempotency_token_string_to_yojson = string_to_yojson
+
+let start_workflow_run_request_to_yojson (x : start_workflow_run_request) =
+  assoc_to_yojson
+    [
+      ("WorkflowVersion", option_to_yojson version_id_to_yojson x.workflow_version);
+      ("OverrideParameters", option_to_yojson object_map_to_yojson x.override_parameters);
+      ( "ClientToken",
+        Some
+          (idempotency_token_string_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+      ("WorkflowArn", Some (workflow_arn_to_yojson x.workflow_arn));
+    ]
+
+let list_workflows_request_to_yojson (x : list_workflows_request) =
+  assoc_to_yojson
+    [
+      ( "NextToken",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
+      ( "MaxResults",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
+    ]
+
+let delete_workflow_request_to_yojson (x : delete_workflow_request) =
+  assoc_to_yojson
+    [
+      ("WorkflowVersion", option_to_yojson workflow_version_to_yojson x.workflow_version);
+      ("WorkflowArn", Some (workflow_arn_to_yojson x.workflow_arn));
+    ]
+
 let role_ar_n_to_yojson = string_to_yojson
 
 let logging_configuration_to_yojson (x : logging_configuration) =
@@ -57,103 +128,6 @@ let update_workflow_request_to_yojson (x : update_workflow_request) =
       ("WorkflowArn", Some (workflow_arn_to_yojson x.workflow_arn));
     ]
 
-let taggable_resource_arn_to_yojson = string_to_yojson
-let tag_key_to_yojson = string_to_yojson
-let tag_keys_to_yojson tree = list_to_yojson tag_key_to_yojson tree
-
-let untag_resource_request_to_yojson (x : untag_resource_request) =
-  assoc_to_yojson
-    [
-      ("TagKeys", Some (tag_keys_to_yojson x.tag_keys));
-      ("ResourceArn", Some (taggable_resource_arn_to_yojson x.resource_arn));
-    ]
-
-let tag_value_to_yojson = string_to_yojson
-let tags_to_yojson tree = map_to_yojson tag_key_to_yojson tag_value_to_yojson tree
-
-let tag_resource_request_to_yojson (x : tag_resource_request) =
-  assoc_to_yojson
-    [
-      ("Tags", Some (tags_to_yojson x.tags));
-      ("ResourceArn", Some (taggable_resource_arn_to_yojson x.resource_arn));
-    ]
-
-let stop_workflow_run_request_to_yojson (x : stop_workflow_run_request) =
-  assoc_to_yojson
-    [
-      ("RunId", Some (id_string_to_yojson x.run_id));
-      ("WorkflowArn", Some (workflow_arn_to_yojson x.workflow_arn));
-    ]
-
-let idempotency_token_string_to_yojson = string_to_yojson
-
-let object_map_to_yojson tree =
-  map_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
-    Smaws_Lib.Smithy_api.Json_serializers.document_to_yojson tree
-
-let start_workflow_run_request_to_yojson (x : start_workflow_run_request) =
-  assoc_to_yojson
-    [
-      ("WorkflowVersion", option_to_yojson version_id_to_yojson x.workflow_version);
-      ("OverrideParameters", option_to_yojson object_map_to_yojson x.override_parameters);
-      ( "ClientToken",
-        Some
-          (idempotency_token_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-      ("WorkflowArn", Some (workflow_arn_to_yojson x.workflow_arn));
-    ]
-
-let list_workflows_request_to_yojson (x : list_workflows_request) =
-  assoc_to_yojson
-    [
-      ( "NextToken",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
-      ( "MaxResults",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
-    ]
-
-let list_workflow_versions_request_to_yojson (x : list_workflow_versions_request) =
-  assoc_to_yojson
-    [
-      ("WorkflowArn", Some (workflow_arn_to_yojson x.workflow_arn));
-      ( "NextToken",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
-      ( "MaxResults",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
-    ]
-
-let list_workflow_runs_request_to_yojson (x : list_workflow_runs_request) =
-  assoc_to_yojson
-    [
-      ("WorkflowVersion", option_to_yojson version_id_to_yojson x.workflow_version);
-      ("WorkflowArn", Some (workflow_arn_to_yojson x.workflow_arn));
-      ( "NextToken",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
-      ( "MaxResults",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
-    ]
-
-let list_task_instances_request_to_yojson (x : list_task_instances_request) =
-  assoc_to_yojson
-    [
-      ( "NextToken",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
-      ( "MaxResults",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
-      ("RunId", Some (id_string_to_yojson x.run_id));
-      ("WorkflowArn", Some (workflow_arn_to_yojson x.workflow_arn));
-    ]
-
-let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
-  assoc_to_yojson [ ("ResourceArn", Some (taggable_resource_arn_to_yojson x.resource_arn)) ]
-
-let get_workflow_run_request_to_yojson (x : get_workflow_run_request) =
-  assoc_to_yojson
-    [
-      ("RunId", Some (id_string_to_yojson x.run_id));
-      ("WorkflowArn", Some (workflow_arn_to_yojson x.workflow_arn));
-    ]
-
 let encryption_type_to_yojson (x : encryption_type) =
   match x with
   | CUSTOMER_MANAGED_KEY -> `String "CUSTOMER_MANAGED_KEY"
@@ -175,20 +149,9 @@ let get_workflow_request_to_yojson (x : get_workflow_request) =
       ("WorkflowArn", Some (workflow_arn_to_yojson x.workflow_arn));
     ]
 
-let get_task_instance_request_to_yojson (x : get_task_instance_request) =
-  assoc_to_yojson
-    [
-      ("RunId", Some (id_string_to_yojson x.run_id));
-      ("TaskInstanceId", Some (id_string_to_yojson x.task_instance_id));
-      ("WorkflowArn", Some (workflow_arn_to_yojson x.workflow_arn));
-    ]
-
-let delete_workflow_request_to_yojson (x : delete_workflow_request) =
-  assoc_to_yojson
-    [
-      ("WorkflowVersion", option_to_yojson workflow_version_to_yojson x.workflow_version);
-      ("WorkflowArn", Some (workflow_arn_to_yojson x.workflow_arn));
-    ]
+let tag_value_to_yojson = string_to_yojson
+let tag_key_to_yojson = string_to_yojson
+let tags_to_yojson tree = map_to_yojson tag_key_to_yojson tag_value_to_yojson tree
 
 let create_workflow_request_to_yojson (x : create_workflow_request) =
   assoc_to_yojson
@@ -208,6 +171,45 @@ let create_workflow_request_to_yojson (x : create_workflow_request) =
       ( "ClientToken",
         Some
           (idempotency_token_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Name", Some (name_string_to_yojson x.name));
     ]
+
+let taggable_resource_arn_to_yojson = string_to_yojson
+let tag_keys_to_yojson tree = list_to_yojson tag_key_to_yojson tree
+
+let untag_resource_request_to_yojson (x : untag_resource_request) =
+  assoc_to_yojson
+    [
+      ("TagKeys", Some (tag_keys_to_yojson x.tag_keys));
+      ("ResourceArn", Some (taggable_resource_arn_to_yojson x.resource_arn));
+    ]
+
+let list_task_instances_request_to_yojson (x : list_task_instances_request) =
+  assoc_to_yojson
+    [
+      ( "NextToken",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
+      ( "MaxResults",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
+      ("RunId", Some (id_string_to_yojson x.run_id));
+      ("WorkflowArn", Some (workflow_arn_to_yojson x.workflow_arn));
+    ]
+
+let get_task_instance_request_to_yojson (x : get_task_instance_request) =
+  assoc_to_yojson
+    [
+      ("RunId", Some (id_string_to_yojson x.run_id));
+      ("TaskInstanceId", Some (id_string_to_yojson x.task_instance_id));
+      ("WorkflowArn", Some (workflow_arn_to_yojson x.workflow_arn));
+    ]
+
+let tag_resource_request_to_yojson (x : tag_resource_request) =
+  assoc_to_yojson
+    [
+      ("Tags", Some (tags_to_yojson x.tags));
+      ("ResourceArn", Some (taggable_resource_arn_to_yojson x.resource_arn));
+    ]
+
+let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
+  assoc_to_yojson [ ("ResourceArn", Some (taggable_resource_arn_to_yojson x.resource_arn)) ]

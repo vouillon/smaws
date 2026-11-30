@@ -4,18 +4,18 @@ open Service_metadata
 module Errors = struct
   type t =
     [ Smaws_Lib.Protocols.AwsJson.error
+    | `ValidationException of validation_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception
     | `InternalServerException of internal_server_exception
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `TagPolicyException of tag_policy_exception
     | `TooManyTagsException of too_many_tags_exception ]
 
   let error_to_string = function
+    | `ValidationException _ -> "com.amazonaws.evs#ValidationException"
     | `ResourceNotFoundException _ -> "com.amazonaws.evs#ResourceNotFoundException"
     | `ThrottlingException _ -> "com.amazonaws.evs#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.evs#ValidationException"
     | `InternalServerException _ -> "com.amazonaws.evs#InternalServerException"
     | `ServiceQuotaExceededException _ -> "com.amazonaws.evs#ServiceQuotaExceededException"
     | `TagPolicyException _ -> "com.amazonaws.evs#TagPolicyException"
@@ -24,13 +24,13 @@ module Errors = struct
 
   let error_deserializer tree path =
     let handler handler tree path = function
+      | _, "ValidationException" ->
+          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
       | _, "ResourceNotFoundException" ->
           `ResourceNotFoundException
             (Json_deserializers.resource_not_found_exception_of_yojson tree path)
       | _, "ThrottlingException" ->
           `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
       | _, "InternalServerException" ->
           `InternalServerException
             (Json_deserializers.internal_server_exception_of_yojson tree path)
@@ -45,6 +45,65 @@ module Errors = struct
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module CreateEnvironment = struct
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_environment_request) -> [])
+      ~input_serializer:(fun (request : create_environment_request) ->
+        Json_serializers.create_environment_request_to_yojson request)
+      ~shape_name:"AmazonElasticVMwareService.CreateEnvironment" ~service
+      ~output_deserializer:Json_deserializers.create_environment_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : create_environment_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_environment_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteEnvironment = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_environment_request) -> [])
+      ~input_serializer:(fun (request : delete_environment_request) ->
+        Json_serializers.delete_environment_request_to_yojson request)
+      ~shape_name:"AmazonElasticVMwareService.DeleteEnvironment" ~service
+      ~output_deserializer:Json_deserializers.delete_environment_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_environment_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_environment_request) =
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AssociateEipToVlan = struct
@@ -112,34 +171,6 @@ module CreateEntitlement = struct
     Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : create_entitlement_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateEnvironment = struct
-  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_environment_request) -> [])
-      ~input_serializer:(fun (request : create_environment_request) ->
-        Json_serializers.create_environment_request_to_yojson request)
-      ~shape_name:"AmazonElasticVMwareService.CreateEnvironment" ~service
-      ~output_deserializer:Json_deserializers.create_environment_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : create_environment_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_environment_request) =
     Smaws_Lib.Direct.call context operation request
 end
 
@@ -241,37 +272,6 @@ module DeleteEntitlement = struct
     Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : delete_entitlement_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteEnvironment = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_environment_request) -> [])
-      ~input_serializer:(fun (request : delete_environment_request) ->
-        Json_serializers.delete_environment_request_to_yojson request)
-      ~shape_name:"AmazonElasticVMwareService.DeleteEnvironment" ~service
-      ~output_deserializer:Json_deserializers.delete_environment_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_environment_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_environment_request) =
     Smaws_Lib.Direct.call context operation request
 end
 

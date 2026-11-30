@@ -409,7 +409,7 @@ let execute_scheduled_report_request_to_yojson (x : execute_scheduled_report_req
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("arn", Some (scheduled_report_arn_to_yojson x.arn));
     ]
 
@@ -425,7 +425,7 @@ let create_scheduled_report_request_to_yojson (x : create_scheduled_report_reque
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("resourceTags", option_to_yojson resource_tag_list_to_yojson x.resource_tags);
       ("scheduledReport", Some (scheduled_report_input_to_yojson x.scheduled_report));
     ]

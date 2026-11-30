@@ -123,6 +123,78 @@ val make_put_resource_policy_output :
 val make_put_resource_policy_input :
   policy:resource_policy -> resource_arn:resource_arn -> unit -> put_resource_policy_input
 
+val make_add_key_replication_regions_output : key:key -> unit -> add_key_replication_regions_output
+
+val make_add_key_replication_regions_input :
+  replication_regions:regions ->
+  key_identifier:key_arn_or_key_alias_type ->
+  unit ->
+  add_key_replication_regions_input
+
+val make_key_summary :
+  ?primary_region:region ->
+  ?multi_region_key_type:multi_region_key_type ->
+  enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  exportable:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  key_check_value:key_check_value ->
+  key_attributes:key_attributes ->
+  key_state:key_state ->
+  key_arn:key_arn ->
+  unit ->
+  key_summary
+
+val make_list_keys_output :
+  ?next_token:next_token -> keys:key_summary_list -> unit -> list_keys_output
+
+val make_list_keys_input :
+  ?max_results:max_results ->
+  ?next_token:next_token ->
+  ?key_state:key_state ->
+  unit ->
+  list_keys_input
+
+val make_delete_key_output : key:key -> unit -> delete_key_output
+
+val make_delete_key_input :
+  ?delete_key_in_days:Smaws_Lib.Smithy_api.Types.integer ->
+  key_identifier:key_arn_or_key_alias_type ->
+  unit ->
+  delete_key_input
+
+val make_get_key_output : key:key -> unit -> get_key_output
+val make_get_key_input : key_identifier:key_arn_or_key_alias_type -> unit -> get_key_input
+val make_create_key_output : key:key -> unit -> create_key_output
+
+val make_create_key_input :
+  ?replication_regions:regions ->
+  ?derive_key_usage:derive_key_usage ->
+  ?tags:tags ->
+  ?enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?key_check_value_algorithm:key_check_value_algorithm ->
+  exportable:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  key_attributes:key_attributes ->
+  unit ->
+  create_key_input
+
+val make_list_aliases_output :
+  ?next_token:next_token -> aliases:aliases -> unit -> list_aliases_output
+
+val make_list_aliases_input :
+  ?max_results:max_results ->
+  ?next_token:next_token ->
+  ?key_arn:key_arn ->
+  unit ->
+  list_aliases_input
+
+val make_delete_alias_output : unit -> unit
+val make_delete_alias_input : alias_name:alias_name -> unit -> delete_alias_input
+val make_get_alias_output : alias:alias -> unit -> get_alias_output
+val make_get_alias_input : alias_name:alias_name -> unit -> get_alias_input
+val make_create_alias_output : alias:alias -> unit -> create_alias_output
+
+val make_create_alias_input :
+  ?key_arn:key_arn -> alias_name:alias_name -> unit -> create_alias_input
+
 val make_list_tags_for_resource_output :
   ?next_token:next_token -> tags:tags -> unit -> list_tags_for_resource_output
 
@@ -386,75 +458,3 @@ val make_associate_mpa_team_input :
   action:mpa_operation ->
   unit ->
   associate_mpa_team_input
-
-val make_key_summary :
-  ?primary_region:region ->
-  ?multi_region_key_type:multi_region_key_type ->
-  enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  exportable:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  key_check_value:key_check_value ->
-  key_attributes:key_attributes ->
-  key_state:key_state ->
-  key_arn:key_arn ->
-  unit ->
-  key_summary
-
-val make_list_keys_output :
-  ?next_token:next_token -> keys:key_summary_list -> unit -> list_keys_output
-
-val make_list_keys_input :
-  ?max_results:max_results ->
-  ?next_token:next_token ->
-  ?key_state:key_state ->
-  unit ->
-  list_keys_input
-
-val make_list_aliases_output :
-  ?next_token:next_token -> aliases:aliases -> unit -> list_aliases_output
-
-val make_list_aliases_input :
-  ?max_results:max_results ->
-  ?next_token:next_token ->
-  ?key_arn:key_arn ->
-  unit ->
-  list_aliases_input
-
-val make_get_key_output : key:key -> unit -> get_key_output
-val make_get_key_input : key_identifier:key_arn_or_key_alias_type -> unit -> get_key_input
-val make_get_alias_output : alias:alias -> unit -> get_alias_output
-val make_get_alias_input : alias_name:alias_name -> unit -> get_alias_input
-val make_delete_key_output : key:key -> unit -> delete_key_output
-
-val make_delete_key_input :
-  ?delete_key_in_days:Smaws_Lib.Smithy_api.Types.integer ->
-  key_identifier:key_arn_or_key_alias_type ->
-  unit ->
-  delete_key_input
-
-val make_delete_alias_output : unit -> unit
-val make_delete_alias_input : alias_name:alias_name -> unit -> delete_alias_input
-val make_create_key_output : key:key -> unit -> create_key_output
-
-val make_create_key_input :
-  ?replication_regions:regions ->
-  ?derive_key_usage:derive_key_usage ->
-  ?tags:tags ->
-  ?enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?key_check_value_algorithm:key_check_value_algorithm ->
-  exportable:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  key_attributes:key_attributes ->
-  unit ->
-  create_key_input
-
-val make_create_alias_output : alias:alias -> unit -> create_alias_output
-
-val make_create_alias_input :
-  ?key_arn:key_arn -> alias_name:alias_name -> unit -> create_alias_input
-
-val make_add_key_replication_regions_output : key:key -> unit -> add_key_replication_regions_output
-
-val make_add_key_replication_regions_input :
-  replication_regions:regions ->
-  key_identifier:key_arn_or_key_alias_type ->
-  unit ->
-  add_key_replication_regions_input

@@ -406,6 +406,11 @@ val make_failed_report_output :
   unit ->
   failed_report_output
 
+val make_list_tags_for_resource_response :
+  ?resource_tags:tags -> unit -> list_tags_for_resource_response
+
+val make_list_tags_for_resource_request : arn:plan_arn -> unit -> list_tags_for_resource_request
+
 val make_abbreviated_plan :
   ?recovery_time_objective_minutes:Smaws_Lib.Smithy_api.Types.integer ->
   ?active_plan_execution:execution_id ->
@@ -422,10 +427,33 @@ val make_abbreviated_plan :
   unit ->
   abbreviated_plan
 
-val make_list_tags_for_resource_response :
-  ?resource_tags:tags -> unit -> list_tags_for_resource_response
+val make_list_plans_response :
+  ?next_token:next_token -> ?plans:plan_list -> unit -> list_plans_response
 
-val make_list_tags_for_resource_request : arn:plan_arn -> unit -> list_tags_for_resource_request
+val make_list_plans_request :
+  ?next_token:next_token -> ?max_results:max_results -> unit -> list_plans_request
+
+val make_delete_plan_response : unit -> unit
+val make_delete_plan_request : arn:plan_arn -> unit -> delete_plan_request
+val make_get_plan_response : ?plan:plan -> unit -> get_plan_response
+val make_get_plan_request : arn:plan_arn -> unit -> get_plan_request
+val make_create_plan_response : ?plan:plan -> unit -> create_plan_response
+
+val make_create_plan_request :
+  ?tags:tags ->
+  ?primary_region:region ->
+  ?report_configuration:report_configuration ->
+  ?triggers:trigger_list ->
+  ?associated_alarms:associated_alarm_map ->
+  ?recovery_time_objective_minutes:Smaws_Lib.Smithy_api.Types.integer ->
+  ?description:Smaws_Lib.Smithy_api.Types.string_ ->
+  recovery_approach:recovery_approach ->
+  regions:region_list ->
+  name:plan_name ->
+  execution_role:iam_role_arn ->
+  workflows:workflow_list ->
+  unit ->
+  create_plan_request
 
 val make_list_route53_health_checks_response :
   ?next_token:next_token ->
@@ -456,12 +484,6 @@ val make_list_route53_health_checks_in_region_request :
   arn:plan_arn ->
   unit ->
   list_route53_health_checks_in_region_request
-
-val make_list_plans_response :
-  ?next_token:next_token -> ?plans:plan_list -> unit -> list_plans_response
-
-val make_list_plans_request :
-  ?next_token:next_token -> ?max_results:max_results -> unit -> list_plans_request
 
 val make_list_plans_in_region_response :
   ?next_token:next_token -> ?plans:plan_list -> unit -> list_plans_in_region_response
@@ -528,8 +550,6 @@ val make_list_plan_execution_events_request :
   unit ->
   list_plan_execution_events_request
 
-val make_get_plan_response : ?plan:plan -> unit -> get_plan_response
-val make_get_plan_request : arn:plan_arn -> unit -> get_plan_request
 val make_get_plan_in_region_response : ?plan:plan -> unit -> get_plan_in_region_response
 val make_get_plan_in_region_request : arn:plan_arn -> unit -> get_plan_in_region_request
 
@@ -585,26 +605,6 @@ val make_get_plan_evaluation_status_request :
   plan_arn:plan_arn ->
   unit ->
   get_plan_evaluation_status_request
-
-val make_delete_plan_response : unit -> unit
-val make_delete_plan_request : arn:plan_arn -> unit -> delete_plan_request
-val make_create_plan_response : ?plan:plan -> unit -> create_plan_response
-
-val make_create_plan_request :
-  ?tags:tags ->
-  ?primary_region:region ->
-  ?report_configuration:report_configuration ->
-  ?triggers:trigger_list ->
-  ?associated_alarms:associated_alarm_map ->
-  ?recovery_time_objective_minutes:Smaws_Lib.Smithy_api.Types.integer ->
-  ?description:Smaws_Lib.Smithy_api.Types.string_ ->
-  recovery_approach:recovery_approach ->
-  regions:region_list ->
-  name:plan_name ->
-  execution_role:iam_role_arn ->
-  workflows:workflow_list ->
-  unit ->
-  create_plan_request
 
 val make_cancel_plan_execution_response : unit -> unit
 

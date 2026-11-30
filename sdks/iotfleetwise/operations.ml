@@ -7,9 +7,9 @@ module Errors = struct
     | `AccessDeniedException of access_denied_exception
     | `InternalServerException of internal_server_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception
+    | `ResourceNotFoundException of resource_not_found_exception
     | `ConflictException of conflict_exception
     | `DecoderManifestValidationException of decoder_manifest_validation_exception
     | `InvalidSignalsException of invalid_signals_exception
@@ -19,9 +19,9 @@ module Errors = struct
     | `AccessDeniedException _ -> "com.amazonaws.iotfleetwise#AccessDeniedException"
     | `InternalServerException _ -> "com.amazonaws.iotfleetwise#InternalServerException"
     | `LimitExceededException _ -> "com.amazonaws.iotfleetwise#LimitExceededException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.iotfleetwise#ResourceNotFoundException"
     | `ThrottlingException _ -> "com.amazonaws.iotfleetwise#ThrottlingException"
     | `ValidationException _ -> "com.amazonaws.iotfleetwise#ValidationException"
+    | `ResourceNotFoundException _ -> "com.amazonaws.iotfleetwise#ResourceNotFoundException"
     | `ConflictException _ -> "com.amazonaws.iotfleetwise#ConflictException"
     | `DecoderManifestValidationException _ ->
         "com.amazonaws.iotfleetwise#DecoderManifestValidationException"
@@ -38,13 +38,13 @@ module Errors = struct
             (Json_deserializers.internal_server_exception_of_yojson tree path)
       | _, "LimitExceededException" ->
           `LimitExceededException (Json_deserializers.limit_exceeded_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
       | _, "ThrottlingException" ->
           `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
       | _, "ValidationException" ->
           `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
+      | _, "ResourceNotFoundException" ->
+          `ResourceNotFoundException
+            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
       | _, "ConflictException" ->
           `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
       | _, "DecoderManifestValidationException" ->
@@ -59,859 +59,6 @@ module Errors = struct
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
-end
-
-module AssociateVehicleFleet = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : associate_vehicle_fleet_request) -> [])
-      ~input_serializer:(fun (request : associate_vehicle_fleet_request) ->
-        Json_serializers.associate_vehicle_fleet_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.AssociateVehicleFleet" ~service
-      ~output_deserializer:Json_deserializers.associate_vehicle_fleet_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : associate_vehicle_fleet_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : associate_vehicle_fleet_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateCampaign = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_campaign_request) -> [])
-      ~input_serializer:(fun (request : create_campaign_request) ->
-        Json_serializers.create_campaign_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.CreateCampaign" ~service
-      ~output_deserializer:Json_deserializers.create_campaign_response_of_yojson ~error_deserializer
-
-  let request context (request : create_campaign_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_campaign_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateDecoderManifest = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `DecoderManifestValidationException of decoder_manifest_validation_exception
-    | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_decoder_manifest_request) -> [])
-      ~input_serializer:(fun (request : create_decoder_manifest_request) ->
-        Json_serializers.create_decoder_manifest_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.CreateDecoderManifest" ~service
-      ~output_deserializer:Json_deserializers.create_decoder_manifest_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : create_decoder_manifest_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_decoder_manifest_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateFleet = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_fleet_request) -> [])
-      ~input_serializer:(fun (request : create_fleet_request) ->
-        Json_serializers.create_fleet_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.CreateFleet" ~service
-      ~output_deserializer:Json_deserializers.create_fleet_response_of_yojson ~error_deserializer
-
-  let request context (request : create_fleet_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_fleet_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateModelManifest = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InvalidSignalsException of invalid_signals_exception
-    | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_model_manifest_request) -> [])
-      ~input_serializer:(fun (request : create_model_manifest_request) ->
-        Json_serializers.create_model_manifest_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.CreateModelManifest" ~service
-      ~output_deserializer:Json_deserializers.create_model_manifest_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : create_model_manifest_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_model_manifest_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateSignalCatalog = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InvalidNodeException of invalid_node_exception
-    | `InvalidSignalsException of invalid_signals_exception
-    | `LimitExceededException of limit_exceeded_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_signal_catalog_request) -> [])
-      ~input_serializer:(fun (request : create_signal_catalog_request) ->
-        Json_serializers.create_signal_catalog_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.CreateSignalCatalog" ~service
-      ~output_deserializer:Json_deserializers.create_signal_catalog_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : create_signal_catalog_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_signal_catalog_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateStateTemplate = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `InvalidSignalsException of invalid_signals_exception
-    | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_state_template_request) -> [])
-      ~input_serializer:(fun (request : create_state_template_request) ->
-        Json_serializers.create_state_template_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.CreateStateTemplate" ~service
-      ~output_deserializer:Json_deserializers.create_state_template_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : create_state_template_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_state_template_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateVehicle = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_vehicle_request) -> [])
-      ~input_serializer:(fun (request : create_vehicle_request) ->
-        Json_serializers.create_vehicle_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.CreateVehicle" ~service
-      ~output_deserializer:Json_deserializers.create_vehicle_response_of_yojson ~error_deserializer
-
-  let request context (request : create_vehicle_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_vehicle_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteCampaign = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_campaign_request) -> [])
-      ~input_serializer:(fun (request : delete_campaign_request) ->
-        Json_serializers.delete_campaign_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.DeleteCampaign" ~service
-      ~output_deserializer:Json_deserializers.delete_campaign_response_of_yojson ~error_deserializer
-
-  let request context (request : delete_campaign_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_campaign_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteDecoderManifest = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_decoder_manifest_request) -> [])
-      ~input_serializer:(fun (request : delete_decoder_manifest_request) ->
-        Json_serializers.delete_decoder_manifest_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.DeleteDecoderManifest" ~service
-      ~output_deserializer:Json_deserializers.delete_decoder_manifest_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_decoder_manifest_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_decoder_manifest_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteFleet = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_fleet_request) -> [])
-      ~input_serializer:(fun (request : delete_fleet_request) ->
-        Json_serializers.delete_fleet_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.DeleteFleet" ~service
-      ~output_deserializer:Json_deserializers.delete_fleet_response_of_yojson ~error_deserializer
-
-  let request context (request : delete_fleet_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_fleet_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteModelManifest = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_model_manifest_request) -> [])
-      ~input_serializer:(fun (request : delete_model_manifest_request) ->
-        Json_serializers.delete_model_manifest_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.DeleteModelManifest" ~service
-      ~output_deserializer:Json_deserializers.delete_model_manifest_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_model_manifest_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_model_manifest_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteSignalCatalog = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_signal_catalog_request) -> [])
-      ~input_serializer:(fun (request : delete_signal_catalog_request) ->
-        Json_serializers.delete_signal_catalog_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.DeleteSignalCatalog" ~service
-      ~output_deserializer:Json_deserializers.delete_signal_catalog_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_signal_catalog_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_signal_catalog_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteStateTemplate = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_state_template_request) -> [])
-      ~input_serializer:(fun (request : delete_state_template_request) ->
-        Json_serializers.delete_state_template_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.DeleteStateTemplate" ~service
-      ~output_deserializer:Json_deserializers.delete_state_template_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_state_template_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_state_template_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteVehicle = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_vehicle_request) -> [])
-      ~input_serializer:(fun (request : delete_vehicle_request) ->
-        Json_serializers.delete_vehicle_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.DeleteVehicle" ~service
-      ~output_deserializer:Json_deserializers.delete_vehicle_response_of_yojson ~error_deserializer
-
-  let request context (request : delete_vehicle_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_vehicle_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DisassociateVehicleFleet = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : disassociate_vehicle_fleet_request) -> [])
-      ~input_serializer:(fun (request : disassociate_vehicle_fleet_request) ->
-        Json_serializers.disassociate_vehicle_fleet_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.DisassociateVehicleFleet" ~service
-      ~output_deserializer:Json_deserializers.disassociate_vehicle_fleet_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : disassociate_vehicle_fleet_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : disassociate_vehicle_fleet_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetCampaign = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_campaign_request) -> [])
-      ~input_serializer:(fun (request : get_campaign_request) ->
-        Json_serializers.get_campaign_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.GetCampaign" ~service
-      ~output_deserializer:Json_deserializers.get_campaign_response_of_yojson ~error_deserializer
-
-  let request context (request : get_campaign_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_campaign_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetDecoderManifest = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_decoder_manifest_request) -> [])
-      ~input_serializer:(fun (request : get_decoder_manifest_request) ->
-        Json_serializers.get_decoder_manifest_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.GetDecoderManifest" ~service
-      ~output_deserializer:Json_deserializers.get_decoder_manifest_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : get_decoder_manifest_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_decoder_manifest_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetFleet = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_fleet_request) -> [])
-      ~input_serializer:(fun (request : get_fleet_request) ->
-        Json_serializers.get_fleet_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.GetFleet" ~service
-      ~output_deserializer:Json_deserializers.get_fleet_response_of_yojson ~error_deserializer
-
-  let request context (request : get_fleet_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_fleet_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetModelManifest = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_model_manifest_request) -> [])
-      ~input_serializer:(fun (request : get_model_manifest_request) ->
-        Json_serializers.get_model_manifest_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.GetModelManifest" ~service
-      ~output_deserializer:Json_deserializers.get_model_manifest_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : get_model_manifest_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_model_manifest_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetSignalCatalog = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_signal_catalog_request) -> [])
-      ~input_serializer:(fun (request : get_signal_catalog_request) ->
-        Json_serializers.get_signal_catalog_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.GetSignalCatalog" ~service
-      ~output_deserializer:Json_deserializers.get_signal_catalog_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : get_signal_catalog_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_signal_catalog_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetStateTemplate = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_state_template_request) -> [])
-      ~input_serializer:(fun (request : get_state_template_request) ->
-        Json_serializers.get_state_template_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.GetStateTemplate" ~service
-      ~output_deserializer:Json_deserializers.get_state_template_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : get_state_template_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_state_template_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetVehicle = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_vehicle_request) -> [])
-      ~input_serializer:(fun (request : get_vehicle_request) ->
-        Json_serializers.get_vehicle_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.GetVehicle" ~service
-      ~output_deserializer:Json_deserializers.get_vehicle_response_of_yojson ~error_deserializer
-
-  let request context (request : get_vehicle_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_vehicle_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module ImportDecoderManifest = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `DecoderManifestValidationException of decoder_manifest_validation_exception
-    | `InvalidSignalsException of invalid_signals_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : import_decoder_manifest_request) -> [])
-      ~input_serializer:(fun (request : import_decoder_manifest_request) ->
-        Json_serializers.import_decoder_manifest_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.ImportDecoderManifest" ~service
-      ~output_deserializer:Json_deserializers.import_decoder_manifest_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : import_decoder_manifest_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : import_decoder_manifest_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module ImportSignalCatalog = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `InvalidSignalsException of invalid_signals_exception
-    | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : import_signal_catalog_request) -> [])
-      ~input_serializer:(fun (request : import_signal_catalog_request) ->
-        Json_serializers.import_signal_catalog_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.ImportSignalCatalog" ~service
-      ~output_deserializer:Json_deserializers.import_signal_catalog_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : import_signal_catalog_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : import_signal_catalog_request) =
-    Smaws_Lib.Direct.call context operation request
 end
 
 module BatchCreateVehicle = struct
@@ -1130,6 +277,343 @@ module GetVehicleStatus = struct
 
   let items (output : get_vehicle_status_response) =
     match output.campaigns with Some items -> items | None -> []
+end
+
+module CreateCampaign = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_campaign_request) -> [])
+      ~input_serializer:(fun (request : create_campaign_request) ->
+        Json_serializers.create_campaign_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.CreateCampaign" ~service
+      ~output_deserializer:Json_deserializers.create_campaign_response_of_yojson ~error_deserializer
+
+  let request context (request : create_campaign_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_campaign_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetCampaign = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_campaign_request) -> [])
+      ~input_serializer:(fun (request : get_campaign_request) ->
+        Json_serializers.get_campaign_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.GetCampaign" ~service
+      ~output_deserializer:Json_deserializers.get_campaign_response_of_yojson ~error_deserializer
+
+  let request context (request : get_campaign_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_campaign_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteCampaign = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_campaign_request) -> [])
+      ~input_serializer:(fun (request : delete_campaign_request) ->
+        Json_serializers.delete_campaign_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.DeleteCampaign" ~service
+      ~output_deserializer:Json_deserializers.delete_campaign_response_of_yojson ~error_deserializer
+
+  let request context (request : delete_campaign_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_campaign_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateDecoderManifest = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `DecoderManifestValidationException of decoder_manifest_validation_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_decoder_manifest_request) -> [])
+      ~input_serializer:(fun (request : create_decoder_manifest_request) ->
+        Json_serializers.create_decoder_manifest_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.CreateDecoderManifest" ~service
+      ~output_deserializer:Json_deserializers.create_decoder_manifest_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : create_decoder_manifest_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_decoder_manifest_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetDecoderManifest = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_decoder_manifest_request) -> [])
+      ~input_serializer:(fun (request : get_decoder_manifest_request) ->
+        Json_serializers.get_decoder_manifest_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.GetDecoderManifest" ~service
+      ~output_deserializer:Json_deserializers.get_decoder_manifest_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : get_decoder_manifest_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_decoder_manifest_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteDecoderManifest = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_decoder_manifest_request) -> [])
+      ~input_serializer:(fun (request : delete_decoder_manifest_request) ->
+        Json_serializers.delete_decoder_manifest_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.DeleteDecoderManifest" ~service
+      ~output_deserializer:Json_deserializers.delete_decoder_manifest_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_decoder_manifest_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_decoder_manifest_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ImportDecoderManifest = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `DecoderManifestValidationException of decoder_manifest_validation_exception
+    | `InvalidSignalsException of invalid_signals_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : import_decoder_manifest_request) -> [])
+      ~input_serializer:(fun (request : import_decoder_manifest_request) ->
+        Json_serializers.import_decoder_manifest_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.ImportDecoderManifest" ~service
+      ~output_deserializer:Json_deserializers.import_decoder_manifest_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : import_decoder_manifest_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : import_decoder_manifest_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateFleet = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_fleet_request) -> [])
+      ~input_serializer:(fun (request : create_fleet_request) ->
+        Json_serializers.create_fleet_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.CreateFleet" ~service
+      ~output_deserializer:Json_deserializers.create_fleet_response_of_yojson ~error_deserializer
+
+  let request context (request : create_fleet_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_fleet_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetFleet = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_fleet_request) -> [])
+      ~input_serializer:(fun (request : get_fleet_request) ->
+        Json_serializers.get_fleet_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.GetFleet" ~service
+      ~output_deserializer:Json_deserializers.get_fleet_response_of_yojson ~error_deserializer
+
+  let request context (request : get_fleet_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_fleet_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteFleet = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_fleet_request) -> [])
+      ~input_serializer:(fun (request : delete_fleet_request) ->
+        Json_serializers.delete_fleet_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.DeleteFleet" ~service
+      ~output_deserializer:Json_deserializers.delete_fleet_response_of_yojson ~error_deserializer
+
+  let request context (request : delete_fleet_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_fleet_request) =
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListCampaigns = struct
@@ -1391,7 +875,7 @@ module ListFleets = struct
     match output.fleet_summaries with Some items -> items | None -> []
 end
 
-module ListFleetsForVehicle = struct
+module ListTagsForResource = struct
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
@@ -1411,26 +895,160 @@ module ListFleetsForVehicle = struct
 
   let operation =
     Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_fleets_for_vehicle_request) -> [])
-      ~input_serializer:(fun (request : list_fleets_for_vehicle_request) ->
-        Json_serializers.list_fleets_for_vehicle_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.ListFleetsForVehicle" ~service
-      ~output_deserializer:Json_deserializers.list_fleets_for_vehicle_response_of_yojson
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.ListTagsForResource" ~service
+      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
-  let request context (request : list_fleets_for_vehicle_request) =
+  let request context (request : list_tags_for_resource_request) =
     Smaws_Lib.Direct.request context operation request
 
-  let request_with_metadata context (request : list_fleets_for_vehicle_request) =
+  let request_with_metadata context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateModelManifest = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InvalidSignalsException of invalid_signals_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_model_manifest_request) -> [])
+      ~input_serializer:(fun (request : create_model_manifest_request) ->
+        Json_serializers.create_model_manifest_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.CreateModelManifest" ~service
+      ~output_deserializer:Json_deserializers.create_model_manifest_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : create_model_manifest_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_model_manifest_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetModelManifest = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_model_manifest_request) -> [])
+      ~input_serializer:(fun (request : get_model_manifest_request) ->
+        Json_serializers.get_model_manifest_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.GetModelManifest" ~service
+      ~output_deserializer:Json_deserializers.get_model_manifest_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : get_model_manifest_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_model_manifest_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteModelManifest = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_model_manifest_request) -> [])
+      ~input_serializer:(fun (request : delete_model_manifest_request) ->
+        Json_serializers.delete_model_manifest_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.DeleteModelManifest" ~service
+      ~output_deserializer:Json_deserializers.delete_model_manifest_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_model_manifest_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_model_manifest_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListModelManifests = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_model_manifests_request) -> [])
+      ~input_serializer:(fun (request : list_model_manifests_request) ->
+        Json_serializers.list_model_manifests_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.ListModelManifests" ~service
+      ~output_deserializer:Json_deserializers.list_model_manifests_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : list_model_manifests_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_model_manifests_request) =
     Smaws_Lib.Direct.call context operation request
 
   let paginator =
     {
       Smaws_Lib.Paginator.operation;
       next =
-        (fun (input : list_fleets_for_vehicle_request)
-          (output : list_fleets_for_vehicle_response)
-        ->
+        (fun (input : list_model_manifests_request) (output : list_model_manifests_response) ->
           match output.next_token with
           | None -> None
           | Some token when token = "" -> None
@@ -1438,11 +1056,11 @@ module ListFleetsForVehicle = struct
           | Some token -> Some { input with next_token = Some token });
     }
 
-  let pages context (input : list_fleets_for_vehicle_request) =
+  let pages context (input : list_model_manifests_request) =
     Smaws_Lib.Direct.pages context paginator input
 
-  let items (output : list_fleets_for_vehicle_response) =
-    match output.fleets with Some items -> items | None -> []
+  let items (output : list_model_manifests_response) =
+    match output.summaries with Some items -> items | None -> []
 end
 
 module ListModelManifestNodes = struct
@@ -1498,349 +1116,6 @@ module ListModelManifestNodes = struct
 
   let items (output : list_model_manifest_nodes_response) =
     match output.nodes with Some items -> items | None -> []
-end
-
-module ListModelManifests = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_model_manifests_request) -> [])
-      ~input_serializer:(fun (request : list_model_manifests_request) ->
-        Json_serializers.list_model_manifests_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.ListModelManifests" ~service
-      ~output_deserializer:Json_deserializers.list_model_manifests_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : list_model_manifests_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_model_manifests_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_model_manifests_request) (output : list_model_manifests_response) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_model_manifests_request) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_model_manifests_response) =
-    match output.summaries with Some items -> items | None -> []
-end
-
-module ListSignalCatalogNodes = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_signal_catalog_nodes_request) -> [])
-      ~input_serializer:(fun (request : list_signal_catalog_nodes_request) ->
-        Json_serializers.list_signal_catalog_nodes_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.ListSignalCatalogNodes" ~service
-      ~output_deserializer:Json_deserializers.list_signal_catalog_nodes_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : list_signal_catalog_nodes_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_signal_catalog_nodes_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_signal_catalog_nodes_request)
-          (output : list_signal_catalog_nodes_response)
-        ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_signal_catalog_nodes_request) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_signal_catalog_nodes_response) =
-    match output.nodes with Some items -> items | None -> []
-end
-
-module ListSignalCatalogs = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_signal_catalogs_request) -> [])
-      ~input_serializer:(fun (request : list_signal_catalogs_request) ->
-        Json_serializers.list_signal_catalogs_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.ListSignalCatalogs" ~service
-      ~output_deserializer:Json_deserializers.list_signal_catalogs_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : list_signal_catalogs_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_signal_catalogs_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_signal_catalogs_request) (output : list_signal_catalogs_response) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_signal_catalogs_request) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_signal_catalogs_response) =
-    match output.summaries with Some items -> items | None -> []
-end
-
-module ListStateTemplates = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_state_templates_request) -> [])
-      ~input_serializer:(fun (request : list_state_templates_request) ->
-        Json_serializers.list_state_templates_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.ListStateTemplates" ~service
-      ~output_deserializer:Json_deserializers.list_state_templates_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : list_state_templates_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_state_templates_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_state_templates_request) (output : list_state_templates_response) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_state_templates_request) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_state_templates_response) =
-    match output.summaries with Some items -> items | None -> []
-end
-
-module ListTagsForResource = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
-      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
-        Json_serializers.list_tags_for_resource_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.ListTagsForResource" ~service
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : list_tags_for_resource_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_tags_for_resource_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module ListVehicles = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_vehicles_request) -> [])
-      ~input_serializer:(fun (request : list_vehicles_request) ->
-        Json_serializers.list_vehicles_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.ListVehicles" ~service
-      ~output_deserializer:Json_deserializers.list_vehicles_response_of_yojson ~error_deserializer
-
-  let request context (request : list_vehicles_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_vehicles_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_vehicles_request) (output : list_vehicles_response) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_vehicles_request) = Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_vehicles_response) =
-    match output.vehicle_summaries with Some items -> items | None -> []
-end
-
-module ListVehiclesInFleet = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_vehicles_in_fleet_request) -> [])
-      ~input_serializer:(fun (request : list_vehicles_in_fleet_request) ->
-        Json_serializers.list_vehicles_in_fleet_request_to_yojson request)
-      ~shape_name:"IoTAutobahnControlPlane.ListVehiclesInFleet" ~service
-      ~output_deserializer:Json_deserializers.list_vehicles_in_fleet_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : list_vehicles_in_fleet_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_vehicles_in_fleet_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_vehicles_in_fleet_request) (output : list_vehicles_in_fleet_response) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_vehicles_in_fleet_request) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_vehicles_in_fleet_response) =
-    match output.vehicles with Some items -> items | None -> []
 end
 
 module PutEncryptionConfiguration = struct
@@ -1945,6 +1220,407 @@ module RegisterAccount = struct
 
   let request_with_metadata context (request : register_account_request) =
     Smaws_Lib.Direct.call context operation request
+end
+
+module CreateSignalCatalog = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InvalidNodeException of invalid_node_exception
+    | `InvalidSignalsException of invalid_signals_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_signal_catalog_request) -> [])
+      ~input_serializer:(fun (request : create_signal_catalog_request) ->
+        Json_serializers.create_signal_catalog_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.CreateSignalCatalog" ~service
+      ~output_deserializer:Json_deserializers.create_signal_catalog_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : create_signal_catalog_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_signal_catalog_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetSignalCatalog = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_signal_catalog_request) -> [])
+      ~input_serializer:(fun (request : get_signal_catalog_request) ->
+        Json_serializers.get_signal_catalog_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.GetSignalCatalog" ~service
+      ~output_deserializer:Json_deserializers.get_signal_catalog_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : get_signal_catalog_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_signal_catalog_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteSignalCatalog = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_signal_catalog_request) -> [])
+      ~input_serializer:(fun (request : delete_signal_catalog_request) ->
+        Json_serializers.delete_signal_catalog_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.DeleteSignalCatalog" ~service
+      ~output_deserializer:Json_deserializers.delete_signal_catalog_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_signal_catalog_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_signal_catalog_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListSignalCatalogs = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_signal_catalogs_request) -> [])
+      ~input_serializer:(fun (request : list_signal_catalogs_request) ->
+        Json_serializers.list_signal_catalogs_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.ListSignalCatalogs" ~service
+      ~output_deserializer:Json_deserializers.list_signal_catalogs_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : list_signal_catalogs_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_signal_catalogs_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_signal_catalogs_request) (output : list_signal_catalogs_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_signal_catalogs_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_signal_catalogs_response) =
+    match output.summaries with Some items -> items | None -> []
+end
+
+module ImportSignalCatalog = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidSignalsException of invalid_signals_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : import_signal_catalog_request) -> [])
+      ~input_serializer:(fun (request : import_signal_catalog_request) ->
+        Json_serializers.import_signal_catalog_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.ImportSignalCatalog" ~service
+      ~output_deserializer:Json_deserializers.import_signal_catalog_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : import_signal_catalog_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : import_signal_catalog_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListSignalCatalogNodes = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_signal_catalog_nodes_request) -> [])
+      ~input_serializer:(fun (request : list_signal_catalog_nodes_request) ->
+        Json_serializers.list_signal_catalog_nodes_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.ListSignalCatalogNodes" ~service
+      ~output_deserializer:Json_deserializers.list_signal_catalog_nodes_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : list_signal_catalog_nodes_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_signal_catalog_nodes_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_signal_catalog_nodes_request)
+          (output : list_signal_catalog_nodes_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_signal_catalog_nodes_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_signal_catalog_nodes_response) =
+    match output.nodes with Some items -> items | None -> []
+end
+
+module CreateStateTemplate = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `InvalidSignalsException of invalid_signals_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_state_template_request) -> [])
+      ~input_serializer:(fun (request : create_state_template_request) ->
+        Json_serializers.create_state_template_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.CreateStateTemplate" ~service
+      ~output_deserializer:Json_deserializers.create_state_template_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : create_state_template_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_state_template_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetStateTemplate = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_state_template_request) -> [])
+      ~input_serializer:(fun (request : get_state_template_request) ->
+        Json_serializers.get_state_template_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.GetStateTemplate" ~service
+      ~output_deserializer:Json_deserializers.get_state_template_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : get_state_template_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_state_template_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteStateTemplate = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_state_template_request) -> [])
+      ~input_serializer:(fun (request : delete_state_template_request) ->
+        Json_serializers.delete_state_template_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.DeleteStateTemplate" ~service
+      ~output_deserializer:Json_deserializers.delete_state_template_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_state_template_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_state_template_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListStateTemplates = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_state_templates_request) -> [])
+      ~input_serializer:(fun (request : list_state_templates_request) ->
+        Json_serializers.list_state_templates_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.ListStateTemplates" ~service
+      ~output_deserializer:Json_deserializers.list_state_templates_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : list_state_templates_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_state_templates_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_state_templates_request) (output : list_state_templates_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_state_templates_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_state_templates_response) =
+    match output.summaries with Some items -> items | None -> []
 end
 
 module TagResource = struct
@@ -2226,6 +1902,126 @@ module UpdateStateTemplate = struct
     Smaws_Lib.Direct.call context operation request
 end
 
+module ListVehiclesInFleet = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_vehicles_in_fleet_request) -> [])
+      ~input_serializer:(fun (request : list_vehicles_in_fleet_request) ->
+        Json_serializers.list_vehicles_in_fleet_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.ListVehiclesInFleet" ~service
+      ~output_deserializer:Json_deserializers.list_vehicles_in_fleet_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : list_vehicles_in_fleet_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_vehicles_in_fleet_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_vehicles_in_fleet_request) (output : list_vehicles_in_fleet_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_vehicles_in_fleet_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_vehicles_in_fleet_response) =
+    match output.vehicles with Some items -> items | None -> []
+end
+
+module CreateVehicle = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_vehicle_request) -> [])
+      ~input_serializer:(fun (request : create_vehicle_request) ->
+        Json_serializers.create_vehicle_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.CreateVehicle" ~service
+      ~output_deserializer:Json_deserializers.create_vehicle_response_of_yojson ~error_deserializer
+
+  let request context (request : create_vehicle_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_vehicle_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetVehicle = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_vehicle_request) -> [])
+      ~input_serializer:(fun (request : get_vehicle_request) ->
+        Json_serializers.get_vehicle_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.GetVehicle" ~service
+      ~output_deserializer:Json_deserializers.get_vehicle_response_of_yojson ~error_deserializer
+
+  let request context (request : get_vehicle_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_vehicle_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
 module UpdateVehicle = struct
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2259,4 +2055,208 @@ module UpdateVehicle = struct
 
   let request_with_metadata context (request : update_vehicle_request) =
     Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteVehicle = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_vehicle_request) -> [])
+      ~input_serializer:(fun (request : delete_vehicle_request) ->
+        Json_serializers.delete_vehicle_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.DeleteVehicle" ~service
+      ~output_deserializer:Json_deserializers.delete_vehicle_response_of_yojson ~error_deserializer
+
+  let request context (request : delete_vehicle_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_vehicle_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListVehicles = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_vehicles_request) -> [])
+      ~input_serializer:(fun (request : list_vehicles_request) ->
+        Json_serializers.list_vehicles_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.ListVehicles" ~service
+      ~output_deserializer:Json_deserializers.list_vehicles_response_of_yojson ~error_deserializer
+
+  let request context (request : list_vehicles_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_vehicles_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_vehicles_request) (output : list_vehicles_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_vehicles_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_vehicles_response) =
+    match output.vehicle_summaries with Some items -> items | None -> []
+end
+
+module AssociateVehicleFleet = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : associate_vehicle_fleet_request) -> [])
+      ~input_serializer:(fun (request : associate_vehicle_fleet_request) ->
+        Json_serializers.associate_vehicle_fleet_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.AssociateVehicleFleet" ~service
+      ~output_deserializer:Json_deserializers.associate_vehicle_fleet_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : associate_vehicle_fleet_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : associate_vehicle_fleet_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DisassociateVehicleFleet = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disassociate_vehicle_fleet_request) -> [])
+      ~input_serializer:(fun (request : disassociate_vehicle_fleet_request) ->
+        Json_serializers.disassociate_vehicle_fleet_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.DisassociateVehicleFleet" ~service
+      ~output_deserializer:Json_deserializers.disassociate_vehicle_fleet_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : disassociate_vehicle_fleet_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : disassociate_vehicle_fleet_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListFleetsForVehicle = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_fleets_for_vehicle_request) -> [])
+      ~input_serializer:(fun (request : list_fleets_for_vehicle_request) ->
+        Json_serializers.list_fleets_for_vehicle_request_to_yojson request)
+      ~shape_name:"IoTAutobahnControlPlane.ListFleetsForVehicle" ~service
+      ~output_deserializer:Json_deserializers.list_fleets_for_vehicle_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : list_fleets_for_vehicle_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_fleets_for_vehicle_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_fleets_for_vehicle_request)
+          (output : list_fleets_for_vehicle_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_fleets_for_vehicle_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_fleets_for_vehicle_response) =
+    match output.fleets with Some items -> items | None -> []
 end

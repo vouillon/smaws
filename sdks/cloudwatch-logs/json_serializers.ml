@@ -764,7 +764,7 @@ let put_query_definition_request_to_yojson (x : put_query_definition_request) =
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("queryString", Some (query_definition_string_to_yojson x.query_string));
       ("logGroupNames", option_to_yojson log_group_names_to_yojson x.log_group_names);
       ("queryDefinitionId", option_to_yojson query_id_to_yojson x.query_definition_id);

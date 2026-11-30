@@ -633,6 +633,564 @@ let peer_network_route_table_id_to_yojson = string_to_yojson
 let peer_network_route_table_id_list_to_yojson tree =
   list_to_yojson peer_network_route_table_id_to_yojson tree
 
+let list_odb_peering_connections_input_to_yojson (x : list_odb_peering_connections_input) =
+  assoc_to_yojson
+    [
+      ("odbNetworkId", option_to_yojson resource_id_or_arn_to_yojson x.odb_network_id);
+      ( "nextToken",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
+      ( "maxResults",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
+    ]
+
+let delete_odb_peering_connection_input_to_yojson (x : delete_odb_peering_connection_input) =
+  assoc_to_yojson
+    [ ("odbPeeringConnectionId", Some (resource_id_or_arn_to_yojson x.odb_peering_connection_id)) ]
+
+let get_odb_peering_connection_input_to_yojson (x : get_odb_peering_connection_input) =
+  assoc_to_yojson
+    [ ("odbPeeringConnectionId", Some (resource_id_or_arn_to_yojson x.odb_peering_connection_id)) ]
+
+let general_input_string_to_yojson = string_to_yojson
+
+let create_odb_peering_connection_input_to_yojson (x : create_odb_peering_connection_input) =
+  assoc_to_yojson
+    [
+      ("tags", option_to_yojson request_tag_map_to_yojson x.tags);
+      ( "clientToken",
+        Some
+          (general_input_string_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+      ( "peerNetworkRouteTableIds",
+        option_to_yojson peer_network_route_table_id_list_to_yojson x.peer_network_route_table_ids
+      );
+      ( "peerNetworkCidrsToBeAdded",
+        option_to_yojson peered_cidr_list_to_yojson x.peer_network_cidrs_to_be_added );
+      ("displayName", option_to_yojson resource_display_name_to_yojson x.display_name);
+      ("peerNetworkId", Some (resource_id_or_arn_to_yojson x.peer_network_id));
+      ("odbNetworkId", Some (resource_id_or_arn_to_yojson x.odb_network_id));
+    ]
+
+let list_odb_networks_input_to_yojson (x : list_odb_networks_input) =
+  assoc_to_yojson
+    [
+      ( "nextToken",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
+      ( "maxResults",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
+    ]
+
+let delete_odb_network_input_to_yojson (x : delete_odb_network_input) =
+  assoc_to_yojson
+    [
+      ( "deleteAssociatedResources",
+        Some
+          (Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson x.delete_associated_resources)
+      );
+      ("odbNetworkId", Some (resource_id_or_arn_to_yojson x.odb_network_id));
+    ]
+
+let get_odb_network_input_to_yojson (x : get_odb_network_input) =
+  assoc_to_yojson [ ("odbNetworkId", Some (resource_id_or_arn_to_yojson x.odb_network_id)) ]
+
+let create_odb_network_input_to_yojson (x : create_odb_network_input) =
+  assoc_to_yojson
+    [
+      ("tags", option_to_yojson request_tag_map_to_yojson x.tags);
+      ( "crossRegionS3RestoreSourcesToEnable",
+        option_to_yojson string_list_to_yojson x.cross_region_s3_restore_sources_to_enable );
+      ("kmsPolicyDocument", option_to_yojson policy_document_to_yojson x.kms_policy_document);
+      ("stsPolicyDocument", option_to_yojson policy_document_to_yojson x.sts_policy_document);
+      ("s3PolicyDocument", option_to_yojson policy_document_to_yojson x.s3_policy_document);
+      ("kmsAccess", option_to_yojson access_to_yojson x.kms_access);
+      ("stsAccess", option_to_yojson access_to_yojson x.sts_access);
+      ("zeroEtlAccess", option_to_yojson access_to_yojson x.zero_etl_access);
+      ("s3Access", option_to_yojson access_to_yojson x.s3_access);
+      ( "clientToken",
+        Some
+          (general_input_string_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+      ( "defaultDnsPrefix",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
+          x.default_dns_prefix );
+      ( "customDomainName",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
+          x.custom_domain_name );
+      ( "backupSubnetCidr",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
+          x.backup_subnet_cidr );
+      ( "clientSubnetCidr",
+        Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.client_subnet_cidr) );
+      ( "availabilityZoneId",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
+          x.availability_zone_id );
+      ( "availabilityZone",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.availability_zone
+      );
+      ("displayName", Some (resource_display_name_to_yojson x.display_name));
+    ]
+
+let list_db_nodes_input_to_yojson (x : list_db_nodes_input) =
+  assoc_to_yojson
+    [
+      ("cloudVmClusterId", Some (resource_id_to_yojson x.cloud_vm_cluster_id));
+      ( "nextToken",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
+      ( "maxResults",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
+    ]
+
+let get_db_node_input_to_yojson (x : get_db_node_input) =
+  assoc_to_yojson
+    [
+      ("dbNodeId", Some (resource_id_to_yojson x.db_node_id));
+      ("cloudVmClusterId", Some (resource_id_to_yojson x.cloud_vm_cluster_id));
+    ]
+
+let data_collection_options_to_yojson (x : data_collection_options) =
+  assoc_to_yojson
+    [
+      ( "isIncidentLogsEnabled",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
+          x.is_incident_logs_enabled );
+      ( "isHealthMonitoringEnabled",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
+          x.is_health_monitoring_enabled );
+      ( "isDiagnosticsEventsEnabled",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
+          x.is_diagnostics_events_enabled );
+    ]
+
+let list_cloud_vm_clusters_input_to_yojson (x : list_cloud_vm_clusters_input) =
+  assoc_to_yojson
+    [
+      ( "cloudExadataInfrastructureId",
+        option_to_yojson resource_id_or_arn_to_yojson x.cloud_exadata_infrastructure_id );
+      ( "nextToken",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
+      ( "maxResults",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
+    ]
+
+let delete_cloud_vm_cluster_input_to_yojson (x : delete_cloud_vm_cluster_input) =
+  assoc_to_yojson [ ("cloudVmClusterId", Some (resource_id_to_yojson x.cloud_vm_cluster_id)) ]
+
+let get_cloud_vm_cluster_input_to_yojson (x : get_cloud_vm_cluster_input) =
+  assoc_to_yojson [ ("cloudVmClusterId", Some (resource_id_to_yojson x.cloud_vm_cluster_id)) ]
+
+let hostname_to_yojson = string_to_yojson
+let cluster_name_to_yojson = string_to_yojson
+
+let create_cloud_vm_cluster_input_to_yojson (x : create_cloud_vm_cluster_input) =
+  assoc_to_yojson
+    [
+      ( "scanListenerPortTcp",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
+          x.scan_listener_port_tcp );
+      ( "clientToken",
+        Some
+          (general_input_string_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+      ( "timeZone",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.time_zone );
+      ( "systemVersion",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.system_version );
+      ( "memorySizeInGBs",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
+          x.memory_size_in_g_bs );
+      ("licenseModel", option_to_yojson license_model_to_yojson x.license_model);
+      ( "isSparseDiskgroupEnabled",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
+          x.is_sparse_diskgroup_enabled );
+      ( "isLocalBackupEnabled",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
+          x.is_local_backup_enabled );
+      ("tags", option_to_yojson request_tag_map_to_yojson x.tags);
+      ("dbServers", option_to_yojson string_list_to_yojson x.db_servers);
+      ( "dbNodeStorageSizeInGBs",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
+          x.db_node_storage_size_in_g_bs );
+      ( "dataStorageSizeInTBs",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.double_to_yojson
+          x.data_storage_size_in_t_bs );
+      ( "dataCollectionOptions",
+        option_to_yojson data_collection_options_to_yojson x.data_collection_options );
+      ("clusterName", option_to_yojson cluster_name_to_yojson x.cluster_name);
+      ("odbNetworkId", Some (resource_id_or_arn_to_yojson x.odb_network_id));
+      ("sshPublicKeys", Some (string_list_to_yojson x.ssh_public_keys));
+      ("hostname", Some (hostname_to_yojson x.hostname));
+      ("giVersion", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.gi_version));
+      ("displayName", Some (resource_display_name_to_yojson x.display_name));
+      ( "cpuCoreCount",
+        Some (Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.cpu_core_count) );
+      ( "cloudExadataInfrastructureId",
+        Some (resource_id_or_arn_to_yojson x.cloud_exadata_infrastructure_id) );
+    ]
+
+let list_db_servers_input_to_yojson (x : list_db_servers_input) =
+  assoc_to_yojson
+    [
+      ( "nextToken",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
+      ( "maxResults",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
+      ( "cloudExadataInfrastructureId",
+        Some (resource_id_or_arn_to_yojson x.cloud_exadata_infrastructure_id) );
+    ]
+
+let get_db_server_input_to_yojson (x : get_db_server_input) =
+  assoc_to_yojson
+    [
+      ("dbServerId", Some (resource_id_to_yojson x.db_server_id));
+      ( "cloudExadataInfrastructureId",
+        Some (resource_id_or_arn_to_yojson x.cloud_exadata_infrastructure_id) );
+    ]
+
+let get_cloud_exadata_infrastructure_unallocated_resources_input_to_yojson
+    (x : get_cloud_exadata_infrastructure_unallocated_resources_input) =
+  assoc_to_yojson
+    [
+      ("dbServers", option_to_yojson string_list_to_yojson x.db_servers);
+      ( "cloudExadataInfrastructureId",
+        Some (resource_id_or_arn_to_yojson x.cloud_exadata_infrastructure_id) );
+    ]
+
+let list_cloud_exadata_infrastructures_input_to_yojson
+    (x : list_cloud_exadata_infrastructures_input) =
+  assoc_to_yojson
+    [
+      ( "nextToken",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
+      ( "maxResults",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
+    ]
+
+let delete_cloud_exadata_infrastructure_input_to_yojson
+    (x : delete_cloud_exadata_infrastructure_input) =
+  assoc_to_yojson
+    [
+      ( "cloudExadataInfrastructureId",
+        Some (resource_id_or_arn_to_yojson x.cloud_exadata_infrastructure_id) );
+    ]
+
+let get_cloud_exadata_infrastructure_input_to_yojson (x : get_cloud_exadata_infrastructure_input) =
+  assoc_to_yojson
+    [
+      ( "cloudExadataInfrastructureId",
+        Some (resource_id_or_arn_to_yojson x.cloud_exadata_infrastructure_id) );
+    ]
+
+let create_cloud_exadata_infrastructure_input_to_yojson
+    (x : create_cloud_exadata_infrastructure_input) =
+  assoc_to_yojson
+    [
+      ("storageServerType", option_to_yojson general_input_string_to_yojson x.storage_server_type);
+      ("databaseServerType", option_to_yojson general_input_string_to_yojson x.database_server_type);
+      ( "clientToken",
+        Some
+          (general_input_string_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+      ( "storageCount",
+        Some (Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.storage_count) );
+      ("maintenanceWindow", option_to_yojson maintenance_window_to_yojson x.maintenance_window);
+      ( "customerContactsToSendToOCI",
+        option_to_yojson customer_contacts_to_yojson x.customer_contacts_to_send_to_oc_i );
+      ( "computeCount",
+        Some (Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.compute_count) );
+      ("tags", option_to_yojson request_tag_map_to_yojson x.tags);
+      ( "availabilityZoneId",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
+          x.availability_zone_id );
+      ( "availabilityZone",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.availability_zone
+      );
+      ("shape", Some (general_input_string_to_yojson x.shape));
+      ("displayName", Some (resource_display_name_to_yojson x.display_name));
+    ]
+
+let list_autonomous_virtual_machines_input_to_yojson (x : list_autonomous_virtual_machines_input) =
+  assoc_to_yojson
+    [
+      ("cloudAutonomousVmClusterId", Some (resource_id_to_yojson x.cloud_autonomous_vm_cluster_id));
+      ( "nextToken",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
+      ( "maxResults",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
+    ]
+
+let list_cloud_autonomous_vm_clusters_input_to_yojson (x : list_cloud_autonomous_vm_clusters_input)
+    =
+  assoc_to_yojson
+    [
+      ( "cloudExadataInfrastructureId",
+        option_to_yojson resource_id_or_arn_to_yojson x.cloud_exadata_infrastructure_id );
+      ( "nextToken",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
+      ( "maxResults",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
+    ]
+
+let delete_cloud_autonomous_vm_cluster_input_to_yojson
+    (x : delete_cloud_autonomous_vm_cluster_input) =
+  assoc_to_yojson
+    [
+      ("cloudAutonomousVmClusterId", Some (resource_id_to_yojson x.cloud_autonomous_vm_cluster_id));
+    ]
+
+let get_cloud_autonomous_vm_cluster_input_to_yojson (x : get_cloud_autonomous_vm_cluster_input) =
+  assoc_to_yojson
+    [
+      ("cloudAutonomousVmClusterId", Some (resource_id_to_yojson x.cloud_autonomous_vm_cluster_id));
+    ]
+
+let create_cloud_autonomous_vm_cluster_input_to_yojson
+    (x : create_cloud_autonomous_vm_cluster_input) =
+  assoc_to_yojson
+    [
+      ( "totalContainerDatabases",
+        Some (Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.total_container_databases)
+      );
+      ( "timeZone",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.time_zone );
+      ("tags", option_to_yojson request_tag_map_to_yojson x.tags);
+      ( "scanListenerPortTls",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
+          x.scan_listener_port_tls );
+      ( "scanListenerPortNonTls",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
+          x.scan_listener_port_non_tls );
+      ( "memoryPerOracleComputeUnitInGBs",
+        Some
+          (Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
+             x.memory_per_oracle_compute_unit_in_g_bs) );
+      ("maintenanceWindow", option_to_yojson maintenance_window_to_yojson x.maintenance_window);
+      ("licenseModel", option_to_yojson license_model_to_yojson x.license_model);
+      ( "isMtlsEnabledVmCluster",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
+          x.is_mtls_enabled_vm_cluster );
+      ( "description",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.description );
+      ("dbServers", option_to_yojson string_list_to_yojson x.db_servers);
+      ( "cpuCoreCountPerNode",
+        Some (Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.cpu_core_count_per_node) );
+      ( "autonomousDataStorageSizeInTBs",
+        Some
+          (Smaws_Lib.Smithy_api.Json_serializers.double_to_yojson
+             x.autonomous_data_storage_size_in_t_bs) );
+      ( "clientToken",
+        Some
+          (general_input_string_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+      ("displayName", Some (resource_display_name_to_yojson x.display_name));
+      ("odbNetworkId", Some (resource_id_or_arn_to_yojson x.odb_network_id));
+      ( "cloudExadataInfrastructureId",
+        Some (resource_id_or_arn_to_yojson x.cloud_exadata_infrastructure_id) );
+    ]
+
+let list_autonomous_database_peers_input_to_yojson (x : list_autonomous_database_peers_input) =
+  assoc_to_yojson
+    [
+      ("autonomousDatabaseId", Some (resource_id_or_arn_to_yojson x.autonomous_database_id));
+      ( "nextToken",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
+      ( "maxResults",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
+    ]
+
+let list_autonomous_database_clones_input_to_yojson (x : list_autonomous_database_clones_input) =
+  assoc_to_yojson
+    [
+      ("autonomousDatabaseId", Some (resource_id_or_arn_to_yojson x.autonomous_database_id));
+      ( "nextToken",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
+      ( "maxResults",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
+    ]
+
+let get_autonomous_database_wallet_details_input_to_yojson
+    (x : get_autonomous_database_wallet_details_input) =
+  assoc_to_yojson
+    [ ("autonomousDatabaseId", Some (resource_id_or_arn_to_yojson x.autonomous_database_id)) ]
+
+let failover_autonomous_database_input_to_yojson (x : failover_autonomous_database_input) =
+  assoc_to_yojson
+    [
+      ("peerDbArn", option_to_yojson resource_arn_to_yojson x.peer_db_arn);
+      ("autonomousDatabaseId", Some (resource_id_or_arn_to_yojson x.autonomous_database_id));
+    ]
+
+let create_autonomous_database_wallet_input_to_yojson (x : create_autonomous_database_wallet_input)
+    =
+  assoc_to_yojson
+    [
+      ( "clientToken",
+        Some
+          (general_input_string_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+      ("password", Some (sensitive_string_to_yojson x.password));
+      ("walletType", option_to_yojson wallet_type_to_yojson x.wallet_type);
+      ("autonomousDatabaseId", Some (resource_id_or_arn_to_yojson x.autonomous_database_id));
+    ]
+
+let list_autonomous_databases_input_to_yojson (x : list_autonomous_databases_input) =
+  assoc_to_yojson
+    [
+      ( "nextToken",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
+      ( "maxResults",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
+    ]
+
+let delete_autonomous_database_input_to_yojson (x : delete_autonomous_database_input) =
+  assoc_to_yojson
+    [ ("autonomousDatabaseId", Some (resource_id_or_arn_to_yojson x.autonomous_database_id)) ]
+
+let get_autonomous_database_input_to_yojson (x : get_autonomous_database_input) =
+  assoc_to_yojson
+    [ ("autonomousDatabaseId", Some (resource_id_or_arn_to_yojson x.autonomous_database_id)) ]
+
+let create_autonomous_database_input_to_yojson (x : create_autonomous_database_input) =
+  assoc_to_yojson
+    [
+      ("tags", option_to_yojson request_tag_map_to_yojson x.tags);
+      ( "clientToken",
+        Some
+          (general_input_string_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+      ( "encryptionKeyConfiguration",
+        option_to_yojson encryption_key_configuration_input_to_yojson x.encryption_key_configuration
+      );
+      ( "encryptionKeyProvider",
+        option_to_yojson encryption_key_provider_input_to_yojson x.encryption_key_provider );
+      ("sourceConfiguration", option_to_yojson source_configuration_to_yojson x.source_configuration);
+      ("source", option_to_yojson source_type_to_yojson x.source);
+      ("dbToolsDetails", option_to_yojson database_tool_list_to_yojson x.db_tools_details);
+      ( "isMtlsConnectionRequired",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
+          x.is_mtls_connection_required );
+      ( "isLocalDataGuardEnabled",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
+          x.is_local_data_guard_enabled );
+      ( "isBackupRetentionLocked",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
+          x.is_backup_retention_locked );
+      ( "transportableTablespace",
+        option_to_yojson transportable_tablespace_to_yojson x.transportable_tablespace );
+      ("allowlistedIps", option_to_yojson string_list_to_yojson x.allowlisted_ips);
+      ("standbyAllowlistedIps", option_to_yojson string_list_to_yojson x.standby_allowlisted_ips);
+      ( "scheduledOperations",
+        option_to_yojson scheduled_operation_details_list_to_yojson x.scheduled_operations );
+      ( "resourcePoolSummary",
+        option_to_yojson resource_pool_summary_to_yojson x.resource_pool_summary );
+      ( "resourcePoolLeaderId",
+        option_to_yojson resource_id_or_arn_to_yojson x.resource_pool_leader_id );
+      ( "privateEndpointLabel",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
+          x.private_endpoint_label );
+      ( "privateEndpointIp",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
+          x.private_endpoint_ip );
+      ( "customerContactsToSendToOCI",
+        option_to_yojson customer_contacts_to_yojson x.customer_contacts_to_send_to_oc_i );
+      ( "cpuCoreCount",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.cpu_core_count );
+      ( "byolComputeCountLimit",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.double_to_yojson
+          x.byol_compute_count_limit );
+      ( "backupRetentionPeriodInDays",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
+          x.backup_retention_period_in_days );
+      ( "autonomousMaintenanceScheduleType",
+        option_to_yojson autonomous_maintenance_schedule_type_to_yojson
+          x.autonomous_maintenance_schedule_type );
+      ( "standbyAllowlistedIpsSource",
+        option_to_yojson standby_allowlisted_ips_source_to_yojson x.standby_allowlisted_ips_source
+      );
+      ("databaseEdition", option_to_yojson database_edition_to_yojson x.database_edition);
+      ( "dbVersion",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.db_version );
+      ( "ncharacterSet",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.ncharacter_set );
+      ( "characterSet",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.character_set );
+      ("licenseModel", option_to_yojson license_model_to_yojson x.license_model);
+      ( "isAutoScalingForStorageEnabled",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
+          x.is_auto_scaling_for_storage_enabled );
+      ( "isAutoScalingEnabled",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
+          x.is_auto_scaling_enabled );
+      ("dbWorkload", option_to_yojson db_workload_to_yojson x.db_workload);
+      ( "dataStorageSizeInGBs",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
+          x.data_storage_size_in_g_bs );
+      ( "dataStorageSizeInTBs",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
+          x.data_storage_size_in_t_bs );
+      ( "computeCount",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.double_to_yojson x.compute_count );
+      ("adminPassword", option_to_yojson sensitive_string_to_yojson x.admin_password);
+      ("dbName", option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.db_name);
+      ("displayName", option_to_yojson resource_display_name_to_yojson x.display_name);
+      ("odbNetworkId", option_to_yojson resource_id_or_arn_to_yojson x.odb_network_id);
+    ]
+
+let autonomous_database_backup_status_to_yojson (x : autonomous_database_backup_status) =
+  match x with
+  | FAILED -> `String "FAILED"
+  | DELETING -> `String "DELETING"
+  | UPDATING -> `String "UPDATING"
+  | CREATING -> `String "CREATING"
+  | ACTIVE -> `String "ACTIVE"
+  | Unknown_value v -> `String v
+
+let autonomous_database_backup_type_to_yojson (x : autonomous_database_backup_type) =
+  match x with
+  | ROLL_FORWARD_IMAGE_COPY -> `String "ROLL_FORWARD_IMAGE_COPY"
+  | CUMULATIVE_INCREMENTAL -> `String "CUMULATIVE_INCREMENTAL"
+  | VIRTUAL_FULL -> `String "VIRTUAL_FULL"
+  | LONGTERM -> `String "LONGTERM"
+  | FULL -> `String "FULL"
+  | INCREMENTAL -> `String "INCREMENTAL"
+  | Unknown_value v -> `String v
+
+let list_autonomous_database_backups_input_to_yojson (x : list_autonomous_database_backups_input) =
+  assoc_to_yojson
+    [
+      ("type", option_to_yojson autonomous_database_backup_type_to_yojson x.type_);
+      ("status", option_to_yojson autonomous_database_backup_status_to_yojson x.status);
+      ("autonomousDatabaseId", Some (resource_id_to_yojson x.autonomous_database_id));
+      ( "nextToken",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
+      ( "maxResults",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
+    ]
+
+let delete_autonomous_database_backup_input_to_yojson (x : delete_autonomous_database_backup_input)
+    =
+  assoc_to_yojson
+    [ ("autonomousDatabaseBackupId", Some (resource_id_to_yojson x.autonomous_database_backup_id)) ]
+
+let get_autonomous_database_backup_input_to_yojson (x : get_autonomous_database_backup_input) =
+  assoc_to_yojson
+    [ ("autonomousDatabaseBackupId", Some (resource_id_to_yojson x.autonomous_database_backup_id)) ]
+
+let create_autonomous_database_backup_input_to_yojson (x : create_autonomous_database_backup_input)
+    =
+  assoc_to_yojson
+    [
+      ("tags", option_to_yojson request_tag_map_to_yojson x.tags);
+      ( "clientToken",
+        Some
+          (general_input_string_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+      ( "retentionPeriodInDays",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
+          x.retention_period_in_days );
+      ("displayName", option_to_yojson resource_display_name_to_yojson x.display_name);
+      ("autonomousDatabaseId", Some (resource_id_or_arn_to_yojson x.autonomous_database_id));
+    ]
+
 let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
   assoc_to_yojson [ ("resourceArn", Some (resource_arn_to_yojson x.resource_arn)) ]
 
@@ -728,563 +1286,4 @@ let accept_marketplace_registration_input_to_yojson (x : accept_marketplace_regi
         Some
           (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.marketplace_registration_token)
       );
-    ]
-
-let list_odb_peering_connections_input_to_yojson (x : list_odb_peering_connections_input) =
-  assoc_to_yojson
-    [
-      ("odbNetworkId", option_to_yojson resource_id_or_arn_to_yojson x.odb_network_id);
-      ( "nextToken",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
-      ( "maxResults",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
-    ]
-
-let list_odb_networks_input_to_yojson (x : list_odb_networks_input) =
-  assoc_to_yojson
-    [
-      ( "nextToken",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
-      ( "maxResults",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
-    ]
-
-let list_db_servers_input_to_yojson (x : list_db_servers_input) =
-  assoc_to_yojson
-    [
-      ( "nextToken",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
-      ( "maxResults",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
-      ( "cloudExadataInfrastructureId",
-        Some (resource_id_or_arn_to_yojson x.cloud_exadata_infrastructure_id) );
-    ]
-
-let list_db_nodes_input_to_yojson (x : list_db_nodes_input) =
-  assoc_to_yojson
-    [
-      ("cloudVmClusterId", Some (resource_id_to_yojson x.cloud_vm_cluster_id));
-      ( "nextToken",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
-      ( "maxResults",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
-    ]
-
-let data_collection_options_to_yojson (x : data_collection_options) =
-  assoc_to_yojson
-    [
-      ( "isIncidentLogsEnabled",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
-          x.is_incident_logs_enabled );
-      ( "isHealthMonitoringEnabled",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
-          x.is_health_monitoring_enabled );
-      ( "isDiagnosticsEventsEnabled",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
-          x.is_diagnostics_events_enabled );
-    ]
-
-let list_cloud_vm_clusters_input_to_yojson (x : list_cloud_vm_clusters_input) =
-  assoc_to_yojson
-    [
-      ( "cloudExadataInfrastructureId",
-        option_to_yojson resource_id_or_arn_to_yojson x.cloud_exadata_infrastructure_id );
-      ( "nextToken",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
-      ( "maxResults",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
-    ]
-
-let list_cloud_exadata_infrastructures_input_to_yojson
-    (x : list_cloud_exadata_infrastructures_input) =
-  assoc_to_yojson
-    [
-      ( "nextToken",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
-      ( "maxResults",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
-    ]
-
-let list_cloud_autonomous_vm_clusters_input_to_yojson (x : list_cloud_autonomous_vm_clusters_input)
-    =
-  assoc_to_yojson
-    [
-      ( "cloudExadataInfrastructureId",
-        option_to_yojson resource_id_or_arn_to_yojson x.cloud_exadata_infrastructure_id );
-      ( "nextToken",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
-      ( "maxResults",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
-    ]
-
-let list_autonomous_virtual_machines_input_to_yojson (x : list_autonomous_virtual_machines_input) =
-  assoc_to_yojson
-    [
-      ("cloudAutonomousVmClusterId", Some (resource_id_to_yojson x.cloud_autonomous_vm_cluster_id));
-      ( "nextToken",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
-      ( "maxResults",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
-    ]
-
-let list_autonomous_databases_input_to_yojson (x : list_autonomous_databases_input) =
-  assoc_to_yojson
-    [
-      ( "nextToken",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
-      ( "maxResults",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
-    ]
-
-let list_autonomous_database_peers_input_to_yojson (x : list_autonomous_database_peers_input) =
-  assoc_to_yojson
-    [
-      ("autonomousDatabaseId", Some (resource_id_or_arn_to_yojson x.autonomous_database_id));
-      ( "nextToken",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
-      ( "maxResults",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
-    ]
-
-let list_autonomous_database_clones_input_to_yojson (x : list_autonomous_database_clones_input) =
-  assoc_to_yojson
-    [
-      ("autonomousDatabaseId", Some (resource_id_or_arn_to_yojson x.autonomous_database_id));
-      ( "nextToken",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
-      ( "maxResults",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
-    ]
-
-let autonomous_database_backup_status_to_yojson (x : autonomous_database_backup_status) =
-  match x with
-  | FAILED -> `String "FAILED"
-  | DELETING -> `String "DELETING"
-  | UPDATING -> `String "UPDATING"
-  | CREATING -> `String "CREATING"
-  | ACTIVE -> `String "ACTIVE"
-  | Unknown_value v -> `String v
-
-let autonomous_database_backup_type_to_yojson (x : autonomous_database_backup_type) =
-  match x with
-  | ROLL_FORWARD_IMAGE_COPY -> `String "ROLL_FORWARD_IMAGE_COPY"
-  | CUMULATIVE_INCREMENTAL -> `String "CUMULATIVE_INCREMENTAL"
-  | VIRTUAL_FULL -> `String "VIRTUAL_FULL"
-  | LONGTERM -> `String "LONGTERM"
-  | FULL -> `String "FULL"
-  | INCREMENTAL -> `String "INCREMENTAL"
-  | Unknown_value v -> `String v
-
-let list_autonomous_database_backups_input_to_yojson (x : list_autonomous_database_backups_input) =
-  assoc_to_yojson
-    [
-      ("type", option_to_yojson autonomous_database_backup_type_to_yojson x.type_);
-      ("status", option_to_yojson autonomous_database_backup_status_to_yojson x.status);
-      ("autonomousDatabaseId", Some (resource_id_to_yojson x.autonomous_database_id));
-      ( "nextToken",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
-      ( "maxResults",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
-    ]
-
-let hostname_to_yojson = string_to_yojson
-
-let get_odb_peering_connection_input_to_yojson (x : get_odb_peering_connection_input) =
-  assoc_to_yojson
-    [ ("odbPeeringConnectionId", Some (resource_id_or_arn_to_yojson x.odb_peering_connection_id)) ]
-
-let get_odb_network_input_to_yojson (x : get_odb_network_input) =
-  assoc_to_yojson [ ("odbNetworkId", Some (resource_id_or_arn_to_yojson x.odb_network_id)) ]
-
-let get_db_server_input_to_yojson (x : get_db_server_input) =
-  assoc_to_yojson
-    [
-      ("dbServerId", Some (resource_id_to_yojson x.db_server_id));
-      ( "cloudExadataInfrastructureId",
-        Some (resource_id_or_arn_to_yojson x.cloud_exadata_infrastructure_id) );
-    ]
-
-let get_db_node_input_to_yojson (x : get_db_node_input) =
-  assoc_to_yojson
-    [
-      ("dbNodeId", Some (resource_id_to_yojson x.db_node_id));
-      ("cloudVmClusterId", Some (resource_id_to_yojson x.cloud_vm_cluster_id));
-    ]
-
-let get_cloud_vm_cluster_input_to_yojson (x : get_cloud_vm_cluster_input) =
-  assoc_to_yojson [ ("cloudVmClusterId", Some (resource_id_to_yojson x.cloud_vm_cluster_id)) ]
-
-let get_cloud_exadata_infrastructure_unallocated_resources_input_to_yojson
-    (x : get_cloud_exadata_infrastructure_unallocated_resources_input) =
-  assoc_to_yojson
-    [
-      ("dbServers", option_to_yojson string_list_to_yojson x.db_servers);
-      ( "cloudExadataInfrastructureId",
-        Some (resource_id_or_arn_to_yojson x.cloud_exadata_infrastructure_id) );
-    ]
-
-let get_cloud_exadata_infrastructure_input_to_yojson (x : get_cloud_exadata_infrastructure_input) =
-  assoc_to_yojson
-    [
-      ( "cloudExadataInfrastructureId",
-        Some (resource_id_or_arn_to_yojson x.cloud_exadata_infrastructure_id) );
-    ]
-
-let get_cloud_autonomous_vm_cluster_input_to_yojson (x : get_cloud_autonomous_vm_cluster_input) =
-  assoc_to_yojson
-    [
-      ("cloudAutonomousVmClusterId", Some (resource_id_to_yojson x.cloud_autonomous_vm_cluster_id));
-    ]
-
-let get_autonomous_database_wallet_details_input_to_yojson
-    (x : get_autonomous_database_wallet_details_input) =
-  assoc_to_yojson
-    [ ("autonomousDatabaseId", Some (resource_id_or_arn_to_yojson x.autonomous_database_id)) ]
-
-let get_autonomous_database_input_to_yojson (x : get_autonomous_database_input) =
-  assoc_to_yojson
-    [ ("autonomousDatabaseId", Some (resource_id_or_arn_to_yojson x.autonomous_database_id)) ]
-
-let get_autonomous_database_backup_input_to_yojson (x : get_autonomous_database_backup_input) =
-  assoc_to_yojson
-    [ ("autonomousDatabaseBackupId", Some (resource_id_to_yojson x.autonomous_database_backup_id)) ]
-
-let general_input_string_to_yojson = string_to_yojson
-
-let failover_autonomous_database_input_to_yojson (x : failover_autonomous_database_input) =
-  assoc_to_yojson
-    [
-      ("peerDbArn", option_to_yojson resource_arn_to_yojson x.peer_db_arn);
-      ("autonomousDatabaseId", Some (resource_id_or_arn_to_yojson x.autonomous_database_id));
-    ]
-
-let delete_odb_peering_connection_input_to_yojson (x : delete_odb_peering_connection_input) =
-  assoc_to_yojson
-    [ ("odbPeeringConnectionId", Some (resource_id_or_arn_to_yojson x.odb_peering_connection_id)) ]
-
-let delete_odb_network_input_to_yojson (x : delete_odb_network_input) =
-  assoc_to_yojson
-    [
-      ( "deleteAssociatedResources",
-        Some
-          (Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson x.delete_associated_resources)
-      );
-      ("odbNetworkId", Some (resource_id_or_arn_to_yojson x.odb_network_id));
-    ]
-
-let delete_cloud_vm_cluster_input_to_yojson (x : delete_cloud_vm_cluster_input) =
-  assoc_to_yojson [ ("cloudVmClusterId", Some (resource_id_to_yojson x.cloud_vm_cluster_id)) ]
-
-let delete_cloud_exadata_infrastructure_input_to_yojson
-    (x : delete_cloud_exadata_infrastructure_input) =
-  assoc_to_yojson
-    [
-      ( "cloudExadataInfrastructureId",
-        Some (resource_id_or_arn_to_yojson x.cloud_exadata_infrastructure_id) );
-    ]
-
-let delete_cloud_autonomous_vm_cluster_input_to_yojson
-    (x : delete_cloud_autonomous_vm_cluster_input) =
-  assoc_to_yojson
-    [
-      ("cloudAutonomousVmClusterId", Some (resource_id_to_yojson x.cloud_autonomous_vm_cluster_id));
-    ]
-
-let delete_autonomous_database_input_to_yojson (x : delete_autonomous_database_input) =
-  assoc_to_yojson
-    [ ("autonomousDatabaseId", Some (resource_id_or_arn_to_yojson x.autonomous_database_id)) ]
-
-let delete_autonomous_database_backup_input_to_yojson (x : delete_autonomous_database_backup_input)
-    =
-  assoc_to_yojson
-    [ ("autonomousDatabaseBackupId", Some (resource_id_to_yojson x.autonomous_database_backup_id)) ]
-
-let create_odb_peering_connection_input_to_yojson (x : create_odb_peering_connection_input) =
-  assoc_to_yojson
-    [
-      ("tags", option_to_yojson request_tag_map_to_yojson x.tags);
-      ( "clientToken",
-        Some
-          (general_input_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-      ( "peerNetworkRouteTableIds",
-        option_to_yojson peer_network_route_table_id_list_to_yojson x.peer_network_route_table_ids
-      );
-      ( "peerNetworkCidrsToBeAdded",
-        option_to_yojson peered_cidr_list_to_yojson x.peer_network_cidrs_to_be_added );
-      ("displayName", option_to_yojson resource_display_name_to_yojson x.display_name);
-      ("peerNetworkId", Some (resource_id_or_arn_to_yojson x.peer_network_id));
-      ("odbNetworkId", Some (resource_id_or_arn_to_yojson x.odb_network_id));
-    ]
-
-let create_odb_network_input_to_yojson (x : create_odb_network_input) =
-  assoc_to_yojson
-    [
-      ("tags", option_to_yojson request_tag_map_to_yojson x.tags);
-      ( "crossRegionS3RestoreSourcesToEnable",
-        option_to_yojson string_list_to_yojson x.cross_region_s3_restore_sources_to_enable );
-      ("kmsPolicyDocument", option_to_yojson policy_document_to_yojson x.kms_policy_document);
-      ("stsPolicyDocument", option_to_yojson policy_document_to_yojson x.sts_policy_document);
-      ("s3PolicyDocument", option_to_yojson policy_document_to_yojson x.s3_policy_document);
-      ("kmsAccess", option_to_yojson access_to_yojson x.kms_access);
-      ("stsAccess", option_to_yojson access_to_yojson x.sts_access);
-      ("zeroEtlAccess", option_to_yojson access_to_yojson x.zero_etl_access);
-      ("s3Access", option_to_yojson access_to_yojson x.s3_access);
-      ( "clientToken",
-        Some
-          (general_input_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-      ( "defaultDnsPrefix",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
-          x.default_dns_prefix );
-      ( "customDomainName",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
-          x.custom_domain_name );
-      ( "backupSubnetCidr",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
-          x.backup_subnet_cidr );
-      ( "clientSubnetCidr",
-        Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.client_subnet_cidr) );
-      ( "availabilityZoneId",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
-          x.availability_zone_id );
-      ( "availabilityZone",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.availability_zone
-      );
-      ("displayName", Some (resource_display_name_to_yojson x.display_name));
-    ]
-
-let cluster_name_to_yojson = string_to_yojson
-
-let create_cloud_vm_cluster_input_to_yojson (x : create_cloud_vm_cluster_input) =
-  assoc_to_yojson
-    [
-      ( "scanListenerPortTcp",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
-          x.scan_listener_port_tcp );
-      ( "clientToken",
-        Some
-          (general_input_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-      ( "timeZone",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.time_zone );
-      ( "systemVersion",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.system_version );
-      ( "memorySizeInGBs",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
-          x.memory_size_in_g_bs );
-      ("licenseModel", option_to_yojson license_model_to_yojson x.license_model);
-      ( "isSparseDiskgroupEnabled",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
-          x.is_sparse_diskgroup_enabled );
-      ( "isLocalBackupEnabled",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
-          x.is_local_backup_enabled );
-      ("tags", option_to_yojson request_tag_map_to_yojson x.tags);
-      ("dbServers", option_to_yojson string_list_to_yojson x.db_servers);
-      ( "dbNodeStorageSizeInGBs",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
-          x.db_node_storage_size_in_g_bs );
-      ( "dataStorageSizeInTBs",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.double_to_yojson
-          x.data_storage_size_in_t_bs );
-      ( "dataCollectionOptions",
-        option_to_yojson data_collection_options_to_yojson x.data_collection_options );
-      ("clusterName", option_to_yojson cluster_name_to_yojson x.cluster_name);
-      ("odbNetworkId", Some (resource_id_or_arn_to_yojson x.odb_network_id));
-      ("sshPublicKeys", Some (string_list_to_yojson x.ssh_public_keys));
-      ("hostname", Some (hostname_to_yojson x.hostname));
-      ("giVersion", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.gi_version));
-      ("displayName", Some (resource_display_name_to_yojson x.display_name));
-      ( "cpuCoreCount",
-        Some (Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.cpu_core_count) );
-      ( "cloudExadataInfrastructureId",
-        Some (resource_id_or_arn_to_yojson x.cloud_exadata_infrastructure_id) );
-    ]
-
-let create_cloud_exadata_infrastructure_input_to_yojson
-    (x : create_cloud_exadata_infrastructure_input) =
-  assoc_to_yojson
-    [
-      ("storageServerType", option_to_yojson general_input_string_to_yojson x.storage_server_type);
-      ("databaseServerType", option_to_yojson general_input_string_to_yojson x.database_server_type);
-      ( "clientToken",
-        Some
-          (general_input_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-      ( "storageCount",
-        Some (Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.storage_count) );
-      ("maintenanceWindow", option_to_yojson maintenance_window_to_yojson x.maintenance_window);
-      ( "customerContactsToSendToOCI",
-        option_to_yojson customer_contacts_to_yojson x.customer_contacts_to_send_to_oc_i );
-      ( "computeCount",
-        Some (Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.compute_count) );
-      ("tags", option_to_yojson request_tag_map_to_yojson x.tags);
-      ( "availabilityZoneId",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
-          x.availability_zone_id );
-      ( "availabilityZone",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.availability_zone
-      );
-      ("shape", Some (general_input_string_to_yojson x.shape));
-      ("displayName", Some (resource_display_name_to_yojson x.display_name));
-    ]
-
-let create_cloud_autonomous_vm_cluster_input_to_yojson
-    (x : create_cloud_autonomous_vm_cluster_input) =
-  assoc_to_yojson
-    [
-      ( "totalContainerDatabases",
-        Some (Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.total_container_databases)
-      );
-      ( "timeZone",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.time_zone );
-      ("tags", option_to_yojson request_tag_map_to_yojson x.tags);
-      ( "scanListenerPortTls",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
-          x.scan_listener_port_tls );
-      ( "scanListenerPortNonTls",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
-          x.scan_listener_port_non_tls );
-      ( "memoryPerOracleComputeUnitInGBs",
-        Some
-          (Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
-             x.memory_per_oracle_compute_unit_in_g_bs) );
-      ("maintenanceWindow", option_to_yojson maintenance_window_to_yojson x.maintenance_window);
-      ("licenseModel", option_to_yojson license_model_to_yojson x.license_model);
-      ( "isMtlsEnabledVmCluster",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
-          x.is_mtls_enabled_vm_cluster );
-      ( "description",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.description );
-      ("dbServers", option_to_yojson string_list_to_yojson x.db_servers);
-      ( "cpuCoreCountPerNode",
-        Some (Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.cpu_core_count_per_node) );
-      ( "autonomousDataStorageSizeInTBs",
-        Some
-          (Smaws_Lib.Smithy_api.Json_serializers.double_to_yojson
-             x.autonomous_data_storage_size_in_t_bs) );
-      ( "clientToken",
-        Some
-          (general_input_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-      ("displayName", Some (resource_display_name_to_yojson x.display_name));
-      ("odbNetworkId", Some (resource_id_or_arn_to_yojson x.odb_network_id));
-      ( "cloudExadataInfrastructureId",
-        Some (resource_id_or_arn_to_yojson x.cloud_exadata_infrastructure_id) );
-    ]
-
-let create_autonomous_database_wallet_input_to_yojson (x : create_autonomous_database_wallet_input)
-    =
-  assoc_to_yojson
-    [
-      ( "clientToken",
-        Some
-          (general_input_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-      ("password", Some (sensitive_string_to_yojson x.password));
-      ("walletType", option_to_yojson wallet_type_to_yojson x.wallet_type);
-      ("autonomousDatabaseId", Some (resource_id_or_arn_to_yojson x.autonomous_database_id));
-    ]
-
-let create_autonomous_database_input_to_yojson (x : create_autonomous_database_input) =
-  assoc_to_yojson
-    [
-      ("tags", option_to_yojson request_tag_map_to_yojson x.tags);
-      ( "clientToken",
-        Some
-          (general_input_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-      ( "encryptionKeyConfiguration",
-        option_to_yojson encryption_key_configuration_input_to_yojson x.encryption_key_configuration
-      );
-      ( "encryptionKeyProvider",
-        option_to_yojson encryption_key_provider_input_to_yojson x.encryption_key_provider );
-      ("sourceConfiguration", option_to_yojson source_configuration_to_yojson x.source_configuration);
-      ("source", option_to_yojson source_type_to_yojson x.source);
-      ("dbToolsDetails", option_to_yojson database_tool_list_to_yojson x.db_tools_details);
-      ( "isMtlsConnectionRequired",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
-          x.is_mtls_connection_required );
-      ( "isLocalDataGuardEnabled",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
-          x.is_local_data_guard_enabled );
-      ( "isBackupRetentionLocked",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
-          x.is_backup_retention_locked );
-      ( "transportableTablespace",
-        option_to_yojson transportable_tablespace_to_yojson x.transportable_tablespace );
-      ("allowlistedIps", option_to_yojson string_list_to_yojson x.allowlisted_ips);
-      ("standbyAllowlistedIps", option_to_yojson string_list_to_yojson x.standby_allowlisted_ips);
-      ( "scheduledOperations",
-        option_to_yojson scheduled_operation_details_list_to_yojson x.scheduled_operations );
-      ( "resourcePoolSummary",
-        option_to_yojson resource_pool_summary_to_yojson x.resource_pool_summary );
-      ( "resourcePoolLeaderId",
-        option_to_yojson resource_id_or_arn_to_yojson x.resource_pool_leader_id );
-      ( "privateEndpointLabel",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
-          x.private_endpoint_label );
-      ( "privateEndpointIp",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
-          x.private_endpoint_ip );
-      ( "customerContactsToSendToOCI",
-        option_to_yojson customer_contacts_to_yojson x.customer_contacts_to_send_to_oc_i );
-      ( "cpuCoreCount",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.cpu_core_count );
-      ( "byolComputeCountLimit",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.double_to_yojson
-          x.byol_compute_count_limit );
-      ( "backupRetentionPeriodInDays",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
-          x.backup_retention_period_in_days );
-      ( "autonomousMaintenanceScheduleType",
-        option_to_yojson autonomous_maintenance_schedule_type_to_yojson
-          x.autonomous_maintenance_schedule_type );
-      ( "standbyAllowlistedIpsSource",
-        option_to_yojson standby_allowlisted_ips_source_to_yojson x.standby_allowlisted_ips_source
-      );
-      ("databaseEdition", option_to_yojson database_edition_to_yojson x.database_edition);
-      ( "dbVersion",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.db_version );
-      ( "ncharacterSet",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.ncharacter_set );
-      ( "characterSet",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.character_set );
-      ("licenseModel", option_to_yojson license_model_to_yojson x.license_model);
-      ( "isAutoScalingForStorageEnabled",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
-          x.is_auto_scaling_for_storage_enabled );
-      ( "isAutoScalingEnabled",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
-          x.is_auto_scaling_enabled );
-      ("dbWorkload", option_to_yojson db_workload_to_yojson x.db_workload);
-      ( "dataStorageSizeInGBs",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
-          x.data_storage_size_in_g_bs );
-      ( "dataStorageSizeInTBs",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
-          x.data_storage_size_in_t_bs );
-      ( "computeCount",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.double_to_yojson x.compute_count );
-      ("adminPassword", option_to_yojson sensitive_string_to_yojson x.admin_password);
-      ("dbName", option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.db_name);
-      ("displayName", option_to_yojson resource_display_name_to_yojson x.display_name);
-      ("odbNetworkId", option_to_yojson resource_id_or_arn_to_yojson x.odb_network_id);
-    ]
-
-let create_autonomous_database_backup_input_to_yojson (x : create_autonomous_database_backup_input)
-    =
-  assoc_to_yojson
-    [
-      ("tags", option_to_yojson request_tag_map_to_yojson x.tags);
-      ( "clientToken",
-        Some
-          (general_input_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-      ( "retentionPeriodInDays",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
-          x.retention_period_in_days );
-      ("displayName", option_to_yojson resource_display_name_to_yojson x.display_name);
-      ("autonomousDatabaseId", Some (resource_id_or_arn_to_yojson x.autonomous_database_id));
     ]

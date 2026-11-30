@@ -238,6 +238,163 @@ let status_values_to_yojson (x : status_values) =
 let scope_to_yojson = string_to_yojson
 let scope_target_to_yojson = string_to_yojson
 let scope_targets_to_yojson tree = list_to_yojson scope_target_to_yojson tree
+
+let grant_type_to_yojson (x : grant_type) =
+  match x with
+  | TOKEN_EXCHANGE -> `String "urn:ietf:params:oauth:grant-type:token-exchange"
+  | JWT_BEARER -> `String "urn:ietf:params:oauth:grant-type:jwt-bearer"
+  | REFRESH_TOKEN -> `String "refresh_token"
+  | AUTHORIZATION_CODE -> `String "authorization_code"
+  | Unknown_value v -> `String v
+
+let redirect_uris_to_yojson tree = list_to_yojson ur_i_to_yojson tree
+
+let authorization_code_grant_to_yojson (x : authorization_code_grant) =
+  assoc_to_yojson [ ("RedirectUris", option_to_yojson redirect_uris_to_yojson x.redirect_uris) ]
+
+let authorized_token_issuer_to_yojson (x : authorized_token_issuer) =
+  assoc_to_yojson
+    [
+      ( "AuthorizedAudiences",
+        option_to_yojson token_issuer_audiences_to_yojson x.authorized_audiences );
+      ( "TrustedTokenIssuerArn",
+        option_to_yojson trusted_token_issuer_arn_to_yojson x.trusted_token_issuer_arn );
+    ]
+
+let authorized_token_issuers_to_yojson tree = list_to_yojson authorized_token_issuer_to_yojson tree
+
+let jwt_bearer_grant_to_yojson (x : jwt_bearer_grant) =
+  assoc_to_yojson
+    [
+      ( "AuthorizedTokenIssuers",
+        option_to_yojson authorized_token_issuers_to_yojson x.authorized_token_issuers );
+    ]
+
+let refresh_token_grant_to_yojson = unit_to_yojson
+
+let grant_to_yojson (x : grant) =
+  match x with
+  | TokenExchange arg ->
+      assoc_to_yojson [ ("TokenExchange", Some (token_exchange_grant_to_yojson arg)) ]
+  | RefreshToken arg ->
+      assoc_to_yojson [ ("RefreshToken", Some (refresh_token_grant_to_yojson arg)) ]
+  | JwtBearer arg -> assoc_to_yojson [ ("JwtBearer", Some (jwt_bearer_grant_to_yojson arg)) ]
+  | AuthorizationCode arg ->
+      assoc_to_yojson [ ("AuthorizationCode", Some (authorization_code_grant_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "grant: Unknown_value has no value to serialise"
+
+let list_application_grants_request_to_yojson (x : list_application_grants_request) =
+  assoc_to_yojson
+    [
+      ("NextToken", option_to_yojson token_to_yojson x.next_token);
+      ("ApplicationArn", Some (application_arn_to_yojson x.application_arn));
+    ]
+
+let delete_application_grant_request_to_yojson (x : delete_application_grant_request) =
+  assoc_to_yojson
+    [
+      ("GrantType", Some (grant_type_to_yojson x.grant_type));
+      ("ApplicationArn", Some (application_arn_to_yojson x.application_arn));
+    ]
+
+let get_application_grant_request_to_yojson (x : get_application_grant_request) =
+  assoc_to_yojson
+    [
+      ("GrantType", Some (grant_type_to_yojson x.grant_type));
+      ("ApplicationArn", Some (application_arn_to_yojson x.application_arn));
+    ]
+
+let put_application_grant_request_to_yojson (x : put_application_grant_request) =
+  assoc_to_yojson
+    [
+      ("Grant", Some (grant_to_yojson x.grant));
+      ("GrantType", Some (grant_type_to_yojson x.grant_type));
+      ("ApplicationArn", Some (application_arn_to_yojson x.application_arn));
+    ]
+
+let authentication_method_type_to_yojson (x : authentication_method_type) =
+  match x with IAM -> `String "IAM" | Unknown_value v -> `String v
+
+let actor_policy_document_to_yojson = json_to_yojson
+
+let iam_authentication_method_to_yojson (x : iam_authentication_method) =
+  assoc_to_yojson [ ("ActorPolicy", Some (actor_policy_document_to_yojson x.actor_policy)) ]
+
+let authentication_method_to_yojson (x : authentication_method) =
+  match x with
+  | Iam arg -> assoc_to_yojson [ ("Iam", Some (iam_authentication_method_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "authentication_method: Unknown_value has no value to serialise"
+
+let list_application_authentication_methods_request_to_yojson
+    (x : list_application_authentication_methods_request) =
+  assoc_to_yojson
+    [
+      ("NextToken", option_to_yojson token_to_yojson x.next_token);
+      ("ApplicationArn", Some (application_arn_to_yojson x.application_arn));
+    ]
+
+let delete_application_authentication_method_request_to_yojson
+    (x : delete_application_authentication_method_request) =
+  assoc_to_yojson
+    [
+      ( "AuthenticationMethodType",
+        Some (authentication_method_type_to_yojson x.authentication_method_type) );
+      ("ApplicationArn", Some (application_arn_to_yojson x.application_arn));
+    ]
+
+let get_application_authentication_method_request_to_yojson
+    (x : get_application_authentication_method_request) =
+  assoc_to_yojson
+    [
+      ( "AuthenticationMethodType",
+        Some (authentication_method_type_to_yojson x.authentication_method_type) );
+      ("ApplicationArn", Some (application_arn_to_yojson x.application_arn));
+    ]
+
+let put_application_authentication_method_request_to_yojson
+    (x : put_application_authentication_method_request) =
+  assoc_to_yojson
+    [
+      ("AuthenticationMethod", Some (authentication_method_to_yojson x.authentication_method));
+      ( "AuthenticationMethodType",
+        Some (authentication_method_type_to_yojson x.authentication_method_type) );
+      ("ApplicationArn", Some (application_arn_to_yojson x.application_arn));
+    ]
+
+let max_results_to_yojson = int_to_yojson
+
+let list_application_access_scopes_request_to_yojson (x : list_application_access_scopes_request) =
+  assoc_to_yojson
+    [
+      ("NextToken", option_to_yojson token_to_yojson x.next_token);
+      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
+      ("ApplicationArn", Some (application_arn_to_yojson x.application_arn));
+    ]
+
+let delete_application_access_scope_request_to_yojson (x : delete_application_access_scope_request)
+    =
+  assoc_to_yojson
+    [
+      ("Scope", Some (scope_to_yojson x.scope));
+      ("ApplicationArn", Some (application_arn_to_yojson x.application_arn));
+    ]
+
+let get_application_access_scope_request_to_yojson (x : get_application_access_scope_request) =
+  assoc_to_yojson
+    [
+      ("Scope", Some (scope_to_yojson x.scope));
+      ("ApplicationArn", Some (application_arn_to_yojson x.application_arn));
+    ]
+
+let put_application_access_scope_request_to_yojson (x : put_application_access_scope_request) =
+  assoc_to_yojson
+    [
+      ("ApplicationArn", Some (application_arn_to_yojson x.application_arn));
+      ("AuthorizedTargets", option_to_yojson scope_targets_to_yojson x.authorized_targets);
+      ("Scope", Some (scope_to_yojson x.scope));
+    ]
+
 let region_name_to_yojson = string_to_yojson
 
 let remove_region_request_to_yojson (x : remove_region_request) =
@@ -324,8 +481,6 @@ let provision_permission_set_request_to_yojson (x : provision_permission_set_req
       ("PermissionSetArn", Some (permission_set_arn_to_yojson x.permission_set_arn));
       ("InstanceArn", Some (instance_arn_to_yojson x.instance_arn));
     ]
-
-let max_results_to_yojson = int_to_yojson
 
 let list_trusted_token_issuers_request_to_yojson (x : list_trusted_token_issuers_request) =
   assoc_to_yojson
@@ -725,7 +880,7 @@ let create_trusted_token_issuer_request_to_yojson (x : create_trusted_token_issu
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ( "TrustedTokenIssuerConfiguration",
         Some (trusted_token_issuer_configuration_to_yojson x.trusted_token_issuer_configuration) );
       ( "TrustedTokenIssuerType",
@@ -763,7 +918,7 @@ let create_instance_request_to_yojson (x : create_instance_request) =
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Name", option_to_yojson name_type_to_yojson x.name);
     ]
 
@@ -781,7 +936,7 @@ let create_application_request_to_yojson (x : create_application_request) =
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Status", option_to_yojson application_status_to_yojson x.status);
       ("Tags", option_to_yojson tag_list_to_yojson x.tags);
       ("PortalOptions", option_to_yojson portal_options_to_yojson x.portal_options);
@@ -827,157 +982,4 @@ let add_region_request_to_yojson (x : add_region_request) =
     [
       ("RegionName", Some (region_name_to_yojson x.region_name));
       ("InstanceArn", Some (instance_arn_to_yojson x.instance_arn));
-    ]
-
-let refresh_token_grant_to_yojson = unit_to_yojson
-let redirect_uris_to_yojson tree = list_to_yojson ur_i_to_yojson tree
-
-let grant_type_to_yojson (x : grant_type) =
-  match x with
-  | TOKEN_EXCHANGE -> `String "urn:ietf:params:oauth:grant-type:token-exchange"
-  | JWT_BEARER -> `String "urn:ietf:params:oauth:grant-type:jwt-bearer"
-  | REFRESH_TOKEN -> `String "refresh_token"
-  | AUTHORIZATION_CODE -> `String "authorization_code"
-  | Unknown_value v -> `String v
-
-let authorization_code_grant_to_yojson (x : authorization_code_grant) =
-  assoc_to_yojson [ ("RedirectUris", option_to_yojson redirect_uris_to_yojson x.redirect_uris) ]
-
-let authorized_token_issuer_to_yojson (x : authorized_token_issuer) =
-  assoc_to_yojson
-    [
-      ( "AuthorizedAudiences",
-        option_to_yojson token_issuer_audiences_to_yojson x.authorized_audiences );
-      ( "TrustedTokenIssuerArn",
-        option_to_yojson trusted_token_issuer_arn_to_yojson x.trusted_token_issuer_arn );
-    ]
-
-let authorized_token_issuers_to_yojson tree = list_to_yojson authorized_token_issuer_to_yojson tree
-
-let jwt_bearer_grant_to_yojson (x : jwt_bearer_grant) =
-  assoc_to_yojson
-    [
-      ( "AuthorizedTokenIssuers",
-        option_to_yojson authorized_token_issuers_to_yojson x.authorized_token_issuers );
-    ]
-
-let grant_to_yojson (x : grant) =
-  match x with
-  | TokenExchange arg ->
-      assoc_to_yojson [ ("TokenExchange", Some (token_exchange_grant_to_yojson arg)) ]
-  | RefreshToken arg ->
-      assoc_to_yojson [ ("RefreshToken", Some (refresh_token_grant_to_yojson arg)) ]
-  | JwtBearer arg -> assoc_to_yojson [ ("JwtBearer", Some (jwt_bearer_grant_to_yojson arg)) ]
-  | AuthorizationCode arg ->
-      assoc_to_yojson [ ("AuthorizationCode", Some (authorization_code_grant_to_yojson arg)) ]
-  | Unknown_value _ -> Stdlib.invalid_arg "grant: Unknown_value has no value to serialise"
-
-let put_application_grant_request_to_yojson (x : put_application_grant_request) =
-  assoc_to_yojson
-    [
-      ("Grant", Some (grant_to_yojson x.grant));
-      ("GrantType", Some (grant_type_to_yojson x.grant_type));
-      ("ApplicationArn", Some (application_arn_to_yojson x.application_arn));
-    ]
-
-let authentication_method_type_to_yojson (x : authentication_method_type) =
-  match x with IAM -> `String "IAM" | Unknown_value v -> `String v
-
-let actor_policy_document_to_yojson = json_to_yojson
-
-let iam_authentication_method_to_yojson (x : iam_authentication_method) =
-  assoc_to_yojson [ ("ActorPolicy", Some (actor_policy_document_to_yojson x.actor_policy)) ]
-
-let authentication_method_to_yojson (x : authentication_method) =
-  match x with
-  | Iam arg -> assoc_to_yojson [ ("Iam", Some (iam_authentication_method_to_yojson arg)) ]
-  | Unknown_value _ ->
-      Stdlib.invalid_arg "authentication_method: Unknown_value has no value to serialise"
-
-let put_application_authentication_method_request_to_yojson
-    (x : put_application_authentication_method_request) =
-  assoc_to_yojson
-    [
-      ("AuthenticationMethod", Some (authentication_method_to_yojson x.authentication_method));
-      ( "AuthenticationMethodType",
-        Some (authentication_method_type_to_yojson x.authentication_method_type) );
-      ("ApplicationArn", Some (application_arn_to_yojson x.application_arn));
-    ]
-
-let put_application_access_scope_request_to_yojson (x : put_application_access_scope_request) =
-  assoc_to_yojson
-    [
-      ("ApplicationArn", Some (application_arn_to_yojson x.application_arn));
-      ("AuthorizedTargets", option_to_yojson scope_targets_to_yojson x.authorized_targets);
-      ("Scope", Some (scope_to_yojson x.scope));
-    ]
-
-let list_application_grants_request_to_yojson (x : list_application_grants_request) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson token_to_yojson x.next_token);
-      ("ApplicationArn", Some (application_arn_to_yojson x.application_arn));
-    ]
-
-let list_application_authentication_methods_request_to_yojson
-    (x : list_application_authentication_methods_request) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson token_to_yojson x.next_token);
-      ("ApplicationArn", Some (application_arn_to_yojson x.application_arn));
-    ]
-
-let list_application_access_scopes_request_to_yojson (x : list_application_access_scopes_request) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson token_to_yojson x.next_token);
-      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
-      ("ApplicationArn", Some (application_arn_to_yojson x.application_arn));
-    ]
-
-let get_application_grant_request_to_yojson (x : get_application_grant_request) =
-  assoc_to_yojson
-    [
-      ("GrantType", Some (grant_type_to_yojson x.grant_type));
-      ("ApplicationArn", Some (application_arn_to_yojson x.application_arn));
-    ]
-
-let get_application_authentication_method_request_to_yojson
-    (x : get_application_authentication_method_request) =
-  assoc_to_yojson
-    [
-      ( "AuthenticationMethodType",
-        Some (authentication_method_type_to_yojson x.authentication_method_type) );
-      ("ApplicationArn", Some (application_arn_to_yojson x.application_arn));
-    ]
-
-let get_application_access_scope_request_to_yojson (x : get_application_access_scope_request) =
-  assoc_to_yojson
-    [
-      ("Scope", Some (scope_to_yojson x.scope));
-      ("ApplicationArn", Some (application_arn_to_yojson x.application_arn));
-    ]
-
-let delete_application_grant_request_to_yojson (x : delete_application_grant_request) =
-  assoc_to_yojson
-    [
-      ("GrantType", Some (grant_type_to_yojson x.grant_type));
-      ("ApplicationArn", Some (application_arn_to_yojson x.application_arn));
-    ]
-
-let delete_application_authentication_method_request_to_yojson
-    (x : delete_application_authentication_method_request) =
-  assoc_to_yojson
-    [
-      ( "AuthenticationMethodType",
-        Some (authentication_method_type_to_yojson x.authentication_method_type) );
-      ("ApplicationArn", Some (application_arn_to_yojson x.application_arn));
-    ]
-
-let delete_application_access_scope_request_to_yojson (x : delete_application_access_scope_request)
-    =
-  assoc_to_yojson
-    [
-      ("Scope", Some (scope_to_yojson x.scope));
-      ("ApplicationArn", Some (application_arn_to_yojson x.application_arn));
     ]

@@ -20,8 +20,22 @@ let vmware_to_aws_tag_mappings_to_yojson tree =
 
 let name_to_yojson = string_to_yojson
 let resource_arn_to_yojson = string_to_yojson
-let username_to_yojson = string_to_yojson
+let next_token_to_yojson = string_to_yojson
 let server_arn_to_yojson = string_to_yojson
+let max_results_to_yojson = int_to_yojson
+
+let list_virtual_machines_input_to_yojson (x : list_virtual_machines_input) =
+  assoc_to_yojson
+    [
+      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
+      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
+      ("HypervisorArn", option_to_yojson server_arn_to_yojson x.hypervisor_arn);
+    ]
+
+let get_virtual_machine_input_to_yojson (x : get_virtual_machine_input) =
+  assoc_to_yojson [ ("ResourceArn", Some (resource_arn_to_yojson x.resource_arn)) ]
+
+let username_to_yojson = string_to_yojson
 let host_to_yojson = string_to_yojson
 let password_to_yojson = string_to_yojson
 let log_group_arn_to_yojson = string_to_yojson
@@ -138,17 +152,6 @@ let put_bandwidth_rate_limit_schedule_input_to_yojson (x : put_bandwidth_rate_li
       ("GatewayArn", Some (gateway_arn_to_yojson x.gateway_arn));
     ]
 
-let next_token_to_yojson = string_to_yojson
-let max_results_to_yojson = int_to_yojson
-
-let list_virtual_machines_input_to_yojson (x : list_virtual_machines_input) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
-      ("HypervisorArn", option_to_yojson server_arn_to_yojson x.hypervisor_arn);
-    ]
-
 let list_tags_for_resource_input_to_yojson (x : list_tags_for_resource_input) =
   assoc_to_yojson [ ("ResourceArn", Some (resource_arn_to_yojson x.resource_arn)) ]
 
@@ -182,10 +185,10 @@ let import_hypervisor_configuration_input_to_yojson (x : import_hypervisor_confi
       ("Name", Some (name_to_yojson x.name));
     ]
 
-let get_virtual_machine_input_to_yojson (x : get_virtual_machine_input) =
-  assoc_to_yojson [ ("ResourceArn", Some (resource_arn_to_yojson x.resource_arn)) ]
-
 let get_hypervisor_property_mappings_input_to_yojson (x : get_hypervisor_property_mappings_input) =
+  assoc_to_yojson [ ("HypervisorArn", Some (server_arn_to_yojson x.hypervisor_arn)) ]
+
+let delete_hypervisor_input_to_yojson (x : delete_hypervisor_input) =
   assoc_to_yojson [ ("HypervisorArn", Some (server_arn_to_yojson x.hypervisor_arn)) ]
 
 let get_hypervisor_input_to_yojson (x : get_hypervisor_input) =
@@ -201,8 +204,12 @@ let get_bandwidth_rate_limit_schedule_input_to_yojson (x : get_bandwidth_rate_li
 let disassociate_gateway_from_server_input_to_yojson (x : disassociate_gateway_from_server_input) =
   assoc_to_yojson [ ("GatewayArn", Some (gateway_arn_to_yojson x.gateway_arn)) ]
 
-let delete_hypervisor_input_to_yojson (x : delete_hypervisor_input) =
-  assoc_to_yojson [ ("HypervisorArn", Some (server_arn_to_yojson x.hypervisor_arn)) ]
+let associate_gateway_to_server_input_to_yojson (x : associate_gateway_to_server_input) =
+  assoc_to_yojson
+    [
+      ("ServerArn", Some (server_arn_to_yojson x.server_arn));
+      ("GatewayArn", Some (gateway_arn_to_yojson x.gateway_arn));
+    ]
 
 let delete_gateway_input_to_yojson (x : delete_gateway_input) =
   assoc_to_yojson [ ("GatewayArn", Some (gateway_arn_to_yojson x.gateway_arn)) ]
@@ -216,11 +223,4 @@ let create_gateway_input_to_yojson (x : create_gateway_input) =
       ("GatewayType", Some (gateway_type_to_yojson x.gateway_type));
       ("GatewayDisplayName", Some (name_to_yojson x.gateway_display_name));
       ("ActivationKey", Some (activation_key_to_yojson x.activation_key));
-    ]
-
-let associate_gateway_to_server_input_to_yojson (x : associate_gateway_to_server_input) =
-  assoc_to_yojson
-    [
-      ("ServerArn", Some (server_arn_to_yojson x.server_arn));
-      ("GatewayArn", Some (gateway_arn_to_yojson x.gateway_arn));
     ]

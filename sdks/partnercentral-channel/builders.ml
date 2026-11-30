@@ -181,6 +181,49 @@ let make_relationship_summary ?start_date:(start_date_ : date_time option)
    }
     : relationship_summary)
 
+let make_list_relationships_response ?next_token:(next_token_ : next_token option)
+    ?items:(items_ : relationship_summaries option) () =
+  ({ next_token = next_token_; items = items_ } : list_relationships_response)
+
+let make_list_relationships_sort_base ~sort_by:(sort_by_ : list_relationships_sort_name)
+    ~sort_order:(sort_order_ : sort_order) () =
+  ({ sort_by = sort_by_; sort_order = sort_order_ } : list_relationships_sort_base)
+
+let make_list_relationships_request ?next_token:(next_token_ : next_token option)
+    ?sort:(sort_ : list_relationships_sort_base option)
+    ?program_management_account_identifiers:
+      (program_management_account_identifiers_ : program_management_account_identifier_list option)
+    ?display_names:(display_names_ : relationship_display_name_list option)
+    ?association_types:(association_types_ : association_type_list option)
+    ?associated_account_ids:(associated_account_ids_ : account_id_list option)
+    ?max_results:(max_results_ : Smaws_Lib.Smithy_api.Types.integer option)
+    ~catalog:(catalog_ : catalog) () =
+  ({
+     next_token = next_token_;
+     sort = sort_;
+     program_management_account_identifiers = program_management_account_identifiers_;
+     display_names = display_names_;
+     association_types = association_types_;
+     associated_account_ids = associated_account_ids_;
+     max_results = max_results_;
+     catalog = catalog_;
+   }
+    : list_relationships_request)
+
+let make_delete_relationship_response () = (() : unit)
+
+let make_delete_relationship_request ?client_token:(client_token_ : client_token option)
+    ~program_management_account_identifier:
+      (program_management_account_identifier_ : program_management_account_identifier)
+    ~identifier:(identifier_ : relationship_identifier) ~catalog:(catalog_ : catalog) () =
+  ({
+     client_token = client_token_;
+     program_management_account_identifier = program_management_account_identifier_;
+     identifier = identifier_;
+     catalog = catalog_;
+   }
+    : delete_relationship_request)
+
 let make_relationship_detail ?start_date:(start_date_ : date_time option)
     ?updated_at:(updated_at_ : date_time option) ?created_at:(created_at_ : date_time option)
     ?sector:(sector_ : sector option)
@@ -208,6 +251,51 @@ let make_relationship_detail ?start_date:(start_date_ : date_time option)
      arn = arn_;
    }
     : relationship_detail)
+
+let make_get_relationship_response
+    ?relationship_detail:(relationship_detail_ : relationship_detail option) () =
+  ({ relationship_detail = relationship_detail_ } : get_relationship_response)
+
+let make_get_relationship_request ~identifier:(identifier_ : relationship_identifier)
+    ~program_management_account_identifier:
+      (program_management_account_identifier_ : program_management_account_identifier)
+    ~catalog:(catalog_ : catalog) () =
+  ({
+     identifier = identifier_;
+     program_management_account_identifier = program_management_account_identifier_;
+     catalog = catalog_;
+   }
+    : get_relationship_request)
+
+let make_create_relationship_detail ?id:(id_ : relationship_id option) ?arn:(arn_ : arn option) () =
+  ({ id = id_; arn = arn_ } : create_relationship_detail)
+
+let make_create_relationship_response
+    ?relationship_detail:(relationship_detail_ : create_relationship_detail option) () =
+  ({ relationship_detail = relationship_detail_ } : create_relationship_response)
+
+let make_create_relationship_request
+    ?requested_support_plan:(requested_support_plan_ : support_plan option)
+    ?tags:(tags_ : tag_list option) ?client_token:(client_token_ : client_token option)
+    ?resale_account_model:(resale_account_model_ : resale_account_model option)
+    ~sector:(sector_ : sector) ~display_name:(display_name_ : relationship_display_name)
+    ~associated_account_id:(associated_account_id_ : account_id)
+    ~program_management_account_identifier:
+      (program_management_account_identifier_ : program_management_account_identifier)
+    ~association_type:(association_type_ : association_type) ~catalog:(catalog_ : catalog) () =
+  ({
+     requested_support_plan = requested_support_plan_;
+     tags = tags_;
+     client_token = client_token_;
+     sector = sector_;
+     resale_account_model = resale_account_model_;
+     display_name = display_name_;
+     associated_account_id = associated_account_id_;
+     program_management_account_identifier = program_management_account_identifier_;
+     association_type = association_type_;
+     catalog = catalog_;
+   }
+    : create_relationship_request)
 
 let make_reject_channel_handshake_detail ?status:(status_ : handshake_status option)
     ?arn:(arn_ : arn option) ?id:(id_ : channel_handshake_id option) () =
@@ -253,52 +341,14 @@ let make_program_management_account_summary
    }
     : program_management_account_summary)
 
-let make_program_management_account_handshake_detail ?program:(program_ : program option) () =
-  ({ program = program_ } : program_management_account_handshake_detail)
-
-let make_list_tags_for_resource_response ?tags:(tags_ : tag_list option) () =
-  ({ tags = tags_ } : list_tags_for_resource_response)
-
-let make_list_tags_for_resource_request ~resource_arn:(resource_arn_ : taggable_arn) () =
-  ({ resource_arn = resource_arn_ } : list_tags_for_resource_request)
-
-let make_list_relationships_sort_base ~sort_by:(sort_by_ : list_relationships_sort_name)
-    ~sort_order:(sort_order_ : sort_order) () =
-  ({ sort_by = sort_by_; sort_order = sort_order_ } : list_relationships_sort_base)
-
-let make_list_relationships_response ?next_token:(next_token_ : next_token option)
-    ?items:(items_ : relationship_summaries option) () =
-  ({ next_token = next_token_; items = items_ } : list_relationships_response)
-
-let make_list_relationships_request ?next_token:(next_token_ : next_token option)
-    ?sort:(sort_ : list_relationships_sort_base option)
-    ?program_management_account_identifiers:
-      (program_management_account_identifiers_ : program_management_account_identifier_list option)
-    ?display_names:(display_names_ : relationship_display_name_list option)
-    ?association_types:(association_types_ : association_type_list option)
-    ?associated_account_ids:(associated_account_ids_ : account_id_list option)
-    ?max_results:(max_results_ : Smaws_Lib.Smithy_api.Types.integer option)
-    ~catalog:(catalog_ : catalog) () =
-  ({
-     next_token = next_token_;
-     sort = sort_;
-     program_management_account_identifiers = program_management_account_identifiers_;
-     display_names = display_names_;
-     association_types = association_types_;
-     associated_account_ids = associated_account_ids_;
-     max_results = max_results_;
-     catalog = catalog_;
-   }
-    : list_relationships_request)
+let make_list_program_management_accounts_response ?next_token:(next_token_ : next_token option)
+    ?items:(items_ : program_management_account_summaries option) () =
+  ({ next_token = next_token_; items = items_ } : list_program_management_accounts_response)
 
 let make_list_program_management_accounts_sort_base
     ~sort_by:(sort_by_ : list_program_management_accounts_sort_name)
     ~sort_order:(sort_order_ : sort_order) () =
   ({ sort_by = sort_by_; sort_order = sort_order_ } : list_program_management_accounts_sort_base)
-
-let make_list_program_management_accounts_response ?next_token:(next_token_ : next_token option)
-    ?items:(items_ : program_management_account_summaries option) () =
-  ({ next_token = next_token_; items = items_ } : list_program_management_accounts_response)
 
 let make_list_program_management_accounts_request ?next_token:(next_token_ : next_token option)
     ?sort:(sort_ : list_program_management_accounts_sort_base option)
@@ -318,6 +368,68 @@ let make_list_program_management_accounts_request ?next_token:(next_token_ : nex
      catalog = catalog_;
    }
     : list_program_management_accounts_request)
+
+let make_delete_program_management_account_response () = (() : unit)
+
+let make_delete_program_management_account_request
+    ?client_token:(client_token_ : client_token option)
+    ~identifier:(identifier_ : program_management_account_identifier) ~catalog:(catalog_ : catalog)
+    () =
+  ({ client_token = client_token_; identifier = identifier_; catalog = catalog_ }
+    : delete_program_management_account_request)
+
+let make_create_program_management_account_detail ?arn:(arn_ : arn option)
+    ?id:(id_ : program_management_account_id option) () =
+  ({ arn = arn_; id = id_ } : create_program_management_account_detail)
+
+let make_create_program_management_account_response
+    ?program_management_account_detail:
+      (program_management_account_detail_ : create_program_management_account_detail option) () =
+  ({ program_management_account_detail = program_management_account_detail_ }
+    : create_program_management_account_response)
+
+let make_create_program_management_account_request ?tags:(tags_ : tag_list option)
+    ?client_token:(client_token_ : client_token option) ~account_id:(account_id_ : account_id)
+    ~display_name:(display_name_ : program_management_account_display_name)
+    ~program:(program_ : program) ~catalog:(catalog_ : catalog) () =
+  ({
+     tags = tags_;
+     client_token = client_token_;
+     account_id = account_id_;
+     display_name = display_name_;
+     program = program_;
+     catalog = catalog_;
+   }
+    : create_program_management_account_request)
+
+let make_program_management_account_handshake_detail ?program:(program_ : program option) () =
+  ({ program = program_ } : program_management_account_handshake_detail)
+
+let make_cancel_channel_handshake_detail ?status:(status_ : handshake_status option)
+    ?arn:(arn_ : arn option) ?id:(id_ : channel_handshake_id option) () =
+  ({ status = status_; arn = arn_; id = id_ } : cancel_channel_handshake_detail)
+
+let make_cancel_channel_handshake_response
+    ?channel_handshake_detail:(channel_handshake_detail_ : cancel_channel_handshake_detail option)
+    () =
+  ({ channel_handshake_detail = channel_handshake_detail_ } : cancel_channel_handshake_response)
+
+let make_cancel_channel_handshake_request ~identifier:(identifier_ : channel_handshake_identifier)
+    ~catalog:(catalog_ : catalog) () =
+  ({ identifier = identifier_; catalog = catalog_ } : cancel_channel_handshake_request)
+
+let make_accept_channel_handshake_detail ?status:(status_ : handshake_status option)
+    ?arn:(arn_ : arn option) ?id:(id_ : channel_handshake_id option) () =
+  ({ status = status_; arn = arn_; id = id_ } : accept_channel_handshake_detail)
+
+let make_accept_channel_handshake_response
+    ?channel_handshake_detail:(channel_handshake_detail_ : accept_channel_handshake_detail option)
+    () =
+  ({ channel_handshake_detail = channel_handshake_detail_ } : accept_channel_handshake_response)
+
+let make_accept_channel_handshake_request ~identifier:(identifier_ : channel_handshake_identifier)
+    ~catalog:(catalog_ : catalog) () =
+  ({ identifier = identifier_; catalog = catalog_ } : accept_channel_handshake_request)
 
 let make_channel_handshake_summary ?status:(status_ : handshake_status option)
     ?updated_at:(updated_at_ : date_time option) ?created_at:(created_at_ : date_time option)
@@ -372,98 +484,6 @@ let make_list_channel_handshakes_request ?next_token:(next_token_ : next_token o
    }
     : list_channel_handshakes_request)
 
-let make_get_relationship_response
-    ?relationship_detail:(relationship_detail_ : relationship_detail option) () =
-  ({ relationship_detail = relationship_detail_ } : get_relationship_response)
-
-let make_get_relationship_request ~identifier:(identifier_ : relationship_identifier)
-    ~program_management_account_identifier:
-      (program_management_account_identifier_ : program_management_account_identifier)
-    ~catalog:(catalog_ : catalog) () =
-  ({
-     identifier = identifier_;
-     program_management_account_identifier = program_management_account_identifier_;
-     catalog = catalog_;
-   }
-    : get_relationship_request)
-
-let make_delete_relationship_response () = (() : unit)
-
-let make_delete_relationship_request ?client_token:(client_token_ : client_token option)
-    ~program_management_account_identifier:
-      (program_management_account_identifier_ : program_management_account_identifier)
-    ~identifier:(identifier_ : relationship_identifier) ~catalog:(catalog_ : catalog) () =
-  ({
-     client_token = client_token_;
-     program_management_account_identifier = program_management_account_identifier_;
-     identifier = identifier_;
-     catalog = catalog_;
-   }
-    : delete_relationship_request)
-
-let make_delete_program_management_account_response () = (() : unit)
-
-let make_delete_program_management_account_request
-    ?client_token:(client_token_ : client_token option)
-    ~identifier:(identifier_ : program_management_account_identifier) ~catalog:(catalog_ : catalog)
-    () =
-  ({ client_token = client_token_; identifier = identifier_; catalog = catalog_ }
-    : delete_program_management_account_request)
-
-let make_create_relationship_detail ?id:(id_ : relationship_id option) ?arn:(arn_ : arn option) () =
-  ({ id = id_; arn = arn_ } : create_relationship_detail)
-
-let make_create_relationship_response
-    ?relationship_detail:(relationship_detail_ : create_relationship_detail option) () =
-  ({ relationship_detail = relationship_detail_ } : create_relationship_response)
-
-let make_create_relationship_request
-    ?requested_support_plan:(requested_support_plan_ : support_plan option)
-    ?tags:(tags_ : tag_list option) ?client_token:(client_token_ : client_token option)
-    ?resale_account_model:(resale_account_model_ : resale_account_model option)
-    ~sector:(sector_ : sector) ~display_name:(display_name_ : relationship_display_name)
-    ~associated_account_id:(associated_account_id_ : account_id)
-    ~program_management_account_identifier:
-      (program_management_account_identifier_ : program_management_account_identifier)
-    ~association_type:(association_type_ : association_type) ~catalog:(catalog_ : catalog) () =
-  ({
-     requested_support_plan = requested_support_plan_;
-     tags = tags_;
-     client_token = client_token_;
-     sector = sector_;
-     resale_account_model = resale_account_model_;
-     display_name = display_name_;
-     associated_account_id = associated_account_id_;
-     program_management_account_identifier = program_management_account_identifier_;
-     association_type = association_type_;
-     catalog = catalog_;
-   }
-    : create_relationship_request)
-
-let make_create_program_management_account_detail ?arn:(arn_ : arn option)
-    ?id:(id_ : program_management_account_id option) () =
-  ({ arn = arn_; id = id_ } : create_program_management_account_detail)
-
-let make_create_program_management_account_response
-    ?program_management_account_detail:
-      (program_management_account_detail_ : create_program_management_account_detail option) () =
-  ({ program_management_account_detail = program_management_account_detail_ }
-    : create_program_management_account_response)
-
-let make_create_program_management_account_request ?tags:(tags_ : tag_list option)
-    ?client_token:(client_token_ : client_token option) ~account_id:(account_id_ : account_id)
-    ~display_name:(display_name_ : program_management_account_display_name)
-    ~program:(program_ : program) ~catalog:(catalog_ : catalog) () =
-  ({
-     tags = tags_;
-     client_token = client_token_;
-     account_id = account_id_;
-     display_name = display_name_;
-     program = program_;
-     catalog = catalog_;
-   }
-    : create_program_management_account_request)
-
 let make_create_channel_handshake_detail ?arn:(arn_ : arn option)
     ?id:(id_ : channel_handshake_id option) () =
   ({ arn = arn_; id = id_ } : create_channel_handshake_detail)
@@ -489,28 +509,8 @@ let make_create_channel_handshake_request ?tags:(tags_ : tag_list option)
    }
     : create_channel_handshake_request)
 
-let make_cancel_channel_handshake_detail ?status:(status_ : handshake_status option)
-    ?arn:(arn_ : arn option) ?id:(id_ : channel_handshake_id option) () =
-  ({ status = status_; arn = arn_; id = id_ } : cancel_channel_handshake_detail)
+let make_list_tags_for_resource_response ?tags:(tags_ : tag_list option) () =
+  ({ tags = tags_ } : list_tags_for_resource_response)
 
-let make_cancel_channel_handshake_response
-    ?channel_handshake_detail:(channel_handshake_detail_ : cancel_channel_handshake_detail option)
-    () =
-  ({ channel_handshake_detail = channel_handshake_detail_ } : cancel_channel_handshake_response)
-
-let make_cancel_channel_handshake_request ~identifier:(identifier_ : channel_handshake_identifier)
-    ~catalog:(catalog_ : catalog) () =
-  ({ identifier = identifier_; catalog = catalog_ } : cancel_channel_handshake_request)
-
-let make_accept_channel_handshake_detail ?status:(status_ : handshake_status option)
-    ?arn:(arn_ : arn option) ?id:(id_ : channel_handshake_id option) () =
-  ({ status = status_; arn = arn_; id = id_ } : accept_channel_handshake_detail)
-
-let make_accept_channel_handshake_response
-    ?channel_handshake_detail:(channel_handshake_detail_ : accept_channel_handshake_detail option)
-    () =
-  ({ channel_handshake_detail = channel_handshake_detail_ } : accept_channel_handshake_response)
-
-let make_accept_channel_handshake_request ~identifier:(identifier_ : channel_handshake_identifier)
-    ~catalog:(catalog_ : catalog) () =
-  ({ identifier = identifier_; catalog = catalog_ } : accept_channel_handshake_request)
+let make_list_tags_for_resource_request ~resource_arn:(resource_arn_ : taggable_arn) () =
+  ({ resource_arn = resource_arn_ } : list_tags_for_resource_request)

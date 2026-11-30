@@ -767,74 +767,127 @@ type nonrec partner_domain = {
 
 type nonrec partner_domain_list = partner_domain list [@@ocaml.doc ""]
 
-type nonrec list_tags_for_resource_response = {
-  tags : tag_list option; [@ocaml.doc "A list of tags associated with the specified resource."]
-  resource_arn : taggable_resource_arn;
+type nonrec get_profile_visibility_response = {
+  profile_id : partner_profile_id; [@ocaml.doc "The unique identifier of the partner profile."]
+  visibility : profile_visibility;
       [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the resource that the tags are associated with."]
+        "The visibility setting for the partner profile (public, private, restricted, etc.)."]
+  id : partner_id; [@ocaml.doc "The unique identifier of the partner account."]
+  arn : partner_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the partner account."]
+  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
 }
 [@@ocaml.doc ""]
 
-type nonrec list_tags_for_resource_request = {
-  resource_arn : taggable_resource_arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the resource to list tags for."]
+type nonrec get_profile_visibility_request = {
+  identifier : partner_identifier; [@ocaml.doc "The unique identifier of the partner account."]
+  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
 }
 [@@ocaml.doc ""]
 
-type nonrec get_verification_response = {
-  completed_at : date_time option;
+type nonrec get_profile_update_task_response = {
+  error_detail_list : error_detail_list option;
+      [@ocaml.doc "A list of error details if any errors occurred during the profile update task."]
+  ended_at : date_time option;
+      [@ocaml.doc "The timestamp when the profile update task was completed or failed."]
+  status : profile_task_status;
       [@ocaml.doc
-        "The timestamp when the verification process was completed. This field is null if the \
-         verification is still in progress."]
-  started_at : date_time; [@ocaml.doc "The timestamp when the verification process was initiated."]
-  verification_response_details : verification_response_details;
-      [@ocaml.doc
-        "Detailed response information specific to the type of verification performed, including \
-         any verification-specific data or results."]
-  verification_status_reason : verification_status_reason option;
-      [@ocaml.doc
-        "Additional information explaining the current verification status, particularly useful \
-         when the status indicates a failure or requires additional action."]
-  verification_status : verification_status;
-      [@ocaml.doc
-        "The current status of the verification process. Possible values include pending, \
-         in-progress, completed, failed, or expired."]
-  verification_type : verification_type;
-      [@ocaml.doc "The type of verification that was requested and processed."]
+        "The current status of the profile update task (in progress, completed, failed, etc.)."]
+  started_at : date_time; [@ocaml.doc "The timestamp when the profile update task was started."]
+  task_details : task_details;
+      [@ocaml.doc "The details of the profile update task including what changes are being made."]
+  task_id : profile_task_id; [@ocaml.doc "The unique identifier of the profile update task."]
+  id : partner_id; [@ocaml.doc "The unique identifier of the partner account."]
+  arn : partner_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the profile update task."]
+  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
 }
 [@@ocaml.doc ""]
 
-type nonrec get_verification_request = {
-  verification_type : verification_type;
-      [@ocaml.doc
-        "The type of verification to retrieve information for. Valid values include business \
-         verification for company registration details and registrant verification for individual \
-         identity confirmation."]
+type nonrec get_profile_update_task_request = {
+  identifier : partner_identifier; [@ocaml.doc "The unique identifier of the partner account."]
+  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
 }
 [@@ocaml.doc ""]
 
-type nonrec partner = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec account_summary = {
-  name : unicode_string; [@ocaml.doc "The name associated with the AWS account."]
+type nonrec get_alliance_lead_contact_response = {
+  alliance_lead_contact : alliance_lead_contact;
+      [@ocaml.doc
+        "The alliance lead contact information including name, email, and business title."]
+  id : partner_id; [@ocaml.doc "The unique identifier of the partner account."]
+  arn : partner_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the partner account."]
+  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
 }
-[@@ocaml.doc "Summary information about an AWS account."]
+[@@ocaml.doc ""]
 
-type nonrec participant =
-  | Account of account_summary [@ocaml.doc "The AWS account information for the participant."]
-  | SellerProfile of seller_profile_summary
-      [@ocaml.doc "The seller profile information for the participant."]
-  | PartnerProfile of partner_profile_summary
-      [@ocaml.doc "The partner profile information for the participant."]
-  | Unknown_value of string
-      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
-[@@ocaml.doc
-  "Represents a participant in a partner connection, containing their profile and account \
-   information."]
+type nonrec get_alliance_lead_contact_request = {
+  identifier : partner_identifier; [@ocaml.doc "The unique identifier of the partner account."]
+  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
+}
+[@@ocaml.doc ""]
+
+type nonrec disassociate_aws_training_certification_email_domain_response = unit [@@ocaml.doc ""]
+
+type nonrec disassociate_aws_training_certification_email_domain_request = {
+  domain_name : domain_name;
+      [@ocaml.doc "The domain name to disassociate from AWS training and certification."]
+  client_token : client_token option;
+      [@ocaml.doc
+        "A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
+         request."]
+  identifier : partner_identifier; [@ocaml.doc "The unique identifier of the partner account."]
+  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
+}
+[@@ocaml.doc ""]
+
+type nonrec cancel_profile_update_task_response = {
+  error_detail_list : error_detail_list option;
+      [@ocaml.doc "A list of error details if any errors occurred during the profile update task."]
+  ended_at : date_time option;
+      [@ocaml.doc "The timestamp when the profile update task was ended (canceled)."]
+  status : profile_task_status;
+      [@ocaml.doc "The current status of the profile update task (canceled)."]
+  started_at : date_time; [@ocaml.doc "The timestamp when the profile update task was started."]
+  task_details : task_details;
+      [@ocaml.doc "The details of the profile update task that was canceled."]
+  task_id : profile_task_id;
+      [@ocaml.doc "The unique identifier of the canceled profile update task."]
+  id : partner_id; [@ocaml.doc "The unique identifier of the partner account."]
+  arn : partner_arn;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the canceled profile update task."]
+  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
+}
+[@@ocaml.doc ""]
+
+type nonrec cancel_profile_update_task_request = {
+  task_id : profile_task_id;
+      [@ocaml.doc "The unique identifier of the profile update task to cancel."]
+  client_token : client_token option;
+      [@ocaml.doc
+        "A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
+         request."]
+  identifier : partner_identifier; [@ocaml.doc "The unique identifier of the partner account."]
+  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
+}
+[@@ocaml.doc ""]
+
+type nonrec associate_aws_training_certification_email_domain_response = unit [@@ocaml.doc ""]
+
+type nonrec associate_aws_training_certification_email_domain_request = {
+  email_verification_code : email_verification_code;
+      [@ocaml.doc "The verification code sent to the email address to confirm domain ownership."]
+  email : email;
+      [@ocaml.doc
+        "The email address used to verify domain ownership for AWS training and certification \
+         association."]
+  client_token : client_token option;
+      [@ocaml.doc
+        "A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
+         request."]
+  identifier : partner_identifier; [@ocaml.doc "The unique identifier of the partner account."]
+  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
+}
+[@@ocaml.doc ""]
 
 type nonrec next_token = string [@@ocaml.doc ""]
-
-type nonrec max_results = int [@@ocaml.doc ""]
 
 type nonrec list_partners_response = {
   next_token : next_token option;
@@ -853,6 +906,76 @@ type nonrec list_partners_request = {
 }
 [@@ocaml.doc ""]
 
+type nonrec get_partner_response = {
+  aws_training_certification_email_domains : partner_domain_list option;
+      [@ocaml.doc
+        "The list of verified email domains associated with AWS training and certification \
+         credentials for the partner organization."]
+  profile : partner_profile;
+      [@ocaml.doc
+        "The partner profile information including display name, description, and other public \
+         details."]
+  created_at : date_time; [@ocaml.doc "The timestamp when the partner account was created."]
+  legal_name : sensitive_unicode_string; [@ocaml.doc "The legal name of the partner organization."]
+  id : partner_id; [@ocaml.doc "The unique identifier of the partner account."]
+  arn : partner_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the partner account."]
+  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_partner_request = {
+  identifier : partner_identifier;
+      [@ocaml.doc "The unique identifier of the partner account to retrieve."]
+  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_partner_response = {
+  alliance_lead_contact : alliance_lead_contact;
+      [@ocaml.doc "The alliance lead contact information for the partner account."]
+  aws_training_certification_email_domains : partner_domain_list option;
+      [@ocaml.doc
+        "The list of verified email domains associated with AWS training and certification \
+         credentials for the partner organization."]
+  profile : partner_profile;
+      [@ocaml.doc
+        "The partner profile information including display name, description, and other public \
+         details."]
+  created_at : date_time; [@ocaml.doc "The timestamp when the partner account was created."]
+  legal_name : sensitive_unicode_string; [@ocaml.doc "The legal name of the partner organization."]
+  id : partner_id; [@ocaml.doc "The unique identifier of the created partner account."]
+  arn : partner_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the created partner account."]
+  catalog : catalog; [@ocaml.doc "The catalog identifier where the partner account was created."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_partner_request = {
+  tags : tag_list option;
+      [@ocaml.doc
+        "A list of tags to associate with the partner account for organization and billing \
+         purposes."]
+  email_verification_code : email_verification_code;
+      [@ocaml.doc
+        "The verification code sent to the alliance lead contact's email to confirm account \
+         creation."]
+  alliance_lead_contact : alliance_lead_contact;
+      [@ocaml.doc "The primary contact person for alliance and partnership matters."]
+  primary_solution_type : primary_solution_type;
+      [@ocaml.doc
+        "The primary type of solution or service the partner provides (e.g., consulting, software, \
+         managed services)."]
+  legal_name : sensitive_unicode_string;
+      [@ocaml.doc "The legal name of the organization becoming a partner."]
+  client_token : client_token option;
+      [@ocaml.doc
+        "A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
+         request."]
+  catalog : catalog; [@ocaml.doc "The catalog identifier where the partner account will be created."]
+}
+[@@ocaml.doc ""]
+
+type nonrec partner = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
 type nonrec connection_arn = string [@@ocaml.doc ""]
 
 type nonrec aws_account_id = string [@@ocaml.doc ""]
@@ -861,6 +984,70 @@ type nonrec connection_type_status =
   | CANCELED [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec account_summary = {
+  name : unicode_string; [@ocaml.doc "The name associated with the AWS account."]
+}
+[@@ocaml.doc "Summary information about an AWS account."]
+
+type nonrec participant =
+  | Account of account_summary [@ocaml.doc "The AWS account information for the participant."]
+  | SellerProfile of seller_profile_summary
+      [@ocaml.doc "The seller profile information for the participant."]
+  | PartnerProfile of partner_profile_summary
+      [@ocaml.doc "The partner profile information for the participant."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
+[@@ocaml.doc
+  "Represents a participant in a partner connection, containing their profile and account \
+   information."]
+
+type nonrec connection_type_detail = {
+  other_participant : participant;
+      [@ocaml.doc "Information about the other participant in this connection type."]
+  canceled_by : aws_account_id option;
+      [@ocaml.doc "The AWS account ID of the participant who cancelled this connection type."]
+  canceled_at : date_time option;
+      [@ocaml.doc "The timestamp when this connection type was cancelled, if applicable."]
+  status : connection_type_status; [@ocaml.doc "The current status of this connection type."]
+  inviter_name : sensitive_unicode_string;
+      [@ocaml.doc "The name of the person who initiated this connection type."]
+  inviter_email : email;
+      [@ocaml.doc "The email address of the person who initiated this connection type."]
+  created_at : date_time; [@ocaml.doc "The timestamp when this connection type was created."]
+}
+[@@ocaml.doc "Detailed information about a specific connection type within a connection."]
+
+type nonrec connection_type_detail_map = (connection_type * connection_type_detail) list
+[@@ocaml.doc ""]
+
+type nonrec cancel_connection_response = {
+  connection_types : connection_type_detail_map;
+      [@ocaml.doc "The list of connection types that were active before cancellation."]
+  updated_at : date_time;
+      [@ocaml.doc "The timestamp when the connection was last updated (canceled)."]
+  other_participant_account_id : aws_account_id;
+      [@ocaml.doc "The AWS account ID of the other participant in the canceled connection."]
+  arn : connection_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the canceled connection."]
+  id : connection_id; [@ocaml.doc "The unique identifier of the canceled connection."]
+  catalog : catalog; [@ocaml.doc "The catalog identifier where the connection was canceled."]
+}
+[@@ocaml.doc ""]
+
+type nonrec cancel_connection_request = {
+  client_token : client_token;
+      [@ocaml.doc
+        "A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
+         request."]
+  reason : Smaws_Lib.Smithy_api.Types.string_;
+      [@ocaml.doc "The reason for canceling the connection, providing context for the termination."]
+  connection_type : connection_type;
+      [@ocaml.doc
+        "The type of connection to cancel (e.g., reseller, distributor, technology partner)."]
+  identifier : connection_id; [@ocaml.doc "The unique identifier of the connection to cancel."]
+  catalog : catalog; [@ocaml.doc "The catalog identifier where the connection exists."]
+}
 [@@ocaml.doc ""]
 
 type nonrec connection_type_summary = {
@@ -899,6 +1086,8 @@ type nonrec list_connections_response = {
 
 type nonrec connection_type_filter = string [@@ocaml.doc ""]
 
+type nonrec max_results = int [@@ocaml.doc ""]
+
 type nonrec list_connections_request = {
   other_participant_identifiers : participant_identifier_list option;
       [@ocaml.doc "Filter results by specific participant identifiers."]
@@ -910,6 +1099,122 @@ type nonrec list_connections_request = {
   next_token : next_token option;
       [@ocaml.doc "The token for retrieving the next page of results in paginated responses."]
   catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_connection_response = {
+  connection_types : connection_type_detail_map;
+      [@ocaml.doc "The list of connection types active between the partners."]
+  updated_at : date_time; [@ocaml.doc "The timestamp when the connection was last updated."]
+  other_participant_account_id : aws_account_id;
+      [@ocaml.doc "The AWS account ID of the other participant in the connection."]
+  arn : connection_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the connection."]
+  id : connection_id; [@ocaml.doc "The unique identifier of the connection."]
+  catalog : catalog; [@ocaml.doc "The catalog identifier where the connection exists."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_connection_request = {
+  identifier : connection_id; [@ocaml.doc "The unique identifier of the connection to retrieve."]
+  catalog : catalog; [@ocaml.doc "The catalog identifier where the connection exists."]
+}
+[@@ocaml.doc ""]
+
+type nonrec connection_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec get_connection_preferences_response = {
+  revision : revision;
+      [@ocaml.doc "The revision number of the connection preferences for optimistic locking."]
+  updated_at : date_time;
+      [@ocaml.doc "The timestamp when the connection preferences were last updated."]
+  excluded_participant_ids : participant_identifier_list option;
+      [@ocaml.doc
+        "A list of participant IDs that are excluded from connection requests or interactions."]
+  access_type : access_type;
+      [@ocaml.doc
+        "The access type setting for connections (e.g., open, restricted, invitation-only)."]
+  arn : connection_preferences_arn;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the connection preferences."]
+  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_connection_preferences_request = {
+  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
+}
+[@@ocaml.doc ""]
+
+type nonrec connection_preferences = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec cancel_connection_invitation_response = {
+  inviter_name : sensitive_unicode_string;
+      [@ocaml.doc "The name of the person who sent the connection invitation."]
+  inviter_email : email;
+      [@ocaml.doc "The email address of the person who sent the connection invitation."]
+  invitation_message : unicode_string_including_new_line;
+      [@ocaml.doc "The message that was included with the original connection invitation."]
+  status : invitation_status;
+      [@ocaml.doc "The current status of the connection invitation (canceled)."]
+  participant_type : participant_type;
+      [@ocaml.doc "The type of participant (inviter or invitee) in the connection invitation."]
+  other_participant_identifier : participant_identifier;
+      [@ocaml.doc "The identifier of the other participant who was invited to connect."]
+  expires_at : date_time option;
+      [@ocaml.doc
+        "The timestamp when the connection invitation would have expired if not canceled."]
+  updated_at : date_time;
+      [@ocaml.doc "The timestamp when the connection invitation was last updated (canceled)."]
+  created_at : date_time;
+      [@ocaml.doc "The timestamp when the connection invitation was originally created."]
+  connection_type : connection_type;
+      [@ocaml.doc "The type of connection that was being invited for."]
+  connection_id : connection_id option;
+      [@ocaml.doc "The identifier of the connection associated with the canceled invitation."]
+  arn : connection_invitation_arn;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the canceled connection invitation."]
+  id : connection_invitation_id;
+      [@ocaml.doc "The unique identifier of the canceled connection invitation."]
+  catalog : catalog;
+      [@ocaml.doc "The catalog identifier where the connection invitation was canceled."]
+}
+[@@ocaml.doc ""]
+
+type nonrec cancel_connection_invitation_request = {
+  client_token : client_token;
+      [@ocaml.doc
+        "A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
+         request."]
+  identifier : connection_invitation_id;
+      [@ocaml.doc "The unique identifier of the connection invitation to cancel."]
+  catalog : catalog; [@ocaml.doc "The catalog identifier where the connection invitation exists."]
+}
+[@@ocaml.doc ""]
+
+type nonrec connection = {
+  connection_types : connection_type_detail_map; [@ocaml.doc "The type of connection."]
+  updated_at : date_time; [@ocaml.doc "The timestamp when the connection was last updated."]
+  other_participant_account_id : aws_account_id;
+      [@ocaml.doc "The AWS account ID of the other participant in the connection."]
+  arn : connection_arn; [@ocaml.doc "The AWS Resource Name (ARN) of the connection."]
+  id : connection_id; [@ocaml.doc "The unique identifier of the connection."]
+  catalog : catalog; [@ocaml.doc "The catalog identifier that the connection belongs to."]
+}
+[@@ocaml.doc "Base structure containing common connection properties."]
+
+type nonrec accept_connection_invitation_response = {
+  connection : connection;
+      [@ocaml.doc "The details of the accepted connection between the two partners."]
+}
+[@@ocaml.doc ""]
+
+type nonrec accept_connection_invitation_request = {
+  client_token : client_token;
+      [@ocaml.doc
+        "A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
+         request."]
+  identifier : connection_invitation_id;
+      [@ocaml.doc "The unique identifier of the connection invitation to accept."]
+  catalog : catalog; [@ocaml.doc "The catalog identifier where the connection invitation exists."]
 }
 [@@ocaml.doc ""]
 
@@ -966,130 +1271,6 @@ type nonrec list_connection_invitations_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec get_profile_visibility_response = {
-  profile_id : partner_profile_id; [@ocaml.doc "The unique identifier of the partner profile."]
-  visibility : profile_visibility;
-      [@ocaml.doc
-        "The visibility setting for the partner profile (public, private, restricted, etc.)."]
-  id : partner_id; [@ocaml.doc "The unique identifier of the partner account."]
-  arn : partner_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the partner account."]
-  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_profile_visibility_request = {
-  identifier : partner_identifier; [@ocaml.doc "The unique identifier of the partner account."]
-  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_profile_update_task_response = {
-  error_detail_list : error_detail_list option;
-      [@ocaml.doc "A list of error details if any errors occurred during the profile update task."]
-  ended_at : date_time option;
-      [@ocaml.doc "The timestamp when the profile update task was completed or failed."]
-  status : profile_task_status;
-      [@ocaml.doc
-        "The current status of the profile update task (in progress, completed, failed, etc.)."]
-  started_at : date_time; [@ocaml.doc "The timestamp when the profile update task was started."]
-  task_details : task_details;
-      [@ocaml.doc "The details of the profile update task including what changes are being made."]
-  task_id : profile_task_id; [@ocaml.doc "The unique identifier of the profile update task."]
-  id : partner_id; [@ocaml.doc "The unique identifier of the partner account."]
-  arn : partner_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the profile update task."]
-  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_profile_update_task_request = {
-  identifier : partner_identifier; [@ocaml.doc "The unique identifier of the partner account."]
-  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_partner_response = {
-  aws_training_certification_email_domains : partner_domain_list option;
-      [@ocaml.doc
-        "The list of verified email domains associated with AWS training and certification \
-         credentials for the partner organization."]
-  profile : partner_profile;
-      [@ocaml.doc
-        "The partner profile information including display name, description, and other public \
-         details."]
-  created_at : date_time; [@ocaml.doc "The timestamp when the partner account was created."]
-  legal_name : sensitive_unicode_string; [@ocaml.doc "The legal name of the partner organization."]
-  id : partner_id; [@ocaml.doc "The unique identifier of the partner account."]
-  arn : partner_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the partner account."]
-  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_partner_request = {
-  identifier : partner_identifier;
-      [@ocaml.doc "The unique identifier of the partner account to retrieve."]
-  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
-}
-[@@ocaml.doc ""]
-
-type nonrec connection_type_detail = {
-  other_participant : participant;
-      [@ocaml.doc "Information about the other participant in this connection type."]
-  canceled_by : aws_account_id option;
-      [@ocaml.doc "The AWS account ID of the participant who cancelled this connection type."]
-  canceled_at : date_time option;
-      [@ocaml.doc "The timestamp when this connection type was cancelled, if applicable."]
-  status : connection_type_status; [@ocaml.doc "The current status of this connection type."]
-  inviter_name : sensitive_unicode_string;
-      [@ocaml.doc "The name of the person who initiated this connection type."]
-  inviter_email : email;
-      [@ocaml.doc "The email address of the person who initiated this connection type."]
-  created_at : date_time; [@ocaml.doc "The timestamp when this connection type was created."]
-}
-[@@ocaml.doc "Detailed information about a specific connection type within a connection."]
-
-type nonrec connection_type_detail_map = (connection_type * connection_type_detail) list
-[@@ocaml.doc ""]
-
-type nonrec get_connection_response = {
-  connection_types : connection_type_detail_map;
-      [@ocaml.doc "The list of connection types active between the partners."]
-  updated_at : date_time; [@ocaml.doc "The timestamp when the connection was last updated."]
-  other_participant_account_id : aws_account_id;
-      [@ocaml.doc "The AWS account ID of the other participant in the connection."]
-  arn : connection_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the connection."]
-  id : connection_id; [@ocaml.doc "The unique identifier of the connection."]
-  catalog : catalog; [@ocaml.doc "The catalog identifier where the connection exists."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_connection_request = {
-  identifier : connection_id; [@ocaml.doc "The unique identifier of the connection to retrieve."]
-  catalog : catalog; [@ocaml.doc "The catalog identifier where the connection exists."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_connection_preferences_response = {
-  revision : revision;
-      [@ocaml.doc "The revision number of the connection preferences for optimistic locking."]
-  updated_at : date_time;
-      [@ocaml.doc "The timestamp when the connection preferences were last updated."]
-  excluded_participant_ids : participant_identifier_list option;
-      [@ocaml.doc
-        "A list of participant IDs that are excluded from connection requests or interactions."]
-  access_type : access_type;
-      [@ocaml.doc
-        "The access type setting for connections (e.g., open, restricted, invitation-only)."]
-  arn : connection_preferences_arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the connection preferences."]
-  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_connection_preferences_request = {
-  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
-}
-[@@ocaml.doc ""]
-
 type nonrec get_connection_invitation_response = {
   inviter_name : sensitive_unicode_string;
       [@ocaml.doc "The name of the person who sent the connection invitation."]
@@ -1122,80 +1303,6 @@ type nonrec get_connection_invitation_request = {
   identifier : connection_invitation_id;
       [@ocaml.doc "The unique identifier of the connection invitation to retrieve."]
   catalog : catalog; [@ocaml.doc "The catalog identifier where the connection invitation exists."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_alliance_lead_contact_response = {
-  alliance_lead_contact : alliance_lead_contact;
-      [@ocaml.doc
-        "The alliance lead contact information including name, email, and business title."]
-  id : partner_id; [@ocaml.doc "The unique identifier of the partner account."]
-  arn : partner_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the partner account."]
-  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_alliance_lead_contact_request = {
-  identifier : partner_identifier; [@ocaml.doc "The unique identifier of the partner account."]
-  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
-}
-[@@ocaml.doc ""]
-
-type nonrec disassociate_aws_training_certification_email_domain_response = unit [@@ocaml.doc ""]
-
-type nonrec disassociate_aws_training_certification_email_domain_request = {
-  domain_name : domain_name;
-      [@ocaml.doc "The domain name to disassociate from AWS training and certification."]
-  client_token : client_token option;
-      [@ocaml.doc
-        "A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
-         request."]
-  identifier : partner_identifier; [@ocaml.doc "The unique identifier of the partner account."]
-  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_partner_response = {
-  alliance_lead_contact : alliance_lead_contact;
-      [@ocaml.doc "The alliance lead contact information for the partner account."]
-  aws_training_certification_email_domains : partner_domain_list option;
-      [@ocaml.doc
-        "The list of verified email domains associated with AWS training and certification \
-         credentials for the partner organization."]
-  profile : partner_profile;
-      [@ocaml.doc
-        "The partner profile information including display name, description, and other public \
-         details."]
-  created_at : date_time; [@ocaml.doc "The timestamp when the partner account was created."]
-  legal_name : sensitive_unicode_string; [@ocaml.doc "The legal name of the partner organization."]
-  id : partner_id; [@ocaml.doc "The unique identifier of the created partner account."]
-  arn : partner_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the created partner account."]
-  catalog : catalog; [@ocaml.doc "The catalog identifier where the partner account was created."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_partner_request = {
-  tags : tag_list option;
-      [@ocaml.doc
-        "A list of tags to associate with the partner account for organization and billing \
-         purposes."]
-  email_verification_code : email_verification_code;
-      [@ocaml.doc
-        "The verification code sent to the alliance lead contact's email to confirm account \
-         creation."]
-  alliance_lead_contact : alliance_lead_contact;
-      [@ocaml.doc "The primary contact person for alliance and partnership matters."]
-  primary_solution_type : primary_solution_type;
-      [@ocaml.doc
-        "The primary type of solution or service the partner provides (e.g., consulting, software, \
-         managed services)."]
-  legal_name : sensitive_unicode_string;
-      [@ocaml.doc "The legal name of the organization becoming a partner."]
-  client_token : client_token option;
-      [@ocaml.doc
-        "A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
-         request."]
-  catalog : catalog; [@ocaml.doc "The catalog identifier where the partner account will be created."]
 }
 [@@ocaml.doc ""]
 
@@ -1252,157 +1359,50 @@ type nonrec create_connection_invitation_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec connection_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec connection_preferences = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
 type nonrec connection_invitation = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
-type nonrec connection = {
-  connection_types : connection_type_detail_map; [@ocaml.doc "The type of connection."]
-  updated_at : date_time; [@ocaml.doc "The timestamp when the connection was last updated."]
-  other_participant_account_id : aws_account_id;
-      [@ocaml.doc "The AWS account ID of the other participant in the connection."]
-  arn : connection_arn; [@ocaml.doc "The AWS Resource Name (ARN) of the connection."]
-  id : connection_id; [@ocaml.doc "The unique identifier of the connection."]
-  catalog : catalog; [@ocaml.doc "The catalog identifier that the connection belongs to."]
-}
-[@@ocaml.doc "Base structure containing common connection properties."]
-
-type nonrec cancel_profile_update_task_response = {
-  error_detail_list : error_detail_list option;
-      [@ocaml.doc "A list of error details if any errors occurred during the profile update task."]
-  ended_at : date_time option;
-      [@ocaml.doc "The timestamp when the profile update task was ended (canceled)."]
-  status : profile_task_status;
-      [@ocaml.doc "The current status of the profile update task (canceled)."]
-  started_at : date_time; [@ocaml.doc "The timestamp when the profile update task was started."]
-  task_details : task_details;
-      [@ocaml.doc "The details of the profile update task that was canceled."]
-  task_id : profile_task_id;
-      [@ocaml.doc "The unique identifier of the canceled profile update task."]
-  id : partner_id; [@ocaml.doc "The unique identifier of the partner account."]
-  arn : partner_arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the canceled profile update task."]
-  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
+type nonrec list_tags_for_resource_response = {
+  tags : tag_list option; [@ocaml.doc "A list of tags associated with the specified resource."]
+  resource_arn : taggable_resource_arn;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the resource that the tags are associated with."]
 }
 [@@ocaml.doc ""]
 
-type nonrec cancel_profile_update_task_request = {
-  task_id : profile_task_id;
-      [@ocaml.doc "The unique identifier of the profile update task to cancel."]
-  client_token : client_token option;
-      [@ocaml.doc
-        "A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
-         request."]
-  identifier : partner_identifier; [@ocaml.doc "The unique identifier of the partner account."]
-  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
+type nonrec list_tags_for_resource_request = {
+  resource_arn : taggable_resource_arn;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the resource to list tags for."]
 }
 [@@ocaml.doc ""]
 
-type nonrec cancel_connection_response = {
-  connection_types : connection_type_detail_map;
-      [@ocaml.doc "The list of connection types that were active before cancellation."]
-  updated_at : date_time;
-      [@ocaml.doc "The timestamp when the connection was last updated (canceled)."]
-  other_participant_account_id : aws_account_id;
-      [@ocaml.doc "The AWS account ID of the other participant in the canceled connection."]
-  arn : connection_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the canceled connection."]
-  id : connection_id; [@ocaml.doc "The unique identifier of the canceled connection."]
-  catalog : catalog; [@ocaml.doc "The catalog identifier where the connection was canceled."]
+type nonrec get_verification_response = {
+  completed_at : date_time option;
+      [@ocaml.doc
+        "The timestamp when the verification process was completed. This field is null if the \
+         verification is still in progress."]
+  started_at : date_time; [@ocaml.doc "The timestamp when the verification process was initiated."]
+  verification_response_details : verification_response_details;
+      [@ocaml.doc
+        "Detailed response information specific to the type of verification performed, including \
+         any verification-specific data or results."]
+  verification_status_reason : verification_status_reason option;
+      [@ocaml.doc
+        "Additional information explaining the current verification status, particularly useful \
+         when the status indicates a failure or requires additional action."]
+  verification_status : verification_status;
+      [@ocaml.doc
+        "The current status of the verification process. Possible values include pending, \
+         in-progress, completed, failed, or expired."]
+  verification_type : verification_type;
+      [@ocaml.doc "The type of verification that was requested and processed."]
 }
 [@@ocaml.doc ""]
 
-type nonrec cancel_connection_request = {
-  client_token : client_token;
+type nonrec get_verification_request = {
+  verification_type : verification_type;
       [@ocaml.doc
-        "A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
-         request."]
-  reason : Smaws_Lib.Smithy_api.Types.string_;
-      [@ocaml.doc "The reason for canceling the connection, providing context for the termination."]
-  connection_type : connection_type;
-      [@ocaml.doc
-        "The type of connection to cancel (e.g., reseller, distributor, technology partner)."]
-  identifier : connection_id; [@ocaml.doc "The unique identifier of the connection to cancel."]
-  catalog : catalog; [@ocaml.doc "The catalog identifier where the connection exists."]
-}
-[@@ocaml.doc ""]
-
-type nonrec cancel_connection_invitation_response = {
-  inviter_name : sensitive_unicode_string;
-      [@ocaml.doc "The name of the person who sent the connection invitation."]
-  inviter_email : email;
-      [@ocaml.doc "The email address of the person who sent the connection invitation."]
-  invitation_message : unicode_string_including_new_line;
-      [@ocaml.doc "The message that was included with the original connection invitation."]
-  status : invitation_status;
-      [@ocaml.doc "The current status of the connection invitation (canceled)."]
-  participant_type : participant_type;
-      [@ocaml.doc "The type of participant (inviter or invitee) in the connection invitation."]
-  other_participant_identifier : participant_identifier;
-      [@ocaml.doc "The identifier of the other participant who was invited to connect."]
-  expires_at : date_time option;
-      [@ocaml.doc
-        "The timestamp when the connection invitation would have expired if not canceled."]
-  updated_at : date_time;
-      [@ocaml.doc "The timestamp when the connection invitation was last updated (canceled)."]
-  created_at : date_time;
-      [@ocaml.doc "The timestamp when the connection invitation was originally created."]
-  connection_type : connection_type;
-      [@ocaml.doc "The type of connection that was being invited for."]
-  connection_id : connection_id option;
-      [@ocaml.doc "The identifier of the connection associated with the canceled invitation."]
-  arn : connection_invitation_arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the canceled connection invitation."]
-  id : connection_invitation_id;
-      [@ocaml.doc "The unique identifier of the canceled connection invitation."]
-  catalog : catalog;
-      [@ocaml.doc "The catalog identifier where the connection invitation was canceled."]
-}
-[@@ocaml.doc ""]
-
-type nonrec cancel_connection_invitation_request = {
-  client_token : client_token;
-      [@ocaml.doc
-        "A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
-         request."]
-  identifier : connection_invitation_id;
-      [@ocaml.doc "The unique identifier of the connection invitation to cancel."]
-  catalog : catalog; [@ocaml.doc "The catalog identifier where the connection invitation exists."]
-}
-[@@ocaml.doc ""]
-
-type nonrec associate_aws_training_certification_email_domain_response = unit [@@ocaml.doc ""]
-
-type nonrec associate_aws_training_certification_email_domain_request = {
-  email_verification_code : email_verification_code;
-      [@ocaml.doc "The verification code sent to the email address to confirm domain ownership."]
-  email : email;
-      [@ocaml.doc
-        "The email address used to verify domain ownership for AWS training and certification \
-         association."]
-  client_token : client_token option;
-      [@ocaml.doc
-        "A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
-         request."]
-  identifier : partner_identifier; [@ocaml.doc "The unique identifier of the partner account."]
-  catalog : catalog; [@ocaml.doc "The catalog identifier for the partner account."]
-}
-[@@ocaml.doc ""]
-
-type nonrec accept_connection_invitation_response = {
-  connection : connection;
-      [@ocaml.doc "The details of the accepted connection between the two partners."]
-}
-[@@ocaml.doc ""]
-
-type nonrec accept_connection_invitation_request = {
-  client_token : client_token;
-      [@ocaml.doc
-        "A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
-         request."]
-  identifier : connection_invitation_id;
-      [@ocaml.doc "The unique identifier of the connection invitation to accept."]
-  catalog : catalog; [@ocaml.doc "The catalog identifier where the connection invitation exists."]
+        "The type of verification to retrieve information for. Valid values include business \
+         verification for company registration details and registrant verification for individual \
+         identity confirmation."]
 }
 [@@ocaml.doc ""]

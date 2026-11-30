@@ -103,7 +103,32 @@ type nonrec workload_estimate_usage_item = {
 
 type nonrec workload_estimate_usage_items = workload_estimate_usage_item list [@@ocaml.doc ""]
 
-type nonrec workload_estimate_usage = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+type nonrec service_quota_exceeded_exception = {
+  quota_code : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc "The quota code that was exceeded."]
+  service_code : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc "The service code that exceeded quota."]
+  resource_type : Smaws_Lib.Smithy_api.Types.string_;
+      [@ocaml.doc "The type of the resource that exceeded quota."]
+  resource_id : Smaws_Lib.Smithy_api.Types.string_;
+      [@ocaml.doc "The identifier of the resource that exceeded quota."]
+  message : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc ""]
+}
+[@@ocaml.doc "The request would cause you to exceed your service quota."]
+
+type nonrec resource_not_found_exception = {
+  resource_type : Smaws_Lib.Smithy_api.Types.string_;
+      [@ocaml.doc "The type of the resource that was not found."]
+  resource_id : Smaws_Lib.Smithy_api.Types.string_;
+      [@ocaml.doc "The identifier of the resource that was not found."]
+  message : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc ""]
+}
+[@@ocaml.doc "The specified resource was not found."]
+
+type nonrec data_unavailable_exception = {
+  message : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc ""]
+}
+[@@ocaml.doc "The requested data is currently unavailable."]
 
 type nonrec workload_estimate_update_usage_error_code =
   | INTERNAL_SERVER_ERROR [@ocaml.doc ""]
@@ -112,6 +137,247 @@ type nonrec workload_estimate_update_usage_error_code =
   | BAD_REQUEST [@ocaml.doc ""]
   | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
+
+type nonrec batch_update_workload_estimate_usage_error = {
+  error_code : workload_estimate_update_usage_error_code option;
+      [@ocaml.doc "The code associated with the error."]
+  error_message : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc "The message that describes the error."]
+  id : resource_id option; [@ocaml.doc "The ID of the error."]
+}
+[@@ocaml.doc "Represents an error that occurred when updating usage in a workload estimate."]
+
+type nonrec batch_update_workload_estimate_usage_errors =
+  batch_update_workload_estimate_usage_error list
+[@@ocaml.doc ""]
+
+type nonrec batch_update_workload_estimate_usage_response = {
+  errors : batch_update_workload_estimate_usage_errors option;
+      [@ocaml.doc
+        "Returns the list of error reasons and usage line item IDs that could not be updated for \
+         the Workload estimate."]
+  items : workload_estimate_usage_items option;
+      [@ocaml.doc
+        "Returns the list of successful usage line items that were updated for a Workload estimate."]
+}
+[@@ocaml.doc ""]
+
+type nonrec batch_update_workload_estimate_usage_entry = {
+  amount : Smaws_Lib.Smithy_api.Types.double option;
+      [@ocaml.doc "The updated estimated usage amount."]
+  group : usage_group option; [@ocaml.doc "The updated group identifier for the usage estimate."]
+  id : resource_id; [@ocaml.doc "The unique identifier of the usage estimate to update."]
+}
+[@@ocaml.doc "Represents an entry in a batch operation to update workload estimate usage."]
+
+type nonrec batch_update_workload_estimate_usage_entries =
+  batch_update_workload_estimate_usage_entry list
+[@@ocaml.doc ""]
+
+type nonrec batch_update_workload_estimate_usage_request = {
+  usage : batch_update_workload_estimate_usage_entries;
+      [@ocaml.doc
+        "List of usage line amounts and usage group that you want to update in a Workload estimate \
+         identified by the usage ID."]
+  workload_estimate_id : resource_id;
+      [@ocaml.doc "The ID of the Workload estimate for which you want to modify the usage lines."]
+}
+[@@ocaml.doc ""]
+
+type nonrec batch_delete_workload_estimate_usage_error = {
+  error_code : workload_estimate_update_usage_error_code option;
+      [@ocaml.doc "The code associated with the error."]
+  error_message : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc "The message that describes the error."]
+  id : resource_id option; [@ocaml.doc "The ID of the error."]
+}
+[@@ocaml.doc "Represents an error that occurred when deleting usage in a workload estimate."]
+
+type nonrec batch_delete_workload_estimate_usage_errors =
+  batch_delete_workload_estimate_usage_error list
+[@@ocaml.doc ""]
+
+type nonrec batch_delete_workload_estimate_usage_response = {
+  errors : batch_delete_workload_estimate_usage_errors option;
+      [@ocaml.doc
+        "Returns the list of errors reason and the usage item keys that cannot be deleted from the \
+         Workload estimate."]
+}
+[@@ocaml.doc ""]
+
+type nonrec batch_delete_workload_estimate_usage_entries = resource_id list [@@ocaml.doc ""]
+
+type nonrec batch_delete_workload_estimate_usage_request = {
+  ids : batch_delete_workload_estimate_usage_entries;
+      [@ocaml.doc "List of usage that you want to delete from the Workload estimate."]
+  workload_estimate_id : resource_id;
+      [@ocaml.doc "The ID of the Workload estimate for which you want to delete the modeled usage."]
+}
+[@@ocaml.doc ""]
+
+type nonrec conflict_exception = {
+  resource_type : Smaws_Lib.Smithy_api.Types.string_;
+      [@ocaml.doc "The type of the resource that was not found."]
+  resource_id : Smaws_Lib.Smithy_api.Types.string_;
+      [@ocaml.doc "The identifier of the resource that was not found."]
+  message : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc ""]
+}
+[@@ocaml.doc
+  "The request could not be processed because of conflict in the current state of the resource."]
+
+type nonrec key = string [@@ocaml.doc ""]
+
+type nonrec batch_create_workload_estimate_usage_item = {
+  key : key option; [@ocaml.doc "The key of the successfully created entry."]
+  historical_usage : historical_usage_entity option;
+      [@ocaml.doc "Historical usage data associated with this estimate, if available."]
+  status : workload_estimate_cost_status option;
+      [@ocaml.doc "The current status of the created usage estimate."]
+  currency : currency_code option; [@ocaml.doc "The currency of the estimated cost."]
+  cost : Smaws_Lib.Smithy_api.Types.double option;
+      [@ocaml.doc "The estimated cost associated with this usage."]
+  quantity : workload_estimate_usage_quantity option; [@ocaml.doc "The estimated usage quantity."]
+  group : usage_group option; [@ocaml.doc "The group identifier for the created usage estimate."]
+  usage_account_id : account_id option;
+      [@ocaml.doc "The Amazon Web Services account ID associated with the created usage estimate."]
+  id : resource_id option;
+      [@ocaml.doc "The unique identifier assigned to the created usage estimate."]
+  location : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc "The location associated with this usage estimate."]
+  operation : operation; [@ocaml.doc "The specific operation associated with this usage estimate."]
+  usage_type : usage_type; [@ocaml.doc "The type of usage that was estimated."]
+  service_code : service_code;
+      [@ocaml.doc "The Amazon Web Services service code for this usage estimate."]
+}
+[@@ocaml.doc
+  "Represents a successfully created item in a batch operation for workload estimate usage."]
+
+type nonrec batch_create_workload_estimate_usage_items =
+  batch_create_workload_estimate_usage_item list
+[@@ocaml.doc ""]
+
+type nonrec batch_create_workload_estimate_usage_code =
+  | INTERNAL_SERVER_ERROR [@ocaml.doc ""]
+  | CONFLICT [@ocaml.doc ""]
+  | NOT_FOUND [@ocaml.doc ""]
+  | BAD_REQUEST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec batch_create_workload_estimate_usage_error = {
+  error_message : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc "A descriptive message for the error that occurred."]
+  error_code : batch_create_workload_estimate_usage_code option;
+      [@ocaml.doc "The error code associated with the failed operation."]
+  key : key option; [@ocaml.doc "The key of the entry that caused the error."]
+}
+[@@ocaml.doc
+  "Represents an error that occurred during a batch create operation for workload estimate usage."]
+
+type nonrec batch_create_workload_estimate_usage_errors =
+  batch_create_workload_estimate_usage_error list
+[@@ocaml.doc ""]
+
+type nonrec batch_create_workload_estimate_usage_response = {
+  errors : batch_create_workload_estimate_usage_errors option;
+      [@ocaml.doc
+        "Returns the list of errors reason and the usage item keys that cannot be created in the \
+         Workload estimate."]
+  items : batch_create_workload_estimate_usage_items option;
+      [@ocaml.doc
+        "Returns the list of successful usage line items that were created for the Workload \
+         estimate."]
+}
+[@@ocaml.doc ""]
+
+type nonrec batch_create_workload_estimate_usage_entry = {
+  historical_usage : historical_usage_entity option;
+      [@ocaml.doc "Historical usage data associated with this estimate, if available."]
+  amount : Smaws_Lib.Smithy_api.Types.double; [@ocaml.doc "The estimated usage amount."]
+  usage_account_id : account_id;
+      [@ocaml.doc "The Amazon Web Services account ID associated with this usage estimate."]
+  group : usage_group option; [@ocaml.doc "An optional group identifier for the usage estimate."]
+  key : key; [@ocaml.doc "A unique identifier for this entry in the batch operation."]
+  operation : operation; [@ocaml.doc "The specific operation associated with this usage estimate."]
+  usage_type : usage_type; [@ocaml.doc "The type of usage being estimated."]
+  service_code : service_code;
+      [@ocaml.doc "The Amazon Web Services service code for this usage estimate."]
+}
+[@@ocaml.doc "Represents an entry in a batch operation to create workload estimate usage."]
+
+type nonrec batch_create_workload_estimate_usage_entries =
+  batch_create_workload_estimate_usage_entry list
+[@@ocaml.doc ""]
+
+type nonrec client_token = string [@@ocaml.doc ""]
+
+type nonrec batch_create_workload_estimate_usage_request = {
+  client_token : client_token option;
+      [@ocaml.doc
+        "A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
+         request."]
+  usage : batch_create_workload_estimate_usage_entries;
+      [@ocaml.doc "List of usage that you want to model in the Workload estimate."]
+  workload_estimate_id : resource_id;
+      [@ocaml.doc "The ID of the Workload estimate for which you want to create the modeled usage."]
+}
+[@@ocaml.doc ""]
+
+type nonrec next_page_token = string [@@ocaml.doc ""]
+
+type nonrec list_workload_estimate_usage_response = {
+  next_token : next_page_token option;
+      [@ocaml.doc "A token to retrieve the next page of results, if any."]
+  items : workload_estimate_usage_items option;
+      [@ocaml.doc "The list of usage items associated with the workload estimate."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_usage_filter_name =
+  | HISTORICAL_LOCATION [@ocaml.doc ""]
+  | HISTORICAL_OPERATION [@ocaml.doc ""]
+  | HISTORICAL_USAGE_TYPE [@ocaml.doc ""]
+  | HISTORICAL_SERVICE_CODE [@ocaml.doc ""]
+  | HISTORICAL_USAGE_ACCOUNT_ID [@ocaml.doc ""]
+  | USAGE_GROUP [@ocaml.doc ""]
+  | LOCATION [@ocaml.doc ""]
+  | OPERATION [@ocaml.doc ""]
+  | USAGE_TYPE [@ocaml.doc ""]
+  | SERVICE_CODE [@ocaml.doc ""]
+  | USAGE_ACCOUNT_ID [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec list_usage_filter_values = Smaws_Lib.Smithy_api.Types.string_ list [@@ocaml.doc ""]
+
+type nonrec match_option =
+  | CONTAINS [@ocaml.doc ""]
+  | STARTS_WITH [@ocaml.doc ""]
+  | EQUALS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec list_usage_filter = {
+  match_option : match_option option;
+      [@ocaml.doc "The match option for the filter (e.g., equals, contains)."]
+  values : list_usage_filter_values; [@ocaml.doc "The values to filter by."]
+  name : list_usage_filter_name; [@ocaml.doc "The name of the filter attribute."]
+}
+[@@ocaml.doc "Represents a filter for listing usage data."]
+
+type nonrec list_usage_filters = list_usage_filter list [@@ocaml.doc ""]
+
+type nonrec list_workload_estimate_usage_request = {
+  max_results : workload_estimate_usage_max_results option;
+      [@ocaml.doc "The maximum number of results to return per page."]
+  next_token : next_page_token option; [@ocaml.doc "A token to retrieve the next page of results."]
+  filters : list_usage_filters option; [@ocaml.doc "Filters to apply to the list of usage items."]
+  workload_estimate_id : resource_id;
+      [@ocaml.doc "The unique identifier of the workload estimate to list usage for."]
+}
+[@@ocaml.doc ""]
+
+type nonrec workload_estimate_usage = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec workload_estimate_name = string [@@ocaml.doc ""]
 
@@ -152,6 +418,155 @@ type nonrec workload_estimate_summary = {
 [@@ocaml.doc "Provides a summary of a workload estimate."]
 
 type nonrec workload_estimate_summaries = workload_estimate_summary list [@@ocaml.doc ""]
+
+type nonrec list_workload_estimates_response = {
+  next_token : next_page_token option;
+      [@ocaml.doc "A token to retrieve the next page of results, if any."]
+  items : workload_estimate_summaries option;
+      [@ocaml.doc "The list of workload estimates for the account."]
+}
+[@@ocaml.doc ""]
+
+type nonrec filter_timestamp = {
+  before_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
+      [@ocaml.doc "Include results before this timestamp."]
+  after_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
+      [@ocaml.doc "Include results after this timestamp."]
+}
+[@@ocaml.doc "Represents a time-based filter."]
+
+type nonrec list_workload_estimates_filter_name =
+  | NAME [@ocaml.doc ""]
+  | STATUS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec list_workload_estimates_filter_values = Smaws_Lib.Smithy_api.Types.string_ list
+[@@ocaml.doc ""]
+
+type nonrec list_workload_estimates_filter = {
+  match_option : match_option option;
+      [@ocaml.doc "The match option for the filter (e.g., equals, contains)."]
+  values : list_workload_estimates_filter_values; [@ocaml.doc "The values to filter by."]
+  name : list_workload_estimates_filter_name; [@ocaml.doc "The name of the filter attribute."]
+}
+[@@ocaml.doc "Represents a filter for listing workload estimates."]
+
+type nonrec list_workload_estimates_filters = list_workload_estimates_filter list [@@ocaml.doc ""]
+
+type nonrec max_results = int [@@ocaml.doc ""]
+
+type nonrec list_workload_estimates_request = {
+  max_results : max_results option; [@ocaml.doc "The maximum number of results to return per page."]
+  next_token : next_page_token option; [@ocaml.doc "A token to retrieve the next page of results."]
+  filters : list_workload_estimates_filters option;
+      [@ocaml.doc "Filters to apply to the list of workload estimates."]
+  expires_at_filter : filter_timestamp option;
+      [@ocaml.doc "Filter workload estimates based on the expiration date."]
+  created_at_filter : filter_timestamp option;
+      [@ocaml.doc "Filter workload estimates based on the creation date."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_workload_estimate_response = unit [@@ocaml.doc ""]
+
+type nonrec delete_workload_estimate_request = {
+  identifier : resource_id; [@ocaml.doc "The unique identifier of the workload estimate to delete."]
+}
+[@@ocaml.doc ""]
+
+type nonrec update_workload_estimate_response = {
+  failure_message : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc "An error message if the workload estimate update failed."]
+  cost_currency : currency_code option; [@ocaml.doc "The currency of the updated estimated cost."]
+  total_cost : Smaws_Lib.Smithy_api.Types.double option;
+      [@ocaml.doc "The updated total estimated cost for the workload."]
+  status : workload_estimate_status option;
+      [@ocaml.doc "The current status of the updated workload estimate."]
+  rate_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
+      [@ocaml.doc "The timestamp of the pricing rates used for the updated estimate."]
+  rate_type : workload_estimate_rate_type option;
+      [@ocaml.doc "The type of pricing rates used for the updated estimate."]
+  expires_at : Smaws_Lib.Smithy_api.Types.timestamp option;
+      [@ocaml.doc "The updated expiration timestamp for the workload estimate."]
+  created_at : Smaws_Lib.Smithy_api.Types.timestamp option;
+      [@ocaml.doc "The timestamp when the workload estimate was originally created."]
+  name : workload_estimate_name option; [@ocaml.doc "The updated name of the workload estimate."]
+  id : resource_id; [@ocaml.doc "The unique identifier of the updated workload estimate."]
+}
+[@@ocaml.doc "Mixin for common fields returned by CRUD APIs"]
+
+type nonrec update_workload_estimate_request = {
+  expires_at : Smaws_Lib.Smithy_api.Types.timestamp option;
+      [@ocaml.doc "The new expiration date for the workload estimate."]
+  name : workload_estimate_name option; [@ocaml.doc "The new name for the workload estimate."]
+  identifier : resource_id; [@ocaml.doc "The unique identifier of the workload estimate to update."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_workload_estimate_response = {
+  failure_message : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc "An error message if the workload estimate retrieval failed."]
+  cost_currency : currency_code option; [@ocaml.doc "The currency of the estimated cost."]
+  total_cost : Smaws_Lib.Smithy_api.Types.double option;
+      [@ocaml.doc "The total estimated cost for the workload."]
+  status : workload_estimate_status option;
+      [@ocaml.doc "The current status of the workload estimate."]
+  rate_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
+      [@ocaml.doc "The timestamp of the pricing rates used for the estimate."]
+  rate_type : workload_estimate_rate_type option;
+      [@ocaml.doc "The type of pricing rates used for the estimate."]
+  expires_at : Smaws_Lib.Smithy_api.Types.timestamp option;
+      [@ocaml.doc "The timestamp when the workload estimate will expire."]
+  created_at : Smaws_Lib.Smithy_api.Types.timestamp option;
+      [@ocaml.doc "The timestamp when the workload estimate was created."]
+  name : workload_estimate_name option; [@ocaml.doc "The name of the retrieved workload estimate."]
+  id : resource_id; [@ocaml.doc "The unique identifier of the retrieved workload estimate."]
+}
+[@@ocaml.doc "Mixin for common fields returned by CRUD APIs"]
+
+type nonrec get_workload_estimate_request = {
+  identifier : resource_id;
+      [@ocaml.doc "The unique identifier of the workload estimate to retrieve."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_workload_estimate_response = {
+  failure_message : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc "An error message if the workload estimate creation failed."]
+  cost_currency : currency_code option; [@ocaml.doc "The currency of the estimated cost."]
+  total_cost : Smaws_Lib.Smithy_api.Types.double option;
+      [@ocaml.doc "The total estimated cost for the workload."]
+  status : workload_estimate_status option;
+      [@ocaml.doc "The current status of the workload estimate."]
+  rate_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
+      [@ocaml.doc "The timestamp of the pricing rates used for the estimate."]
+  rate_type : workload_estimate_rate_type option;
+      [@ocaml.doc "The type of pricing rates used for the estimate."]
+  expires_at : Smaws_Lib.Smithy_api.Types.timestamp option;
+      [@ocaml.doc "The timestamp when the workload estimate will expire."]
+  created_at : Smaws_Lib.Smithy_api.Types.timestamp option;
+      [@ocaml.doc "The timestamp when the workload estimate was created."]
+  name : workload_estimate_name option; [@ocaml.doc "The name of the created workload estimate."]
+  id : resource_id; [@ocaml.doc "The unique identifier for the created workload estimate."]
+}
+[@@ocaml.doc "Mixin for common fields returned by CRUD APIs"]
+
+type nonrec resource_tag_value = string [@@ocaml.doc ""]
+
+type nonrec resource_tag_key = string [@@ocaml.doc ""]
+
+type nonrec tags = (resource_tag_key * resource_tag_value) list [@@ocaml.doc ""]
+
+type nonrec create_workload_estimate_request = {
+  tags : tags option; [@ocaml.doc "The tags to apply to the workload estimate."]
+  rate_type : workload_estimate_rate_type option;
+      [@ocaml.doc "The type of pricing rates to use for the estimate."]
+  client_token : client_token option;
+      [@ocaml.doc "A unique, case-sensitive identifier to ensure idempotency of the request."]
+  name : workload_estimate_name; [@ocaml.doc "A descriptive name for the workload estimate."]
+}
+[@@ocaml.doc ""]
 
 type nonrec workload_estimate = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
@@ -216,59 +631,6 @@ type nonrec usage_amount = {
 
 type nonrec usage_amounts = usage_amount list [@@ocaml.doc ""]
 
-type nonrec update_workload_estimate_response = {
-  failure_message : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc "An error message if the workload estimate update failed."]
-  cost_currency : currency_code option; [@ocaml.doc "The currency of the updated estimated cost."]
-  total_cost : Smaws_Lib.Smithy_api.Types.double option;
-      [@ocaml.doc "The updated total estimated cost for the workload."]
-  status : workload_estimate_status option;
-      [@ocaml.doc "The current status of the updated workload estimate."]
-  rate_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc "The timestamp of the pricing rates used for the updated estimate."]
-  rate_type : workload_estimate_rate_type option;
-      [@ocaml.doc "The type of pricing rates used for the updated estimate."]
-  expires_at : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc "The updated expiration timestamp for the workload estimate."]
-  created_at : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc "The timestamp when the workload estimate was originally created."]
-  name : workload_estimate_name option; [@ocaml.doc "The updated name of the workload estimate."]
-  id : resource_id; [@ocaml.doc "The unique identifier of the updated workload estimate."]
-}
-[@@ocaml.doc "Mixin for common fields returned by CRUD APIs"]
-
-type nonrec update_workload_estimate_request = {
-  expires_at : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc "The new expiration date for the workload estimate."]
-  name : workload_estimate_name option; [@ocaml.doc "The new name for the workload estimate."]
-  identifier : resource_id; [@ocaml.doc "The unique identifier of the workload estimate to update."]
-}
-[@@ocaml.doc ""]
-
-type nonrec resource_not_found_exception = {
-  resource_type : Smaws_Lib.Smithy_api.Types.string_;
-      [@ocaml.doc "The type of the resource that was not found."]
-  resource_id : Smaws_Lib.Smithy_api.Types.string_;
-      [@ocaml.doc "The identifier of the resource that was not found."]
-  message : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc ""]
-}
-[@@ocaml.doc "The specified resource was not found."]
-
-type nonrec data_unavailable_exception = {
-  message : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc ""]
-}
-[@@ocaml.doc "The requested data is currently unavailable."]
-
-type nonrec conflict_exception = {
-  resource_type : Smaws_Lib.Smithy_api.Types.string_;
-      [@ocaml.doc "The type of the resource that was not found."]
-  resource_id : Smaws_Lib.Smithy_api.Types.string_;
-      [@ocaml.doc "The identifier of the resource that was not found."]
-  message : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc ""]
-}
-[@@ocaml.doc
-  "The request could not be processed because of conflict in the current state of the resource."]
-
 type nonrec rate_type =
   | AFTER_DISCOUNTS_AND_COMMITMENTS [@ocaml.doc ""]
   | AFTER_DISCOUNTS [@ocaml.doc ""]
@@ -297,19 +659,6 @@ type nonrec update_preferences_request = {
       [@ocaml.doc "The updated preferred rate types for the management account."]
 }
 [@@ocaml.doc ""]
-
-type nonrec service_quota_exceeded_exception = {
-  quota_code : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc "The quota code that was exceeded."]
-  service_code : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc "The service code that exceeded quota."]
-  resource_type : Smaws_Lib.Smithy_api.Types.string_;
-      [@ocaml.doc "The type of the resource that exceeded quota."]
-  resource_id : Smaws_Lib.Smithy_api.Types.string_;
-      [@ocaml.doc "The identifier of the resource that exceeded quota."]
-  message : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc ""]
-}
-[@@ocaml.doc "The request would cause you to exceed your service quota."]
 
 type nonrec bill_scenario_name = string [@@ocaml.doc ""]
 
@@ -442,8 +791,6 @@ type nonrec untag_resource_response = unit [@@ocaml.doc ""]
 
 type nonrec arn = string [@@ocaml.doc ""]
 
-type nonrec resource_tag_key = string [@@ocaml.doc ""]
-
 type nonrec resource_tag_keys = resource_tag_key list [@@ocaml.doc ""]
 
 type nonrec untag_resource_request = {
@@ -465,10 +812,6 @@ type nonrec throttling_exception = {
 }
 [@@ocaml.doc "The request was denied due to request throttling."]
 
-type nonrec resource_tag_value = string [@@ocaml.doc ""]
-
-type nonrec tags = (resource_tag_key * resource_tag_value) list [@@ocaml.doc ""]
-
 type nonrec tag_resource_response = unit [@@ocaml.doc ""]
 
 type nonrec tag_resource_request = {
@@ -489,8 +832,6 @@ type nonrec purchase_agreement_type =
   | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec next_page_token = string [@@ocaml.doc ""]
-
 type nonrec negate_savings_plan_action = {
   savings_plan_id : uuid option; [@ocaml.doc "The ID of the Savings Plan to remove."]
 }
@@ -504,107 +845,6 @@ type nonrec negate_reserved_instance_action = {
 [@@ocaml.doc
   "Represents an action to remove a Reserved Instance from a bill scenario. \n\n\
   \  This is the ID of an existing Reserved Instance in your account."]
-
-type nonrec max_results = int [@@ocaml.doc ""]
-
-type nonrec match_option =
-  | CONTAINS [@ocaml.doc ""]
-  | STARTS_WITH [@ocaml.doc ""]
-  | EQUALS [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec list_workload_estimates_response = {
-  next_token : next_page_token option;
-      [@ocaml.doc "A token to retrieve the next page of results, if any."]
-  items : workload_estimate_summaries option;
-      [@ocaml.doc "The list of workload estimates for the account."]
-}
-[@@ocaml.doc ""]
-
-type nonrec filter_timestamp = {
-  before_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc "Include results before this timestamp."]
-  after_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc "Include results after this timestamp."]
-}
-[@@ocaml.doc "Represents a time-based filter."]
-
-type nonrec list_workload_estimates_filter_name =
-  | NAME [@ocaml.doc ""]
-  | STATUS [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec list_workload_estimates_filter_values = Smaws_Lib.Smithy_api.Types.string_ list
-[@@ocaml.doc ""]
-
-type nonrec list_workload_estimates_filter = {
-  match_option : match_option option;
-      [@ocaml.doc "The match option for the filter (e.g., equals, contains)."]
-  values : list_workload_estimates_filter_values; [@ocaml.doc "The values to filter by."]
-  name : list_workload_estimates_filter_name; [@ocaml.doc "The name of the filter attribute."]
-}
-[@@ocaml.doc "Represents a filter for listing workload estimates."]
-
-type nonrec list_workload_estimates_filters = list_workload_estimates_filter list [@@ocaml.doc ""]
-
-type nonrec list_workload_estimates_request = {
-  max_results : max_results option; [@ocaml.doc "The maximum number of results to return per page."]
-  next_token : next_page_token option; [@ocaml.doc "A token to retrieve the next page of results."]
-  filters : list_workload_estimates_filters option;
-      [@ocaml.doc "Filters to apply to the list of workload estimates."]
-  expires_at_filter : filter_timestamp option;
-      [@ocaml.doc "Filter workload estimates based on the expiration date."]
-  created_at_filter : filter_timestamp option;
-      [@ocaml.doc "Filter workload estimates based on the creation date."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_workload_estimate_usage_response = {
-  next_token : next_page_token option;
-      [@ocaml.doc "A token to retrieve the next page of results, if any."]
-  items : workload_estimate_usage_items option;
-      [@ocaml.doc "The list of usage items associated with the workload estimate."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_usage_filter_name =
-  | HISTORICAL_LOCATION [@ocaml.doc ""]
-  | HISTORICAL_OPERATION [@ocaml.doc ""]
-  | HISTORICAL_USAGE_TYPE [@ocaml.doc ""]
-  | HISTORICAL_SERVICE_CODE [@ocaml.doc ""]
-  | HISTORICAL_USAGE_ACCOUNT_ID [@ocaml.doc ""]
-  | USAGE_GROUP [@ocaml.doc ""]
-  | LOCATION [@ocaml.doc ""]
-  | OPERATION [@ocaml.doc ""]
-  | USAGE_TYPE [@ocaml.doc ""]
-  | SERVICE_CODE [@ocaml.doc ""]
-  | USAGE_ACCOUNT_ID [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec list_usage_filter_values = Smaws_Lib.Smithy_api.Types.string_ list [@@ocaml.doc ""]
-
-type nonrec list_usage_filter = {
-  match_option : match_option option;
-      [@ocaml.doc "The match option for the filter (e.g., equals, contains)."]
-  values : list_usage_filter_values; [@ocaml.doc "The values to filter by."]
-  name : list_usage_filter_name; [@ocaml.doc "The name of the filter attribute."]
-}
-[@@ocaml.doc "Represents a filter for listing usage data."]
-
-type nonrec list_usage_filters = list_usage_filter list [@@ocaml.doc ""]
-
-type nonrec list_workload_estimate_usage_request = {
-  max_results : workload_estimate_usage_max_results option;
-      [@ocaml.doc "The maximum number of results to return per page."]
-  next_token : next_page_token option; [@ocaml.doc "A token to retrieve the next page of results."]
-  filters : list_usage_filters option; [@ocaml.doc "Filters to apply to the list of usage items."]
-  workload_estimate_id : resource_id;
-      [@ocaml.doc "The unique identifier of the workload estimate to list usage for."]
-}
-[@@ocaml.doc ""]
 
 type nonrec list_tags_for_resource_response = {
   tags : tags option; [@ocaml.doc "The list of tags associated with the specified resource."]
@@ -1037,8 +1277,6 @@ type nonrec list_bill_estimate_commitments_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec key = string [@@ocaml.doc ""]
-
 type nonrec internal_server_exception = {
   retry_after_seconds : Smaws_Lib.Smithy_api.Types.integer option;
       [@ocaml.doc
@@ -1049,33 +1287,6 @@ type nonrec internal_server_exception = {
 [@@ocaml.doc
   "An internal error has occurred. Retry your request, but if the problem persists, contact Amazon \
    Web Services support."]
-
-type nonrec get_workload_estimate_response = {
-  failure_message : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc "An error message if the workload estimate retrieval failed."]
-  cost_currency : currency_code option; [@ocaml.doc "The currency of the estimated cost."]
-  total_cost : Smaws_Lib.Smithy_api.Types.double option;
-      [@ocaml.doc "The total estimated cost for the workload."]
-  status : workload_estimate_status option;
-      [@ocaml.doc "The current status of the workload estimate."]
-  rate_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc "The timestamp of the pricing rates used for the estimate."]
-  rate_type : workload_estimate_rate_type option;
-      [@ocaml.doc "The type of pricing rates used for the estimate."]
-  expires_at : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc "The timestamp when the workload estimate will expire."]
-  created_at : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc "The timestamp when the workload estimate was created."]
-  name : workload_estimate_name option; [@ocaml.doc "The name of the retrieved workload estimate."]
-  id : resource_id; [@ocaml.doc "The unique identifier of the retrieved workload estimate."]
-}
-[@@ocaml.doc "Mixin for common fields returned by CRUD APIs"]
-
-type nonrec get_workload_estimate_request = {
-  identifier : resource_id;
-      [@ocaml.doc "The unique identifier of the workload estimate to retrieve."]
-}
-[@@ocaml.doc ""]
 
 type nonrec get_preferences_response = {
   standalone_account_rate_type_selections : rate_types option;
@@ -1146,13 +1357,6 @@ type nonrec get_bill_estimate_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec delete_workload_estimate_response = unit [@@ocaml.doc ""]
-
-type nonrec delete_workload_estimate_request = {
-  identifier : resource_id; [@ocaml.doc "The unique identifier of the workload estimate to delete."]
-}
-[@@ocaml.doc ""]
-
 type nonrec delete_bill_scenario_response = unit [@@ocaml.doc ""]
 
 type nonrec delete_bill_scenario_request = {
@@ -1164,39 +1368,6 @@ type nonrec delete_bill_estimate_response = unit [@@ocaml.doc ""]
 
 type nonrec delete_bill_estimate_request = {
   identifier : resource_id; [@ocaml.doc "The unique identifier of the bill estimate to delete."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_workload_estimate_response = {
-  failure_message : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc "An error message if the workload estimate creation failed."]
-  cost_currency : currency_code option; [@ocaml.doc "The currency of the estimated cost."]
-  total_cost : Smaws_Lib.Smithy_api.Types.double option;
-      [@ocaml.doc "The total estimated cost for the workload."]
-  status : workload_estimate_status option;
-      [@ocaml.doc "The current status of the workload estimate."]
-  rate_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc "The timestamp of the pricing rates used for the estimate."]
-  rate_type : workload_estimate_rate_type option;
-      [@ocaml.doc "The type of pricing rates used for the estimate."]
-  expires_at : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc "The timestamp when the workload estimate will expire."]
-  created_at : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc "The timestamp when the workload estimate was created."]
-  name : workload_estimate_name option; [@ocaml.doc "The name of the created workload estimate."]
-  id : resource_id; [@ocaml.doc "The unique identifier for the created workload estimate."]
-}
-[@@ocaml.doc "Mixin for common fields returned by CRUD APIs"]
-
-type nonrec client_token = string [@@ocaml.doc ""]
-
-type nonrec create_workload_estimate_request = {
-  tags : tags option; [@ocaml.doc "The tags to apply to the workload estimate."]
-  rate_type : workload_estimate_rate_type option;
-      [@ocaml.doc "The type of pricing rates to use for the estimate."]
-  client_token : client_token option;
-      [@ocaml.doc "A unique, case-sensitive identifier to ensure idempotency of the request."]
-  name : workload_estimate_name; [@ocaml.doc "A descriptive name for the workload estimate."]
 }
 [@@ocaml.doc ""]
 
@@ -1307,69 +1478,6 @@ type nonrec create_bill_estimate_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec bill_scenario_usage_modification = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec bill_scenario_commitment_modification = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec bill_scenario = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec bill_estimate_line_item = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec bill_estimate_input_usage_modification = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec bill_estimate_input_commitment_modification = Smaws_Lib.CoreTypes.Resource.t
-[@@ocaml.doc ""]
-
-type nonrec bill_estimate_commitment = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec bill_estimate = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec batch_update_workload_estimate_usage_error = {
-  error_code : workload_estimate_update_usage_error_code option;
-      [@ocaml.doc "The code associated with the error."]
-  error_message : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc "The message that describes the error."]
-  id : resource_id option; [@ocaml.doc "The ID of the error."]
-}
-[@@ocaml.doc "Represents an error that occurred when updating usage in a workload estimate."]
-
-type nonrec batch_update_workload_estimate_usage_errors =
-  batch_update_workload_estimate_usage_error list
-[@@ocaml.doc ""]
-
-type nonrec batch_update_workload_estimate_usage_response = {
-  errors : batch_update_workload_estimate_usage_errors option;
-      [@ocaml.doc
-        "Returns the list of error reasons and usage line item IDs that could not be updated for \
-         the Workload estimate."]
-  items : workload_estimate_usage_items option;
-      [@ocaml.doc
-        "Returns the list of successful usage line items that were updated for a Workload estimate."]
-}
-[@@ocaml.doc ""]
-
-type nonrec batch_update_workload_estimate_usage_entry = {
-  amount : Smaws_Lib.Smithy_api.Types.double option;
-      [@ocaml.doc "The updated estimated usage amount."]
-  group : usage_group option; [@ocaml.doc "The updated group identifier for the usage estimate."]
-  id : resource_id; [@ocaml.doc "The unique identifier of the usage estimate to update."]
-}
-[@@ocaml.doc "Represents an entry in a batch operation to update workload estimate usage."]
-
-type nonrec batch_update_workload_estimate_usage_entries =
-  batch_update_workload_estimate_usage_entry list
-[@@ocaml.doc ""]
-
-type nonrec batch_update_workload_estimate_usage_request = {
-  usage : batch_update_workload_estimate_usage_entries;
-      [@ocaml.doc
-        "List of usage line amounts and usage group that you want to update in a Workload estimate \
-         identified by the usage ID."]
-  workload_estimate_id : resource_id;
-      [@ocaml.doc "The ID of the Workload estimate for which you want to modify the usage lines."]
-}
-[@@ocaml.doc ""]
-
 type nonrec batch_update_bill_scenario_usage_modification_error_code =
   | INTERNAL_SERVER_ERROR [@ocaml.doc ""]
   | CONFLICT [@ocaml.doc ""]
@@ -1424,92 +1532,6 @@ type nonrec batch_update_bill_scenario_usage_modification_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec batch_update_bill_scenario_commitment_modification_error_code =
-  | INTERNAL_SERVER_ERROR [@ocaml.doc ""]
-  | CONFLICT [@ocaml.doc ""]
-  | NOT_FOUND [@ocaml.doc ""]
-  | BAD_REQUEST [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec batch_update_bill_scenario_commitment_modification_error = {
-  error_message : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc "The message that describes the error."]
-  error_code : batch_update_bill_scenario_commitment_modification_error_code option;
-      [@ocaml.doc "The code associated with the error."]
-  id : resource_id option; [@ocaml.doc "The ID of the error."]
-}
-[@@ocaml.doc "Represents an error that occurred when updating a commitment in a Bill Scenario."]
-
-type nonrec batch_update_bill_scenario_commitment_modification_errors =
-  batch_update_bill_scenario_commitment_modification_error list
-[@@ocaml.doc ""]
-
-type nonrec batch_update_bill_scenario_commitment_modification_response = {
-  errors : batch_update_bill_scenario_commitment_modification_errors option;
-      [@ocaml.doc
-        "Returns the list of error reasons and commitment line item IDs that could not be updated \
-         for the Bill Scenario."]
-  items : bill_scenario_commitment_modification_items option;
-      [@ocaml.doc
-        "Returns the list of successful commitment line items that were updated for a Bill \
-         Scenario."]
-}
-[@@ocaml.doc ""]
-
-type nonrec batch_update_bill_scenario_commitment_modification_entry = {
-  group : usage_group option;
-      [@ocaml.doc "The updated group identifier for the commitment modification."]
-  id : resource_id; [@ocaml.doc "The unique identifier of the commitment modification to update."]
-}
-[@@ocaml.doc
-  "Represents an entry in a batch operation to update bill scenario commitment modifications."]
-
-type nonrec batch_update_bill_scenario_commitment_modification_entries =
-  batch_update_bill_scenario_commitment_modification_entry list
-[@@ocaml.doc ""]
-
-type nonrec batch_update_bill_scenario_commitment_modification_request = {
-  commitment_modifications : batch_update_bill_scenario_commitment_modification_entries;
-      [@ocaml.doc "List of commitments that you want to update in a Bill Scenario."]
-  bill_scenario_id : resource_id;
-      [@ocaml.doc
-        "The ID of the Bill Scenario for which you want to modify the commitment group of a \
-         modeled commitment."]
-}
-[@@ocaml.doc ""]
-
-type nonrec batch_delete_workload_estimate_usage_error = {
-  error_code : workload_estimate_update_usage_error_code option;
-      [@ocaml.doc "The code associated with the error."]
-  error_message : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc "The message that describes the error."]
-  id : resource_id option; [@ocaml.doc "The ID of the error."]
-}
-[@@ocaml.doc "Represents an error that occurred when deleting usage in a workload estimate."]
-
-type nonrec batch_delete_workload_estimate_usage_errors =
-  batch_delete_workload_estimate_usage_error list
-[@@ocaml.doc ""]
-
-type nonrec batch_delete_workload_estimate_usage_response = {
-  errors : batch_delete_workload_estimate_usage_errors option;
-      [@ocaml.doc
-        "Returns the list of errors reason and the usage item keys that cannot be deleted from the \
-         Workload estimate."]
-}
-[@@ocaml.doc ""]
-
-type nonrec batch_delete_workload_estimate_usage_entries = resource_id list [@@ocaml.doc ""]
-
-type nonrec batch_delete_workload_estimate_usage_request = {
-  ids : batch_delete_workload_estimate_usage_entries;
-      [@ocaml.doc "List of usage that you want to delete from the Workload estimate."]
-  workload_estimate_id : resource_id;
-      [@ocaml.doc "The ID of the Workload estimate for which you want to delete the modeled usage."]
-}
-[@@ocaml.doc ""]
-
 type nonrec batch_delete_bill_scenario_usage_modification_error_code =
   | INTERNAL_SERVER_ERROR [@ocaml.doc ""]
   | CONFLICT [@ocaml.doc ""]
@@ -1546,140 +1568,6 @@ type nonrec batch_delete_bill_scenario_usage_modification_request = {
       [@ocaml.doc "List of usage that you want to delete from the Bill Scenario."]
   bill_scenario_id : resource_id;
       [@ocaml.doc "The ID of the Bill Scenario for which you want to delete the modeled usage."]
-}
-[@@ocaml.doc ""]
-
-type nonrec batch_delete_bill_scenario_commitment_modification_error_code =
-  | INTERNAL_SERVER_ERROR [@ocaml.doc ""]
-  | CONFLICT [@ocaml.doc ""]
-  | BAD_REQUEST [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec batch_delete_bill_scenario_commitment_modification_error = {
-  error_message : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc "The message that describes the error."]
-  error_code : batch_delete_bill_scenario_commitment_modification_error_code option;
-      [@ocaml.doc "The code associated with the error."]
-  id : resource_id option; [@ocaml.doc "The ID of the error."]
-}
-[@@ocaml.doc "Represents an error that occurred when deleting a commitment in a Bill Scenario."]
-
-type nonrec batch_delete_bill_scenario_commitment_modification_errors =
-  batch_delete_bill_scenario_commitment_modification_error list
-[@@ocaml.doc ""]
-
-type nonrec batch_delete_bill_scenario_commitment_modification_response = {
-  errors : batch_delete_bill_scenario_commitment_modification_errors option;
-      [@ocaml.doc
-        "Returns the list of errors reason and the commitment item keys that cannot be deleted \
-         from the Bill Scenario."]
-}
-[@@ocaml.doc ""]
-
-type nonrec batch_delete_bill_scenario_commitment_modification_entries = resource_id list
-[@@ocaml.doc ""]
-
-type nonrec batch_delete_bill_scenario_commitment_modification_request = {
-  ids : batch_delete_bill_scenario_commitment_modification_entries;
-      [@ocaml.doc "List of commitments that you want to delete from the Bill Scenario."]
-  bill_scenario_id : resource_id;
-      [@ocaml.doc
-        "The ID of the Bill Scenario for which you want to delete the modeled commitment."]
-}
-[@@ocaml.doc ""]
-
-type nonrec batch_create_workload_estimate_usage_item = {
-  key : key option; [@ocaml.doc "The key of the successfully created entry."]
-  historical_usage : historical_usage_entity option;
-      [@ocaml.doc "Historical usage data associated with this estimate, if available."]
-  status : workload_estimate_cost_status option;
-      [@ocaml.doc "The current status of the created usage estimate."]
-  currency : currency_code option; [@ocaml.doc "The currency of the estimated cost."]
-  cost : Smaws_Lib.Smithy_api.Types.double option;
-      [@ocaml.doc "The estimated cost associated with this usage."]
-  quantity : workload_estimate_usage_quantity option; [@ocaml.doc "The estimated usage quantity."]
-  group : usage_group option; [@ocaml.doc "The group identifier for the created usage estimate."]
-  usage_account_id : account_id option;
-      [@ocaml.doc "The Amazon Web Services account ID associated with the created usage estimate."]
-  id : resource_id option;
-      [@ocaml.doc "The unique identifier assigned to the created usage estimate."]
-  location : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc "The location associated with this usage estimate."]
-  operation : operation; [@ocaml.doc "The specific operation associated with this usage estimate."]
-  usage_type : usage_type; [@ocaml.doc "The type of usage that was estimated."]
-  service_code : service_code;
-      [@ocaml.doc "The Amazon Web Services service code for this usage estimate."]
-}
-[@@ocaml.doc
-  "Represents a successfully created item in a batch operation for workload estimate usage."]
-
-type nonrec batch_create_workload_estimate_usage_items =
-  batch_create_workload_estimate_usage_item list
-[@@ocaml.doc ""]
-
-type nonrec batch_create_workload_estimate_usage_code =
-  | INTERNAL_SERVER_ERROR [@ocaml.doc ""]
-  | CONFLICT [@ocaml.doc ""]
-  | NOT_FOUND [@ocaml.doc ""]
-  | BAD_REQUEST [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec batch_create_workload_estimate_usage_error = {
-  error_message : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc "A descriptive message for the error that occurred."]
-  error_code : batch_create_workload_estimate_usage_code option;
-      [@ocaml.doc "The error code associated with the failed operation."]
-  key : key option; [@ocaml.doc "The key of the entry that caused the error."]
-}
-[@@ocaml.doc
-  "Represents an error that occurred during a batch create operation for workload estimate usage."]
-
-type nonrec batch_create_workload_estimate_usage_errors =
-  batch_create_workload_estimate_usage_error list
-[@@ocaml.doc ""]
-
-type nonrec batch_create_workload_estimate_usage_response = {
-  errors : batch_create_workload_estimate_usage_errors option;
-      [@ocaml.doc
-        "Returns the list of errors reason and the usage item keys that cannot be created in the \
-         Workload estimate."]
-  items : batch_create_workload_estimate_usage_items option;
-      [@ocaml.doc
-        "Returns the list of successful usage line items that were created for the Workload \
-         estimate."]
-}
-[@@ocaml.doc ""]
-
-type nonrec batch_create_workload_estimate_usage_entry = {
-  historical_usage : historical_usage_entity option;
-      [@ocaml.doc "Historical usage data associated with this estimate, if available."]
-  amount : Smaws_Lib.Smithy_api.Types.double; [@ocaml.doc "The estimated usage amount."]
-  usage_account_id : account_id;
-      [@ocaml.doc "The Amazon Web Services account ID associated with this usage estimate."]
-  group : usage_group option; [@ocaml.doc "An optional group identifier for the usage estimate."]
-  key : key; [@ocaml.doc "A unique identifier for this entry in the batch operation."]
-  operation : operation; [@ocaml.doc "The specific operation associated with this usage estimate."]
-  usage_type : usage_type; [@ocaml.doc "The type of usage being estimated."]
-  service_code : service_code;
-      [@ocaml.doc "The Amazon Web Services service code for this usage estimate."]
-}
-[@@ocaml.doc "Represents an entry in a batch operation to create workload estimate usage."]
-
-type nonrec batch_create_workload_estimate_usage_entries =
-  batch_create_workload_estimate_usage_entry list
-[@@ocaml.doc ""]
-
-type nonrec batch_create_workload_estimate_usage_request = {
-  client_token : client_token option;
-      [@ocaml.doc
-        "A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
-         request."]
-  usage : batch_create_workload_estimate_usage_entries;
-      [@ocaml.doc "List of usage that you want to model in the Workload estimate."]
-  workload_estimate_id : resource_id;
-      [@ocaml.doc "The ID of the Workload estimate for which you want to create the modeled usage."]
 }
 [@@ocaml.doc ""]
 
@@ -1794,6 +1682,103 @@ type nonrec batch_create_bill_scenario_usage_modification_request = {
 }
 [@@ocaml.doc ""]
 
+type nonrec bill_scenario_usage_modification = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec batch_update_bill_scenario_commitment_modification_error_code =
+  | INTERNAL_SERVER_ERROR [@ocaml.doc ""]
+  | CONFLICT [@ocaml.doc ""]
+  | NOT_FOUND [@ocaml.doc ""]
+  | BAD_REQUEST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec batch_update_bill_scenario_commitment_modification_error = {
+  error_message : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc "The message that describes the error."]
+  error_code : batch_update_bill_scenario_commitment_modification_error_code option;
+      [@ocaml.doc "The code associated with the error."]
+  id : resource_id option; [@ocaml.doc "The ID of the error."]
+}
+[@@ocaml.doc "Represents an error that occurred when updating a commitment in a Bill Scenario."]
+
+type nonrec batch_update_bill_scenario_commitment_modification_errors =
+  batch_update_bill_scenario_commitment_modification_error list
+[@@ocaml.doc ""]
+
+type nonrec batch_update_bill_scenario_commitment_modification_response = {
+  errors : batch_update_bill_scenario_commitment_modification_errors option;
+      [@ocaml.doc
+        "Returns the list of error reasons and commitment line item IDs that could not be updated \
+         for the Bill Scenario."]
+  items : bill_scenario_commitment_modification_items option;
+      [@ocaml.doc
+        "Returns the list of successful commitment line items that were updated for a Bill \
+         Scenario."]
+}
+[@@ocaml.doc ""]
+
+type nonrec batch_update_bill_scenario_commitment_modification_entry = {
+  group : usage_group option;
+      [@ocaml.doc "The updated group identifier for the commitment modification."]
+  id : resource_id; [@ocaml.doc "The unique identifier of the commitment modification to update."]
+}
+[@@ocaml.doc
+  "Represents an entry in a batch operation to update bill scenario commitment modifications."]
+
+type nonrec batch_update_bill_scenario_commitment_modification_entries =
+  batch_update_bill_scenario_commitment_modification_entry list
+[@@ocaml.doc ""]
+
+type nonrec batch_update_bill_scenario_commitment_modification_request = {
+  commitment_modifications : batch_update_bill_scenario_commitment_modification_entries;
+      [@ocaml.doc "List of commitments that you want to update in a Bill Scenario."]
+  bill_scenario_id : resource_id;
+      [@ocaml.doc
+        "The ID of the Bill Scenario for which you want to modify the commitment group of a \
+         modeled commitment."]
+}
+[@@ocaml.doc ""]
+
+type nonrec batch_delete_bill_scenario_commitment_modification_error_code =
+  | INTERNAL_SERVER_ERROR [@ocaml.doc ""]
+  | CONFLICT [@ocaml.doc ""]
+  | BAD_REQUEST [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec batch_delete_bill_scenario_commitment_modification_error = {
+  error_message : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc "The message that describes the error."]
+  error_code : batch_delete_bill_scenario_commitment_modification_error_code option;
+      [@ocaml.doc "The code associated with the error."]
+  id : resource_id option; [@ocaml.doc "The ID of the error."]
+}
+[@@ocaml.doc "Represents an error that occurred when deleting a commitment in a Bill Scenario."]
+
+type nonrec batch_delete_bill_scenario_commitment_modification_errors =
+  batch_delete_bill_scenario_commitment_modification_error list
+[@@ocaml.doc ""]
+
+type nonrec batch_delete_bill_scenario_commitment_modification_response = {
+  errors : batch_delete_bill_scenario_commitment_modification_errors option;
+      [@ocaml.doc
+        "Returns the list of errors reason and the commitment item keys that cannot be deleted \
+         from the Bill Scenario."]
+}
+[@@ocaml.doc ""]
+
+type nonrec batch_delete_bill_scenario_commitment_modification_entries = resource_id list
+[@@ocaml.doc ""]
+
+type nonrec batch_delete_bill_scenario_commitment_modification_request = {
+  ids : batch_delete_bill_scenario_commitment_modification_entries;
+      [@ocaml.doc "List of commitments that you want to delete from the Bill Scenario."]
+  bill_scenario_id : resource_id;
+      [@ocaml.doc
+        "The ID of the Bill Scenario for which you want to delete the modeled commitment."]
+}
+[@@ocaml.doc ""]
+
 type nonrec batch_create_bill_scenario_commitment_modification_item = {
   commitment_action : bill_scenario_commitment_modification_action option;
       [@ocaml.doc "The specific commitment action that was taken."]
@@ -1887,6 +1872,21 @@ type nonrec batch_create_bill_scenario_commitment_modification_request = {
         "The ID of the Bill Scenario for which you want to create the modeled commitment."]
 }
 [@@ocaml.doc ""]
+
+type nonrec bill_scenario_commitment_modification = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec bill_scenario = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec bill_estimate_line_item = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec bill_estimate_input_usage_modification = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec bill_estimate_input_commitment_modification = Smaws_Lib.CoreTypes.Resource.t
+[@@ocaml.doc ""]
+
+type nonrec bill_estimate_commitment = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec bill_estimate = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec access_denied_exception = {
   message : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc ""]

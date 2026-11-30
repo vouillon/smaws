@@ -587,6 +587,39 @@ end
    parameters. A partnership represents the connection between you and your trading partner. It \
    ties together a profile and one or more trading capabilities."]
 
+module GetPartnership : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (get_partnership_request, get_partnership_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_partnership_request ->
+    (get_partnership_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_partnership_request ->
+    ( get_partnership_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Retrieves the details for a partnership, based on the partner and profile IDs specified. A \
+   partnership represents the connection between you and your trading partner. It ties together a \
+   profile and one or more trading capabilities."]
+
 module DeletePartnership : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -622,39 +655,6 @@ end
 [@@ocaml.doc
   "Deletes the specified partnership. A partnership represents the connection between you and your \
    trading partner. It ties together a profile and one or more trading capabilities."]
-
-module GetPartnership : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (get_partnership_request, get_partnership_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_partnership_request ->
-    (get_partnership_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_partnership_request ->
-    ( get_partnership_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Retrieves the details for a partnership, based on the partner and profile IDs specified. A \
-   partnership represents the connection between you and your trading partner. It ties together a \
-   profile and one or more trading capabilities."]
 
 module ListPartnerships : sig
   type errors =
@@ -775,6 +775,35 @@ end
    distinct private network. A profile is the mechanism used to create the concept of a private \
    network."]
 
+module GetProfile : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (get_profile_request, get_profile_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_profile_request ->
+    (get_profile_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_profile_request ->
+    (get_profile_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc
+  "Retrieves the details for the profile specified by the profile ID. A profile is the mechanism \
+   used to create the concept of a private network."]
+
 module DeleteProfile : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -807,35 +836,6 @@ end
 [@@ocaml.doc
   "Deletes the specified profile. A profile is the mechanism used to create the concept of a \
    private network."]
-
-module GetProfile : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation : (get_profile_request, get_profile_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_profile_request ->
-    (get_profile_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_profile_request ->
-    (get_profile_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc
-  "Retrieves the details for the profile specified by the profile ID. A profile is the mechanism \
-   used to create the concept of a private network."]
 
 module ListProfiles : sig
   type errors =
@@ -972,6 +972,40 @@ end
    {!Types.type-create_transformer_request.output_conversion} in place of \
    {!Types.type-create_transformer_request.edi_type}}}"]
 
+module GetTransformer : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (get_transformer_request, get_transformer_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_transformer_request ->
+    (get_transformer_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_transformer_request ->
+    ( get_transformer_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Retrieves the details for the transformer specified by the transformer ID. A transformer can \
+   take an EDI file as input and transform it into a JSON-or XML-formatted document. \
+   Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform \
+   it into an EDI file."]
+
 module DeleteTransformer : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1008,40 +1042,6 @@ end
   "Deletes the specified transformer. A transformer can take an EDI file as input and transform it \
    into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or \
    XML-formatted document as input and transform it into an EDI file."]
-
-module GetTransformer : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (get_transformer_request, get_transformer_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_transformer_request ->
-    (get_transformer_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_transformer_request ->
-    ( get_transformer_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Retrieves the details for the transformer specified by the transformer ID. A transformer can \
-   take an EDI file as input and transform it into a JSON-or XML-formatted document. \
-   Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform \
-   it into an EDI file."]
 
 module ListTransformers : sig
   type errors =

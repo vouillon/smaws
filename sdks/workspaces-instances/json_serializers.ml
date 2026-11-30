@@ -620,7 +620,7 @@ let create_workspace_instance_request_to_yojson (x : create_workspace_instance_r
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]
 
 let create_volume_request_to_yojson (x : create_volume_request) =
@@ -638,7 +638,7 @@ let create_volume_request_to_yojson (x : create_volume_request) =
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("AvailabilityZone", Some (string64_to_yojson x.availability_zone));
     ]
 

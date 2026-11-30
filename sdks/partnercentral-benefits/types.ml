@@ -265,6 +265,12 @@ type nonrec program = string [@@ocaml.doc ""]
 
 type nonrec programs = program list [@@ocaml.doc ""]
 
+type nonrec benefit_application = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec benefit_allocation = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec benefit = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
 type nonrec list_tags_for_resource_response = {
   tags : tags option;
       [@ocaml.doc "A list of key-value pairs representing the tags associated with the resource."]
@@ -1015,9 +1021,3 @@ type nonrec amend_benefit_application_input = {
         "The catalog identifier that specifies which benefit catalog the application belongs to."]
 }
 [@@ocaml.doc ""]
-
-type nonrec benefit_application = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec benefit_allocation = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec benefit = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]

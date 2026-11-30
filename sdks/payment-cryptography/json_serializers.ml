@@ -256,8 +256,70 @@ let put_resource_policy_input_to_yojson (x : put_resource_policy_input) =
       ("ResourceArn", Some (resource_arn_to_yojson x.resource_arn));
     ]
 
+let add_key_replication_regions_input_to_yojson (x : add_key_replication_regions_input) =
+  assoc_to_yojson
+    [
+      ("ReplicationRegions", Some (regions_to_yojson x.replication_regions));
+      ("KeyIdentifier", Some (key_arn_or_key_alias_type_to_yojson x.key_identifier));
+    ]
+
 let next_token_to_yojson = string_to_yojson
 let max_results_to_yojson = int_to_yojson
+
+let list_keys_input_to_yojson (x : list_keys_input) =
+  assoc_to_yojson
+    [
+      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
+      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
+      ("KeyState", option_to_yojson key_state_to_yojson x.key_state);
+    ]
+
+let delete_key_input_to_yojson (x : delete_key_input) =
+  assoc_to_yojson
+    [
+      ( "DeleteKeyInDays",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
+          x.delete_key_in_days );
+      ("KeyIdentifier", Some (key_arn_or_key_alias_type_to_yojson x.key_identifier));
+    ]
+
+let get_key_input_to_yojson (x : get_key_input) =
+  assoc_to_yojson [ ("KeyIdentifier", Some (key_arn_or_key_alias_type_to_yojson x.key_identifier)) ]
+
+let create_key_input_to_yojson (x : create_key_input) =
+  assoc_to_yojson
+    [
+      ("ReplicationRegions", option_to_yojson regions_to_yojson x.replication_regions);
+      ("DeriveKeyUsage", option_to_yojson derive_key_usage_to_yojson x.derive_key_usage);
+      ("Tags", option_to_yojson tags_to_yojson x.tags);
+      ( "Enabled",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson x.enabled );
+      ("Exportable", Some (Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson x.exportable));
+      ( "KeyCheckValueAlgorithm",
+        option_to_yojson key_check_value_algorithm_to_yojson x.key_check_value_algorithm );
+      ("KeyAttributes", Some (key_attributes_to_yojson x.key_attributes));
+    ]
+
+let list_aliases_input_to_yojson (x : list_aliases_input) =
+  assoc_to_yojson
+    [
+      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
+      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
+      ("KeyArn", option_to_yojson key_arn_to_yojson x.key_arn);
+    ]
+
+let delete_alias_input_to_yojson (x : delete_alias_input) =
+  assoc_to_yojson [ ("AliasName", Some (alias_name_to_yojson x.alias_name)) ]
+
+let get_alias_input_to_yojson (x : get_alias_input) =
+  assoc_to_yojson [ ("AliasName", Some (alias_name_to_yojson x.alias_name)) ]
+
+let create_alias_input_to_yojson (x : create_alias_input) =
+  assoc_to_yojson
+    [
+      ("KeyArn", option_to_yojson key_arn_to_yojson x.key_arn);
+      ("AliasName", Some (alias_name_to_yojson x.alias_name));
+    ]
 
 let list_tags_for_resource_input_to_yojson (x : list_tags_for_resource_input) =
   assoc_to_yojson
@@ -608,66 +670,4 @@ let associate_mpa_team_input_to_yojson (x : associate_mpa_team_input) =
       ("RequesterComment", option_to_yojson mpa_requester_comment_to_yojson x.requester_comment);
       ("MpaTeamArn", Some (mpa_team_arn_to_yojson x.mpa_team_arn));
       ("Action", Some (mpa_operation_to_yojson x.action));
-    ]
-
-let list_keys_input_to_yojson (x : list_keys_input) =
-  assoc_to_yojson
-    [
-      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("KeyState", option_to_yojson key_state_to_yojson x.key_state);
-    ]
-
-let list_aliases_input_to_yojson (x : list_aliases_input) =
-  assoc_to_yojson
-    [
-      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("KeyArn", option_to_yojson key_arn_to_yojson x.key_arn);
-    ]
-
-let get_key_input_to_yojson (x : get_key_input) =
-  assoc_to_yojson [ ("KeyIdentifier", Some (key_arn_or_key_alias_type_to_yojson x.key_identifier)) ]
-
-let get_alias_input_to_yojson (x : get_alias_input) =
-  assoc_to_yojson [ ("AliasName", Some (alias_name_to_yojson x.alias_name)) ]
-
-let delete_key_input_to_yojson (x : delete_key_input) =
-  assoc_to_yojson
-    [
-      ( "DeleteKeyInDays",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
-          x.delete_key_in_days );
-      ("KeyIdentifier", Some (key_arn_or_key_alias_type_to_yojson x.key_identifier));
-    ]
-
-let delete_alias_input_to_yojson (x : delete_alias_input) =
-  assoc_to_yojson [ ("AliasName", Some (alias_name_to_yojson x.alias_name)) ]
-
-let create_key_input_to_yojson (x : create_key_input) =
-  assoc_to_yojson
-    [
-      ("ReplicationRegions", option_to_yojson regions_to_yojson x.replication_regions);
-      ("DeriveKeyUsage", option_to_yojson derive_key_usage_to_yojson x.derive_key_usage);
-      ("Tags", option_to_yojson tags_to_yojson x.tags);
-      ( "Enabled",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson x.enabled );
-      ("Exportable", Some (Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson x.exportable));
-      ( "KeyCheckValueAlgorithm",
-        option_to_yojson key_check_value_algorithm_to_yojson x.key_check_value_algorithm );
-      ("KeyAttributes", Some (key_attributes_to_yojson x.key_attributes));
-    ]
-
-let create_alias_input_to_yojson (x : create_alias_input) =
-  assoc_to_yojson
-    [
-      ("KeyArn", option_to_yojson key_arn_to_yojson x.key_arn);
-      ("AliasName", Some (alias_name_to_yojson x.alias_name));
-    ]
-
-let add_key_replication_regions_input_to_yojson (x : add_key_replication_regions_input) =
-  assoc_to_yojson
-    [
-      ("ReplicationRegions", Some (regions_to_yojson x.replication_regions));
-      ("KeyIdentifier", Some (key_arn_or_key_alias_type_to_yojson x.key_identifier));
     ]

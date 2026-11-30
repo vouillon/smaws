@@ -1047,11 +1047,110 @@ val make_task_volume_configuration :
   unit ->
   task_volume_configuration
 
-val make_task_definition_placement_constraint :
-  ?expression:string_ ->
-  ?type_:task_definition_placement_constraint_type ->
+val make_describe_task_sets_response :
+  ?failures:failures -> ?task_sets:task_sets -> unit -> describe_task_sets_response
+
+val make_describe_task_sets_request :
+  ?include_:task_set_field_list ->
+  ?task_sets:string_list ->
+  service:string_ ->
+  cluster:string_ ->
   unit ->
-  task_definition_placement_constraint
+  describe_task_sets_request
+
+val make_create_task_set_response : ?task_set:task_set -> unit -> create_task_set_response
+
+val make_create_task_set_request :
+  ?tags:tags ->
+  ?client_token:string_ ->
+  ?scale:scale ->
+  ?platform_version:string_ ->
+  ?capacity_provider_strategy:capacity_provider_strategy ->
+  ?launch_type:launch_type ->
+  ?service_registries:service_registries ->
+  ?load_balancers:load_balancers ->
+  ?network_configuration:network_configuration ->
+  ?external_id:string_ ->
+  task_definition:string_ ->
+  cluster:string_ ->
+  service:string_ ->
+  unit ->
+  create_task_set_request
+
+val make_delete_task_set_response : ?task_set:task_set -> unit -> delete_task_set_response
+
+val make_delete_task_set_request :
+  ?force:boxed_boolean ->
+  task_set:string_ ->
+  service:string_ ->
+  cluster:string_ ->
+  unit ->
+  delete_task_set_request
+
+val make_stop_task_response : ?task:task -> unit -> stop_task_response
+
+val make_stop_task_request :
+  ?reason:string_ -> ?cluster:string_ -> task:string_ -> unit -> stop_task_request
+
+val make_start_task_response : ?failures:failures -> ?tasks:tasks -> unit -> start_task_response
+
+val make_start_task_request :
+  ?volume_configurations:task_volume_configurations ->
+  ?tags:tags ->
+  ?started_by:string_ ->
+  ?reference_id:string_ ->
+  ?propagate_tags:propagate_tags ->
+  ?overrides:task_override ->
+  ?network_configuration:network_configuration ->
+  ?group:string_ ->
+  ?enable_execute_command:boolean_ ->
+  ?enable_ecs_managed_tags:boolean_ ->
+  ?cluster:string_ ->
+  task_definition:string_ ->
+  container_instances:string_list ->
+  unit ->
+  start_task_request
+
+val make_run_task_response : ?failures:failures -> ?tasks:tasks -> unit -> run_task_response
+
+val make_run_task_request :
+  ?volume_configurations:task_volume_configurations ->
+  ?client_token:string_ ->
+  ?tags:tags ->
+  ?started_by:string_ ->
+  ?reference_id:string_ ->
+  ?propagate_tags:propagate_tags ->
+  ?platform_version:string_ ->
+  ?placement_strategy:placement_strategies ->
+  ?placement_constraints:placement_constraints ->
+  ?overrides:task_override ->
+  ?network_configuration:network_configuration ->
+  ?launch_type:launch_type ->
+  ?group:string_ ->
+  ?enable_execute_command:boolean_ ->
+  ?enable_ecs_managed_tags:boolean_ ->
+  ?count:boxed_integer ->
+  ?cluster:string_ ->
+  ?capacity_provider_strategy:capacity_provider_strategy ->
+  task_definition:string_ ->
+  unit ->
+  run_task_request
+
+val make_get_task_protection_response :
+  ?failures:failures -> ?protected_tasks:protected_tasks -> unit -> get_task_protection_response
+
+val make_get_task_protection_request :
+  ?tasks:string_list -> cluster:string_ -> unit -> get_task_protection_request
+
+val make_describe_tasks_response :
+  ?failures:failures -> ?tasks:tasks -> unit -> describe_tasks_response
+
+val make_describe_tasks_request :
+  ?include_:task_field_list ->
+  ?cluster:string_ ->
+  tasks:string_list ->
+  unit ->
+  describe_tasks_request
 
 val make_repository_credentials : credentials_parameter:string_ -> unit -> repository_credentials
 
@@ -1167,6 +1266,12 @@ val make_container_definition :
   unit ->
   container_definition
 
+val make_task_definition_placement_constraint :
+  ?expression:string_ ->
+  ?type_:task_definition_placement_constraint_type ->
+  unit ->
+  task_definition_placement_constraint
+
 val make_runtime_platform :
   ?operating_system_family:os_family ->
   ?cpu_architecture:cpu_architecture ->
@@ -1209,6 +1314,52 @@ val make_task_definition :
   ?task_definition_arn:string_ ->
   unit ->
   task_definition
+
+val make_register_task_definition_response :
+  ?tags:tags -> ?task_definition:task_definition -> unit -> register_task_definition_response
+
+val make_register_task_definition_request :
+  ?enable_fault_injection:boxed_boolean ->
+  ?runtime_platform:runtime_platform ->
+  ?ephemeral_storage:ephemeral_storage ->
+  ?inference_accelerators:inference_accelerators ->
+  ?proxy_configuration:proxy_configuration ->
+  ?ipc_mode:ipc_mode ->
+  ?pid_mode:pid_mode ->
+  ?tags:tags ->
+  ?memory:string_ ->
+  ?cpu:string_ ->
+  ?requires_compatibilities:compatibility_list ->
+  ?placement_constraints:task_definition_placement_constraints ->
+  ?volumes:volume_list ->
+  ?network_mode:network_mode ->
+  ?execution_role_arn:string_ ->
+  ?task_role_arn:string_ ->
+  container_definitions:container_definitions ->
+  family:string_ ->
+  unit ->
+  register_task_definition_request
+
+val make_list_task_definitions_response :
+  ?next_token:string_ -> ?task_definition_arns:string_list -> unit -> list_task_definitions_response
+
+val make_list_task_definitions_request :
+  ?max_results:boxed_integer ->
+  ?next_token:string_ ->
+  ?sort:sort_order ->
+  ?status:task_definition_status ->
+  ?family_prefix:string_ ->
+  unit ->
+  list_task_definitions_request
+
+val make_delete_task_definitions_response :
+  ?failures:failures ->
+  ?task_definitions:task_definition_list ->
+  unit ->
+  delete_task_definitions_response
+
+val make_delete_task_definitions_request :
+  task_definitions:string_list -> unit -> delete_task_definitions_request
 
 val make_tag_resource_response : unit -> unit
 val make_tag_resource_request : tags:tags -> resource_arn:string_ -> unit -> tag_resource_request
@@ -1276,11 +1427,6 @@ val make_submit_attachment_state_changes_request :
   unit ->
   submit_attachment_state_changes_request
 
-val make_stop_task_response : ?task:task -> unit -> stop_task_response
-
-val make_stop_task_request :
-  ?reason:string_ -> ?cluster:string_ -> task:string_ -> unit -> stop_task_request
-
 val make_stop_service_deployment_response :
   ?service_deployment_arn:string_ -> unit -> stop_service_deployment_response
 
@@ -1289,25 +1435,6 @@ val make_stop_service_deployment_request :
   service_deployment_arn:string_ ->
   unit ->
   stop_service_deployment_request
-
-val make_start_task_response : ?failures:failures -> ?tasks:tasks -> unit -> start_task_response
-
-val make_start_task_request :
-  ?volume_configurations:task_volume_configurations ->
-  ?tags:tags ->
-  ?started_by:string_ ->
-  ?reference_id:string_ ->
-  ?propagate_tags:propagate_tags ->
-  ?overrides:task_override ->
-  ?network_configuration:network_configuration ->
-  ?group:string_ ->
-  ?enable_execute_command:boolean_ ->
-  ?enable_ecs_managed_tags:boolean_ ->
-  ?cluster:string_ ->
-  task_definition:string_ ->
-  container_instances:string_list ->
-  unit ->
-  start_task_request
 
 val make_setting :
   ?type_:setting_type ->
@@ -1487,6 +1614,28 @@ val make_service_revision :
   unit ->
   service_revision
 
+val make_describe_service_revisions_response :
+  ?failures:failures ->
+  ?service_revisions:service_revisions ->
+  unit ->
+  describe_service_revisions_response
+
+val make_describe_service_revisions_request :
+  service_revision_arns:string_list -> unit -> describe_service_revisions_request
+
+val make_list_services_response :
+  ?next_token:string_ -> ?service_arns:string_list -> unit -> list_services_response
+
+val make_list_services_request :
+  ?resource_management_type:resource_management_type ->
+  ?scheduling_strategy:scheduling_strategy ->
+  ?launch_type:launch_type ->
+  ?max_results:boxed_integer ->
+  ?next_token:string_ ->
+  ?cluster:string_ ->
+  unit ->
+  list_services_request
+
 val make_service_deployment_brief :
   ?status_reason:string_ ->
   ?status:service_deployment_status ->
@@ -1499,6 +1648,121 @@ val make_service_deployment_brief :
   ?service_deployment_arn:string_ ->
   unit ->
   service_deployment_brief
+
+val make_list_service_deployments_response :
+  ?next_token:string_ ->
+  ?service_deployments:service_deployments_brief ->
+  unit ->
+  list_service_deployments_response
+
+val make_created_at : ?after:timestamp -> ?before:timestamp -> unit -> created_at
+
+val make_list_service_deployments_request :
+  ?max_results:boxed_integer ->
+  ?next_token:string_ ->
+  ?created_at:created_at ->
+  ?status:service_deployment_status_list ->
+  ?cluster:string_ ->
+  service:string_ ->
+  unit ->
+  list_service_deployments_request
+
+val make_describe_services_response :
+  ?failures:failures -> ?services:services -> unit -> describe_services_response
+
+val make_describe_services_request :
+  ?include_:service_field_list ->
+  ?cluster:string_ ->
+  services:string_list ->
+  unit ->
+  describe_services_request
+
+val make_ecs_express_gateway_service :
+  ?updated_at:timestamp ->
+  ?created_at:timestamp ->
+  ?tags:tags ->
+  ?active_configurations:express_gateway_service_configurations ->
+  ?current_deployment:string_ ->
+  ?status:express_gateway_service_status ->
+  ?infrastructure_role_arn:string_ ->
+  ?service_arn:string_ ->
+  ?service_name:string_ ->
+  ?cluster:string_ ->
+  unit ->
+  ecs_express_gateway_service
+
+val make_describe_express_gateway_service_response :
+  ?service:ecs_express_gateway_service -> unit -> describe_express_gateway_service_response
+
+val make_describe_express_gateway_service_request :
+  ?include_:express_gateway_service_include_list ->
+  service_arn:string_ ->
+  unit ->
+  describe_express_gateway_service_request
+
+val make_delete_service_response : ?service:service -> unit -> delete_service_response
+
+val make_delete_service_request :
+  ?force:boxed_boolean -> ?cluster:string_ -> service:string_ -> unit -> delete_service_request
+
+val make_delete_express_gateway_service_response :
+  ?service:ecs_express_gateway_service -> unit -> delete_express_gateway_service_response
+
+val make_delete_express_gateway_service_request :
+  service_arn:string_ -> unit -> delete_express_gateway_service_request
+
+val make_create_service_response : ?service:service -> unit -> create_service_response
+
+val make_create_service_request :
+  ?monitoring:monitoring_configuration ->
+  ?vpc_lattice_configurations:vpc_lattice_configurations ->
+  ?volume_configurations:service_volume_configurations ->
+  ?service_connect_configuration:service_connect_configuration ->
+  ?enable_execute_command:boolean_ ->
+  ?propagate_tags:propagate_tags ->
+  ?enable_ecs_managed_tags:boolean_ ->
+  ?tags:tags ->
+  ?deployment_controller:deployment_controller ->
+  ?scheduling_strategy:scheduling_strategy ->
+  ?health_check_grace_period_seconds:boxed_integer ->
+  ?network_configuration:network_configuration ->
+  ?placement_strategy:placement_strategies ->
+  ?placement_constraints:placement_constraints ->
+  ?deployment_configuration:deployment_configuration ->
+  ?role:string_ ->
+  ?platform_version:string_ ->
+  ?capacity_provider_strategy:capacity_provider_strategy ->
+  ?launch_type:launch_type ->
+  ?client_token:string_ ->
+  ?desired_count:boxed_integer ->
+  ?service_registries:service_registries ->
+  ?load_balancers:load_balancers ->
+  ?availability_zone_rebalancing:availability_zone_rebalancing ->
+  ?task_definition:string_ ->
+  ?cluster:string_ ->
+  service_name:string_ ->
+  unit ->
+  create_service_request
+
+val make_create_express_gateway_service_response :
+  ?service:ecs_express_gateway_service -> unit -> create_express_gateway_service_response
+
+val make_create_express_gateway_service_request :
+  ?task_definition_arn:string_ ->
+  ?tags:tags ->
+  ?scaling_target:express_gateway_scaling_target ->
+  ?memory:string_ ->
+  ?cpu:string_ ->
+  ?network_configuration:express_gateway_service_network_configuration ->
+  ?task_role_arn:string_ ->
+  ?primary_container:express_gateway_container ->
+  ?health_check_path:string_ ->
+  ?cluster:string_ ->
+  ?service_name:string_ ->
+  ?execution_role_arn:string_ ->
+  infrastructure_role_arn:string_ ->
+  unit ->
+  create_express_gateway_service_request
 
 val make_deployment_lifecycle_hook_detail :
   ?timeout_action:deployment_lifecycle_hook_action ->
@@ -1549,55 +1813,14 @@ val make_service_deployment :
   unit ->
   service_deployment
 
-val make_run_task_response : ?failures:failures -> ?tasks:tasks -> unit -> run_task_response
-
-val make_run_task_request :
-  ?volume_configurations:task_volume_configurations ->
-  ?client_token:string_ ->
-  ?tags:tags ->
-  ?started_by:string_ ->
-  ?reference_id:string_ ->
-  ?propagate_tags:propagate_tags ->
-  ?platform_version:string_ ->
-  ?placement_strategy:placement_strategies ->
-  ?placement_constraints:placement_constraints ->
-  ?overrides:task_override ->
-  ?network_configuration:network_configuration ->
-  ?launch_type:launch_type ->
-  ?group:string_ ->
-  ?enable_execute_command:boolean_ ->
-  ?enable_ecs_managed_tags:boolean_ ->
-  ?count:boxed_integer ->
-  ?cluster:string_ ->
-  ?capacity_provider_strategy:capacity_provider_strategy ->
-  task_definition:string_ ->
+val make_describe_service_deployments_response :
+  ?failures:failures ->
+  ?service_deployments:service_deployments ->
   unit ->
-  run_task_request
+  describe_service_deployments_response
 
-val make_register_task_definition_response :
-  ?tags:tags -> ?task_definition:task_definition -> unit -> register_task_definition_response
-
-val make_register_task_definition_request :
-  ?enable_fault_injection:boxed_boolean ->
-  ?runtime_platform:runtime_platform ->
-  ?ephemeral_storage:ephemeral_storage ->
-  ?inference_accelerators:inference_accelerators ->
-  ?proxy_configuration:proxy_configuration ->
-  ?ipc_mode:ipc_mode ->
-  ?pid_mode:pid_mode ->
-  ?tags:tags ->
-  ?memory:string_ ->
-  ?cpu:string_ ->
-  ?requires_compatibilities:compatibility_list ->
-  ?placement_constraints:task_definition_placement_constraints ->
-  ?volumes:volume_list ->
-  ?network_mode:network_mode ->
-  ?execution_role_arn:string_ ->
-  ?task_role_arn:string_ ->
-  container_definitions:container_definitions ->
-  family:string_ ->
-  unit ->
-  register_task_definition_request
+val make_describe_service_deployments_request :
+  service_deployment_arns:string_list -> unit -> describe_service_deployments_request
 
 val make_register_daemon_task_definition_response :
   ?daemon_task_definition_arn:string_ -> unit -> register_daemon_task_definition_response
@@ -1724,18 +1947,6 @@ val make_list_tasks_request :
   unit ->
   list_tasks_request
 
-val make_list_task_definitions_response :
-  ?next_token:string_ -> ?task_definition_arns:string_list -> unit -> list_task_definitions_response
-
-val make_list_task_definitions_request :
-  ?max_results:boxed_integer ->
-  ?next_token:string_ ->
-  ?sort:sort_order ->
-  ?status:task_definition_status ->
-  ?family_prefix:string_ ->
-  unit ->
-  list_task_definitions_request
-
 val make_list_task_definition_families_response :
   ?next_token:string_ -> ?families:string_list -> unit -> list_task_definition_families_response
 
@@ -1752,19 +1963,6 @@ val make_list_tags_for_resource_response : ?tags:tags -> unit -> list_tags_for_r
 val make_list_tags_for_resource_request :
   resource_arn:string_ -> unit -> list_tags_for_resource_request
 
-val make_list_services_response :
-  ?next_token:string_ -> ?service_arns:string_list -> unit -> list_services_response
-
-val make_list_services_request :
-  ?resource_management_type:resource_management_type ->
-  ?scheduling_strategy:scheduling_strategy ->
-  ?launch_type:launch_type ->
-  ?max_results:boxed_integer ->
-  ?next_token:string_ ->
-  ?cluster:string_ ->
-  unit ->
-  list_services_request
-
 val make_list_services_by_namespace_response :
   ?next_token:string_ -> ?service_arns:string_list -> unit -> list_services_by_namespace_response
 
@@ -1774,24 +1972,6 @@ val make_list_services_by_namespace_request :
   namespace:string_ ->
   unit ->
   list_services_by_namespace_request
-
-val make_list_service_deployments_response :
-  ?next_token:string_ ->
-  ?service_deployments:service_deployments_brief ->
-  unit ->
-  list_service_deployments_response
-
-val make_created_at : ?after:timestamp -> ?before:timestamp -> unit -> created_at
-
-val make_list_service_deployments_request :
-  ?max_results:boxed_integer ->
-  ?next_token:string_ ->
-  ?created_at:created_at ->
-  ?status:service_deployment_status_list ->
-  ?cluster:string_ ->
-  service:string_ ->
-  unit ->
-  list_service_deployments_request
 
 val make_daemon_summary :
   ?updated_at:timestamp ->
@@ -1917,12 +2097,6 @@ val make_list_account_settings_request :
   unit ->
   list_account_settings_request
 
-val make_get_task_protection_response :
-  ?failures:failures -> ?protected_tasks:protected_tasks -> unit -> get_task_protection_response
-
-val make_get_task_protection_request :
-  ?tasks:string_list -> cluster:string_ -> unit -> get_task_protection_request
-
 val make_execute_command_response :
   ?task_arn:string_ ->
   ?session:session ->
@@ -1942,20 +2116,6 @@ val make_execute_command_request :
   unit ->
   execute_command_request
 
-val make_ecs_express_gateway_service :
-  ?updated_at:timestamp ->
-  ?created_at:timestamp ->
-  ?tags:tags ->
-  ?active_configurations:express_gateway_service_configurations ->
-  ?current_deployment:string_ ->
-  ?status:express_gateway_service_status ->
-  ?infrastructure_role_arn:string_ ->
-  ?service_arn:string_ ->
-  ?service_name:string_ ->
-  ?cluster:string_ ->
-  unit ->
-  ecs_express_gateway_service
-
 val make_discover_poll_endpoint_response :
   ?service_connect_endpoint:string_ ->
   ?telemetry_endpoint:string_ ->
@@ -1966,27 +2126,6 @@ val make_discover_poll_endpoint_response :
 val make_discover_poll_endpoint_request :
   ?cluster:string_ -> ?container_instance:string_ -> unit -> discover_poll_endpoint_request
 
-val make_describe_tasks_response :
-  ?failures:failures -> ?tasks:tasks -> unit -> describe_tasks_response
-
-val make_describe_tasks_request :
-  ?include_:task_field_list ->
-  ?cluster:string_ ->
-  tasks:string_list ->
-  unit ->
-  describe_tasks_request
-
-val make_describe_task_sets_response :
-  ?failures:failures -> ?task_sets:task_sets -> unit -> describe_task_sets_response
-
-val make_describe_task_sets_request :
-  ?include_:task_set_field_list ->
-  ?task_sets:string_list ->
-  service:string_ ->
-  cluster:string_ ->
-  unit ->
-  describe_task_sets_request
-
 val make_describe_task_definition_response :
   ?tags:tags -> ?task_definition:task_definition -> unit -> describe_task_definition_response
 
@@ -1995,43 +2134,6 @@ val make_describe_task_definition_request :
   task_definition:string_ ->
   unit ->
   describe_task_definition_request
-
-val make_describe_services_response :
-  ?failures:failures -> ?services:services -> unit -> describe_services_response
-
-val make_describe_services_request :
-  ?include_:service_field_list ->
-  ?cluster:string_ ->
-  services:string_list ->
-  unit ->
-  describe_services_request
-
-val make_describe_service_revisions_response :
-  ?failures:failures ->
-  ?service_revisions:service_revisions ->
-  unit ->
-  describe_service_revisions_response
-
-val make_describe_service_revisions_request :
-  service_revision_arns:string_list -> unit -> describe_service_revisions_request
-
-val make_describe_service_deployments_response :
-  ?failures:failures ->
-  ?service_deployments:service_deployments ->
-  unit ->
-  describe_service_deployments_response
-
-val make_describe_service_deployments_request :
-  service_deployment_arns:string_list -> unit -> describe_service_deployments_request
-
-val make_describe_express_gateway_service_response :
-  ?service:ecs_express_gateway_service -> unit -> describe_express_gateway_service_response
-
-val make_describe_express_gateway_service_request :
-  ?include_:express_gateway_service_include_list ->
-  service_arn:string_ ->
-  unit ->
-  describe_express_gateway_service_request
 
 val make_daemon_task_definition :
   ?ipc_mode:daemon_ipc_mode ->
@@ -2226,36 +2328,6 @@ val make_deregister_container_instance_request :
   unit ->
   deregister_container_instance_request
 
-val make_delete_task_set_response : ?task_set:task_set -> unit -> delete_task_set_response
-
-val make_delete_task_set_request :
-  ?force:boxed_boolean ->
-  task_set:string_ ->
-  service:string_ ->
-  cluster:string_ ->
-  unit ->
-  delete_task_set_request
-
-val make_delete_task_definitions_response :
-  ?failures:failures ->
-  ?task_definitions:task_definition_list ->
-  unit ->
-  delete_task_definitions_response
-
-val make_delete_task_definitions_request :
-  task_definitions:string_list -> unit -> delete_task_definitions_request
-
-val make_delete_service_response : ?service:service -> unit -> delete_service_response
-
-val make_delete_service_request :
-  ?force:boxed_boolean -> ?cluster:string_ -> service:string_ -> unit -> delete_service_request
-
-val make_delete_express_gateway_service_response :
-  ?service:ecs_express_gateway_service -> unit -> delete_express_gateway_service_response
-
-val make_delete_express_gateway_service_request :
-  service_arn:string_ -> unit -> delete_express_gateway_service_request
-
 val make_delete_daemon_task_definition_response :
   ?daemon_task_definition_arn:string_ -> unit -> delete_daemon_task_definition_response
 
@@ -2292,87 +2364,6 @@ val make_delete_account_setting_response :
 val make_delete_account_setting_request :
   ?principal_arn:string_ -> name:setting_name -> unit -> delete_account_setting_request
 
-val make_create_task_set_response : ?task_set:task_set -> unit -> create_task_set_response
-
-val make_create_task_set_request :
-  ?tags:tags ->
-  ?client_token:string_ ->
-  ?scale:scale ->
-  ?platform_version:string_ ->
-  ?capacity_provider_strategy:capacity_provider_strategy ->
-  ?launch_type:launch_type ->
-  ?service_registries:service_registries ->
-  ?load_balancers:load_balancers ->
-  ?network_configuration:network_configuration ->
-  ?external_id:string_ ->
-  task_definition:string_ ->
-  cluster:string_ ->
-  service:string_ ->
-  unit ->
-  create_task_set_request
-
-val make_create_service_response : ?service:service -> unit -> create_service_response
-
-val make_create_service_request :
-  ?monitoring:monitoring_configuration ->
-  ?vpc_lattice_configurations:vpc_lattice_configurations ->
-  ?volume_configurations:service_volume_configurations ->
-  ?service_connect_configuration:service_connect_configuration ->
-  ?enable_execute_command:boolean_ ->
-  ?propagate_tags:propagate_tags ->
-  ?enable_ecs_managed_tags:boolean_ ->
-  ?tags:tags ->
-  ?deployment_controller:deployment_controller ->
-  ?scheduling_strategy:scheduling_strategy ->
-  ?health_check_grace_period_seconds:boxed_integer ->
-  ?network_configuration:network_configuration ->
-  ?placement_strategy:placement_strategies ->
-  ?placement_constraints:placement_constraints ->
-  ?deployment_configuration:deployment_configuration ->
-  ?role:string_ ->
-  ?platform_version:string_ ->
-  ?capacity_provider_strategy:capacity_provider_strategy ->
-  ?launch_type:launch_type ->
-  ?client_token:string_ ->
-  ?desired_count:boxed_integer ->
-  ?service_registries:service_registries ->
-  ?load_balancers:load_balancers ->
-  ?availability_zone_rebalancing:availability_zone_rebalancing ->
-  ?task_definition:string_ ->
-  ?cluster:string_ ->
-  service_name:string_ ->
-  unit ->
-  create_service_request
-
-val make_create_managed_instances_provider_configuration :
-  ?auto_repair_configuration:auto_repair_configuration ->
-  ?infrastructure_optimization:infrastructure_optimization ->
-  ?propagate_tags:propagate_mi_tags ->
-  instance_launch_template:instance_launch_template ->
-  infrastructure_role_arn:string_ ->
-  unit ->
-  create_managed_instances_provider_configuration
-
-val make_create_express_gateway_service_response :
-  ?service:ecs_express_gateway_service -> unit -> create_express_gateway_service_response
-
-val make_create_express_gateway_service_request :
-  ?task_definition_arn:string_ ->
-  ?tags:tags ->
-  ?scaling_target:express_gateway_scaling_target ->
-  ?memory:string_ ->
-  ?cpu:string_ ->
-  ?network_configuration:express_gateway_service_network_configuration ->
-  ?task_role_arn:string_ ->
-  ?primary_container:express_gateway_container ->
-  ?health_check_path:string_ ->
-  ?cluster:string_ ->
-  ?service_name:string_ ->
-  ?execution_role_arn:string_ ->
-  infrastructure_role_arn:string_ ->
-  unit ->
-  create_express_gateway_service_request
-
 val make_create_daemon_response :
   ?deployment_arn:string_ ->
   ?created_at:timestamp ->
@@ -2394,6 +2385,15 @@ val make_create_daemon_request :
   daemon_name:string_ ->
   unit ->
   create_daemon_request
+
+val make_create_managed_instances_provider_configuration :
+  ?auto_repair_configuration:auto_repair_configuration ->
+  ?infrastructure_optimization:infrastructure_optimization ->
+  ?propagate_tags:propagate_mi_tags ->
+  instance_launch_template:instance_launch_template ->
+  infrastructure_role_arn:string_ ->
+  unit ->
+  create_managed_instances_provider_configuration
 
 val make_create_cluster_response : ?cluster:cluster -> unit -> create_cluster_response
 

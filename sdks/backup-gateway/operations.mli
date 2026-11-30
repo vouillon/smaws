@@ -3,8 +3,8 @@ open Types
 module Errors : sig
   type t =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
     | `ResourceNotFoundException of resource_not_found_exception
+    | `ConflictException of conflict_exception
     | `AccessDeniedException of access_denied_exception ]
 
   val error_to_string : t -> string
@@ -87,35 +87,6 @@ end
 
 [@@@ocaml.text "{2:resource-gateway Gateway}"]
 
-module AssociateGatewayToServer : sig
-  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ConflictException of conflict_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( associate_gateway_to_server_input,
-      associate_gateway_to_server_output,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    associate_gateway_to_server_input ->
-    (associate_gateway_to_server_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    associate_gateway_to_server_input ->
-    ( associate_gateway_to_server_output Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Associates a backup gateway with your server. After you complete the association process, you \
-   can back up and restore your VMs through the gateway."]
-
 module CreateGateway : sig
   type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
   [@@ocaml.doc " The protocol's errors and those the operation declares "]
@@ -161,6 +132,35 @@ module DeleteGateway : sig
     (delete_gateway_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Deletes a backup gateway."]
+
+module AssociateGatewayToServer : sig
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ConflictException of conflict_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( associate_gateway_to_server_input,
+      associate_gateway_to_server_output,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    associate_gateway_to_server_input ->
+    (associate_gateway_to_server_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    associate_gateway_to_server_input ->
+    ( associate_gateway_to_server_output Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Associates a backup gateway with your server. After you complete the association process, you \
+   can back up and restore your VMs through the gateway."]
 
 module DisassociateGatewayFromServer : sig
   type errors =
@@ -448,6 +448,32 @@ end
 
 [@@@ocaml.text "{2:resource-hypervisor Hypervisor}"]
 
+module GetHypervisor : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (get_hypervisor_input, get_hypervisor_output, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_hypervisor_input ->
+    (get_hypervisor_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_hypervisor_input ->
+    (get_hypervisor_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc
+  "This action requests information about the specified hypervisor to which the gateway will \
+   connect. A hypervisor is hardware, software, or firmware that creates and manages virtual \
+   machines, and allocates resources to them."]
+
 module DeleteHypervisor : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -475,32 +501,6 @@ module DeleteHypervisor : sig
     result
 end
 [@@ocaml.doc "Deletes a hypervisor."]
-
-module GetHypervisor : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation : (get_hypervisor_input, get_hypervisor_output, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_hypervisor_input ->
-    (get_hypervisor_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_hypervisor_input ->
-    (get_hypervisor_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc
-  "This action requests information about the specified hypervisor to which the gateway will \
-   connect. A hypervisor is hardware, software, or firmware that creates and manages virtual \
-   machines, and allocates resources to them."]
 
 module ImportHypervisorConfiguration : sig
   type errors =

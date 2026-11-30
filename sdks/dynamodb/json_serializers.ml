@@ -814,7 +814,8 @@ let transact_write_items_input_to_yojson (x : transact_write_items_input) =
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ( "ReturnItemCollectionMetrics",
         option_to_yojson return_item_collection_metrics_to_yojson x.return_item_collection_metrics
       );
@@ -1302,7 +1303,7 @@ let import_table_input_to_yojson (x : import_table_input) =
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]
 
 let get_resource_policy_input_to_yojson (x : get_resource_policy_input) =
@@ -1347,7 +1348,7 @@ let export_table_to_point_in_time_input_to_yojson (x : export_table_to_point_in_
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("ExportTime", option_to_yojson export_time_to_yojson x.export_time);
       ("TableArn", Some (table_arn_to_yojson x.table_arn));
     ]
@@ -1360,7 +1361,8 @@ let execute_transaction_input_to_yojson (x : execute_transaction_input) =
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("TransactStatements", Some (parameterized_statements_to_yojson x.transact_statements));
     ]
 

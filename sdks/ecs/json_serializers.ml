@@ -1530,10 +1530,122 @@ let task_set_field_to_yojson (x : task_set_field) =
 
 let task_set_field_list_to_yojson tree = list_to_yojson task_set_field_to_yojson tree
 
+let describe_task_sets_request_to_yojson (x : describe_task_sets_request) =
+  assoc_to_yojson
+    [
+      ("include", option_to_yojson task_set_field_list_to_yojson x.include_);
+      ("taskSets", option_to_yojson string_list_to_yojson x.task_sets);
+      ("service", Some (string__to_yojson x.service));
+      ("cluster", Some (string__to_yojson x.cluster));
+    ]
+
+let create_task_set_request_to_yojson (x : create_task_set_request) =
+  assoc_to_yojson
+    [
+      ("tags", option_to_yojson tags_to_yojson x.tags);
+      ("clientToken", option_to_yojson string__to_yojson x.client_token);
+      ("scale", option_to_yojson scale_to_yojson x.scale);
+      ("platformVersion", option_to_yojson string__to_yojson x.platform_version);
+      ( "capacityProviderStrategy",
+        option_to_yojson capacity_provider_strategy_to_yojson x.capacity_provider_strategy );
+      ("launchType", option_to_yojson launch_type_to_yojson x.launch_type);
+      ("serviceRegistries", option_to_yojson service_registries_to_yojson x.service_registries);
+      ("loadBalancers", option_to_yojson load_balancers_to_yojson x.load_balancers);
+      ( "networkConfiguration",
+        option_to_yojson network_configuration_to_yojson x.network_configuration );
+      ("taskDefinition", Some (string__to_yojson x.task_definition));
+      ("externalId", option_to_yojson string__to_yojson x.external_id);
+      ("cluster", Some (string__to_yojson x.cluster));
+      ("service", Some (string__to_yojson x.service));
+    ]
+
+let delete_task_set_request_to_yojson (x : delete_task_set_request) =
+  assoc_to_yojson
+    [
+      ("force", option_to_yojson boxed_boolean_to_yojson x.force);
+      ("taskSet", Some (string__to_yojson x.task_set));
+      ("service", Some (string__to_yojson x.service));
+      ("cluster", Some (string__to_yojson x.cluster));
+    ]
+
+let stop_task_request_to_yojson (x : stop_task_request) =
+  assoc_to_yojson
+    [
+      ("reason", option_to_yojson string__to_yojson x.reason);
+      ("task", Some (string__to_yojson x.task));
+      ("cluster", option_to_yojson string__to_yojson x.cluster);
+    ]
+
+let start_task_request_to_yojson (x : start_task_request) =
+  assoc_to_yojson
+    [
+      ( "volumeConfigurations",
+        option_to_yojson task_volume_configurations_to_yojson x.volume_configurations );
+      ("taskDefinition", Some (string__to_yojson x.task_definition));
+      ("tags", option_to_yojson tags_to_yojson x.tags);
+      ("startedBy", option_to_yojson string__to_yojson x.started_by);
+      ("referenceId", option_to_yojson string__to_yojson x.reference_id);
+      ("propagateTags", option_to_yojson propagate_tags_to_yojson x.propagate_tags);
+      ("overrides", option_to_yojson task_override_to_yojson x.overrides);
+      ( "networkConfiguration",
+        option_to_yojson network_configuration_to_yojson x.network_configuration );
+      ("group", option_to_yojson string__to_yojson x.group);
+      ("enableExecuteCommand", option_to_yojson boolean__to_yojson x.enable_execute_command);
+      ("enableECSManagedTags", option_to_yojson boolean__to_yojson x.enable_ecs_managed_tags);
+      ("containerInstances", Some (string_list_to_yojson x.container_instances));
+      ("cluster", option_to_yojson string__to_yojson x.cluster);
+    ]
+
+let run_task_request_to_yojson (x : run_task_request) =
+  assoc_to_yojson
+    [
+      ( "volumeConfigurations",
+        option_to_yojson task_volume_configurations_to_yojson x.volume_configurations );
+      ( "clientToken",
+        Some
+          (string__to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+      ("taskDefinition", Some (string__to_yojson x.task_definition));
+      ("tags", option_to_yojson tags_to_yojson x.tags);
+      ("startedBy", option_to_yojson string__to_yojson x.started_by);
+      ("referenceId", option_to_yojson string__to_yojson x.reference_id);
+      ("propagateTags", option_to_yojson propagate_tags_to_yojson x.propagate_tags);
+      ("platformVersion", option_to_yojson string__to_yojson x.platform_version);
+      ("placementStrategy", option_to_yojson placement_strategies_to_yojson x.placement_strategy);
+      ( "placementConstraints",
+        option_to_yojson placement_constraints_to_yojson x.placement_constraints );
+      ("overrides", option_to_yojson task_override_to_yojson x.overrides);
+      ( "networkConfiguration",
+        option_to_yojson network_configuration_to_yojson x.network_configuration );
+      ("launchType", option_to_yojson launch_type_to_yojson x.launch_type);
+      ("group", option_to_yojson string__to_yojson x.group);
+      ("enableExecuteCommand", option_to_yojson boolean__to_yojson x.enable_execute_command);
+      ("enableECSManagedTags", option_to_yojson boolean__to_yojson x.enable_ecs_managed_tags);
+      ("count", option_to_yojson boxed_integer_to_yojson x.count);
+      ("cluster", option_to_yojson string__to_yojson x.cluster);
+      ( "capacityProviderStrategy",
+        option_to_yojson capacity_provider_strategy_to_yojson x.capacity_provider_strategy );
+    ]
+
+let get_task_protection_request_to_yojson (x : get_task_protection_request) =
+  assoc_to_yojson
+    [
+      ("tasks", option_to_yojson string_list_to_yojson x.tasks);
+      ("cluster", Some (string__to_yojson x.cluster));
+    ]
+
 let task_field_to_yojson (x : task_field) =
   match x with TAGS -> `String "TAGS" | Unknown_value v -> `String v
 
 let task_field_list_to_yojson tree = list_to_yojson task_field_to_yojson tree
+
+let describe_tasks_request_to_yojson (x : describe_tasks_request) =
+  assoc_to_yojson
+    [
+      ("include", option_to_yojson task_field_list_to_yojson x.include_);
+      ("tasks", Some (string_list_to_yojson x.tasks));
+      ("cluster", option_to_yojson string__to_yojson x.cluster);
+    ]
 
 let task_definition_status_to_yojson (x : task_definition_status) =
   match x with
@@ -1541,20 +1653,6 @@ let task_definition_status_to_yojson (x : task_definition_status) =
   | INACTIVE -> `String "INACTIVE"
   | ACTIVE -> `String "ACTIVE"
   | Unknown_value v -> `String v
-
-let task_definition_placement_constraint_type_to_yojson
-    (x : task_definition_placement_constraint_type) =
-  match x with MEMBER_OF -> `String "memberOf" | Unknown_value v -> `String v
-
-let task_definition_placement_constraint_to_yojson (x : task_definition_placement_constraint) =
-  assoc_to_yojson
-    [
-      ("expression", option_to_yojson string__to_yojson x.expression);
-      ("type", option_to_yojson task_definition_placement_constraint_type_to_yojson x.type_);
-    ]
-
-let task_definition_placement_constraints_to_yojson tree =
-  list_to_yojson task_definition_placement_constraint_to_yojson tree
 
 let repository_credentials_to_yojson (x : repository_credentials) =
   assoc_to_yojson [ ("credentialsParameter", Some (string__to_yojson x.credentials_parameter)) ]
@@ -1759,6 +1857,20 @@ let network_mode_to_yojson (x : network_mode) =
   | BRIDGE -> `String "bridge"
   | Unknown_value v -> `String v
 
+let task_definition_placement_constraint_type_to_yojson
+    (x : task_definition_placement_constraint_type) =
+  match x with MEMBER_OF -> `String "memberOf" | Unknown_value v -> `String v
+
+let task_definition_placement_constraint_to_yojson (x : task_definition_placement_constraint) =
+  assoc_to_yojson
+    [
+      ("expression", option_to_yojson string__to_yojson x.expression);
+      ("type", option_to_yojson task_definition_placement_constraint_type_to_yojson x.type_);
+    ]
+
+let task_definition_placement_constraints_to_yojson tree =
+  list_to_yojson task_definition_placement_constraint_to_yojson tree
+
 let compatibility_to_yojson (x : compatibility) =
   match x with
   | MANAGED_INSTANCES -> `String "MANAGED_INSTANCES"
@@ -1818,6 +1930,48 @@ let proxy_configuration_to_yojson (x : proxy_configuration) =
       ("containerName", Some (string__to_yojson x.container_name));
       ("type", option_to_yojson proxy_configuration_type_to_yojson x.type_);
     ]
+
+let register_task_definition_request_to_yojson (x : register_task_definition_request) =
+  assoc_to_yojson
+    [
+      ("enableFaultInjection", option_to_yojson boxed_boolean_to_yojson x.enable_fault_injection);
+      ("runtimePlatform", option_to_yojson runtime_platform_to_yojson x.runtime_platform);
+      ("ephemeralStorage", option_to_yojson ephemeral_storage_to_yojson x.ephemeral_storage);
+      ( "inferenceAccelerators",
+        option_to_yojson inference_accelerators_to_yojson x.inference_accelerators );
+      ("proxyConfiguration", option_to_yojson proxy_configuration_to_yojson x.proxy_configuration);
+      ("ipcMode", option_to_yojson ipc_mode_to_yojson x.ipc_mode);
+      ("pidMode", option_to_yojson pid_mode_to_yojson x.pid_mode);
+      ("tags", option_to_yojson tags_to_yojson x.tags);
+      ("memory", option_to_yojson string__to_yojson x.memory);
+      ("cpu", option_to_yojson string__to_yojson x.cpu);
+      ( "requiresCompatibilities",
+        option_to_yojson compatibility_list_to_yojson x.requires_compatibilities );
+      ( "placementConstraints",
+        option_to_yojson task_definition_placement_constraints_to_yojson x.placement_constraints );
+      ("volumes", option_to_yojson volume_list_to_yojson x.volumes);
+      ("containerDefinitions", Some (container_definitions_to_yojson x.container_definitions));
+      ("networkMode", option_to_yojson network_mode_to_yojson x.network_mode);
+      ("executionRoleArn", option_to_yojson string__to_yojson x.execution_role_arn);
+      ("taskRoleArn", option_to_yojson string__to_yojson x.task_role_arn);
+      ("family", Some (string__to_yojson x.family));
+    ]
+
+let sort_order_to_yojson (x : sort_order) =
+  match x with DESC -> `String "DESC" | ASC -> `String "ASC" | Unknown_value v -> `String v
+
+let list_task_definitions_request_to_yojson (x : list_task_definitions_request) =
+  assoc_to_yojson
+    [
+      ("maxResults", option_to_yojson boxed_integer_to_yojson x.max_results);
+      ("nextToken", option_to_yojson string__to_yojson x.next_token);
+      ("sort", option_to_yojson sort_order_to_yojson x.sort);
+      ("status", option_to_yojson task_definition_status_to_yojson x.status);
+      ("familyPrefix", option_to_yojson string__to_yojson x.family_prefix);
+    ]
+
+let delete_task_definitions_request_to_yojson (x : delete_task_definitions_request) =
+  assoc_to_yojson [ ("taskDefinitions", Some (string_list_to_yojson x.task_definitions)) ]
 
 let task_definition_field_to_yojson (x : task_definition_field) =
   match x with TAGS -> `String "TAGS" | Unknown_value v -> `String v
@@ -1909,14 +2063,6 @@ let submit_attachment_state_changes_request_to_yojson (x : submit_attachment_sta
       ("cluster", option_to_yojson string__to_yojson x.cluster);
     ]
 
-let stop_task_request_to_yojson (x : stop_task_request) =
-  assoc_to_yojson
-    [
-      ("reason", option_to_yojson string__to_yojson x.reason);
-      ("task", Some (string__to_yojson x.task));
-      ("cluster", option_to_yojson string__to_yojson x.cluster);
-    ]
-
 let stop_service_deployment_stop_type_to_yojson (x : stop_service_deployment_stop_type) =
   match x with
   | ROLLBACK -> `String "ROLLBACK"
@@ -1929,29 +2075,6 @@ let stop_service_deployment_request_to_yojson (x : stop_service_deployment_reque
       ("stopType", option_to_yojson stop_service_deployment_stop_type_to_yojson x.stop_type);
       ("serviceDeploymentArn", Some (string__to_yojson x.service_deployment_arn));
     ]
-
-let start_task_request_to_yojson (x : start_task_request) =
-  assoc_to_yojson
-    [
-      ( "volumeConfigurations",
-        option_to_yojson task_volume_configurations_to_yojson x.volume_configurations );
-      ("taskDefinition", Some (string__to_yojson x.task_definition));
-      ("tags", option_to_yojson tags_to_yojson x.tags);
-      ("startedBy", option_to_yojson string__to_yojson x.started_by);
-      ("referenceId", option_to_yojson string__to_yojson x.reference_id);
-      ("propagateTags", option_to_yojson propagate_tags_to_yojson x.propagate_tags);
-      ("overrides", option_to_yojson task_override_to_yojson x.overrides);
-      ( "networkConfiguration",
-        option_to_yojson network_configuration_to_yojson x.network_configuration );
-      ("group", option_to_yojson string__to_yojson x.group);
-      ("enableExecuteCommand", option_to_yojson boolean__to_yojson x.enable_execute_command);
-      ("enableECSManagedTags", option_to_yojson boolean__to_yojson x.enable_ecs_managed_tags);
-      ("containerInstances", Some (string_list_to_yojson x.container_instances));
-      ("cluster", option_to_yojson string__to_yojson x.cluster);
-    ]
-
-let sort_order_to_yojson (x : sort_order) =
-  match x with DESC -> `String "DESC" | ASC -> `String "ASC" | Unknown_value v -> `String v
 
 let setting_name_to_yojson (x : setting_name) =
   match x with
@@ -1968,10 +2091,20 @@ let setting_name_to_yojson (x : setting_name) =
   | SERVICE_LONG_ARN_FORMAT -> `String "serviceLongArnFormat"
   | Unknown_value v -> `String v
 
-let service_field_to_yojson (x : service_field) =
-  match x with TAGS -> `String "TAGS" | Unknown_value v -> `String v
+let describe_service_revisions_request_to_yojson (x : describe_service_revisions_request) =
+  assoc_to_yojson [ ("serviceRevisionArns", Some (string_list_to_yojson x.service_revision_arns)) ]
 
-let service_field_list_to_yojson tree = list_to_yojson service_field_to_yojson tree
+let list_services_request_to_yojson (x : list_services_request) =
+  assoc_to_yojson
+    [
+      ( "resourceManagementType",
+        option_to_yojson resource_management_type_to_yojson x.resource_management_type );
+      ("schedulingStrategy", option_to_yojson scheduling_strategy_to_yojson x.scheduling_strategy);
+      ("launchType", option_to_yojson launch_type_to_yojson x.launch_type);
+      ("maxResults", option_to_yojson boxed_integer_to_yojson x.max_results);
+      ("nextToken", option_to_yojson string__to_yojson x.next_token);
+      ("cluster", option_to_yojson string__to_yojson x.cluster);
+    ]
 
 let service_deployment_status_to_yojson (x : service_deployment_status) =
   match x with
@@ -1989,61 +2122,127 @@ let service_deployment_status_to_yojson (x : service_deployment_status) =
 let service_deployment_status_list_to_yojson tree =
   list_to_yojson service_deployment_status_to_yojson tree
 
-let run_task_request_to_yojson (x : run_task_request) =
+let created_at_to_yojson (x : created_at) =
   assoc_to_yojson
     [
+      ("after", option_to_yojson timestamp_to_yojson x.after);
+      ("before", option_to_yojson timestamp_to_yojson x.before);
+    ]
+
+let list_service_deployments_request_to_yojson (x : list_service_deployments_request) =
+  assoc_to_yojson
+    [
+      ("maxResults", option_to_yojson boxed_integer_to_yojson x.max_results);
+      ("nextToken", option_to_yojson string__to_yojson x.next_token);
+      ("createdAt", option_to_yojson created_at_to_yojson x.created_at);
+      ("status", option_to_yojson service_deployment_status_list_to_yojson x.status);
+      ("cluster", option_to_yojson string__to_yojson x.cluster);
+      ("service", Some (string__to_yojson x.service));
+    ]
+
+let service_field_to_yojson (x : service_field) =
+  match x with TAGS -> `String "TAGS" | Unknown_value v -> `String v
+
+let service_field_list_to_yojson tree = list_to_yojson service_field_to_yojson tree
+
+let describe_services_request_to_yojson (x : describe_services_request) =
+  assoc_to_yojson
+    [
+      ("include", option_to_yojson service_field_list_to_yojson x.include_);
+      ("services", Some (string_list_to_yojson x.services));
+      ("cluster", option_to_yojson string__to_yojson x.cluster);
+    ]
+
+let express_gateway_service_include_to_yojson (x : express_gateway_service_include) =
+  match x with TAGS -> `String "TAGS" | Unknown_value v -> `String v
+
+let express_gateway_service_include_list_to_yojson tree =
+  list_to_yojson express_gateway_service_include_to_yojson tree
+
+let describe_express_gateway_service_request_to_yojson
+    (x : describe_express_gateway_service_request) =
+  assoc_to_yojson
+    [
+      ("include", option_to_yojson express_gateway_service_include_list_to_yojson x.include_);
+      ("serviceArn", Some (string__to_yojson x.service_arn));
+    ]
+
+let delete_service_request_to_yojson (x : delete_service_request) =
+  assoc_to_yojson
+    [
+      ("force", option_to_yojson boxed_boolean_to_yojson x.force);
+      ("service", Some (string__to_yojson x.service));
+      ("cluster", option_to_yojson string__to_yojson x.cluster);
+    ]
+
+let delete_express_gateway_service_request_to_yojson (x : delete_express_gateway_service_request) =
+  assoc_to_yojson [ ("serviceArn", Some (string__to_yojson x.service_arn)) ]
+
+let create_service_request_to_yojson (x : create_service_request) =
+  assoc_to_yojson
+    [
+      ("monitoring", option_to_yojson monitoring_configuration_to_yojson x.monitoring);
+      ( "vpcLatticeConfigurations",
+        option_to_yojson vpc_lattice_configurations_to_yojson x.vpc_lattice_configurations );
       ( "volumeConfigurations",
-        option_to_yojson task_volume_configurations_to_yojson x.volume_configurations );
-      ( "clientToken",
-        Some (string__to_yojson (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ())))
-      );
-      ("taskDefinition", Some (string__to_yojson x.task_definition));
-      ("tags", option_to_yojson tags_to_yojson x.tags);
-      ("startedBy", option_to_yojson string__to_yojson x.started_by);
-      ("referenceId", option_to_yojson string__to_yojson x.reference_id);
+        option_to_yojson service_volume_configurations_to_yojson x.volume_configurations );
+      ( "serviceConnectConfiguration",
+        option_to_yojson service_connect_configuration_to_yojson x.service_connect_configuration );
+      ("enableExecuteCommand", option_to_yojson boolean__to_yojson x.enable_execute_command);
       ("propagateTags", option_to_yojson propagate_tags_to_yojson x.propagate_tags);
-      ("platformVersion", option_to_yojson string__to_yojson x.platform_version);
+      ("enableECSManagedTags", option_to_yojson boolean__to_yojson x.enable_ecs_managed_tags);
+      ("tags", option_to_yojson tags_to_yojson x.tags);
+      ( "deploymentController",
+        option_to_yojson deployment_controller_to_yojson x.deployment_controller );
+      ("schedulingStrategy", option_to_yojson scheduling_strategy_to_yojson x.scheduling_strategy);
+      ( "healthCheckGracePeriodSeconds",
+        option_to_yojson boxed_integer_to_yojson x.health_check_grace_period_seconds );
+      ( "networkConfiguration",
+        option_to_yojson network_configuration_to_yojson x.network_configuration );
       ("placementStrategy", option_to_yojson placement_strategies_to_yojson x.placement_strategy);
       ( "placementConstraints",
         option_to_yojson placement_constraints_to_yojson x.placement_constraints );
-      ("overrides", option_to_yojson task_override_to_yojson x.overrides);
-      ( "networkConfiguration",
-        option_to_yojson network_configuration_to_yojson x.network_configuration );
-      ("launchType", option_to_yojson launch_type_to_yojson x.launch_type);
-      ("group", option_to_yojson string__to_yojson x.group);
-      ("enableExecuteCommand", option_to_yojson boolean__to_yojson x.enable_execute_command);
-      ("enableECSManagedTags", option_to_yojson boolean__to_yojson x.enable_ecs_managed_tags);
-      ("count", option_to_yojson boxed_integer_to_yojson x.count);
-      ("cluster", option_to_yojson string__to_yojson x.cluster);
+      ( "deploymentConfiguration",
+        option_to_yojson deployment_configuration_to_yojson x.deployment_configuration );
+      ("role", option_to_yojson string__to_yojson x.role);
+      ("platformVersion", option_to_yojson string__to_yojson x.platform_version);
       ( "capacityProviderStrategy",
         option_to_yojson capacity_provider_strategy_to_yojson x.capacity_provider_strategy );
+      ("launchType", option_to_yojson launch_type_to_yojson x.launch_type);
+      ("clientToken", option_to_yojson string__to_yojson x.client_token);
+      ("desiredCount", option_to_yojson boxed_integer_to_yojson x.desired_count);
+      ("serviceRegistries", option_to_yojson service_registries_to_yojson x.service_registries);
+      ("loadBalancers", option_to_yojson load_balancers_to_yojson x.load_balancers);
+      ( "availabilityZoneRebalancing",
+        option_to_yojson availability_zone_rebalancing_to_yojson x.availability_zone_rebalancing );
+      ("taskDefinition", option_to_yojson string__to_yojson x.task_definition);
+      ("serviceName", Some (string__to_yojson x.service_name));
+      ("cluster", option_to_yojson string__to_yojson x.cluster);
     ]
 
-let register_task_definition_request_to_yojson (x : register_task_definition_request) =
+let create_express_gateway_service_request_to_yojson (x : create_express_gateway_service_request) =
   assoc_to_yojson
     [
-      ("enableFaultInjection", option_to_yojson boxed_boolean_to_yojson x.enable_fault_injection);
-      ("runtimePlatform", option_to_yojson runtime_platform_to_yojson x.runtime_platform);
-      ("ephemeralStorage", option_to_yojson ephemeral_storage_to_yojson x.ephemeral_storage);
-      ( "inferenceAccelerators",
-        option_to_yojson inference_accelerators_to_yojson x.inference_accelerators );
-      ("proxyConfiguration", option_to_yojson proxy_configuration_to_yojson x.proxy_configuration);
-      ("ipcMode", option_to_yojson ipc_mode_to_yojson x.ipc_mode);
-      ("pidMode", option_to_yojson pid_mode_to_yojson x.pid_mode);
+      ("taskDefinitionArn", option_to_yojson string__to_yojson x.task_definition_arn);
       ("tags", option_to_yojson tags_to_yojson x.tags);
+      ("scalingTarget", option_to_yojson express_gateway_scaling_target_to_yojson x.scaling_target);
       ("memory", option_to_yojson string__to_yojson x.memory);
       ("cpu", option_to_yojson string__to_yojson x.cpu);
-      ( "requiresCompatibilities",
-        option_to_yojson compatibility_list_to_yojson x.requires_compatibilities );
-      ( "placementConstraints",
-        option_to_yojson task_definition_placement_constraints_to_yojson x.placement_constraints );
-      ("volumes", option_to_yojson volume_list_to_yojson x.volumes);
-      ("containerDefinitions", Some (container_definitions_to_yojson x.container_definitions));
-      ("networkMode", option_to_yojson network_mode_to_yojson x.network_mode);
-      ("executionRoleArn", option_to_yojson string__to_yojson x.execution_role_arn);
+      ( "networkConfiguration",
+        option_to_yojson express_gateway_service_network_configuration_to_yojson
+          x.network_configuration );
       ("taskRoleArn", option_to_yojson string__to_yojson x.task_role_arn);
-      ("family", Some (string__to_yojson x.family));
+      ("primaryContainer", option_to_yojson express_gateway_container_to_yojson x.primary_container);
+      ("healthCheckPath", option_to_yojson string__to_yojson x.health_check_path);
+      ("cluster", option_to_yojson string__to_yojson x.cluster);
+      ("serviceName", option_to_yojson string__to_yojson x.service_name);
+      ("infrastructureRoleArn", Some (string__to_yojson x.infrastructure_role_arn));
+      ("executionRoleArn", option_to_yojson string__to_yojson x.execution_role_arn);
     ]
+
+let describe_service_deployments_request_to_yojson (x : describe_service_deployments_request) =
+  assoc_to_yojson
+    [ ("serviceDeploymentArns", Some (string_list_to_yojson x.service_deployment_arns)) ]
 
 let daemon_linux_parameters_to_yojson (x : daemon_linux_parameters) =
   assoc_to_yojson
@@ -2204,16 +2403,6 @@ let list_tasks_request_to_yojson (x : list_tasks_request) =
       ("cluster", option_to_yojson string__to_yojson x.cluster);
     ]
 
-let list_task_definitions_request_to_yojson (x : list_task_definitions_request) =
-  assoc_to_yojson
-    [
-      ("maxResults", option_to_yojson boxed_integer_to_yojson x.max_results);
-      ("nextToken", option_to_yojson string__to_yojson x.next_token);
-      ("sort", option_to_yojson sort_order_to_yojson x.sort);
-      ("status", option_to_yojson task_definition_status_to_yojson x.status);
-      ("familyPrefix", option_to_yojson string__to_yojson x.family_prefix);
-    ]
-
 let list_task_definition_families_request_to_yojson (x : list_task_definition_families_request) =
   assoc_to_yojson
     [
@@ -2226,42 +2415,12 @@ let list_task_definition_families_request_to_yojson (x : list_task_definition_fa
 let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
   assoc_to_yojson [ ("resourceArn", Some (string__to_yojson x.resource_arn)) ]
 
-let list_services_request_to_yojson (x : list_services_request) =
-  assoc_to_yojson
-    [
-      ( "resourceManagementType",
-        option_to_yojson resource_management_type_to_yojson x.resource_management_type );
-      ("schedulingStrategy", option_to_yojson scheduling_strategy_to_yojson x.scheduling_strategy);
-      ("launchType", option_to_yojson launch_type_to_yojson x.launch_type);
-      ("maxResults", option_to_yojson boxed_integer_to_yojson x.max_results);
-      ("nextToken", option_to_yojson string__to_yojson x.next_token);
-      ("cluster", option_to_yojson string__to_yojson x.cluster);
-    ]
-
 let list_services_by_namespace_request_to_yojson (x : list_services_by_namespace_request) =
   assoc_to_yojson
     [
       ("maxResults", option_to_yojson boxed_integer_to_yojson x.max_results);
       ("nextToken", option_to_yojson string__to_yojson x.next_token);
       ("namespace", Some (string__to_yojson x.namespace));
-    ]
-
-let created_at_to_yojson (x : created_at) =
-  assoc_to_yojson
-    [
-      ("after", option_to_yojson timestamp_to_yojson x.after);
-      ("before", option_to_yojson timestamp_to_yojson x.before);
-    ]
-
-let list_service_deployments_request_to_yojson (x : list_service_deployments_request) =
-  assoc_to_yojson
-    [
-      ("maxResults", option_to_yojson boxed_integer_to_yojson x.max_results);
-      ("nextToken", option_to_yojson string__to_yojson x.next_token);
-      ("createdAt", option_to_yojson created_at_to_yojson x.created_at);
-      ("status", option_to_yojson service_deployment_status_list_to_yojson x.status);
-      ("cluster", option_to_yojson string__to_yojson x.cluster);
-      ("service", Some (string__to_yojson x.service));
     ]
 
 let list_daemons_request_to_yojson (x : list_daemons_request) =
@@ -2359,19 +2518,6 @@ let list_account_settings_request_to_yojson (x : list_account_settings_request) 
       ("name", option_to_yojson setting_name_to_yojson x.name);
     ]
 
-let get_task_protection_request_to_yojson (x : get_task_protection_request) =
-  assoc_to_yojson
-    [
-      ("tasks", option_to_yojson string_list_to_yojson x.tasks);
-      ("cluster", Some (string__to_yojson x.cluster));
-    ]
-
-let express_gateway_service_include_to_yojson (x : express_gateway_service_include) =
-  match x with TAGS -> `String "TAGS" | Unknown_value v -> `String v
-
-let express_gateway_service_include_list_to_yojson tree =
-  list_to_yojson express_gateway_service_include_to_yojson tree
-
 let execute_command_request_to_yojson (x : execute_command_request) =
   assoc_to_yojson
     [
@@ -2389,51 +2535,11 @@ let discover_poll_endpoint_request_to_yojson (x : discover_poll_endpoint_request
       ("containerInstance", option_to_yojson string__to_yojson x.container_instance);
     ]
 
-let describe_tasks_request_to_yojson (x : describe_tasks_request) =
-  assoc_to_yojson
-    [
-      ("include", option_to_yojson task_field_list_to_yojson x.include_);
-      ("tasks", Some (string_list_to_yojson x.tasks));
-      ("cluster", option_to_yojson string__to_yojson x.cluster);
-    ]
-
-let describe_task_sets_request_to_yojson (x : describe_task_sets_request) =
-  assoc_to_yojson
-    [
-      ("include", option_to_yojson task_set_field_list_to_yojson x.include_);
-      ("taskSets", option_to_yojson string_list_to_yojson x.task_sets);
-      ("service", Some (string__to_yojson x.service));
-      ("cluster", Some (string__to_yojson x.cluster));
-    ]
-
 let describe_task_definition_request_to_yojson (x : describe_task_definition_request) =
   assoc_to_yojson
     [
       ("include", option_to_yojson task_definition_field_list_to_yojson x.include_);
       ("taskDefinition", Some (string__to_yojson x.task_definition));
-    ]
-
-let describe_services_request_to_yojson (x : describe_services_request) =
-  assoc_to_yojson
-    [
-      ("include", option_to_yojson service_field_list_to_yojson x.include_);
-      ("services", Some (string_list_to_yojson x.services));
-      ("cluster", option_to_yojson string__to_yojson x.cluster);
-    ]
-
-let describe_service_revisions_request_to_yojson (x : describe_service_revisions_request) =
-  assoc_to_yojson [ ("serviceRevisionArns", Some (string_list_to_yojson x.service_revision_arns)) ]
-
-let describe_service_deployments_request_to_yojson (x : describe_service_deployments_request) =
-  assoc_to_yojson
-    [ ("serviceDeploymentArns", Some (string_list_to_yojson x.service_deployment_arns)) ]
-
-let describe_express_gateway_service_request_to_yojson
-    (x : describe_express_gateway_service_request) =
-  assoc_to_yojson
-    [
-      ("include", option_to_yojson express_gateway_service_include_list_to_yojson x.include_);
-      ("serviceArn", Some (string__to_yojson x.service_arn));
     ]
 
 let describe_daemon_task_definition_request_to_yojson (x : describe_daemon_task_definition_request)
@@ -2512,29 +2618,6 @@ let deregister_container_instance_request_to_yojson (x : deregister_container_in
       ("cluster", option_to_yojson string__to_yojson x.cluster);
     ]
 
-let delete_task_set_request_to_yojson (x : delete_task_set_request) =
-  assoc_to_yojson
-    [
-      ("force", option_to_yojson boxed_boolean_to_yojson x.force);
-      ("taskSet", Some (string__to_yojson x.task_set));
-      ("service", Some (string__to_yojson x.service));
-      ("cluster", Some (string__to_yojson x.cluster));
-    ]
-
-let delete_task_definitions_request_to_yojson (x : delete_task_definitions_request) =
-  assoc_to_yojson [ ("taskDefinitions", Some (string_list_to_yojson x.task_definitions)) ]
-
-let delete_service_request_to_yojson (x : delete_service_request) =
-  assoc_to_yojson
-    [
-      ("force", option_to_yojson boxed_boolean_to_yojson x.force);
-      ("service", Some (string__to_yojson x.service));
-      ("cluster", option_to_yojson string__to_yojson x.cluster);
-    ]
-
-let delete_express_gateway_service_request_to_yojson (x : delete_express_gateway_service_request) =
-  assoc_to_yojson [ ("serviceArn", Some (string__to_yojson x.service_arn)) ]
-
 let delete_daemon_task_definition_request_to_yojson (x : delete_daemon_task_definition_request) =
   assoc_to_yojson [ ("daemonTaskDefinition", Some (string__to_yojson x.daemon_task_definition)) ]
 
@@ -2565,102 +2648,6 @@ let delete_account_setting_request_to_yojson (x : delete_account_setting_request
       ("name", Some (setting_name_to_yojson x.name));
     ]
 
-let create_task_set_request_to_yojson (x : create_task_set_request) =
-  assoc_to_yojson
-    [
-      ("tags", option_to_yojson tags_to_yojson x.tags);
-      ("clientToken", option_to_yojson string__to_yojson x.client_token);
-      ("scale", option_to_yojson scale_to_yojson x.scale);
-      ("platformVersion", option_to_yojson string__to_yojson x.platform_version);
-      ( "capacityProviderStrategy",
-        option_to_yojson capacity_provider_strategy_to_yojson x.capacity_provider_strategy );
-      ("launchType", option_to_yojson launch_type_to_yojson x.launch_type);
-      ("serviceRegistries", option_to_yojson service_registries_to_yojson x.service_registries);
-      ("loadBalancers", option_to_yojson load_balancers_to_yojson x.load_balancers);
-      ( "networkConfiguration",
-        option_to_yojson network_configuration_to_yojson x.network_configuration );
-      ("taskDefinition", Some (string__to_yojson x.task_definition));
-      ("externalId", option_to_yojson string__to_yojson x.external_id);
-      ("cluster", Some (string__to_yojson x.cluster));
-      ("service", Some (string__to_yojson x.service));
-    ]
-
-let create_service_request_to_yojson (x : create_service_request) =
-  assoc_to_yojson
-    [
-      ("monitoring", option_to_yojson monitoring_configuration_to_yojson x.monitoring);
-      ( "vpcLatticeConfigurations",
-        option_to_yojson vpc_lattice_configurations_to_yojson x.vpc_lattice_configurations );
-      ( "volumeConfigurations",
-        option_to_yojson service_volume_configurations_to_yojson x.volume_configurations );
-      ( "serviceConnectConfiguration",
-        option_to_yojson service_connect_configuration_to_yojson x.service_connect_configuration );
-      ("enableExecuteCommand", option_to_yojson boolean__to_yojson x.enable_execute_command);
-      ("propagateTags", option_to_yojson propagate_tags_to_yojson x.propagate_tags);
-      ("enableECSManagedTags", option_to_yojson boolean__to_yojson x.enable_ecs_managed_tags);
-      ("tags", option_to_yojson tags_to_yojson x.tags);
-      ( "deploymentController",
-        option_to_yojson deployment_controller_to_yojson x.deployment_controller );
-      ("schedulingStrategy", option_to_yojson scheduling_strategy_to_yojson x.scheduling_strategy);
-      ( "healthCheckGracePeriodSeconds",
-        option_to_yojson boxed_integer_to_yojson x.health_check_grace_period_seconds );
-      ( "networkConfiguration",
-        option_to_yojson network_configuration_to_yojson x.network_configuration );
-      ("placementStrategy", option_to_yojson placement_strategies_to_yojson x.placement_strategy);
-      ( "placementConstraints",
-        option_to_yojson placement_constraints_to_yojson x.placement_constraints );
-      ( "deploymentConfiguration",
-        option_to_yojson deployment_configuration_to_yojson x.deployment_configuration );
-      ("role", option_to_yojson string__to_yojson x.role);
-      ("platformVersion", option_to_yojson string__to_yojson x.platform_version);
-      ( "capacityProviderStrategy",
-        option_to_yojson capacity_provider_strategy_to_yojson x.capacity_provider_strategy );
-      ("launchType", option_to_yojson launch_type_to_yojson x.launch_type);
-      ("clientToken", option_to_yojson string__to_yojson x.client_token);
-      ("desiredCount", option_to_yojson boxed_integer_to_yojson x.desired_count);
-      ("serviceRegistries", option_to_yojson service_registries_to_yojson x.service_registries);
-      ("loadBalancers", option_to_yojson load_balancers_to_yojson x.load_balancers);
-      ( "availabilityZoneRebalancing",
-        option_to_yojson availability_zone_rebalancing_to_yojson x.availability_zone_rebalancing );
-      ("taskDefinition", option_to_yojson string__to_yojson x.task_definition);
-      ("serviceName", Some (string__to_yojson x.service_name));
-      ("cluster", option_to_yojson string__to_yojson x.cluster);
-    ]
-
-let create_managed_instances_provider_configuration_to_yojson
-    (x : create_managed_instances_provider_configuration) =
-  assoc_to_yojson
-    [
-      ( "autoRepairConfiguration",
-        option_to_yojson auto_repair_configuration_to_yojson x.auto_repair_configuration );
-      ( "infrastructureOptimization",
-        option_to_yojson infrastructure_optimization_to_yojson x.infrastructure_optimization );
-      ("propagateTags", option_to_yojson propagate_mi_tags_to_yojson x.propagate_tags);
-      ( "instanceLaunchTemplate",
-        Some (instance_launch_template_to_yojson x.instance_launch_template) );
-      ("infrastructureRoleArn", Some (string__to_yojson x.infrastructure_role_arn));
-    ]
-
-let create_express_gateway_service_request_to_yojson (x : create_express_gateway_service_request) =
-  assoc_to_yojson
-    [
-      ("taskDefinitionArn", option_to_yojson string__to_yojson x.task_definition_arn);
-      ("tags", option_to_yojson tags_to_yojson x.tags);
-      ("scalingTarget", option_to_yojson express_gateway_scaling_target_to_yojson x.scaling_target);
-      ("memory", option_to_yojson string__to_yojson x.memory);
-      ("cpu", option_to_yojson string__to_yojson x.cpu);
-      ( "networkConfiguration",
-        option_to_yojson express_gateway_service_network_configuration_to_yojson
-          x.network_configuration );
-      ("taskRoleArn", option_to_yojson string__to_yojson x.task_role_arn);
-      ("primaryContainer", option_to_yojson express_gateway_container_to_yojson x.primary_container);
-      ("healthCheckPath", option_to_yojson string__to_yojson x.health_check_path);
-      ("cluster", option_to_yojson string__to_yojson x.cluster);
-      ("serviceName", option_to_yojson string__to_yojson x.service_name);
-      ("infrastructureRoleArn", Some (string__to_yojson x.infrastructure_role_arn));
-      ("executionRoleArn", option_to_yojson string__to_yojson x.execution_role_arn);
-    ]
-
 let create_daemon_request_to_yojson (x : create_daemon_request) =
   assoc_to_yojson
     [
@@ -2675,6 +2662,20 @@ let create_daemon_request_to_yojson (x : create_daemon_request) =
       ("daemonTaskDefinitionArn", Some (string__to_yojson x.daemon_task_definition_arn));
       ("clusterArn", option_to_yojson string__to_yojson x.cluster_arn);
       ("daemonName", Some (string__to_yojson x.daemon_name));
+    ]
+
+let create_managed_instances_provider_configuration_to_yojson
+    (x : create_managed_instances_provider_configuration) =
+  assoc_to_yojson
+    [
+      ( "autoRepairConfiguration",
+        option_to_yojson auto_repair_configuration_to_yojson x.auto_repair_configuration );
+      ( "infrastructureOptimization",
+        option_to_yojson infrastructure_optimization_to_yojson x.infrastructure_optimization );
+      ("propagateTags", option_to_yojson propagate_mi_tags_to_yojson x.propagate_tags);
+      ( "instanceLaunchTemplate",
+        Some (instance_launch_template_to_yojson x.instance_launch_template) );
+      ("infrastructureRoleArn", Some (string__to_yojson x.infrastructure_role_arn));
     ]
 
 let create_cluster_request_to_yojson (x : create_cluster_request) =

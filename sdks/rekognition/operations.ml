@@ -3159,113 +3159,96 @@ end
 
 module Waiters = struct
   let rec jmespath_of_describe_project_versions_response (x : describe_project_versions_response) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "NextToken",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.next_token );
-        ( "ProjectVersionDescriptions",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_project_version_descriptions v)
-            x.project_version_descriptions );
+        Smaws_Lib.Waiter.Convert.optional "NextToken"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.next_token;
+        Smaws_Lib.Waiter.Convert.optional "ProjectVersionDescriptions"
+          (fun v -> jmespath_of_project_version_descriptions v)
+          x.project_version_descriptions;
       ]
 
   and jmespath_of_project_version_descriptions (x : project_version_descriptions) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_project_version_description v) x)
 
   and jmespath_of_project_version_description (x : project_version_description) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "FeatureConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_customization_feature_config v)
-            x.feature_config );
-        ( "BaseModelVersion",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.base_model_version );
-        ( "Feature",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_customization_feature v)
-            x.feature );
-        ( "VersionDescription",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.version_description );
-        ( "SourceProjectVersionArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.source_project_version_arn );
-        ( "MaxInferenceUnits",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.max_inference_units );
-        ( "KmsKeyId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.kms_key_id );
-        ( "ManifestSummary",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_ground_truth_manifest v)
-            x.manifest_summary );
-        ( "EvaluationResult",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_evaluation_result v)
-            x.evaluation_result );
-        ( "TestingDataResult",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_testing_data_result v)
-            x.testing_data_result );
-        ( "TrainingDataResult",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_training_data_result v)
-            x.training_data_result );
-        ( "OutputConfig",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_output_config v) x.output_config
-        );
-        ( "TrainingEndTimestamp",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.training_end_timestamp );
-        ( "BillableTrainingTimeInSeconds",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
-            x.billable_training_time_in_seconds );
-        ( "StatusMessage",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status_message
-        );
-        ( "Status",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_project_version_status v)
-            x.status );
-        ( "MinInferenceUnits",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.min_inference_units );
-        ( "CreationTimestamp",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.creation_timestamp );
-        ( "ProjectVersionArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.project_version_arn );
+        Smaws_Lib.Waiter.Convert.optional "FeatureConfig"
+          (fun v -> jmespath_of_customization_feature_config v)
+          x.feature_config;
+        Smaws_Lib.Waiter.Convert.optional "BaseModelVersion"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.base_model_version;
+        Smaws_Lib.Waiter.Convert.optional "Feature"
+          (fun v -> jmespath_of_customization_feature v)
+          x.feature;
+        Smaws_Lib.Waiter.Convert.optional "VersionDescription"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.version_description;
+        Smaws_Lib.Waiter.Convert.optional "SourceProjectVersionArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.source_project_version_arn;
+        Smaws_Lib.Waiter.Convert.optional "MaxInferenceUnits"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.max_inference_units;
+        Smaws_Lib.Waiter.Convert.optional "KmsKeyId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.kms_key_id;
+        Smaws_Lib.Waiter.Convert.optional "ManifestSummary"
+          (fun v -> jmespath_of_ground_truth_manifest v)
+          x.manifest_summary;
+        Smaws_Lib.Waiter.Convert.optional "EvaluationResult"
+          (fun v -> jmespath_of_evaluation_result v)
+          x.evaluation_result;
+        Smaws_Lib.Waiter.Convert.optional "TestingDataResult"
+          (fun v -> jmespath_of_testing_data_result v)
+          x.testing_data_result;
+        Smaws_Lib.Waiter.Convert.optional "TrainingDataResult"
+          (fun v -> jmespath_of_training_data_result v)
+          x.training_data_result;
+        Smaws_Lib.Waiter.Convert.optional "OutputConfig"
+          (fun v -> jmespath_of_output_config v)
+          x.output_config;
+        Smaws_Lib.Waiter.Convert.optional "TrainingEndTimestamp"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.training_end_timestamp;
+        Smaws_Lib.Waiter.Convert.optional "BillableTrainingTimeInSeconds"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
+          x.billable_training_time_in_seconds;
+        Smaws_Lib.Waiter.Convert.optional "StatusMessage"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.status_message;
+        Smaws_Lib.Waiter.Convert.optional "Status"
+          (fun v -> jmespath_of_project_version_status v)
+          x.status;
+        Smaws_Lib.Waiter.Convert.optional "MinInferenceUnits"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.min_inference_units;
+        Smaws_Lib.Waiter.Convert.optional "CreationTimestamp"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.creation_timestamp;
+        Smaws_Lib.Waiter.Convert.optional "ProjectVersionArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.project_version_arn;
       ]
 
   and jmespath_of_customization_feature_config (x : customization_feature_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "ContentModeration",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_customization_feature_content_moderation_config v)
-            x.content_moderation );
+        Smaws_Lib.Waiter.Convert.optional "ContentModeration"
+          (fun v -> jmespath_of_customization_feature_content_moderation_config v)
+          x.content_moderation;
       ]
 
   and jmespath_of_customization_feature_content_moderation_config
       (x : customization_feature_content_moderation_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "ConfidenceThreshold",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Number v)
-            x.confidence_threshold );
+        Smaws_Lib.Waiter.Convert.optional "ConfidenceThreshold"
+          (fun v -> Smaws_Lib.Jmespath.Number v)
+          x.confidence_threshold;
       ]
 
   and jmespath_of_customization_feature (x : customization_feature) =
@@ -3276,94 +3259,91 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_ground_truth_manifest (x : ground_truth_manifest) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "S3Object",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_s3_object v) x.s3_object );
+        Smaws_Lib.Waiter.Convert.optional "S3Object" (fun v -> jmespath_of_s3_object v) x.s3_object;
       ]
 
   and jmespath_of_s3_object (x : s3_object) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Version",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.version );
-        ("Name", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.name);
-        ( "Bucket",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.bucket );
+        Smaws_Lib.Waiter.Convert.optional "Version" (fun v -> Smaws_Lib.Jmespath.String v) x.version;
+        Smaws_Lib.Waiter.Convert.optional "Name" (fun v -> Smaws_Lib.Jmespath.String v) x.name;
+        Smaws_Lib.Waiter.Convert.optional "Bucket" (fun v -> Smaws_Lib.Jmespath.String v) x.bucket;
       ]
 
   and jmespath_of_evaluation_result (x : evaluation_result) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("Summary", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_summary v) x.summary);
-        ( "F1Score",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Number v) x.f1_score );
+        Smaws_Lib.Waiter.Convert.optional "Summary" (fun v -> jmespath_of_summary v) x.summary;
+        Smaws_Lib.Waiter.Convert.optional "F1Score"
+          (fun v -> Smaws_Lib.Jmespath.Number v)
+          x.f1_score;
       ]
 
   and jmespath_of_summary (x : summary) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "S3Object",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_s3_object v) x.s3_object );
+        Smaws_Lib.Waiter.Convert.optional "S3Object" (fun v -> jmespath_of_s3_object v) x.s3_object;
       ]
 
   and jmespath_of_testing_data_result (x : testing_data_result) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Validation",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_validation_data v) x.validation
-        );
-        ("Output", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_testing_data v) x.output);
-        ("Input", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_testing_data v) x.input);
+        Smaws_Lib.Waiter.Convert.optional "Validation"
+          (fun v -> jmespath_of_validation_data v)
+          x.validation;
+        Smaws_Lib.Waiter.Convert.optional "Output" (fun v -> jmespath_of_testing_data v) x.output;
+        Smaws_Lib.Waiter.Convert.optional "Input" (fun v -> jmespath_of_testing_data v) x.input;
       ]
 
   and jmespath_of_validation_data (x : validation_data) =
-    Smaws_Lib.Jmespath.Object
-      [ ("Assets", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_assets v) x.assets) ]
+    Smaws_Lib.Waiter.Convert.object_
+      [ Smaws_Lib.Waiter.Convert.optional "Assets" (fun v -> jmespath_of_assets v) x.assets ]
 
   and jmespath_of_assets (x : assets) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_asset v) x)
 
   and jmespath_of_asset (x : asset) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "GroundTruthManifest",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_ground_truth_manifest v)
-            x.ground_truth_manifest );
+        Smaws_Lib.Waiter.Convert.optional "GroundTruthManifest"
+          (fun v -> jmespath_of_ground_truth_manifest v)
+          x.ground_truth_manifest;
       ]
 
   and jmespath_of_testing_data (x : testing_data) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "AutoCreate",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.auto_create );
-        ("Assets", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_assets v) x.assets);
+        Smaws_Lib.Waiter.Convert.optional "AutoCreate"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.auto_create;
+        Smaws_Lib.Waiter.Convert.optional "Assets" (fun v -> jmespath_of_assets v) x.assets;
       ]
 
   and jmespath_of_training_data_result (x : training_data_result) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Validation",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_validation_data v) x.validation
-        );
-        ( "Output",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_training_data v) x.output );
-        ("Input", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_training_data v) x.input);
+        Smaws_Lib.Waiter.Convert.optional "Validation"
+          (fun v -> jmespath_of_validation_data v)
+          x.validation;
+        Smaws_Lib.Waiter.Convert.optional "Output" (fun v -> jmespath_of_training_data v) x.output;
+        Smaws_Lib.Waiter.Convert.optional "Input" (fun v -> jmespath_of_training_data v) x.input;
       ]
 
   and jmespath_of_training_data (x : training_data) =
-    Smaws_Lib.Jmespath.Object
-      [ ("Assets", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_assets v) x.assets) ]
+    Smaws_Lib.Waiter.Convert.object_
+      [ Smaws_Lib.Waiter.Convert.optional "Assets" (fun v -> jmespath_of_assets v) x.assets ]
 
   and jmespath_of_output_config (x : output_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "S3KeyPrefix",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.s3_key_prefix
-        );
-        ( "S3Bucket",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.s3_bucket );
+        Smaws_Lib.Waiter.Convert.optional "S3KeyPrefix"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.s3_key_prefix;
+        Smaws_Lib.Waiter.Convert.optional "S3Bucket"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.s3_bucket;
       ]
 
   and jmespath_of_project_version_status (x : project_version_status) =

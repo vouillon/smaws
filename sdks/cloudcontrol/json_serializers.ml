@@ -36,7 +36,7 @@ let update_resource_input_to_yojson (x : update_resource_input) =
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("RoleArn", option_to_yojson role_arn_to_yojson x.role_arn);
       ("TypeVersionId", option_to_yojson type_version_id_to_yojson x.type_version_id);
       ("TypeName", Some (type_name_to_yojson x.type_name));
@@ -96,7 +96,7 @@ let delete_resource_input_to_yojson (x : delete_resource_input) =
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("RoleArn", option_to_yojson role_arn_to_yojson x.role_arn);
       ("TypeVersionId", option_to_yojson type_version_id_to_yojson x.type_version_id);
       ("TypeName", Some (type_name_to_yojson x.type_name));
@@ -109,7 +109,7 @@ let create_resource_input_to_yojson (x : create_resource_input) =
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("RoleArn", option_to_yojson role_arn_to_yojson x.role_arn);
       ("TypeVersionId", option_to_yojson type_version_id_to_yojson x.type_version_id);
       ("TypeName", Some (type_name_to_yojson x.type_name));

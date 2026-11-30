@@ -9,9 +9,9 @@ module Errors = struct
     | `InternalServerException of internal_server_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception
-    | `ServiceUnavailableException of service_unavailable_exception
     | `PublicPolicyException of public_policy_exception ]
 
   let error_to_string = function
@@ -21,10 +21,10 @@ module Errors = struct
     | `ResourceNotFoundException _ -> "com.amazonaws.paymentcryptography#ResourceNotFoundException"
     | `ServiceQuotaExceededException _ ->
         "com.amazonaws.paymentcryptography#ServiceQuotaExceededException"
-    | `ThrottlingException _ -> "com.amazonaws.paymentcryptography#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.paymentcryptography#ValidationException"
     | `ServiceUnavailableException _ ->
         "com.amazonaws.paymentcryptography#ServiceUnavailableException"
+    | `ThrottlingException _ -> "com.amazonaws.paymentcryptography#ThrottlingException"
+    | `ValidationException _ -> "com.amazonaws.paymentcryptography#ValidationException"
     | `PublicPolicyException _ -> "com.amazonaws.paymentcryptography#PublicPolicyException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
@@ -43,366 +43,19 @@ module Errors = struct
       | _, "ServiceQuotaExceededException" ->
           `ServiceQuotaExceededException
             (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
+      | _, "ServiceUnavailableException" ->
+          `ServiceUnavailableException
+            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
       | _, "ThrottlingException" ->
           `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
       | _, "ValidationException" ->
           `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _, "ServiceUnavailableException" ->
-          `ServiceUnavailableException
-            (Json_deserializers.service_unavailable_exception_of_yojson tree path)
       | _, "PublicPolicyException" ->
           `PublicPolicyException (Json_deserializers.public_policy_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
-end
-
-module AddKeyReplicationRegions = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : add_key_replication_regions_input) -> [])
-      ~input_serializer:(fun (request : add_key_replication_regions_input) ->
-        Json_serializers.add_key_replication_regions_input_to_yojson request)
-      ~shape_name:"PaymentCryptographyControlPlane.AddKeyReplicationRegions" ~service
-      ~output_deserializer:Json_deserializers.add_key_replication_regions_output_of_yojson
-      ~error_deserializer
-
-  let request context (request : add_key_replication_regions_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : add_key_replication_regions_input) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateAlias = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_alias_input) -> [])
-      ~input_serializer:(fun (request : create_alias_input) ->
-        Json_serializers.create_alias_input_to_yojson request)
-      ~shape_name:"PaymentCryptographyControlPlane.CreateAlias" ~service
-      ~output_deserializer:Json_deserializers.create_alias_output_of_yojson ~error_deserializer
-
-  let request context (request : create_alias_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_alias_input) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateKey = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_key_input) -> [])
-      ~input_serializer:(fun (request : create_key_input) ->
-        Json_serializers.create_key_input_to_yojson request)
-      ~shape_name:"PaymentCryptographyControlPlane.CreateKey" ~service
-      ~output_deserializer:Json_deserializers.create_key_output_of_yojson ~error_deserializer
-
-  let request context (request : create_key_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_key_input) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteAlias = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_alias_input) -> [])
-      ~input_serializer:(fun (request : delete_alias_input) ->
-        Json_serializers.delete_alias_input_to_yojson request)
-      ~shape_name:"PaymentCryptographyControlPlane.DeleteAlias" ~service
-      ~output_deserializer:Json_deserializers.delete_alias_output_of_yojson ~error_deserializer
-
-  let request context (request : delete_alias_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_alias_input) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteKey = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_key_input) -> [])
-      ~input_serializer:(fun (request : delete_key_input) ->
-        Json_serializers.delete_key_input_to_yojson request)
-      ~shape_name:"PaymentCryptographyControlPlane.DeleteKey" ~service
-      ~output_deserializer:Json_deserializers.delete_key_output_of_yojson ~error_deserializer
-
-  let request context (request : delete_key_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_key_input) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetAlias = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_alias_input) -> [])
-      ~input_serializer:(fun (request : get_alias_input) ->
-        Json_serializers.get_alias_input_to_yojson request)
-      ~shape_name:"PaymentCryptographyControlPlane.GetAlias" ~service
-      ~output_deserializer:Json_deserializers.get_alias_output_of_yojson ~error_deserializer
-
-  let request context (request : get_alias_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_alias_input) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetKey = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_key_input) -> [])
-      ~input_serializer:(fun (request : get_key_input) ->
-        Json_serializers.get_key_input_to_yojson request)
-      ~shape_name:"PaymentCryptographyControlPlane.GetKey" ~service
-      ~output_deserializer:Json_deserializers.get_key_output_of_yojson ~error_deserializer
-
-  let request context (request : get_key_input) = Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_key_input) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module ListAliases = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_aliases_input) -> [])
-      ~input_serializer:(fun (request : list_aliases_input) ->
-        Json_serializers.list_aliases_input_to_yojson request)
-      ~shape_name:"PaymentCryptographyControlPlane.ListAliases" ~service
-      ~output_deserializer:Json_deserializers.list_aliases_output_of_yojson ~error_deserializer
-
-  let request context (request : list_aliases_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_aliases_input) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_aliases_input) (output : list_aliases_output) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_aliases_input) = Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_aliases_output) =
-    match Some output.aliases with Some items -> items | None -> []
-end
-
-module ListKeys = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_keys_input) -> [])
-      ~input_serializer:(fun (request : list_keys_input) ->
-        Json_serializers.list_keys_input_to_yojson request)
-      ~shape_name:"PaymentCryptographyControlPlane.ListKeys" ~service
-      ~output_deserializer:Json_deserializers.list_keys_output_of_yojson ~error_deserializer
-
-  let request context (request : list_keys_input) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_keys_input) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_keys_input) (output : list_keys_output) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_keys_input) = Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_keys_output) =
-    match Some output.keys with Some items -> items | None -> []
 end
 
 module AssociateMpaTeam = struct
@@ -963,6 +616,353 @@ module ListTagsForResource = struct
 
   let items (output : list_tags_for_resource_output) =
     match Some output.tags with Some items -> items | None -> []
+end
+
+module CreateAlias = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_alias_input) -> [])
+      ~input_serializer:(fun (request : create_alias_input) ->
+        Json_serializers.create_alias_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.CreateAlias" ~service
+      ~output_deserializer:Json_deserializers.create_alias_output_of_yojson ~error_deserializer
+
+  let request context (request : create_alias_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_alias_input) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetAlias = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_alias_input) -> [])
+      ~input_serializer:(fun (request : get_alias_input) ->
+        Json_serializers.get_alias_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.GetAlias" ~service
+      ~output_deserializer:Json_deserializers.get_alias_output_of_yojson ~error_deserializer
+
+  let request context (request : get_alias_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_alias_input) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteAlias = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_alias_input) -> [])
+      ~input_serializer:(fun (request : delete_alias_input) ->
+        Json_serializers.delete_alias_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.DeleteAlias" ~service
+      ~output_deserializer:Json_deserializers.delete_alias_output_of_yojson ~error_deserializer
+
+  let request context (request : delete_alias_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_alias_input) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListAliases = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_aliases_input) -> [])
+      ~input_serializer:(fun (request : list_aliases_input) ->
+        Json_serializers.list_aliases_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.ListAliases" ~service
+      ~output_deserializer:Json_deserializers.list_aliases_output_of_yojson ~error_deserializer
+
+  let request context (request : list_aliases_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_aliases_input) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_aliases_input) (output : list_aliases_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_aliases_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_aliases_output) =
+    match Some output.aliases with Some items -> items | None -> []
+end
+
+module CreateKey = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_key_input) -> [])
+      ~input_serializer:(fun (request : create_key_input) ->
+        Json_serializers.create_key_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.CreateKey" ~service
+      ~output_deserializer:Json_deserializers.create_key_output_of_yojson ~error_deserializer
+
+  let request context (request : create_key_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_key_input) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetKey = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_key_input) -> [])
+      ~input_serializer:(fun (request : get_key_input) ->
+        Json_serializers.get_key_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.GetKey" ~service
+      ~output_deserializer:Json_deserializers.get_key_output_of_yojson ~error_deserializer
+
+  let request context (request : get_key_input) = Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_key_input) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteKey = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_key_input) -> [])
+      ~input_serializer:(fun (request : delete_key_input) ->
+        Json_serializers.delete_key_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.DeleteKey" ~service
+      ~output_deserializer:Json_deserializers.delete_key_output_of_yojson ~error_deserializer
+
+  let request context (request : delete_key_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_key_input) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListKeys = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_keys_input) -> [])
+      ~input_serializer:(fun (request : list_keys_input) ->
+        Json_serializers.list_keys_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.ListKeys" ~service
+      ~output_deserializer:Json_deserializers.list_keys_output_of_yojson ~error_deserializer
+
+  let request context (request : list_keys_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_keys_input) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_keys_input) (output : list_keys_output) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_keys_input) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_keys_output) =
+    match Some output.keys with Some items -> items | None -> []
+end
+
+module AddKeyReplicationRegions = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : add_key_replication_regions_input) -> [])
+      ~input_serializer:(fun (request : add_key_replication_regions_input) ->
+        Json_serializers.add_key_replication_regions_input_to_yojson request)
+      ~shape_name:"PaymentCryptographyControlPlane.AddKeyReplicationRegions" ~service
+      ~output_deserializer:Json_deserializers.add_key_replication_regions_output_of_yojson
+      ~error_deserializer
+
+  let request context (request : add_key_replication_regions_input) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : add_key_replication_regions_input) =
+    Smaws_Lib.Direct.call context operation request
 end
 
 module PutResourcePolicy = struct

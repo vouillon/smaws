@@ -392,6 +392,24 @@ val make_solution_base :
   unit ->
   solution_base
 
+val make_list_solutions_response :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  solution_summaries:solution_list ->
+  unit ->
+  list_solutions_response
+
+val make_list_solutions_request :
+  ?aws_marketplace_solution_arn:aws_marketplace_solution_arn_list ->
+  ?category:string_list ->
+  ?identifier:solution_identifiers ->
+  ?status:filter_status ->
+  ?sort:solution_sort ->
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?max_results:page_size ->
+  catalog:catalog_identifier ->
+  unit ->
+  list_solutions_request
+
 val make_sender_contact :
   ?phone:phone_number ->
   ?business_title:job_title ->
@@ -567,6 +585,152 @@ val make_resource_snapshot_job_summary :
   unit ->
   resource_snapshot_job_summary
 
+val make_list_resource_snapshot_jobs_response :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  resource_snapshot_job_summaries:resource_snapshot_job_summary_list ->
+  unit ->
+  list_resource_snapshot_jobs_response
+
+val make_list_resource_snapshot_jobs_request :
+  ?sort:sort_object ->
+  ?status:resource_snapshot_job_status ->
+  ?engagement_identifier:engagement_identifier ->
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?max_results:page_size ->
+  catalog:catalog_identifier ->
+  unit ->
+  list_resource_snapshot_jobs_request
+
+val make_delete_resource_snapshot_job_request :
+  resource_snapshot_job_identifier:resource_snapshot_job_identifier ->
+  catalog:catalog_identifier ->
+  unit ->
+  delete_resource_snapshot_job_request
+
+val make_get_resource_snapshot_job_response :
+  ?last_failure:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?last_successful_execution_date:date_time ->
+  ?status:resource_snapshot_job_status ->
+  ?created_at:date_time ->
+  ?resource_snapshot_template_name:resource_template_name ->
+  ?resource_arn:resource_arn ->
+  ?resource_id:resource_identifier ->
+  ?resource_type:resource_type ->
+  ?engagement_id:engagement_identifier ->
+  ?arn:resource_snapshot_job_arn ->
+  ?id:resource_snapshot_job_identifier ->
+  catalog:catalog_identifier ->
+  unit ->
+  get_resource_snapshot_job_response
+
+val make_get_resource_snapshot_job_request :
+  resource_snapshot_job_identifier:resource_snapshot_job_identifier ->
+  catalog:catalog_identifier ->
+  unit ->
+  get_resource_snapshot_job_request
+
+val make_create_resource_snapshot_job_response :
+  ?arn:resource_snapshot_job_arn ->
+  ?id:resource_snapshot_job_identifier ->
+  unit ->
+  create_resource_snapshot_job_response
+
+val make_create_resource_snapshot_job_request :
+  ?tags:tag_list ->
+  resource_snapshot_template_identifier:resource_template_name ->
+  resource_identifier:resource_identifier ->
+  resource_type:resource_type ->
+  engagement_identifier:engagement_identifier ->
+  client_token:client_token ->
+  catalog:catalog_identifier ->
+  unit ->
+  create_resource_snapshot_job_request
+
+val make_list_resource_snapshots_response :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  resource_snapshot_summaries:resource_snapshot_summary_list ->
+  unit ->
+  list_resource_snapshots_response
+
+val make_list_resource_snapshots_request :
+  ?created_by:aws_account ->
+  ?resource_snapshot_template_identifier:resource_template_name ->
+  ?resource_identifier:resource_identifier ->
+  ?resource_type:resource_type ->
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?max_results:page_size ->
+  engagement_identifier:engagement_identifier ->
+  catalog:catalog_identifier ->
+  unit ->
+  list_resource_snapshots_request
+
+val make_engagement_resource_association_summary :
+  ?created_by:aws_account ->
+  ?resource_id:resource_identifier ->
+  ?resource_type:resource_type ->
+  ?engagement_id:engagement_identifier ->
+  catalog:catalog_identifier ->
+  unit ->
+  engagement_resource_association_summary
+
+val make_list_engagement_resource_associations_response :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  engagement_resource_association_summaries:engagement_resource_association_summary_list ->
+  unit ->
+  list_engagement_resource_associations_response
+
+val make_list_engagement_resource_associations_request :
+  ?created_by:aws_account ->
+  ?resource_identifier:resource_identifier ->
+  ?resource_type:resource_type ->
+  ?engagement_identifier:engagement_identifier ->
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?max_results:page_size ->
+  catalog:catalog_identifier ->
+  unit ->
+  list_engagement_resource_associations_request
+
+val make_get_resource_snapshot_response :
+  ?target_member_accounts:aws_account_id_or_alias_list ->
+  ?payload:resource_snapshot_payload ->
+  ?revision:resource_snapshot_revision ->
+  ?resource_snapshot_template_name:resource_template_name ->
+  ?resource_id:resource_identifier ->
+  ?resource_type:resource_type ->
+  ?engagement_id:engagement_identifier ->
+  ?created_at:date_time ->
+  ?created_by:aws_account ->
+  ?arn:resource_arn ->
+  catalog:catalog_identifier ->
+  unit ->
+  get_resource_snapshot_response
+
+val make_get_resource_snapshot_request :
+  ?revision:resource_snapshot_revision ->
+  resource_snapshot_template_identifier:resource_template_name ->
+  resource_identifier:resource_identifier ->
+  resource_type:resource_type ->
+  engagement_identifier:engagement_identifier ->
+  catalog:catalog_identifier ->
+  unit ->
+  get_resource_snapshot_request
+
+val make_create_resource_snapshot_response :
+  ?revision:resource_snapshot_revision ->
+  ?arn:resource_arn ->
+  unit ->
+  create_resource_snapshot_response
+
+val make_create_resource_snapshot_request :
+  client_token:client_token ->
+  resource_snapshot_template_identifier:resource_template_name ->
+  resource_identifier:resource_identifier ->
+  resource_type:resource_type ->
+  engagement_identifier:engagement_identifier ->
+  catalog:catalog_identifier ->
+  unit ->
+  create_resource_snapshot_request
+
 val make_reject_engagement_invitation_request :
   ?rejection_reason:rejection_reason_string ->
   identifier:engagement_invitation_arn_or_identifier ->
@@ -605,6 +769,40 @@ val make_prospecting_from_engagement_task_sort :
   sort_order:sort_order ->
   unit ->
   prospecting_from_engagement_task_sort
+
+val make_list_prospecting_from_engagement_tasks_response :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  task_summaries:prospecting_task_summary_list ->
+  unit ->
+  list_prospecting_from_engagement_tasks_response
+
+val make_list_prospecting_from_engagement_tasks_request :
+  ?sort:prospecting_from_engagement_task_sort ->
+  ?start_before:date_time ->
+  ?start_after:date_time ->
+  ?task_name:task_name_list ->
+  ?task_identifier:task_identifier_list ->
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?max_results:page_size ->
+  catalog:catalog_identifier ->
+  unit ->
+  list_prospecting_from_engagement_tasks_request
+
+val make_get_prospecting_from_engagement_task_response :
+  ?end_time:date_time ->
+  engagements:engagement_prospecting_result_list ->
+  start_time:date_time ->
+  task_name:task_name ->
+  task_arn:prospecting_task_arn ->
+  task_id:prospecting_task_identifier ->
+  unit ->
+  get_prospecting_from_engagement_task_response
+
+val make_get_prospecting_from_engagement_task_request :
+  task_identifier:prospecting_task_identifier ->
+  catalog:catalog_identifier ->
+  unit ->
+  get_prospecting_from_engagement_task_request
 
 val make_project_summary :
   ?expected_contract_duration:expected_contract_duration ->
@@ -693,90 +891,6 @@ val make_opportunity_summary :
 val make_opportunity_sort :
   sort_by:opportunity_sort_name -> sort_order:sort_order -> unit -> opportunity_sort
 
-val make_opportunity_engagement_invitation_sort :
-  sort_by:opportunity_engagement_invitation_sort_name ->
-  sort_order:sort_order ->
-  unit ->
-  opportunity_engagement_invitation_sort
-
-val make_list_tasks_sort_base :
-  sort_by:list_tasks_sort_name -> sort_order:sort_order -> unit -> list_tasks_sort_base
-
-val make_list_tags_for_resource_response : tags:tag_list -> unit -> list_tags_for_resource_response
-
-val make_list_tags_for_resource_request :
-  resource_arn:taggable_resource_arn -> unit -> list_tags_for_resource_request
-
-val make_list_solutions_response :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  solution_summaries:solution_list ->
-  unit ->
-  list_solutions_response
-
-val make_list_solutions_request :
-  ?aws_marketplace_solution_arn:aws_marketplace_solution_arn_list ->
-  ?category:string_list ->
-  ?identifier:solution_identifiers ->
-  ?status:filter_status ->
-  ?sort:solution_sort ->
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?max_results:page_size ->
-  catalog:catalog_identifier ->
-  unit ->
-  list_solutions_request
-
-val make_list_resource_snapshots_response :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  resource_snapshot_summaries:resource_snapshot_summary_list ->
-  unit ->
-  list_resource_snapshots_response
-
-val make_list_resource_snapshots_request :
-  ?created_by:aws_account ->
-  ?resource_snapshot_template_identifier:resource_template_name ->
-  ?resource_identifier:resource_identifier ->
-  ?resource_type:resource_type ->
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?max_results:page_size ->
-  engagement_identifier:engagement_identifier ->
-  catalog:catalog_identifier ->
-  unit ->
-  list_resource_snapshots_request
-
-val make_list_resource_snapshot_jobs_response :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  resource_snapshot_job_summaries:resource_snapshot_job_summary_list ->
-  unit ->
-  list_resource_snapshot_jobs_response
-
-val make_list_resource_snapshot_jobs_request :
-  ?sort:sort_object ->
-  ?status:resource_snapshot_job_status ->
-  ?engagement_identifier:engagement_identifier ->
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?max_results:page_size ->
-  catalog:catalog_identifier ->
-  unit ->
-  list_resource_snapshot_jobs_request
-
-val make_list_prospecting_from_engagement_tasks_response :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  task_summaries:prospecting_task_summary_list ->
-  unit ->
-  list_prospecting_from_engagement_tasks_response
-
-val make_list_prospecting_from_engagement_tasks_request :
-  ?sort:prospecting_from_engagement_task_sort ->
-  ?start_before:date_time ->
-  ?start_after:date_time ->
-  ?task_name:task_name_list ->
-  ?task_identifier:task_identifier_list ->
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?max_results:page_size ->
-  catalog:catalog_identifier ->
-  unit ->
-  list_prospecting_from_engagement_tasks_request
-
 val make_list_opportunity_from_engagement_task_summary :
   ?context_id:context_identifier ->
   ?engagement_id:engagement_identifier ->
@@ -797,6 +911,9 @@ val make_list_opportunity_from_engagement_tasks_response :
   unit ->
   list_opportunity_from_engagement_tasks_response
 
+val make_list_tasks_sort_base :
+  sort_by:list_tasks_sort_name -> sort_order:sort_order -> unit -> list_tasks_sort_base
+
 val make_list_opportunity_from_engagement_tasks_request :
   ?context_identifier:context_identifiers ->
   ?engagement_identifier:engagement_identifiers ->
@@ -809,6 +926,67 @@ val make_list_opportunity_from_engagement_tasks_request :
   catalog:catalog_identifier ->
   unit ->
   list_opportunity_from_engagement_tasks_request
+
+val make_opportunity_engagement_invitation_sort :
+  sort_by:opportunity_engagement_invitation_sort_name ->
+  sort_order:sort_order ->
+  unit ->
+  opportunity_engagement_invitation_sort
+
+val make_get_aws_opportunity_summary_response :
+  ?cosell_motion:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?project:aws_opportunity_project ->
+  ?customer:aws_opportunity_customer ->
+  ?related_entity_ids:aws_opportunity_related_entities ->
+  ?involvement_type_change_reason:involvement_type_change_reason ->
+  ?insights:aws_opportunity_insights ->
+  ?opportunity_team:aws_opportunity_team_members_list ->
+  ?life_cycle:aws_opportunity_life_cycle ->
+  ?visibility:visibility ->
+  ?involvement_type:sales_involvement_type ->
+  ?origin:opportunity_origin ->
+  ?related_opportunity_id:opportunity_identifier ->
+  catalog:catalog_identifier ->
+  unit ->
+  get_aws_opportunity_summary_response
+
+val make_get_aws_opportunity_summary_request :
+  related_opportunity_identifier:opportunity_identifier ->
+  catalog:catalog_identifier ->
+  unit ->
+  get_aws_opportunity_summary_request
+
+val make_disassociate_opportunity_request :
+  related_entity_identifier:Smaws_Lib.Smithy_api.Types.string_ ->
+  related_entity_type:related_entity_type ->
+  opportunity_identifier:opportunity_identifier ->
+  catalog:catalog_identifier ->
+  unit ->
+  disassociate_opportunity_request
+
+val make_associate_opportunity_request :
+  related_entity_identifier:Smaws_Lib.Smithy_api.Types.string_ ->
+  related_entity_type:related_entity_type ->
+  opportunity_identifier:opportunity_identifier ->
+  catalog:catalog_identifier ->
+  unit ->
+  associate_opportunity_request
+
+val make_assignee_contact :
+  ?phone:phone_number ->
+  business_title:job_title ->
+  last_name:name ->
+  first_name:name ->
+  email:email ->
+  unit ->
+  assignee_contact
+
+val make_assign_opportunity_request :
+  assignee:assignee_contact ->
+  identifier:opportunity_identifier ->
+  catalog:catalog_identifier ->
+  unit ->
+  assign_opportunity_request
 
 val make_list_opportunities_response :
   ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
@@ -839,6 +1017,59 @@ val make_list_opportunities_request :
   catalog:catalog_identifier ->
   unit ->
   list_opportunities_request
+
+val make_get_opportunity_response :
+  ?opportunity_team:partner_opportunity_team_members_list ->
+  ?life_cycle:life_cycle ->
+  ?arn:opportunity_arn ->
+  ?software_revenue:software_revenue ->
+  ?marketing:marketing ->
+  ?opportunity_type:opportunity_type ->
+  ?project:project ->
+  ?customer:customer ->
+  ?partner_opportunity_identifier:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?national_security:national_security ->
+  ?primary_needs_from_aws:primary_needs_from_aws ->
+  related_entity_identifiers:related_entity_identifiers ->
+  created_date:date_time ->
+  last_modified_date:date_time ->
+  id:opportunity_identifier ->
+  catalog:catalog_identifier ->
+  unit ->
+  get_opportunity_response
+
+val make_get_opportunity_request :
+  identifier:opportunity_identifier -> catalog:catalog_identifier -> unit -> get_opportunity_request
+
+val make_create_opportunity_response :
+  ?last_modified_date:date_time ->
+  ?partner_opportunity_identifier:Smaws_Lib.Smithy_api.Types.string_ ->
+  id:opportunity_identifier ->
+  unit ->
+  create_opportunity_response
+
+val make_create_opportunity_request :
+  ?tags:tag_list ->
+  ?opportunity_team:partner_opportunity_team_members_list ->
+  ?origin:opportunity_origin ->
+  ?life_cycle:life_cycle ->
+  ?software_revenue:software_revenue ->
+  ?marketing:marketing ->
+  ?opportunity_type:opportunity_type ->
+  ?project:project ->
+  ?customer:customer ->
+  ?partner_opportunity_identifier:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?national_security:national_security ->
+  ?primary_needs_from_aws:primary_needs_from_aws ->
+  client_token:client_token ->
+  catalog:catalog_identifier ->
+  unit ->
+  create_opportunity_request
+
+val make_list_tags_for_resource_response : tags:tag_list -> unit -> list_tags_for_resource_response
+
+val make_list_tags_for_resource_request :
+  resource_arn:taggable_resource_arn -> unit -> list_tags_for_resource_request
 
 val make_engagement_summary :
   ?context_types:engagement_context_type_list ->
@@ -874,32 +1105,6 @@ val make_list_engagements_request :
   catalog:catalog_identifier ->
   unit ->
   list_engagements_request
-
-val make_engagement_resource_association_summary :
-  ?created_by:aws_account ->
-  ?resource_id:resource_identifier ->
-  ?resource_type:resource_type ->
-  ?engagement_id:engagement_identifier ->
-  catalog:catalog_identifier ->
-  unit ->
-  engagement_resource_association_summary
-
-val make_list_engagement_resource_associations_response :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  engagement_resource_association_summaries:engagement_resource_association_summary_list ->
-  unit ->
-  list_engagement_resource_associations_response
-
-val make_list_engagement_resource_associations_request :
-  ?created_by:aws_account ->
-  ?resource_identifier:resource_identifier ->
-  ?resource_type:resource_type ->
-  ?engagement_identifier:engagement_identifier ->
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?max_results:page_size ->
-  catalog:catalog_identifier ->
-  unit ->
-  list_engagement_resource_associations_request
 
 val make_engagement_member :
   ?account_id:aws_account ->
@@ -1041,92 +1246,6 @@ val make_get_selling_system_settings_response :
 val make_get_selling_system_settings_request :
   catalog:catalog_identifier -> unit -> get_selling_system_settings_request
 
-val make_get_resource_snapshot_response :
-  ?target_member_accounts:aws_account_id_or_alias_list ->
-  ?payload:resource_snapshot_payload ->
-  ?revision:resource_snapshot_revision ->
-  ?resource_snapshot_template_name:resource_template_name ->
-  ?resource_id:resource_identifier ->
-  ?resource_type:resource_type ->
-  ?engagement_id:engagement_identifier ->
-  ?created_at:date_time ->
-  ?created_by:aws_account ->
-  ?arn:resource_arn ->
-  catalog:catalog_identifier ->
-  unit ->
-  get_resource_snapshot_response
-
-val make_get_resource_snapshot_request :
-  ?revision:resource_snapshot_revision ->
-  resource_snapshot_template_identifier:resource_template_name ->
-  resource_identifier:resource_identifier ->
-  resource_type:resource_type ->
-  engagement_identifier:engagement_identifier ->
-  catalog:catalog_identifier ->
-  unit ->
-  get_resource_snapshot_request
-
-val make_get_resource_snapshot_job_response :
-  ?last_failure:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?last_successful_execution_date:date_time ->
-  ?status:resource_snapshot_job_status ->
-  ?created_at:date_time ->
-  ?resource_snapshot_template_name:resource_template_name ->
-  ?resource_arn:resource_arn ->
-  ?resource_id:resource_identifier ->
-  ?resource_type:resource_type ->
-  ?engagement_id:engagement_identifier ->
-  ?arn:resource_snapshot_job_arn ->
-  ?id:resource_snapshot_job_identifier ->
-  catalog:catalog_identifier ->
-  unit ->
-  get_resource_snapshot_job_response
-
-val make_get_resource_snapshot_job_request :
-  resource_snapshot_job_identifier:resource_snapshot_job_identifier ->
-  catalog:catalog_identifier ->
-  unit ->
-  get_resource_snapshot_job_request
-
-val make_get_prospecting_from_engagement_task_response :
-  ?end_time:date_time ->
-  engagements:engagement_prospecting_result_list ->
-  start_time:date_time ->
-  task_name:task_name ->
-  task_arn:prospecting_task_arn ->
-  task_id:prospecting_task_identifier ->
-  unit ->
-  get_prospecting_from_engagement_task_response
-
-val make_get_prospecting_from_engagement_task_request :
-  task_identifier:prospecting_task_identifier ->
-  catalog:catalog_identifier ->
-  unit ->
-  get_prospecting_from_engagement_task_request
-
-val make_get_opportunity_response :
-  ?opportunity_team:partner_opportunity_team_members_list ->
-  ?life_cycle:life_cycle ->
-  ?arn:opportunity_arn ->
-  ?software_revenue:software_revenue ->
-  ?marketing:marketing ->
-  ?opportunity_type:opportunity_type ->
-  ?project:project ->
-  ?customer:customer ->
-  ?partner_opportunity_identifier:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?national_security:national_security ->
-  ?primary_needs_from_aws:primary_needs_from_aws ->
-  related_entity_identifiers:related_entity_identifiers ->
-  created_date:date_time ->
-  last_modified_date:date_time ->
-  id:opportunity_identifier ->
-  catalog:catalog_identifier ->
-  unit ->
-  get_opportunity_response
-
-val make_get_opportunity_request :
-  identifier:opportunity_identifier -> catalog:catalog_identifier -> unit -> get_opportunity_request
-
 val make_engagement_context_details :
   ?payload:engagement_context_payload ->
   ?id:engagement_context_identifier ->
@@ -1187,100 +1306,25 @@ val make_get_engagement_invitation_request :
   unit ->
   get_engagement_invitation_request
 
-val make_get_aws_opportunity_summary_response :
-  ?cosell_motion:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?project:aws_opportunity_project ->
-  ?customer:aws_opportunity_customer ->
-  ?related_entity_ids:aws_opportunity_related_entities ->
-  ?involvement_type_change_reason:involvement_type_change_reason ->
-  ?insights:aws_opportunity_insights ->
-  ?opportunity_team:aws_opportunity_team_members_list ->
-  ?life_cycle:aws_opportunity_life_cycle ->
-  ?visibility:visibility ->
-  ?involvement_type:sales_involvement_type ->
-  ?origin:opportunity_origin ->
-  ?related_opportunity_id:opportunity_identifier ->
+val make_accept_engagement_invitation_request :
+  identifier:engagement_invitation_arn_or_identifier ->
   catalog:catalog_identifier ->
   unit ->
-  get_aws_opportunity_summary_response
+  accept_engagement_invitation_request
 
-val make_get_aws_opportunity_summary_request :
-  related_opportunity_identifier:opportunity_identifier ->
-  catalog:catalog_identifier ->
+val make_create_engagement_invitation_response :
+  arn:engagement_invitation_arn ->
+  id:engagement_invitation_identifier ->
   unit ->
-  get_aws_opportunity_summary_request
+  create_engagement_invitation_response
 
-val make_disassociate_opportunity_request :
-  related_entity_identifier:Smaws_Lib.Smithy_api.Types.string_ ->
-  related_entity_type:related_entity_type ->
-  opportunity_identifier:opportunity_identifier ->
-  catalog:catalog_identifier ->
-  unit ->
-  disassociate_opportunity_request
-
-val make_delete_resource_snapshot_job_request :
-  resource_snapshot_job_identifier:resource_snapshot_job_identifier ->
-  catalog:catalog_identifier ->
-  unit ->
-  delete_resource_snapshot_job_request
-
-val make_create_resource_snapshot_response :
-  ?revision:resource_snapshot_revision ->
-  ?arn:resource_arn ->
-  unit ->
-  create_resource_snapshot_response
-
-val make_create_resource_snapshot_request :
-  client_token:client_token ->
-  resource_snapshot_template_identifier:resource_template_name ->
-  resource_identifier:resource_identifier ->
-  resource_type:resource_type ->
-  engagement_identifier:engagement_identifier ->
-  catalog:catalog_identifier ->
-  unit ->
-  create_resource_snapshot_request
-
-val make_create_resource_snapshot_job_response :
-  ?arn:resource_snapshot_job_arn ->
-  ?id:resource_snapshot_job_identifier ->
-  unit ->
-  create_resource_snapshot_job_response
-
-val make_create_resource_snapshot_job_request :
-  ?tags:tag_list ->
-  resource_snapshot_template_identifier:resource_template_name ->
-  resource_identifier:resource_identifier ->
-  resource_type:resource_type ->
+val make_create_engagement_invitation_request :
+  invitation:invitation ->
   engagement_identifier:engagement_identifier ->
   client_token:client_token ->
   catalog:catalog_identifier ->
   unit ->
-  create_resource_snapshot_job_request
-
-val make_create_opportunity_response :
-  ?last_modified_date:date_time ->
-  ?partner_opportunity_identifier:Smaws_Lib.Smithy_api.Types.string_ ->
-  id:opportunity_identifier ->
-  unit ->
-  create_opportunity_response
-
-val make_create_opportunity_request :
-  ?tags:tag_list ->
-  ?opportunity_team:partner_opportunity_team_members_list ->
-  ?origin:opportunity_origin ->
-  ?life_cycle:life_cycle ->
-  ?software_revenue:software_revenue ->
-  ?marketing:marketing ->
-  ?opportunity_type:opportunity_type ->
-  ?project:project ->
-  ?customer:customer ->
-  ?partner_opportunity_identifier:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?national_security:national_security ->
-  ?primary_needs_from_aws:primary_needs_from_aws ->
-  client_token:client_token ->
-  catalog:catalog_identifier ->
-  unit ->
-  create_opportunity_request
+  create_engagement_invitation_request
 
 val make_create_engagement_response :
   ?modified_at:date_time ->
@@ -1298,20 +1342,6 @@ val make_create_engagement_request :
   unit ->
   create_engagement_request
 
-val make_create_engagement_invitation_response :
-  arn:engagement_invitation_arn ->
-  id:engagement_invitation_identifier ->
-  unit ->
-  create_engagement_invitation_response
-
-val make_create_engagement_invitation_request :
-  invitation:invitation ->
-  engagement_identifier:engagement_identifier ->
-  client_token:client_token ->
-  catalog:catalog_identifier ->
-  unit ->
-  create_engagement_invitation_request
-
 val make_create_engagement_context_response :
   ?context_id:engagement_context_identifier ->
   ?engagement_last_modified_at:date_time ->
@@ -1328,33 +1358,3 @@ val make_create_engagement_context_request :
   catalog:catalog_identifier ->
   unit ->
   create_engagement_context_request
-
-val make_associate_opportunity_request :
-  related_entity_identifier:Smaws_Lib.Smithy_api.Types.string_ ->
-  related_entity_type:related_entity_type ->
-  opportunity_identifier:opportunity_identifier ->
-  catalog:catalog_identifier ->
-  unit ->
-  associate_opportunity_request
-
-val make_assignee_contact :
-  ?phone:phone_number ->
-  business_title:job_title ->
-  last_name:name ->
-  first_name:name ->
-  email:email ->
-  unit ->
-  assignee_contact
-
-val make_assign_opportunity_request :
-  assignee:assignee_contact ->
-  identifier:opportunity_identifier ->
-  catalog:catalog_identifier ->
-  unit ->
-  assign_opportunity_request
-
-val make_accept_engagement_invitation_request :
-  identifier:engagement_invitation_arn_or_identifier ->
-  catalog:catalog_identifier ->
-  unit ->
-  accept_engagement_invitation_request

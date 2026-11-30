@@ -188,18 +188,6 @@ let user_of_yojson tree path =
 
 let users_of_yojson tree path = list_of_yojson user_of_yojson tree path
 
-let update_user_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let service_quota_exceeded_exception_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     request_id = option_of_yojson (value_for_key request_id_of_yojson "RequestId") _list path;
-     message = option_of_yojson (value_for_key exception_message_of_yojson "Message") _list path;
-   }
-    : service_quota_exceeded_exception)
-
 let resource_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "RESOURCE_POLICY" -> RESOURCE_POLICY
@@ -235,6 +223,16 @@ let resource_not_found_exception_of_yojson tree path =
    }
     : resource_not_found_exception)
 
+let next_token_of_yojson = string_of_yojson
+
+let list_users_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
+     users = value_for_key_or ~default:[] users_of_yojson "Users" _list path;
+   }
+    : list_users_response)
+
 let conflict_exception_reason_of_yojson (tree : t) path =
   ((match tree with
     | `String "CONCURRENT_MODIFICATION" -> CONCURRENT_MODIFICATION
@@ -254,11 +252,77 @@ let conflict_exception_of_yojson tree path =
    }
     : conflict_exception)
 
-let update_group_response_of_yojson tree path =
+let delete_user_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let next_token_of_yojson = string_of_yojson
+let service_quota_exceeded_exception_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     request_id = option_of_yojson (value_for_key request_id_of_yojson "RequestId") _list path;
+     message = option_of_yojson (value_for_key exception_message_of_yojson "Message") _list path;
+   }
+    : service_quota_exceeded_exception)
+
+let update_user_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let describe_user_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     extensions = option_of_yojson (value_for_key extensions_of_yojson "Extensions") _list path;
+     updated_by = option_of_yojson (value_for_key string_type_of_yojson "UpdatedBy") _list path;
+     updated_at = option_of_yojson (value_for_key date_type_of_yojson "UpdatedAt") _list path;
+     created_by = option_of_yojson (value_for_key string_type_of_yojson "CreatedBy") _list path;
+     created_at = option_of_yojson (value_for_key date_type_of_yojson "CreatedAt") _list path;
+     roles = option_of_yojson (value_for_key roles_of_yojson "Roles") _list path;
+     birthdate =
+       option_of_yojson (value_for_key sensitive_string_type_of_yojson "Birthdate") _list path;
+     website = option_of_yojson (value_for_key sensitive_string_type_of_yojson "Website") _list path;
+     photos = option_of_yojson (value_for_key photos_of_yojson "Photos") _list path;
+     user_status = option_of_yojson (value_for_key user_status_of_yojson "UserStatus") _list path;
+     timezone =
+       option_of_yojson (value_for_key sensitive_string_type_of_yojson "Timezone") _list path;
+     locale = option_of_yojson (value_for_key sensitive_string_type_of_yojson "Locale") _list path;
+     preferred_language =
+       option_of_yojson
+         (value_for_key sensitive_string_type_of_yojson "PreferredLanguage")
+         _list path;
+     title = option_of_yojson (value_for_key sensitive_string_type_of_yojson "Title") _list path;
+     user_type =
+       option_of_yojson (value_for_key sensitive_string_type_of_yojson "UserType") _list path;
+     phone_numbers =
+       option_of_yojson (value_for_key phone_numbers_of_yojson "PhoneNumbers") _list path;
+     addresses = option_of_yojson (value_for_key addresses_of_yojson "Addresses") _list path;
+     emails = option_of_yojson (value_for_key emails_of_yojson "Emails") _list path;
+     profile_url =
+       option_of_yojson (value_for_key sensitive_string_type_of_yojson "ProfileUrl") _list path;
+     nick_name =
+       option_of_yojson (value_for_key sensitive_string_type_of_yojson "NickName") _list path;
+     display_name =
+       option_of_yojson (value_for_key sensitive_string_type_of_yojson "DisplayName") _list path;
+     name = option_of_yojson (value_for_key name_of_yojson "Name") _list path;
+     external_ids = option_of_yojson (value_for_key external_ids_of_yojson "ExternalIds") _list path;
+     user_name = option_of_yojson (value_for_key user_name_of_yojson "UserName") _list path;
+     user_id = value_for_key_or ~default:"" resource_id_of_yojson "UserId" _list path;
+     identity_store_id =
+       value_for_key_or ~default:"" identity_store_id_of_yojson "IdentityStoreId" _list path;
+   }
+    : describe_user_response)
+
+let create_user_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     user_id = value_for_key_or ~default:"" resource_id_of_yojson "UserId" _list path;
+     identity_store_id =
+       value_for_key_or ~default:"" identity_store_id_of_yojson "IdentityStoreId" _list path;
+   }
+    : create_user_response)
+
+let update_group_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
 
 let member_id_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
@@ -266,14 +330,6 @@ let member_id_of_yojson (tree : t) path =
    | "UserId" -> UserId (resource_id_of_yojson value_ path)
    | unknown -> Unknown_value unknown
     : member_id)
-
-let list_users_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     users = value_for_key_or ~default:[] users_of_yojson "Users" _list path;
-   }
-    : list_users_response)
 
 let group_display_name_of_yojson = string_of_yojson
 
@@ -363,6 +419,68 @@ let is_member_in_groups_response_of_yojson tree path =
    }
     : is_member_in_groups_response)
 
+let delete_group_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let describe_group_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     identity_store_id =
+       value_for_key_or ~default:"" identity_store_id_of_yojson "IdentityStoreId" _list path;
+     updated_by = option_of_yojson (value_for_key string_type_of_yojson "UpdatedBy") _list path;
+     created_by = option_of_yojson (value_for_key string_type_of_yojson "CreatedBy") _list path;
+     updated_at = option_of_yojson (value_for_key date_type_of_yojson "UpdatedAt") _list path;
+     created_at = option_of_yojson (value_for_key date_type_of_yojson "CreatedAt") _list path;
+     description =
+       option_of_yojson (value_for_key sensitive_string_type_of_yojson "Description") _list path;
+     external_ids = option_of_yojson (value_for_key external_ids_of_yojson "ExternalIds") _list path;
+     display_name =
+       option_of_yojson (value_for_key group_display_name_of_yojson "DisplayName") _list path;
+     group_id = value_for_key_or ~default:"" resource_id_of_yojson "GroupId" _list path;
+   }
+    : describe_group_response)
+
+let create_group_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     identity_store_id =
+       value_for_key_or ~default:"" identity_store_id_of_yojson "IdentityStoreId" _list path;
+     group_id = value_for_key_or ~default:"" resource_id_of_yojson "GroupId" _list path;
+   }
+    : create_group_response)
+
+let delete_group_membership_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let describe_group_membership_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     updated_by = option_of_yojson (value_for_key string_type_of_yojson "UpdatedBy") _list path;
+     created_by = option_of_yojson (value_for_key string_type_of_yojson "CreatedBy") _list path;
+     updated_at = option_of_yojson (value_for_key date_type_of_yojson "UpdatedAt") _list path;
+     created_at = option_of_yojson (value_for_key date_type_of_yojson "CreatedAt") _list path;
+     member_id =
+       value_for_key_or
+         ~default:(Unknown_value "" : member_id)
+         member_id_of_yojson "MemberId" _list path;
+     group_id = value_for_key_or ~default:"" resource_id_of_yojson "GroupId" _list path;
+     membership_id = value_for_key_or ~default:"" resource_id_of_yojson "MembershipId" _list path;
+     identity_store_id =
+       value_for_key_or ~default:"" identity_store_id_of_yojson "IdentityStoreId" _list path;
+   }
+    : describe_group_membership_response)
+
+let create_group_membership_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     identity_store_id =
+       value_for_key_or ~default:"" identity_store_id_of_yojson "IdentityStoreId" _list path;
+     membership_id = value_for_key_or ~default:"" resource_id_of_yojson "MembershipId" _list path;
+   }
+    : create_group_membership_response)
+
 let get_user_id_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -389,121 +507,3 @@ let get_group_id_response_of_yojson tree path =
      group_id = value_for_key_or ~default:"" resource_id_of_yojson "GroupId" _list path;
    }
     : get_group_id_response)
-
-let describe_user_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     extensions = option_of_yojson (value_for_key extensions_of_yojson "Extensions") _list path;
-     updated_by = option_of_yojson (value_for_key string_type_of_yojson "UpdatedBy") _list path;
-     updated_at = option_of_yojson (value_for_key date_type_of_yojson "UpdatedAt") _list path;
-     created_by = option_of_yojson (value_for_key string_type_of_yojson "CreatedBy") _list path;
-     created_at = option_of_yojson (value_for_key date_type_of_yojson "CreatedAt") _list path;
-     roles = option_of_yojson (value_for_key roles_of_yojson "Roles") _list path;
-     birthdate =
-       option_of_yojson (value_for_key sensitive_string_type_of_yojson "Birthdate") _list path;
-     website = option_of_yojson (value_for_key sensitive_string_type_of_yojson "Website") _list path;
-     photos = option_of_yojson (value_for_key photos_of_yojson "Photos") _list path;
-     user_status = option_of_yojson (value_for_key user_status_of_yojson "UserStatus") _list path;
-     timezone =
-       option_of_yojson (value_for_key sensitive_string_type_of_yojson "Timezone") _list path;
-     locale = option_of_yojson (value_for_key sensitive_string_type_of_yojson "Locale") _list path;
-     preferred_language =
-       option_of_yojson
-         (value_for_key sensitive_string_type_of_yojson "PreferredLanguage")
-         _list path;
-     title = option_of_yojson (value_for_key sensitive_string_type_of_yojson "Title") _list path;
-     user_type =
-       option_of_yojson (value_for_key sensitive_string_type_of_yojson "UserType") _list path;
-     phone_numbers =
-       option_of_yojson (value_for_key phone_numbers_of_yojson "PhoneNumbers") _list path;
-     addresses = option_of_yojson (value_for_key addresses_of_yojson "Addresses") _list path;
-     emails = option_of_yojson (value_for_key emails_of_yojson "Emails") _list path;
-     profile_url =
-       option_of_yojson (value_for_key sensitive_string_type_of_yojson "ProfileUrl") _list path;
-     nick_name =
-       option_of_yojson (value_for_key sensitive_string_type_of_yojson "NickName") _list path;
-     display_name =
-       option_of_yojson (value_for_key sensitive_string_type_of_yojson "DisplayName") _list path;
-     name = option_of_yojson (value_for_key name_of_yojson "Name") _list path;
-     external_ids = option_of_yojson (value_for_key external_ids_of_yojson "ExternalIds") _list path;
-     user_name = option_of_yojson (value_for_key user_name_of_yojson "UserName") _list path;
-     user_id = value_for_key_or ~default:"" resource_id_of_yojson "UserId" _list path;
-     identity_store_id =
-       value_for_key_or ~default:"" identity_store_id_of_yojson "IdentityStoreId" _list path;
-   }
-    : describe_user_response)
-
-let describe_group_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     identity_store_id =
-       value_for_key_or ~default:"" identity_store_id_of_yojson "IdentityStoreId" _list path;
-     updated_by = option_of_yojson (value_for_key string_type_of_yojson "UpdatedBy") _list path;
-     created_by = option_of_yojson (value_for_key string_type_of_yojson "CreatedBy") _list path;
-     updated_at = option_of_yojson (value_for_key date_type_of_yojson "UpdatedAt") _list path;
-     created_at = option_of_yojson (value_for_key date_type_of_yojson "CreatedAt") _list path;
-     description =
-       option_of_yojson (value_for_key sensitive_string_type_of_yojson "Description") _list path;
-     external_ids = option_of_yojson (value_for_key external_ids_of_yojson "ExternalIds") _list path;
-     display_name =
-       option_of_yojson (value_for_key group_display_name_of_yojson "DisplayName") _list path;
-     group_id = value_for_key_or ~default:"" resource_id_of_yojson "GroupId" _list path;
-   }
-    : describe_group_response)
-
-let describe_group_membership_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     updated_by = option_of_yojson (value_for_key string_type_of_yojson "UpdatedBy") _list path;
-     created_by = option_of_yojson (value_for_key string_type_of_yojson "CreatedBy") _list path;
-     updated_at = option_of_yojson (value_for_key date_type_of_yojson "UpdatedAt") _list path;
-     created_at = option_of_yojson (value_for_key date_type_of_yojson "CreatedAt") _list path;
-     member_id =
-       value_for_key_or
-         ~default:(Unknown_value "" : member_id)
-         member_id_of_yojson "MemberId" _list path;
-     group_id = value_for_key_or ~default:"" resource_id_of_yojson "GroupId" _list path;
-     membership_id = value_for_key_or ~default:"" resource_id_of_yojson "MembershipId" _list path;
-     identity_store_id =
-       value_for_key_or ~default:"" identity_store_id_of_yojson "IdentityStoreId" _list path;
-   }
-    : describe_group_membership_response)
-
-let delete_user_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let delete_group_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let delete_group_membership_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let create_user_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     user_id = value_for_key_or ~default:"" resource_id_of_yojson "UserId" _list path;
-     identity_store_id =
-       value_for_key_or ~default:"" identity_store_id_of_yojson "IdentityStoreId" _list path;
-   }
-    : create_user_response)
-
-let create_group_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     identity_store_id =
-       value_for_key_or ~default:"" identity_store_id_of_yojson "IdentityStoreId" _list path;
-     group_id = value_for_key_or ~default:"" resource_id_of_yojson "GroupId" _list path;
-   }
-    : create_group_response)
-
-let create_group_membership_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     identity_store_id =
-       value_for_key_or ~default:"" identity_store_id_of_yojson "IdentityStoreId" _list path;
-     membership_id = value_for_key_or ~default:"" resource_id_of_yojson "MembershipId" _list path;
-   }
-    : create_group_membership_response)

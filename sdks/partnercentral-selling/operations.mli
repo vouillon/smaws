@@ -7,9 +7,9 @@ module Errors : sig
     | `ConflictException of conflict_exception
     | `InternalServerException of internal_server_exception
     | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+    | `ValidationException of validation_exception ]
 
   val error_to_string : t -> string
 end
@@ -626,6 +626,42 @@ end
 
 [@@@ocaml.text "{2:resource-engagementinvitation EngagementInvitation}"]
 
+module CreateEngagementInvitation : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( create_engagement_invitation_request,
+      create_engagement_invitation_response,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    create_engagement_invitation_request ->
+    (create_engagement_invitation_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    create_engagement_invitation_request ->
+    ( create_engagement_invitation_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "This action creates an invitation from a sender to a single receiver to join an engagement."]
+
 module AcceptEngagementInvitation : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -662,42 +698,6 @@ end
   "Use the {!module-AcceptEngagementInvitation} action to accept an engagement invitation shared \
    by AWS. Accepting the invitation indicates your willingness to participate in the engagement, \
    granting you access to all engagement-related data."]
-
-module CreateEngagementInvitation : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( create_engagement_invitation_request,
-      create_engagement_invitation_response,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    create_engagement_invitation_request ->
-    (create_engagement_invitation_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    create_engagement_invitation_request ->
-    ( create_engagement_invitation_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "This action creates an invitation from a sender to a single receiver to join an engagement."]
 
 module GetEngagementInvitation : sig
   type errors =
@@ -829,6 +829,145 @@ end
 
 [@@@ocaml.text "{2:resource-opportunity Opportunity}"]
 
+module CreateOpportunity : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (create_opportunity_request, create_opportunity_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    create_opportunity_request ->
+    (create_opportunity_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    create_opportunity_request ->
+    ( create_opportunity_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Creates an [Opportunity] record in Partner Central. Use this operation to create a potential \
+   business opportunity for submission to Amazon Web Services. Creating an opportunity sets \
+   [Lifecycle.ReviewStatus] to [Pending Submission].\n\n\
+  \ To submit an opportunity, follow these steps:\n\n\
+  \ \n\
+   {ol {- To create the opportunity, use {!module-CreateOpportunity}.} {- To associate a solution \
+   with the opportunity, use {!module-AssociateOpportunity}.} {- To start the engagement with AWS, \
+   use [StartEngagementFromOpportunity].}}\n\
+  \ After submission, you can't edit the opportunity until the review is complete. But \
+   opportunities in the [Pending Submission] state must have complete details. You can update the \
+   opportunity while it's in the [Pending Submission] state.\n\n\
+  \ There's a set of mandatory fields to create opportunities, but consider providing optional \
+   fields to enrich the opportunity record."]
+
+module GetOpportunity : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (get_opportunity_request, get_opportunity_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_opportunity_request ->
+    (get_opportunity_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_opportunity_request ->
+    ( get_opportunity_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Fetches the [Opportunity] record from Partner Central by a given \
+   {!Types.type-get_opportunity_request.identifier}.\n\n\
+  \ Use the {!module-ListOpportunities} action or the event notification (from Amazon EventBridge) \
+   to obtain this identifier."]
+
+module ListOpportunities : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (list_opportunities_request, list_opportunities_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    list_opportunities_request ->
+    (list_opportunities_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    list_opportunities_request ->
+    ( list_opportunities_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+
+  val paginator :
+    (list_opportunities_request, list_opportunities_response, [> errors ]) Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_opportunities_request ->
+    (list_opportunities_response, [> errors ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_opportunities_response -> opportunity_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
+end
+[@@ocaml.doc
+  "This request accepts a list of filters that retrieve opportunity subsets as well as sort \
+   options. This feature is available to partners from {{: https://partnercentral.awspartner.com/ \
+   }Partner Central} using the {!module-ListOpportunities} API action.\n\n\
+  \ To synchronize your system with Amazon Web Services, list only the opportunities that were \
+   newly created or updated. We recommend you rely on events emitted by the service into your \
+   Amazon Web Services account\226\128\153s Amazon EventBridge default event bus. You can also use \
+   the {!module-ListOpportunities} action.\n\n\
+  \ We recommend the following approach:\n\n\
+  \ \n\
+   {ol {- Find the latest {!Types.type-list_opportunities_request.last_modified_date} that you \
+   stored, and only use the values that came from Amazon Web Services. Don\226\128\153t use values \
+   generated by your system.} {- When you send a {!module-ListOpportunities} request, submit the \
+   date in ISO 8601 format in the [AfterLastModifiedDate] filter.} {- Amazon Web Services only \
+   returns opportunities created or updated on or after that date and time. Use \
+   {!Types.type-list_opportunities_request.next_token} to iterate over all pages.}}"]
+
 module AssignOpportunity : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -931,50 +1070,6 @@ end
    https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/API_ListEntities.html \
    }ListEntities}.}}"]
 
-module CreateOpportunity : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (create_opportunity_request, create_opportunity_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    create_opportunity_request ->
-    (create_opportunity_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    create_opportunity_request ->
-    ( create_opportunity_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Creates an [Opportunity] record in Partner Central. Use this operation to create a potential \
-   business opportunity for submission to Amazon Web Services. Creating an opportunity sets \
-   [Lifecycle.ReviewStatus] to [Pending Submission].\n\n\
-  \ To submit an opportunity, follow these steps:\n\n\
-  \ \n\
-   {ol {- To create the opportunity, use {!module-CreateOpportunity}.} {- To associate a solution \
-   with the opportunity, use {!module-AssociateOpportunity}.} {- To start the engagement with AWS, \
-   use [StartEngagementFromOpportunity].}}\n\
-  \ After submission, you can't edit the opportunity until the review is complete. But \
-   opportunities in the [Pending Submission] state must have complete details. You can update the \
-   opportunity while it's in the [Pending Submission] state.\n\n\
-  \ There's a set of mandatory fields to create opportunities, but consider providing optional \
-   fields to enrich the opportunity record."]
-
 module DisassociateOpportunity : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1053,101 +1148,6 @@ end
    opportunity sourced from AWS, such as lifecycle information, customer details, and involvement \
    type. It is useful for tracking updates on the AWS opportunity corresponding to an opportunity \
    in the partner's account."]
-
-module GetOpportunity : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (get_opportunity_request, get_opportunity_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_opportunity_request ->
-    (get_opportunity_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_opportunity_request ->
-    ( get_opportunity_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Fetches the [Opportunity] record from Partner Central by a given \
-   {!Types.type-get_opportunity_request.identifier}.\n\n\
-  \ Use the {!module-ListOpportunities} action or the event notification (from Amazon EventBridge) \
-   to obtain this identifier."]
-
-module ListOpportunities : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (list_opportunities_request, list_opportunities_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_opportunities_request ->
-    (list_opportunities_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    list_opportunities_request ->
-    ( list_opportunities_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-
-  val paginator :
-    (list_opportunities_request, list_opportunities_response, [> errors ]) Smaws_Lib.Paginator.t
-  [@@ocaml.doc
-    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
-
-  val pages :
-    'http_type Smaws_Lib.Context.t ->
-    list_opportunities_request ->
-    (list_opportunities_response, [> errors ]) result Seq.t
-  [@@ocaml.doc
-    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
-    \        element "]
-
-  val items : list_opportunities_response -> opportunity_summaries
-  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
-end
-[@@ocaml.doc
-  "This request accepts a list of filters that retrieve opportunity subsets as well as sort \
-   options. This feature is available to partners from {{: https://partnercentral.awspartner.com/ \
-   }Partner Central} using the {!module-ListOpportunities} API action.\n\n\
-  \ To synchronize your system with Amazon Web Services, list only the opportunities that were \
-   newly created or updated. We recommend you rely on events emitted by the service into your \
-   Amazon Web Services account\226\128\153s Amazon EventBridge default event bus. You can also use \
-   the {!module-ListOpportunities} action.\n\n\
-  \ We recommend the following approach:\n\n\
-  \ \n\
-   {ol {- Find the latest {!Types.type-list_opportunities_request.last_modified_date} that you \
-   stored, and only use the values that came from Amazon Web Services. Don\226\128\153t use values \
-   generated by your system.} {- When you send a {!module-ListOpportunities} request, submit the \
-   date in ISO 8601 format in the [AfterLastModifiedDate] filter.} {- Amazon Web Services only \
-   returns opportunities created or updated on or after that date and time. Use \
-   {!Types.type-list_opportunities_request.next_token} to iterate over all pages.}}"]
 
 module SubmitOpportunity : sig
   type errors =
@@ -1679,6 +1679,39 @@ end
    a new snapshot only if the resource state has changed, adhering to the same access control and \
    immutability rules as direct snapshot creation."]
 
+module GetResourceSnapshotJob : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( get_resource_snapshot_job_request,
+      get_resource_snapshot_job_response,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_resource_snapshot_job_request ->
+    (get_resource_snapshot_job_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_resource_snapshot_job_request ->
+    ( get_resource_snapshot_job_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Use this action to retrieves information about a specific resource snapshot job."]
+
 module DeleteResourceSnapshotJob : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1714,39 +1747,6 @@ end
 [@@ocaml.doc
   "Use this action to deletes a previously created resource snapshot job. The job must be in a \
    stopped state before it can be deleted."]
-
-module GetResourceSnapshotJob : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( get_resource_snapshot_job_request,
-      get_resource_snapshot_job_response,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_resource_snapshot_job_request ->
-    (get_resource_snapshot_job_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_resource_snapshot_job_request ->
-    ( get_resource_snapshot_job_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Use this action to retrieves information about a specific resource snapshot job."]
 
 module ListResourceSnapshotJobs : sig
   type errors =

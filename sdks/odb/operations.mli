@@ -6,10 +6,10 @@ module Errors : sig
     | `AccessDeniedException of access_denied_exception
     | `ConflictException of conflict_exception
     | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
+    | `ValidationException of validation_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
 
   val error_to_string : t -> string
 end
@@ -543,6 +543,39 @@ module CreateAutonomousDatabaseBackup : sig
 end
 [@@ocaml.doc "Creates a new backup of the specified Autonomous Database."]
 
+module GetAutonomousDatabaseBackup : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( get_autonomous_database_backup_input,
+      get_autonomous_database_backup_output,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_autonomous_database_backup_input ->
+    (get_autonomous_database_backup_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_autonomous_database_backup_input ->
+    ( get_autonomous_database_backup_output Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Gets information about a specific Autonomous Database backup."]
+
 module DeleteAutonomousDatabaseBackup : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -576,39 +609,6 @@ module DeleteAutonomousDatabaseBackup : sig
     result
 end
 [@@ocaml.doc "Deletes the specified Autonomous Database backup."]
-
-module GetAutonomousDatabaseBackup : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( get_autonomous_database_backup_input,
-      get_autonomous_database_backup_output,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_autonomous_database_backup_input ->
-    (get_autonomous_database_backup_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_autonomous_database_backup_input ->
-    ( get_autonomous_database_backup_output Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Gets information about a specific Autonomous Database backup."]
 
 module ListAutonomousDatabaseBackups : sig
   type errors =
@@ -733,7 +733,7 @@ module CreateAutonomousDatabase : sig
 end
 [@@ocaml.doc "Creates a new Autonomous Database."]
 
-module CreateAutonomousDatabaseWallet : sig
+module GetAutonomousDatabase : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
@@ -746,25 +746,25 @@ module CreateAutonomousDatabaseWallet : sig
   val error_to_string : errors -> string
 
   val operation :
-    ( create_autonomous_database_wallet_input,
-      create_autonomous_database_wallet_output,
+    ( get_autonomous_database_input,
+      get_autonomous_database_output,
       [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
-    create_autonomous_database_wallet_input ->
-    (create_autonomous_database_wallet_output, [> errors ]) result
+    get_autonomous_database_input ->
+    (get_autonomous_database_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
-    create_autonomous_database_wallet_input ->
-    ( create_autonomous_database_wallet_output Smaws_Lib.Response.t,
+    get_autonomous_database_input ->
+    ( get_autonomous_database_output Smaws_Lib.Response.t,
       [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new wallet for the specified Autonomous Database."]
+[@@ocaml.doc "Gets information about a specific Autonomous Database."]
 
 module DeleteAutonomousDatabase : sig
   type errors =
@@ -800,6 +800,92 @@ module DeleteAutonomousDatabase : sig
 end
 [@@ocaml.doc "Deletes the specified Autonomous Database."]
 
+module ListAutonomousDatabases : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( list_autonomous_databases_input,
+      list_autonomous_databases_output,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    list_autonomous_databases_input ->
+    (list_autonomous_databases_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    list_autonomous_databases_input ->
+    ( list_autonomous_databases_output Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+
+  val paginator :
+    ( list_autonomous_databases_input,
+      list_autonomous_databases_output,
+      [> errors ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_autonomous_databases_input ->
+    (list_autonomous_databases_output, [> errors ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_autonomous_databases_output -> autonomous_database_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
+end
+[@@ocaml.doc
+  "Returns information about the Autonomous Databases owned by your Amazon Web Services account in \
+   the current Amazon Web Services Region."]
+
+module CreateAutonomousDatabaseWallet : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( create_autonomous_database_wallet_input,
+      create_autonomous_database_wallet_output,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    create_autonomous_database_wallet_input ->
+    (create_autonomous_database_wallet_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    create_autonomous_database_wallet_input ->
+    ( create_autonomous_database_wallet_output Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Creates a new wallet for the specified Autonomous Database."]
+
 module FailoverAutonomousDatabase : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -834,39 +920,6 @@ module FailoverAutonomousDatabase : sig
 end
 [@@ocaml.doc
   "Initiates a failover of the specified Autonomous Database to a standby peer database."]
-
-module GetAutonomousDatabase : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( get_autonomous_database_input,
-      get_autonomous_database_output,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_autonomous_database_input ->
-    (get_autonomous_database_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_autonomous_database_input ->
-    ( get_autonomous_database_output Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Gets information about a specific Autonomous Database."]
 
 module GetAutonomousDatabaseWalletDetails : sig
   type errors =
@@ -1004,59 +1057,6 @@ module ListAutonomousDatabasePeers : sig
   [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Lists the peer databases of the specified Autonomous Database."]
-
-module ListAutonomousDatabases : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( list_autonomous_databases_input,
-      list_autonomous_databases_output,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_autonomous_databases_input ->
-    (list_autonomous_databases_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    list_autonomous_databases_input ->
-    ( list_autonomous_databases_output Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-
-  val paginator :
-    ( list_autonomous_databases_input,
-      list_autonomous_databases_output,
-      [> errors ] )
-    Smaws_Lib.Paginator.t
-  [@@ocaml.doc
-    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
-
-  val pages :
-    'http_type Smaws_Lib.Context.t ->
-    list_autonomous_databases_input ->
-    (list_autonomous_databases_output, [> errors ]) result Seq.t
-  [@@ocaml.doc
-    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
-    \        element "]
-
-  val items : list_autonomous_databases_output -> autonomous_database_list
-  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
-end
-[@@ocaml.doc
-  "Returns information about the Autonomous Databases owned by your Amazon Web Services account in \
-   the current Amazon Web Services Region."]
 
 module RebootAutonomousDatabase : sig
   type errors =
@@ -1334,39 +1334,6 @@ module CreateCloudAutonomousVmCluster : sig
 end
 [@@ocaml.doc "Creates a new Autonomous VM cluster in the specified Exadata infrastructure."]
 
-module DeleteCloudAutonomousVmCluster : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( delete_cloud_autonomous_vm_cluster_input,
-      delete_cloud_autonomous_vm_cluster_output,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_cloud_autonomous_vm_cluster_input ->
-    (delete_cloud_autonomous_vm_cluster_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_cloud_autonomous_vm_cluster_input ->
-    ( delete_cloud_autonomous_vm_cluster_output Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Deletes an Autonomous VM cluster."]
-
 module GetCloudAutonomousVmCluster : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1400,57 +1367,38 @@ module GetCloudAutonomousVmCluster : sig
 end
 [@@ocaml.doc "Gets information about a specific Autonomous VM cluster."]
 
-module ListAutonomousVirtualMachines : sig
+module DeleteCloudAutonomousVmCluster : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
     | `InternalServerException of internal_server_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ]
   [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
   val error_to_string : errors -> string
 
   val operation :
-    ( list_autonomous_virtual_machines_input,
-      list_autonomous_virtual_machines_output,
+    ( delete_cloud_autonomous_vm_cluster_input,
+      delete_cloud_autonomous_vm_cluster_output,
       [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
-    list_autonomous_virtual_machines_input ->
-    (list_autonomous_virtual_machines_output, [> errors ]) result
+    delete_cloud_autonomous_vm_cluster_input ->
+    (delete_cloud_autonomous_vm_cluster_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
-    list_autonomous_virtual_machines_input ->
-    ( list_autonomous_virtual_machines_output Smaws_Lib.Response.t,
+    delete_cloud_autonomous_vm_cluster_input ->
+    ( delete_cloud_autonomous_vm_cluster_output Smaws_Lib.Response.t,
       [> errors ] * Smaws_Lib.Response.metadata )
     result
-
-  val paginator :
-    ( list_autonomous_virtual_machines_input,
-      list_autonomous_virtual_machines_output,
-      [> errors ] )
-    Smaws_Lib.Paginator.t
-  [@@ocaml.doc
-    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
-
-  val pages :
-    'http_type Smaws_Lib.Context.t ->
-    list_autonomous_virtual_machines_input ->
-    (list_autonomous_virtual_machines_output, [> errors ]) result Seq.t
-  [@@ocaml.doc
-    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
-    \        element "]
-
-  val items : list_autonomous_virtual_machines_output -> autonomous_virtual_machine_list
-  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
-[@@ocaml.doc "Lists all Autonomous VMs in an Autonomous VM cluster."]
+[@@ocaml.doc "Deletes an Autonomous VM cluster."]
 
 module ListCloudAutonomousVmClusters : sig
   type errors =
@@ -1504,6 +1452,58 @@ module ListCloudAutonomousVmClusters : sig
 end
 [@@ocaml.doc "Lists all Autonomous VM clusters in a specified Cloud Exadata infrastructure."]
 
+module ListAutonomousVirtualMachines : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( list_autonomous_virtual_machines_input,
+      list_autonomous_virtual_machines_output,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    list_autonomous_virtual_machines_input ->
+    (list_autonomous_virtual_machines_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    list_autonomous_virtual_machines_input ->
+    ( list_autonomous_virtual_machines_output Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+
+  val paginator :
+    ( list_autonomous_virtual_machines_input,
+      list_autonomous_virtual_machines_output,
+      [> errors ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_autonomous_virtual_machines_input ->
+    (list_autonomous_virtual_machines_output, [> errors ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_autonomous_virtual_machines_output -> autonomous_virtual_machine_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
+end
+[@@ocaml.doc "Lists all Autonomous VMs in an Autonomous VM cluster."]
+
 [@@@ocaml.text "{2:resource-cloudexadatainfrastructure CloudExadataInfrastructure}"]
 
 module CreateCloudExadataInfrastructure : sig
@@ -1539,6 +1539,39 @@ module CreateCloudExadataInfrastructure : sig
     result
 end
 [@@ocaml.doc "Creates an Exadata infrastructure."]
+
+module GetCloudExadataInfrastructure : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( get_cloud_exadata_infrastructure_input,
+      get_cloud_exadata_infrastructure_output,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_cloud_exadata_infrastructure_input ->
+    (get_cloud_exadata_infrastructure_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_cloud_exadata_infrastructure_input ->
+    ( get_cloud_exadata_infrastructure_output Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Returns information about the specified Exadata infrastructure."]
 
 module DeleteCloudExadataInfrastructure : sig
   type errors =
@@ -1576,12 +1609,11 @@ end
   "Deletes the specified Exadata infrastructure. Before you use this operation, make sure to \
    delete all of the VM clusters that are hosted on this Exadata infrastructure."]
 
-module GetCloudExadataInfrastructure : sig
+module ListCloudExadataInfrastructures : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ]
   [@@ocaml.doc " The protocol's errors and those the operation declares "]
@@ -1589,25 +1621,45 @@ module GetCloudExadataInfrastructure : sig
   val error_to_string : errors -> string
 
   val operation :
-    ( get_cloud_exadata_infrastructure_input,
-      get_cloud_exadata_infrastructure_output,
+    ( list_cloud_exadata_infrastructures_input,
+      list_cloud_exadata_infrastructures_output,
       [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
-    get_cloud_exadata_infrastructure_input ->
-    (get_cloud_exadata_infrastructure_output, [> errors ]) result
+    list_cloud_exadata_infrastructures_input ->
+    (list_cloud_exadata_infrastructures_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
-    get_cloud_exadata_infrastructure_input ->
-    ( get_cloud_exadata_infrastructure_output Smaws_Lib.Response.t,
+    list_cloud_exadata_infrastructures_input ->
+    ( list_cloud_exadata_infrastructures_output Smaws_Lib.Response.t,
       [> errors ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    ( list_cloud_exadata_infrastructures_input,
+      list_cloud_exadata_infrastructures_output,
+      [> errors ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_cloud_exadata_infrastructures_input ->
+    (list_cloud_exadata_infrastructures_output, [> errors ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_cloud_exadata_infrastructures_output -> cloud_exadata_infrastructure_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
-[@@ocaml.doc "Returns information about the specified Exadata infrastructure."]
+[@@ocaml.doc
+  "Returns information about the Exadata infrastructures owned by your Amazon Web Services account."]
 
 module GetCloudExadataInfrastructureUnallocatedResources : sig
   type errors =
@@ -1669,58 +1721,6 @@ module GetDbServer : sig
     (get_db_server_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Returns information about the specified database server."]
-
-module ListCloudExadataInfrastructures : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( list_cloud_exadata_infrastructures_input,
-      list_cloud_exadata_infrastructures_output,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_cloud_exadata_infrastructures_input ->
-    (list_cloud_exadata_infrastructures_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    list_cloud_exadata_infrastructures_input ->
-    ( list_cloud_exadata_infrastructures_output Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-
-  val paginator :
-    ( list_cloud_exadata_infrastructures_input,
-      list_cloud_exadata_infrastructures_output,
-      [> errors ] )
-    Smaws_Lib.Paginator.t
-  [@@ocaml.doc
-    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
-
-  val pages :
-    'http_type Smaws_Lib.Context.t ->
-    list_cloud_exadata_infrastructures_input ->
-    (list_cloud_exadata_infrastructures_output, [> errors ]) result Seq.t
-  [@@ocaml.doc
-    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
-    \        element "]
-
-  val items : list_cloud_exadata_infrastructures_output -> cloud_exadata_infrastructure_list
-  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
-end
-[@@ocaml.doc
-  "Returns information about the Exadata infrastructures owned by your Amazon Web Services account."]
 
 module ListDbServers : sig
   type errors =
@@ -1837,6 +1837,36 @@ module CreateCloudVmCluster : sig
 end
 [@@ocaml.doc "Creates a VM cluster on the specified Exadata infrastructure."]
 
+module GetCloudVmCluster : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (get_cloud_vm_cluster_input, get_cloud_vm_cluster_output, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_cloud_vm_cluster_input ->
+    (get_cloud_vm_cluster_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_cloud_vm_cluster_input ->
+    ( get_cloud_vm_cluster_output Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Returns information about the specified VM cluster."]
+
 module DeleteCloudVmCluster : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1869,36 +1899,6 @@ module DeleteCloudVmCluster : sig
     result
 end
 [@@ocaml.doc "Deletes the specified VM cluster."]
-
-module GetCloudVmCluster : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (get_cloud_vm_cluster_input, get_cloud_vm_cluster_output, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_cloud_vm_cluster_input ->
-    (get_cloud_vm_cluster_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_cloud_vm_cluster_input ->
-    ( get_cloud_vm_cluster_output Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Returns information about the specified VM cluster."]
 
 module ListCloudVmClusters : sig
   type errors =
@@ -2131,6 +2131,33 @@ module CreateOdbNetwork : sig
 end
 [@@ocaml.doc "Creates an ODB network."]
 
+module GetOdbNetwork : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (get_odb_network_input, get_odb_network_output, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_odb_network_input ->
+    (get_odb_network_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_odb_network_input ->
+    (get_odb_network_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc "Returns information about the specified ODB network."]
+
 module DeleteOdbNetwork : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2160,33 +2187,6 @@ module DeleteOdbNetwork : sig
     result
 end
 [@@ocaml.doc "Deletes the specified ODB network."]
-
-module GetOdbNetwork : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation : (get_odb_network_input, get_odb_network_output, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_odb_network_input ->
-    (get_odb_network_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_odb_network_input ->
-    (get_odb_network_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc "Returns information about the specified ODB network."]
 
 module ListOdbNetworks : sig
   type errors =
@@ -2304,6 +2304,39 @@ end
   \ A peering connection enables private connectivity between the networks for application-tier \
    communication."]
 
+module GetOdbPeeringConnection : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( get_odb_peering_connection_input,
+      get_odb_peering_connection_output,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_odb_peering_connection_input ->
+    (get_odb_peering_connection_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_odb_peering_connection_input ->
+    ( get_odb_peering_connection_output Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Retrieves information about an ODB peering connection."]
+
 module DeleteOdbPeeringConnection : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2339,39 +2372,6 @@ end
   "Deletes an ODB peering connection.\n\n\
   \ When you delete an ODB peering connection, the underlying VPC peering connection is also \
    deleted."]
-
-module GetOdbPeeringConnection : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( get_odb_peering_connection_input,
-      get_odb_peering_connection_output,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_odb_peering_connection_input ->
-    (get_odb_peering_connection_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_odb_peering_connection_input ->
-    ( get_odb_peering_connection_output Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Retrieves information about an ODB peering connection."]
 
 module ListOdbPeeringConnections : sig
   type errors =

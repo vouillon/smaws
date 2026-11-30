@@ -5492,7 +5492,11 @@ type nonrec task_volume_configuration = {
 
 type nonrec task_volume_configurations = task_volume_configuration list [@@ocaml.doc ""]
 
-type nonrec task_set_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+type nonrec describe_task_sets_response = {
+  failures : failures option; [@ocaml.doc "Any failures associated with the call."]
+  task_sets : task_sets option; [@ocaml.doc "The list of task sets described."]
+}
+[@@ocaml.doc ""]
 
 type nonrec task_set_field =
   | TAGS [@ocaml.doc ""]
@@ -5501,7 +5505,504 @@ type nonrec task_set_field =
 
 type nonrec task_set_field_list = task_set_field list [@@ocaml.doc ""]
 
-type nonrec task_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+type nonrec describe_task_sets_request = {
+  include_ : task_set_field_list option;
+      [@ocaml.doc
+        "Specifies whether to see the resource tags for the task set. If [TAGS] is specified, the \
+         tags are included in the response. If this field is omitted, tags aren't included in the \
+         response."]
+  task_sets : string_list option;
+      [@ocaml.doc "The ID or full Amazon Resource Name (ARN) of task sets to describe."]
+  service : string_;
+      [@ocaml.doc
+        "The short name or full Amazon Resource Name (ARN) of the service that the task sets exist \
+         in."]
+  cluster : string_;
+      [@ocaml.doc
+        "The short name or full Amazon Resource Name (ARN) of the cluster that hosts the service \
+         that the task sets exist in."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_task_set_response = {
+  task_set : task_set option;
+      [@ocaml.doc
+        "Information about a set of Amazon ECS tasks in either an CodeDeploy or an [EXTERNAL] \
+         deployment. A task set includes details such as the desired number of tasks, how many \
+         tasks are running, and whether the task set serves production traffic."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_task_set_request = {
+  tags : tags option;
+      [@ocaml.doc
+        "The metadata that you apply to the task set to help you categorize and organize them. \
+         Each tag consists of a key and an optional value. You define both. When a service is \
+         deleted, the tags are deleted.\n\n\
+        \ The following basic restrictions apply to tags:\n\n\
+        \ \n\
+         {ul {- Maximum number of tags per resource - 50} {- For each resource, each tag key must \
+         be unique, and each tag key can have only one value.} {- Maximum key length - 128 Unicode \
+         characters in UTF-8} {- Maximum value length - 256 Unicode characters in UTF-8} {- If \
+         your tagging schema is used across multiple services and resources, remember that other \
+         services may have restrictions on allowed characters. Generally allowed characters are: \
+         letters, numbers, and spaces representable in UTF-8, and the following characters: + - = \
+         . _ : / \\@.} {- Tag keys and values are case-sensitive.} {- Do not use [aws:], [AWS:], \
+         or any upper or lowercase combination of such as a prefix for either keys or values as it \
+         is reserved for Amazon Web Services use. You cannot edit or delete tag keys or values \
+         with this prefix. Tags with this prefix do not count against your tags per resource \
+         limit.}}"]
+  client_token : string_ option;
+      [@ocaml.doc
+        "An identifier that you provide to ensure the idempotency of the request. It must be \
+         unique and is case sensitive. Up to 36 ASCII characters in the range of 33-126 \
+         (inclusive) are allowed."]
+  scale : scale option;
+      [@ocaml.doc
+        "A floating-point percentage of the desired number of tasks to place and keep running in \
+         the task set."]
+  platform_version : string_ option;
+      [@ocaml.doc
+        "The platform version that the tasks in the task set uses. A platform version is specified \
+         only for tasks using the Fargate launch type. If one isn't specified, the [LATEST] \
+         platform version is used."]
+  capacity_provider_strategy : capacity_provider_strategy option;
+      [@ocaml.doc
+        "The capacity provider strategy to use for the task set.\n\n\
+        \ A capacity provider strategy consists of one or more capacity providers along with the \
+         [base] and [weight] to assign to them. A capacity provider must be associated with the \
+         cluster to be used in a capacity provider strategy. The {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_PutClusterCapacityProviders.html \
+         }PutClusterCapacityProviders} API is used to associate a capacity provider with a \
+         cluster. Only capacity providers with an [ACTIVE] or [UPDATING] status can be used.\n\n\
+        \ If a {!type-create_task_set_request.capacity_provider_strategy} is specified, the \
+         {!type-create_task_set_request.launch_type} parameter must be omitted. If no \
+         {!type-create_task_set_request.capacity_provider_strategy} or \
+         {!type-create_task_set_request.launch_type} is specified, the \
+         [defaultCapacityProviderStrategy] for the cluster is used.\n\n\
+        \ If specifying a capacity provider that uses an Auto Scaling group, the capacity provider \
+         must already be created. New capacity providers can be created with the {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_CreateCapacityProviderProvider.html \
+         }CreateCapacityProviderProvider}API operation.\n\n\
+        \ To use a Fargate capacity provider, specify either the [FARGATE] or [FARGATE_SPOT] \
+         capacity providers. The Fargate capacity providers are available to all accounts and only \
+         need to be associated with a cluster to be used.\n\n\
+        \ The {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_PutClusterCapacityProviders.html \
+         }PutClusterCapacityProviders} API operation is used to update the list of available \
+         capacity providers for a cluster after the cluster is created."]
+  launch_type : launch_type option;
+      [@ocaml.doc
+        "The launch type that new tasks in the task set uses. For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_types.html }Amazon ECS \
+         launch types} in the {i Amazon Elastic Container Service Developer Guide}.\n\n\
+        \ If a {!type-create_task_set_request.launch_type} is specified, the \
+         {!type-create_task_set_request.capacity_provider_strategy} parameter must be omitted."]
+  service_registries : service_registries option;
+      [@ocaml.doc
+        "The details of the service discovery registries to assign to this task set. For more \
+         information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-discovery.html \
+         }Service discovery}."]
+  load_balancers : load_balancers option;
+      [@ocaml.doc
+        "A load balancer object representing the load balancer to use with the task set. The \
+         supported load balancer types are either an Application Load Balancer or a Network Load \
+         Balancer."]
+  network_configuration : network_configuration option;
+      [@ocaml.doc "An object representing the network configuration for a task set."]
+  task_definition : string_;
+      [@ocaml.doc
+        "The task definition for the tasks in the task set to use. If a revision isn't specified, \
+         the latest [ACTIVE] revision is used."]
+  external_id : string_ option;
+      [@ocaml.doc
+        "An optional non-unique tag that identifies this task set in external systems. If the task \
+         set is associated with a service discovery registry, the tasks in this task set will have \
+         the [ECS_TASK_SET_EXTERNAL_ID] Cloud Map attribute set to the provided value."]
+  cluster : string_;
+      [@ocaml.doc
+        "The short name or full Amazon Resource Name (ARN) of the cluster that hosts the service \
+         to create the task set in."]
+  service : string_;
+      [@ocaml.doc
+        "The short name or full Amazon Resource Name (ARN) of the service to create the task set \
+         in."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_task_set_response = {
+  task_set : task_set option; [@ocaml.doc "Details about the task set."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_task_set_request = {
+  force : boxed_boolean option;
+      [@ocaml.doc
+        "If [true], you can delete a task set even if it hasn't been scaled down to zero."]
+  task_set : string_;
+      [@ocaml.doc "The task set ID or full Amazon Resource Name (ARN) of the task set to delete."]
+  service : string_;
+      [@ocaml.doc
+        "The short name or full Amazon Resource Name (ARN) of the service that hosts the task set \
+         to delete."]
+  cluster : string_;
+      [@ocaml.doc
+        "The short name or full Amazon Resource Name (ARN) of the cluster that hosts the service \
+         that the task set found in to delete."]
+}
+[@@ocaml.doc ""]
+
+type nonrec task_set_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec stop_task_response = { task : task option [@ocaml.doc "The task that was stopped."] }
+[@@ocaml.doc ""]
+
+type nonrec stop_task_request = {
+  reason : string_ option;
+      [@ocaml.doc
+        "An optional message specified when a task is stopped. For example, if you're using a \
+         custom scheduler, you can use this parameter to specify the reason for stopping the task \
+         here, and the message appears in subsequent {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DescribeTasks.html \
+         }DescribeTasks}> API operations on this task."]
+  task : string_; [@ocaml.doc "Thefull Amazon Resource Name (ARN) of the task."]
+  cluster : string_ option;
+      [@ocaml.doc
+        "The short name or full Amazon Resource Name (ARN) of the cluster that hosts the task to \
+         stop. If you do not specify a cluster, the default cluster is assumed."]
+}
+[@@ocaml.doc ""]
+
+type nonrec start_task_response = {
+  failures : failures option; [@ocaml.doc "Any failures associated with the call."]
+  tasks : tasks option;
+      [@ocaml.doc
+        "A full description of the tasks that were started. Each task that was successfully placed \
+         on your container instances is described."]
+}
+[@@ocaml.doc ""]
+
+type nonrec start_task_request = {
+  volume_configurations : task_volume_configurations option;
+      [@ocaml.doc
+        "The details of the volume that was [configuredAtLaunch]. You can configure the size, \
+         volumeType, IOPS, throughput, snapshot and encryption in {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_TaskManagedEBSVolumeConfiguration.html \
+         }TaskManagedEBSVolumeConfiguration}. The [name] of the volume must match the [name] from \
+         the task definition."]
+  task_definition : string_;
+      [@ocaml.doc
+        "The [family] and [revision] ([family:revision]) or full ARN of the task definition to \
+         start. If a [revision] isn't specified, the latest [ACTIVE] revision is used."]
+  tags : tags option;
+      [@ocaml.doc
+        "The metadata that you apply to the task to help you categorize and organize them. Each \
+         tag consists of a key and an optional value, both of which you define.\n\n\
+        \ The following basic restrictions apply to tags:\n\n\
+        \ \n\
+         {ul {- Maximum number of tags per resource - 50} {- For each resource, each tag key must \
+         be unique, and each tag key can have only one value.} {- Maximum key length - 128 Unicode \
+         characters in UTF-8} {- Maximum value length - 256 Unicode characters in UTF-8} {- If \
+         your tagging schema is used across multiple services and resources, remember that other \
+         services may have restrictions on allowed characters. Generally allowed characters are: \
+         letters, numbers, and spaces representable in UTF-8, and the following characters: + - = \
+         . _ : / \\@.} {- Tag keys and values are case-sensitive.} {- Do not use [aws:], [AWS:], \
+         or any upper or lowercase combination of such as a prefix for either keys or values as it \
+         is reserved for Amazon Web Services use. You cannot edit or delete tag keys or values \
+         with this prefix. Tags with this prefix do not count against your tags per resource \
+         limit.}}"]
+  started_by : string_ option;
+      [@ocaml.doc
+        "An optional tag specified when a task is started. For example, if you automatically \
+         trigger a task to run a batch process job, you could apply a unique identifier for that \
+         job to your task with the {!type-start_task_request.started_by} parameter. You can then \
+         identify which tasks belong to that job by filtering the results of a {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListTasks.html }ListTasks} \
+         call with the {!type-start_task_request.started_by} value. Up to 36 letters (uppercase \
+         and lowercase), numbers, hyphens (-), forward slash (/), and underscores (_) are \
+         allowed.\n\n\
+        \ If a task is started by an Amazon ECS service, the {!type-start_task_request.started_by} \
+         parameter contains the deployment ID of the service that starts it."]
+  reference_id : string_ option;
+      [@ocaml.doc
+        "This parameter is only used by Amazon ECS. It is not intended for use by customers."]
+  propagate_tags : propagate_tags option;
+      [@ocaml.doc
+        "Specifies whether to propagate the tags from the task definition or the service to the \
+         task. If no value is specified, the tags aren't propagated."]
+  overrides : task_override option;
+      [@ocaml.doc
+        "A list of container overrides in JSON format that specify the name of a container in the \
+         specified task definition and the overrides it receives. You can override the default \
+         command for a container (that's specified in the task definition or Docker image) with a \
+         [command] override. You can also override existing environment variables (that are \
+         specified in the task definition or Docker image) on a container or add new environment \
+         variables to it with an [environment] override.\n\n\
+        \  A total of 8192 characters are allowed for overrides. This limit includes the JSON \
+         formatting characters of the override structure."]
+  network_configuration : network_configuration option;
+      [@ocaml.doc
+        "The VPC subnet and security group configuration for tasks that receive their own elastic \
+         network interface by using the [awsvpc] networking mode."]
+  group : string_ option;
+      [@ocaml.doc
+        "The name of the task group to associate with the task. The default value is the family \
+         name of the task definition (for example, family:my-family-name)."]
+  enable_execute_command : boolean_ option;
+      [@ocaml.doc
+        "Whether or not the execute command functionality is turned on for the task. If [true], \
+         this turns on the execute command functionality on all containers in the task."]
+  enable_ecs_managed_tags : boolean_ option;
+      [@ocaml.doc
+        "Specifies whether to use Amazon ECS managed tags for the task. For more information, see \
+         {{: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-using-tags.html \
+         }Tagging Your Amazon ECS Resources} in the {i Amazon Elastic Container Service Developer \
+         Guide}."]
+  container_instances : string_list;
+      [@ocaml.doc
+        "The container instance IDs or full ARN entries for the container instances where you \
+         would like to place your task. You can specify up to 10 container instances."]
+  cluster : string_ option;
+      [@ocaml.doc
+        "The short name or full Amazon Resource Name (ARN) of the cluster where to start your \
+         task. If you do not specify a cluster, the default cluster is assumed."]
+}
+[@@ocaml.doc ""]
+
+type nonrec resource_ids = string_ list [@@ocaml.doc ""]
+
+type nonrec conflict_exception = {
+  message : string_ option; [@ocaml.doc "Message that describes the cause of the exception."]
+  resource_ids : resource_ids option;
+      [@ocaml.doc "The existing task ARNs which are already associated with the [clientToken]."]
+}
+[@@ocaml.doc
+  "The request could not be processed because of conflict in the current state of the resource."]
+
+type nonrec blocked_exception = {
+  message : string_ option; [@ocaml.doc "Message that describes the cause of the exception."]
+}
+[@@ocaml.doc
+  "Your Amazon Web Services account was blocked. For more information, contact {{: \
+   http://aws.amazon.com/contact-us/ } Amazon Web Services Support}."]
+
+type nonrec run_task_response = {
+  failures : failures option;
+      [@ocaml.doc
+        "Any failures associated with the call.\n\n\
+        \ For information about how to address failures, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages.html#service-event-messages-list \
+         }Service event messages} and {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/api_failures_messages.html \
+         }API failure reasons} in the {i Amazon Elastic Container Service Developer Guide}."]
+  tasks : tasks option;
+      [@ocaml.doc
+        "A full description of the tasks that were run. The tasks that were successfully placed on \
+         your cluster are described here."]
+}
+[@@ocaml.doc ""]
+
+type nonrec run_task_request = {
+  volume_configurations : task_volume_configurations option;
+      [@ocaml.doc
+        "The details of the volume that was [configuredAtLaunch]. You can configure the size, \
+         volumeType, IOPS, throughput, snapshot and encryption in {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_TaskManagedEBSVolumeConfiguration.html \
+         }TaskManagedEBSVolumeConfiguration}. The [name] of the volume must match the [name] from \
+         the task definition."]
+  client_token : string_ option;
+      [@ocaml.doc
+        "An identifier that you provide to ensure the idempotency of the request. It must be \
+         unique and is case sensitive. Up to 64 characters are allowed. The valid characters are \
+         characters in the range of 33-126, inclusive. For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/ECS_Idempotency.html }Ensuring \
+         idempotency}."]
+  task_definition : string_;
+      [@ocaml.doc
+        "The [family] and [revision] ([family:revision]) or full ARN of the task definition to \
+         run. If a [revision] isn't specified, the latest [ACTIVE] revision is used.\n\n\
+        \ The full ARN value must match the value that you specified as the {!type-resource} of \
+         the principal's permissions policy.\n\n\
+        \ When you specify a task definition, you must either specify a specific revision, or all \
+         revisions in the ARN.\n\n\
+        \ To specify a specific revision, include the revision number in the ARN. For example, to \
+         specify revision 2, use \
+         [arn:aws:ecs:us-east-1:111122223333:task-definition/TaskFamilyName:2].\n\n\
+        \ To specify all revisions, use the wildcard (*) in the ARN. For example, to specify all \
+         revisions, use [arn:aws:ecs:us-east-1:111122223333:task-definition/TaskFamilyName:*].\n\n\
+        \ For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security_iam_service-with-iam.html#security_iam_service-with-iam-id-based-policies-resources \
+         }Policy Resources for Amazon ECS} in the Amazon Elastic Container Service Developer \
+         Guide."]
+  tags : tags option;
+      [@ocaml.doc
+        "The metadata that you apply to the task to help you categorize and organize them. Each \
+         tag consists of a key and an optional value, both of which you define.\n\n\
+        \ The following basic restrictions apply to tags:\n\n\
+        \ \n\
+         {ul {- Maximum number of tags per resource - 50} {- For each resource, each tag key must \
+         be unique, and each tag key can have only one value.} {- Maximum key length - 128 Unicode \
+         characters in UTF-8} {- Maximum value length - 256 Unicode characters in UTF-8} {- If \
+         your tagging schema is used across multiple services and resources, remember that other \
+         services may have restrictions on allowed characters. Generally allowed characters are: \
+         letters, numbers, and spaces representable in UTF-8, and the following characters: + - = \
+         . _ : / \\@.} {- Tag keys and values are case-sensitive.} {- Do not use [aws:], [AWS:], \
+         or any upper or lowercase combination of such as a prefix for either keys or values as it \
+         is reserved for Amazon Web Services use. You cannot edit or delete tag keys or values \
+         with this prefix. Tags with this prefix do not count against your tags per resource \
+         limit.}}"]
+  started_by : string_ option;
+      [@ocaml.doc
+        "An optional tag specified when a task is started. For example, if you automatically \
+         trigger a task to run a batch process job, you could apply a unique identifier for that \
+         job to your task with the {!type-run_task_request.started_by} parameter. You can then \
+         identify which tasks belong to that job by filtering the results of a {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListTasks.html }ListTasks} \
+         call with the {!type-run_task_request.started_by} value. Up to 128 letters (uppercase and \
+         lowercase), numbers, hyphens (-), forward slash (/), and underscores (_) are allowed.\n\n\
+        \ If a task is started by an Amazon ECS service, then the \
+         {!type-run_task_request.started_by} parameter contains the deployment ID of the service \
+         that starts it."]
+  reference_id : string_ option;
+      [@ocaml.doc
+        "This parameter is only used by Amazon ECS. It is not intended for use by customers."]
+  propagate_tags : propagate_tags option;
+      [@ocaml.doc
+        "Specifies whether to propagate the tags from the task definition to the task. If no value \
+         is specified, the tags aren't propagated. Tags can only be propagated to the task during \
+         task creation. To add tags to a task after task creation, use the{{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_TagResource.html \
+         }TagResource} API action.\n\n\
+        \  An error will be received if you specify the [SERVICE] option when running a task."]
+  platform_version : string_ option;
+      [@ocaml.doc
+        "The platform version the task uses. A platform version is only specified for tasks hosted \
+         on Fargate. If one isn't specified, the [LATEST] platform version is used. For more \
+         information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/platform_versions.html \
+         }Fargate platform versions} in the {i Amazon Elastic Container Service Developer Guide}."]
+  placement_strategy : placement_strategies option;
+      [@ocaml.doc
+        "The placement strategy objects to use for the task. You can specify a maximum of 5 \
+         strategy rules for each task."]
+  placement_constraints : placement_constraints option;
+      [@ocaml.doc
+        "An array of placement constraint objects to use for the task. You can specify up to 10 \
+         constraints for each task (including constraints in the task definition and those \
+         specified at runtime)."]
+  overrides : task_override option;
+      [@ocaml.doc
+        "A list of container overrides in JSON format that specify the name of a container in the \
+         specified task definition and the overrides it should receive. You can override the \
+         default command for a container (that's specified in the task definition or Docker image) \
+         with a [command] override. You can also override existing environment variables (that are \
+         specified in the task definition or Docker image) on a container or add new environment \
+         variables to it with an [environment] override.\n\n\
+        \ A total of 8192 characters are allowed for overrides. This limit includes the JSON \
+         formatting characters of the override structure."]
+  network_configuration : network_configuration option;
+      [@ocaml.doc
+        "The network configuration for the task. This parameter is required for task definitions \
+         that use the [awsvpc] network mode to receive their own elastic network interface, and it \
+         isn't supported for other network modes. For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-networking.html }Task \
+         networking} in the {i Amazon Elastic Container Service Developer Guide}."]
+  launch_type : launch_type option;
+      [@ocaml.doc
+        "The infrastructure to run your standalone task on. For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_types.html }Amazon ECS \
+         launch types} in the {i Amazon Elastic Container Service Developer Guide}.\n\n\
+        \  If you want to use Amazon ECS Managed Instances, you must use the \
+         {!type-run_task_request.capacity_provider_strategy} request parameter and omit the \
+         {!type-run_task_request.launch_type} request parameter.\n\n\
+        \  The [FARGATE] launch type runs your tasks on Fargate On-Demand infrastructure.\n\n\
+        \  Fargate Spot infrastructure is available for use but a capacity provider strategy must \
+         be used. For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html \
+         }Fargate capacity providers} in the {i Amazon ECS Developer Guide}.\n\n\
+        \  The [EC2] launch type runs your tasks on Amazon EC2 instances registered to your \
+         cluster.\n\n\
+        \ The [EXTERNAL] launch type runs your tasks on your on-premises server or virtual machine \
+         (VM) capacity registered to your cluster.\n\n\
+        \ A task can use either a launch type or a capacity provider strategy. If a \
+         {!type-run_task_request.launch_type} is specified, the \
+         {!type-run_task_request.capacity_provider_strategy} parameter must be omitted.\n\n\
+        \ When you use cluster auto scaling, you must specify \
+         {!type-run_task_request.capacity_provider_strategy} and not \
+         {!type-run_task_request.launch_type}."]
+  group : string_ option;
+      [@ocaml.doc
+        "The name of the task group to associate with the task. The default value is the family \
+         name of the task definition (for example, [family:my-family-name])."]
+  enable_execute_command : boolean_ option;
+      [@ocaml.doc
+        "Determines whether to use the execute command functionality for the containers in this \
+         task. If [true], this enables execute command functionality on all containers in the \
+         task.\n\n\
+        \ If [true], then the task definition must have a task role, or you must provide one as an \
+         override."]
+  enable_ecs_managed_tags : boolean_ option;
+      [@ocaml.doc
+        "Specifies whether to use Amazon ECS managed tags for the task. For more information, see \
+         {{: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-using-tags.html \
+         }Tagging Your Amazon ECS Resources} in the {i Amazon Elastic Container Service Developer \
+         Guide}."]
+  count : boxed_integer option;
+      [@ocaml.doc
+        "The number of instantiations of the specified task to place on your cluster. You can \
+         specify up to 10 tasks for each call."]
+  cluster : string_ option;
+      [@ocaml.doc
+        "The short name or full Amazon Resource Name (ARN) of the cluster to run your task on. If \
+         you do not specify a cluster, the default cluster is assumed.\n\n\
+        \ Each account receives a default cluster the first time you use the service, but you may \
+         also create other clusters."]
+  capacity_provider_strategy : capacity_provider_strategy option;
+      [@ocaml.doc
+        "The capacity provider strategy to use for the task.\n\n\
+        \  If you want to use Amazon ECS Managed Instances, you must use the \
+         {!type-run_task_request.capacity_provider_strategy} request parameter and omit the \
+         {!type-run_task_request.launch_type} request parameter.\n\n\
+        \  If a {!type-run_task_request.capacity_provider_strategy} is specified, the \
+         {!type-run_task_request.launch_type} parameter must be omitted. If no \
+         {!type-run_task_request.capacity_provider_strategy} or \
+         {!type-run_task_request.launch_type} is specified, the [defaultCapacityProviderStrategy] \
+         for the cluster is used.\n\n\
+        \ When you use cluster auto scaling, you must specify \
+         {!type-run_task_request.capacity_provider_strategy} and not \
+         {!type-run_task_request.launch_type}. \n\n\
+        \ A capacity provider strategy can contain a maximum of 20 capacity providers."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_task_protection_response = {
+  failures : failures option; [@ocaml.doc "Any failures associated with the call."]
+  protected_tasks : protected_tasks option;
+      [@ocaml.doc
+        "A list of tasks with the following information.\n\n\
+        \ \n\
+         {ul {- [taskArn]: The task ARN.} {- [protectionEnabled]: The protection status of the \
+         task. If scale-in protection is turned on for a task, the value is [true]. Otherwise, it \
+         is [false].} {- [expirationDate]: The epoch time when protection for the task will \
+         expire.}}"]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_task_protection_request = {
+  tasks : string_list option; [@ocaml.doc "A list of up to 100 task IDs or full ARN entries."]
+  cluster : string_;
+      [@ocaml.doc
+        "The short name or full Amazon Resource Name (ARN) of the cluster that hosts the service \
+         that the task sets exist in."]
+}
+[@@ocaml.doc ""]
+
+type nonrec describe_tasks_response = {
+  failures : failures option; [@ocaml.doc "Any failures associated with the call."]
+  tasks : tasks option; [@ocaml.doc "The list of tasks."]
+}
+[@@ocaml.doc ""]
 
 type nonrec task_field =
   | TAGS [@ocaml.doc ""]
@@ -5510,39 +6011,27 @@ type nonrec task_field =
 
 type nonrec task_field_list = task_field list [@@ocaml.doc ""]
 
+type nonrec describe_tasks_request = {
+  include_ : task_field_list option;
+      [@ocaml.doc
+        "Specifies whether you want to see the resource tags for the task. If [TAGS] is specified, \
+         the tags are included in the response. If this field is omitted, tags aren't included in \
+         the response."]
+  tasks : string_list; [@ocaml.doc "A list of up to 100 task IDs or full ARN entries."]
+  cluster : string_ option;
+      [@ocaml.doc
+        "The short name or full Amazon Resource Name (ARN) of the cluster that hosts the task or \
+         tasks to describe. If you do not specify a cluster, the default cluster is assumed."]
+}
+[@@ocaml.doc ""]
+
+type nonrec task_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
 type nonrec task_definition_status =
   | DELETE_IN_PROGRESS [@ocaml.doc ""]
   | INACTIVE [@ocaml.doc ""]
   | ACTIVE [@ocaml.doc ""]
   | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec task_definition_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec task_definition_placement_constraint_type =
-  | MEMBER_OF [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec task_definition_placement_constraint = {
-  expression : string_ option;
-      [@ocaml.doc
-        "A cluster query language expression to apply to the constraint. For more information, see \
-         {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/cluster-query-language.html \
-         }Cluster query language} in the {i Amazon Elastic Container Service Developer Guide}."]
-  type_ : task_definition_placement_constraint_type option;
-      [@ocaml.doc
-        "The type of constraint. The [MemberOf] constraint restricts selection to be from a group \
-         of valid candidates."]
-}
-[@@ocaml.doc
-  "The constraint on task placement in the task definition. For more information, see {{: \
-   https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-placement-constraints.html \
-   }Task placement constraints} in the {i Amazon Elastic Container Service Developer Guide}.\n\n\
-  \  Task placement constraints aren't supported for tasks run on Fargate."]
-
-type nonrec task_definition_placement_constraints = task_definition_placement_constraint list
 [@@ocaml.doc ""]
 
 type nonrec repository_credentials = {
@@ -6687,6 +7176,32 @@ type nonrec network_mode =
 
 type nonrec requires_attributes = attribute list [@@ocaml.doc ""]
 
+type nonrec task_definition_placement_constraint_type =
+  | MEMBER_OF [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec task_definition_placement_constraint = {
+  expression : string_ option;
+      [@ocaml.doc
+        "A cluster query language expression to apply to the constraint. For more information, see \
+         {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/cluster-query-language.html \
+         }Cluster query language} in the {i Amazon Elastic Container Service Developer Guide}."]
+  type_ : task_definition_placement_constraint_type option;
+      [@ocaml.doc
+        "The type of constraint. The [MemberOf] constraint restricts selection to be from a group \
+         of valid candidates."]
+}
+[@@ocaml.doc
+  "The constraint on task placement in the task definition. For more information, see {{: \
+   https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-placement-constraints.html \
+   }Task placement constraints} in the {i Amazon Elastic Container Service Developer Guide}.\n\n\
+  \  Task placement constraints aren't supported for tasks run on Fargate."]
+
+type nonrec task_definition_placement_constraints = task_definition_placement_constraint list
+[@@ocaml.doc ""]
+
 type nonrec compatibility =
   | MANAGED_INSTANCES [@ocaml.doc ""]
   | EXTERNAL [@ocaml.doc ""]
@@ -7008,7 +7523,294 @@ type nonrec task_definition = {
    resources, and other configurations related to launching the task definition through an Amazon \
    ECS service or task."]
 
+type nonrec register_task_definition_response = {
+  tags : tags option; [@ocaml.doc "The list of tags associated with the task definition."]
+  task_definition : task_definition option;
+      [@ocaml.doc "The full description of the registered task definition."]
+}
+[@@ocaml.doc ""]
+
+type nonrec register_task_definition_request = {
+  enable_fault_injection : boxed_boolean option;
+      [@ocaml.doc
+        "Enables fault injection when you register your task definition and allows for fault \
+         injection requests to be accepted from the task's containers. The default value is \
+         [false]."]
+  runtime_platform : runtime_platform option;
+      [@ocaml.doc "The operating system that your tasks definitions run on."]
+  ephemeral_storage : ephemeral_storage option;
+      [@ocaml.doc
+        "The amount of ephemeral storage to allocate for the task. This parameter is used to \
+         expand the total amount of ephemeral storage available, beyond the default amount, for \
+         tasks hosted on Fargate. For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_data_volumes.html \
+         }Using data volumes in tasks} in the {i Amazon ECS Developer Guide}.\n\n\
+        \  For tasks using the Fargate launch type, the task requires the following platforms:\n\n\
+        \ \n\
+         {ul {- Linux platform version [1.4.0] or later.} {- Windows platform version [1.0.0] or \
+         later.}}"]
+  inference_accelerators : inference_accelerators option;
+      [@ocaml.doc "The Elastic Inference accelerators to use for the containers in the task."]
+  proxy_configuration : proxy_configuration option;
+      [@ocaml.doc
+        "The configuration details for the App Mesh proxy.\n\n\
+        \ For tasks hosted on Amazon EC2 instances, the container instances require at least \
+         version [1.26.0] of the container agent and at least version [1.26.0-1] of the [ecs-init] \
+         package to use a proxy configuration. If your container instances are launched from the \
+         Amazon ECS-optimized AMI version [20190301] or later, then they contain the required \
+         versions of the container agent and [ecs-init]. For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-ami-versions.html }Amazon \
+         ECS-optimized AMI versions} in the {i Amazon Elastic Container Service Developer Guide}."]
+  ipc_mode : ipc_mode option;
+      [@ocaml.doc
+        "The IPC resource namespace to use for the containers in the task. The valid values are \
+         [host], [task], or [none]. If [host] is specified, then all containers within the tasks \
+         that specified the [host] IPC mode on the same container instance share the same IPC \
+         resources with the host Amazon EC2 instance. If [task] is specified, all containers \
+         within the specified task share the same IPC resources. If [none] is specified, then IPC \
+         resources within the containers of a task are private and not shared with other \
+         containers in a task or on the container instance. If no value is specified, then the IPC \
+         resource namespace sharing depends on the Docker daemon setting on the container \
+         instance.\n\n\
+        \ If the [host] IPC mode is used, be aware that there is a heightened risk of undesired \
+         IPC namespace expose.\n\n\
+        \ If you are setting namespaced kernel parameters using [systemControls] for the \
+         containers in the task, the following will apply to your IPC resource namespace. For more \
+         information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html \
+         }System Controls} in the {i Amazon Elastic Container Service Developer Guide}.\n\n\
+        \ \n\
+         {ul {- For tasks that use the [host] IPC mode, IPC namespace related [systemControls] are \
+         not supported.} {- For tasks that use the [task] IPC mode, IPC namespace related \
+         [systemControls] will apply to all containers within a task.}}\n\
+        \  This parameter is not supported for Windows containers or tasks run on Fargate."]
+  pid_mode : pid_mode option;
+      [@ocaml.doc
+        "The process namespace to use for the containers in the task. The valid values are [host] \
+         or [task]. On Fargate for Linux containers, the only valid value is [task]. For example, \
+         monitoring sidecars might need {!type-register_task_definition_request.pid_mode} to \
+         access information about other containers running in the same task.\n\n\
+        \ If [host] is specified, all containers within the tasks that specified the [host] PID \
+         mode on the same container instance share the same process namespace with the host Amazon \
+         EC2 instance.\n\n\
+        \ If [task] is specified, all containers within the specified task share the same process \
+         namespace.\n\n\
+        \ If no value is specified, the The default is a private namespace for each container.\n\n\
+        \ If the [host] PID mode is used, there's a heightened risk of undesired process namespace \
+         exposure.\n\n\
+        \  This parameter is not supported for Windows containers.\n\n\
+        \   This parameter is only supported for tasks that are hosted on Fargate if the tasks are \
+         using platform version [1.4.0] or later (Linux). This isn't supported for Windows \
+         containers on Fargate."]
+  tags : tags option;
+      [@ocaml.doc
+        "The metadata that you apply to the task definition to help you categorize and organize \
+         them. Each tag consists of a key and an optional value. You define both of them.\n\n\
+        \ The following basic restrictions apply to tags:\n\n\
+        \ \n\
+         {ul {- Maximum number of tags per resource - 50} {- For each resource, each tag key must \
+         be unique, and each tag key can have only one value.} {- Maximum key length - 128 Unicode \
+         characters in UTF-8} {- Maximum value length - 256 Unicode characters in UTF-8} {- If \
+         your tagging schema is used across multiple services and resources, remember that other \
+         services may have restrictions on allowed characters. Generally allowed characters are: \
+         letters, numbers, and spaces representable in UTF-8, and the following characters: + - = \
+         . _ : / \\@.} {- Tag keys and values are case-sensitive.} {- Do not use [aws:], [AWS:], \
+         or any upper or lowercase combination of such as a prefix for either keys or values as it \
+         is reserved for Amazon Web Services use. You cannot edit or delete tag keys or values \
+         with this prefix. Tags with this prefix do not count against your tags per resource \
+         limit.}}"]
+  memory : string_ option;
+      [@ocaml.doc
+        "The amount of memory (in MiB) used by the task. It can be expressed as an integer using \
+         MiB (for example ,[1024]) or as a string using GB (for example, [1GB] or [1 GB]) in a \
+         task definition. String values are converted to an integer indicating the MiB when the \
+         task definition is registered.\n\n\
+        \  Task-level CPU and memory parameters are ignored for Windows containers. We recommend \
+         specifying container-level resources for Windows containers.\n\n\
+        \  If using the EC2 launch type, this field is optional.\n\n\
+        \ If using the Fargate launch type, this field is required and you must use one of the \
+         following values. This determines your range of supported values for the \
+         {!type-register_task_definition_request.cpu} parameter.\n\n\
+        \ The CPU units cannot be less than 1 vCPU when you use Windows containers on Fargate.\n\n\
+        \ \n\
+         {ul {- 512 (0.5 GB), 1024 (1 GB), 2048 (2 GB) - Available \
+         {!type-register_task_definition_request.cpu} values: 256 (.25 vCPU)} {- 1024 (1 GB), 2048 \
+         (2 GB), 3072 (3 GB), 4096 (4 GB) - Available {!type-register_task_definition_request.cpu} \
+         values: 512 (.5 vCPU)} {- 2048 (2 GB), 3072 (3 GB), 4096 (4 GB), 5120 (5 GB), 6144 (6 \
+         GB), 7168 (7 GB), 8192 (8 GB) - Available {!type-register_task_definition_request.cpu} \
+         values: 1024 (1 vCPU)} {- Between 4096 (4 GB) and 16384 (16 GB) in increments of 1024 (1 \
+         GB) - Available {!type-register_task_definition_request.cpu} values: 2048 (2 vCPU)} {- \
+         Between 8192 (8 GB) and 30720 (30 GB) in increments of 1024 (1 GB) - Available \
+         {!type-register_task_definition_request.cpu} values: 4096 (4 vCPU)} {- Between 16 GB and \
+         60 GB in 4 GB increments - Available {!type-register_task_definition_request.cpu} values: \
+         8192 (8 vCPU)\n\n\
+        \ This option requires Linux platform [1.4.0] or later.} {- Between 32GB and 120 GB in 8 \
+         GB increments - Available {!type-register_task_definition_request.cpu} values: 16384 (16 \
+         vCPU)\n\n\
+        \ This option requires Linux platform [1.4.0] or later.}}"]
+  cpu : string_ option;
+      [@ocaml.doc
+        "The number of CPU units used by the task. It can be expressed as an integer using CPU \
+         units (for example, [1024]) or as a string using vCPUs (for example, [1 vCPU] or [1 \
+         vcpu]) in a task definition. String values are converted to an integer indicating the CPU \
+         units when the task definition is registered.\n\n\
+        \  Task-level CPU and memory parameters are ignored for Windows containers. We recommend \
+         specifying container-level resources for Windows containers.\n\n\
+        \  If you're using the EC2 launch type or external launch type, this field is optional. \
+         Supported values are between [128] CPU units ([0.125] vCPUs) and [196608] CPU units \
+         ([192] vCPUs). If you do not specify a value, the parameter is ignored.\n\n\
+        \ This field is required for Fargate. For information about the valid values, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#task_size \
+         }Task size} in the {i Amazon Elastic Container Service Developer Guide}."]
+  requires_compatibilities : compatibility_list option;
+      [@ocaml.doc
+        "The task launch type that Amazon ECS validates the task definition against. A client \
+         exception is returned if the task definition doesn't validate against the compatibilities \
+         specified. If no value is specified, the parameter is omitted from the response."]
+  placement_constraints : task_definition_placement_constraints option;
+      [@ocaml.doc
+        "An array of placement constraint objects to use for the task. You can specify a maximum \
+         of 10 constraints for each task. This limit includes constraints in the task definition \
+         and those specified at runtime."]
+  volumes : volume_list option;
+      [@ocaml.doc
+        "A list of volume definitions in JSON format that containers in your task might use."]
+  container_definitions : container_definitions;
+      [@ocaml.doc
+        "A list of container definitions in JSON format that describe the different containers \
+         that make up your task."]
+  network_mode : network_mode option;
+      [@ocaml.doc
+        "The Docker networking mode to use for the containers in the task. The valid values are \
+         [none], [bridge], [awsvpc], and [host]. If no network mode is specified, the default is \
+         [bridge].\n\n\
+        \ For Amazon ECS tasks on Fargate, the [awsvpc] network mode is required. For Amazon ECS \
+         tasks on Amazon EC2 Linux instances, any network mode can be used. For Amazon ECS tasks \
+         on Amazon EC2 Windows instances, [<default>] or [awsvpc] can be used. If the network mode \
+         is set to [none], you cannot specify port mappings in your container definitions, and the \
+         tasks containers do not have external connectivity. The [host] and [awsvpc] network modes \
+         offer the highest networking performance for containers because they use the EC2 network \
+         stack instead of the virtualized network stack provided by the [bridge] mode.\n\n\
+        \ With the [host] and [awsvpc] network modes, exposed container ports are mapped directly \
+         to the corresponding host port (for the [host] network mode) or the attached elastic \
+         network interface port (for the [awsvpc] network mode), so you cannot take advantage of \
+         dynamic host port mappings. \n\n\
+        \  When using the [host] network mode, you should not run containers using the root user \
+         (UID 0). It is considered best practice to use a non-root user.\n\n\
+        \  If the network mode is [awsvpc], the task is allocated an elastic network interface, \
+         and you must specify a {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_NetworkConfiguration.html \
+         }NetworkConfiguration} value when you create a service or run a task with the task \
+         definition. For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-networking.html }Task \
+         Networking} in the {i Amazon Elastic Container Service Developer Guide}.\n\n\
+        \ If the network mode is [host], you cannot run multiple instantiations of the same task \
+         on a single container instance when port mappings are used."]
+  execution_role_arn : string_ option;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the task execution role that grants the Amazon ECS \
+         container agent permission to make Amazon Web Services API calls on your behalf. For \
+         informationabout the required IAM roles for Amazon ECS, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-ecs-iam-role-overview.html \
+         }IAM roles for Amazon ECS} in the {i Amazon Elastic Container Service Developer Guide}."]
+  task_role_arn : string_ option;
+      [@ocaml.doc
+        "The short name or full Amazon Resource Name (ARN) of the IAM role that containers in this \
+         task can assume. All containers in this task are granted the permissions that are \
+         specified in this role. For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html }IAM \
+         Roles for Tasks} in the {i Amazon Elastic Container Service Developer Guide}."]
+  family : string_;
+      [@ocaml.doc
+        "You must specify a {!type-register_task_definition_request.family} for a task definition. \
+         You can use it track multiple versions of the same task definition. The \
+         {!type-register_task_definition_request.family} is used as a name for your task \
+         definition. Up to 255 letters (uppercase and lowercase), numbers, underscores, and \
+         hyphens are allowed."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_task_definitions_response = {
+  next_token : string_ option;
+      [@ocaml.doc
+        "The {!type-list_task_definitions_response.next_token} value to include in a future \
+         [ListTaskDefinitions] request. When the results of a [ListTaskDefinitions] request exceed \
+         [maxResults], this value can be used to retrieve the next page of results. This value is \
+         [null] when there are no more results to return."]
+  task_definition_arns : string_list option;
+      [@ocaml.doc
+        "The list of task definition Amazon Resource Name (ARN) entries for the \
+         [ListTaskDefinitions] request."]
+}
+[@@ocaml.doc ""]
+
+type nonrec sort_order =
+  | DESC [@ocaml.doc ""]
+  | ASC [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec list_task_definitions_request = {
+  max_results : boxed_integer option;
+      [@ocaml.doc
+        "The maximum number of task definition results that [ListTaskDefinitions] returned in \
+         paginated output. When this parameter is used, [ListTaskDefinitions] only returns \
+         {!type-list_task_definitions_request.max_results} results in a single page along with a \
+         {!type-list_task_definitions_request.next_token} response element. The remaining results \
+         of the initial request can be seen by sending another [ListTaskDefinitions] request with \
+         the returned {!type-list_task_definitions_request.next_token} value. This value can be \
+         between 1 and 100. If this parameter isn't used, then [ListTaskDefinitions] returns up to \
+         100 results and a {!type-list_task_definitions_request.next_token} value if applicable."]
+  next_token : string_ option;
+      [@ocaml.doc
+        "The {!type-list_task_definitions_request.next_token} value returned from a \
+         [ListTaskDefinitions] request indicating that more results are available to fulfill the \
+         request and further calls will be needed. If \
+         {!type-list_task_definitions_request.max_results} was provided, it is possible the number \
+         of results to be fewer than {!type-list_task_definitions_request.max_results}.\n\n\
+        \  This token should be treated as an opaque identifier that is only used to retrieve the \
+         next items in a list and not for other programmatic purposes."]
+  sort : sort_order option;
+      [@ocaml.doc
+        "The order to sort the results in. Valid values are [ASC] and [DESC]. By default, ([ASC]) \
+         task definitions are listed lexicographically by family name and in ascending numerical \
+         order by revision so that the newest task definitions in a family are listed last. \
+         Setting this parameter to [DESC] reverses the sort order on family name and revision. \
+         This is so that the newest task definitions in a family are listed first."]
+  status : task_definition_status option;
+      [@ocaml.doc
+        "The task definition status to filter the [ListTaskDefinitions] results with. By default, \
+         only [ACTIVE] task definitions are listed. By setting this parameter to [INACTIVE], you \
+         can view task definitions that are [INACTIVE] as long as an active task or service still \
+         references them. If you paginate the resulting output, be sure to keep the \
+         {!type-list_task_definitions_request.status} value constant in each subsequent request."]
+  family_prefix : string_ option;
+      [@ocaml.doc
+        "The full family name to filter the [ListTaskDefinitions] results with. Specifying a \
+         {!type-list_task_definitions_request.family_prefix} limits the listed task definitions to \
+         task definition revisions that belong to that family."]
+}
+[@@ocaml.doc ""]
+
 type nonrec task_definition_list = task_definition list [@@ocaml.doc ""]
+
+type nonrec delete_task_definitions_response = {
+  failures : failures option; [@ocaml.doc "Any failures associated with the call."]
+  task_definitions : task_definition_list option;
+      [@ocaml.doc "The list of deleted task definitions."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_task_definitions_request = {
+  task_definitions : string_list;
+      [@ocaml.doc
+        "The [family] and [revision] ([family:revision]) or full Amazon Resource Name (ARN) of the \
+         task definition to delete. You must specify a [revision].\n\n\
+        \ You can specify up to 10 task definitions as a comma separated list."]
+}
+[@@ocaml.doc ""]
+
+type nonrec task_definition_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec task_definition_field =
   | TAGS [@ocaml.doc ""]
@@ -7184,25 +7986,6 @@ type nonrec submit_attachment_state_changes_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec stop_task_response = { task : task option [@ocaml.doc "The task that was stopped."] }
-[@@ocaml.doc ""]
-
-type nonrec stop_task_request = {
-  reason : string_ option;
-      [@ocaml.doc
-        "An optional message specified when a task is stopped. For example, if you're using a \
-         custom scheduler, you can use this parameter to specify the reason for stopping the task \
-         here, and the message appears in subsequent {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DescribeTasks.html \
-         }DescribeTasks}> API operations on this task."]
-  task : string_; [@ocaml.doc "Thefull Amazon Resource Name (ARN) of the task."]
-  cluster : string_ option;
-      [@ocaml.doc
-        "The short name or full Amazon Resource Name (ARN) of the cluster that hosts the task to \
-         stop. If you do not specify a cluster, the default cluster is assumed."]
-}
-[@@ocaml.doc ""]
-
 type nonrec stop_service_deployment_stop_type =
   | ROLLBACK [@ocaml.doc ""]
   | ABORT [@ocaml.doc ""]
@@ -7229,118 +8012,6 @@ type nonrec service_deployment_not_found_exception = {
 [@@ocaml.doc
   "The service deploy ARN that you specified in the [ContinueServiceDeployment] doesn't exist. You \
    can use [ListServiceDeployments] to retrieve the service deployment ARNs."]
-
-type nonrec resource_ids = string_ list [@@ocaml.doc ""]
-
-type nonrec conflict_exception = {
-  message : string_ option; [@ocaml.doc "Message that describes the cause of the exception."]
-  resource_ids : resource_ids option;
-      [@ocaml.doc "The existing task ARNs which are already associated with the [clientToken]."]
-}
-[@@ocaml.doc
-  "The request could not be processed because of conflict in the current state of the resource."]
-
-type nonrec start_task_response = {
-  failures : failures option; [@ocaml.doc "Any failures associated with the call."]
-  tasks : tasks option;
-      [@ocaml.doc
-        "A full description of the tasks that were started. Each task that was successfully placed \
-         on your container instances is described."]
-}
-[@@ocaml.doc ""]
-
-type nonrec start_task_request = {
-  volume_configurations : task_volume_configurations option;
-      [@ocaml.doc
-        "The details of the volume that was [configuredAtLaunch]. You can configure the size, \
-         volumeType, IOPS, throughput, snapshot and encryption in {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_TaskManagedEBSVolumeConfiguration.html \
-         }TaskManagedEBSVolumeConfiguration}. The [name] of the volume must match the [name] from \
-         the task definition."]
-  task_definition : string_;
-      [@ocaml.doc
-        "The [family] and [revision] ([family:revision]) or full ARN of the task definition to \
-         start. If a [revision] isn't specified, the latest [ACTIVE] revision is used."]
-  tags : tags option;
-      [@ocaml.doc
-        "The metadata that you apply to the task to help you categorize and organize them. Each \
-         tag consists of a key and an optional value, both of which you define.\n\n\
-        \ The following basic restrictions apply to tags:\n\n\
-        \ \n\
-         {ul {- Maximum number of tags per resource - 50} {- For each resource, each tag key must \
-         be unique, and each tag key can have only one value.} {- Maximum key length - 128 Unicode \
-         characters in UTF-8} {- Maximum value length - 256 Unicode characters in UTF-8} {- If \
-         your tagging schema is used across multiple services and resources, remember that other \
-         services may have restrictions on allowed characters. Generally allowed characters are: \
-         letters, numbers, and spaces representable in UTF-8, and the following characters: + - = \
-         . _ : / \\@.} {- Tag keys and values are case-sensitive.} {- Do not use [aws:], [AWS:], \
-         or any upper or lowercase combination of such as a prefix for either keys or values as it \
-         is reserved for Amazon Web Services use. You cannot edit or delete tag keys or values \
-         with this prefix. Tags with this prefix do not count against your tags per resource \
-         limit.}}"]
-  started_by : string_ option;
-      [@ocaml.doc
-        "An optional tag specified when a task is started. For example, if you automatically \
-         trigger a task to run a batch process job, you could apply a unique identifier for that \
-         job to your task with the {!type-start_task_request.started_by} parameter. You can then \
-         identify which tasks belong to that job by filtering the results of a {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListTasks.html }ListTasks} \
-         call with the {!type-start_task_request.started_by} value. Up to 36 letters (uppercase \
-         and lowercase), numbers, hyphens (-), forward slash (/), and underscores (_) are \
-         allowed.\n\n\
-        \ If a task is started by an Amazon ECS service, the {!type-start_task_request.started_by} \
-         parameter contains the deployment ID of the service that starts it."]
-  reference_id : string_ option;
-      [@ocaml.doc
-        "This parameter is only used by Amazon ECS. It is not intended for use by customers."]
-  propagate_tags : propagate_tags option;
-      [@ocaml.doc
-        "Specifies whether to propagate the tags from the task definition or the service to the \
-         task. If no value is specified, the tags aren't propagated."]
-  overrides : task_override option;
-      [@ocaml.doc
-        "A list of container overrides in JSON format that specify the name of a container in the \
-         specified task definition and the overrides it receives. You can override the default \
-         command for a container (that's specified in the task definition or Docker image) with a \
-         [command] override. You can also override existing environment variables (that are \
-         specified in the task definition or Docker image) on a container or add new environment \
-         variables to it with an [environment] override.\n\n\
-        \  A total of 8192 characters are allowed for overrides. This limit includes the JSON \
-         formatting characters of the override structure."]
-  network_configuration : network_configuration option;
-      [@ocaml.doc
-        "The VPC subnet and security group configuration for tasks that receive their own elastic \
-         network interface by using the [awsvpc] networking mode."]
-  group : string_ option;
-      [@ocaml.doc
-        "The name of the task group to associate with the task. The default value is the family \
-         name of the task definition (for example, family:my-family-name)."]
-  enable_execute_command : boolean_ option;
-      [@ocaml.doc
-        "Whether or not the execute command functionality is turned on for the task. If [true], \
-         this turns on the execute command functionality on all containers in the task."]
-  enable_ecs_managed_tags : boolean_ option;
-      [@ocaml.doc
-        "Specifies whether to use Amazon ECS managed tags for the task. For more information, see \
-         {{: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-using-tags.html \
-         }Tagging Your Amazon ECS Resources} in the {i Amazon Elastic Container Service Developer \
-         Guide}."]
-  container_instances : string_list;
-      [@ocaml.doc
-        "The container instance IDs or full ARN entries for the container instances where you \
-         would like to place your task. You can specify up to 10 container instances."]
-  cluster : string_ option;
-      [@ocaml.doc
-        "The short name or full Amazon Resource Name (ARN) of the cluster where to start your \
-         task. If you do not specify a cluster, the default cluster is assumed."]
-}
-[@@ocaml.doc ""]
-
-type nonrec sort_order =
-  | DESC [@ocaml.doc ""]
-  | ASC [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
 
 type nonrec setting_name =
   | FARGATE_EVENT_WINDOWS [@ocaml.doc ""]
@@ -7735,16 +8406,73 @@ type nonrec service_revision = {
 
 type nonrec service_revisions = service_revision list [@@ocaml.doc ""]
 
-type nonrec service_revision_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec service_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec service_field =
-  | TAGS [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+type nonrec describe_service_revisions_response = {
+  failures : failures option; [@ocaml.doc "Any failures associated with the call."]
+  service_revisions : service_revisions option;
+      [@ocaml.doc "The list of service revisions described."]
+}
 [@@ocaml.doc ""]
 
-type nonrec service_field_list = service_field list [@@ocaml.doc ""]
+type nonrec describe_service_revisions_request = {
+  service_revision_arns : string_list;
+      [@ocaml.doc
+        "The ARN of the service revision. \n\n\
+        \ You can specify a maximum of 20 ARNs.\n\n\
+        \ You can call {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListServiceDeployments.html \
+         }ListServiceDeployments} to get the ARNs."]
+}
+[@@ocaml.doc ""]
+
+type nonrec service_revision_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec list_services_response = {
+  next_token : string_ option;
+      [@ocaml.doc
+        "The {!type-list_services_response.next_token} value to include in a future [ListServices] \
+         request. When the results of a [ListServices] request exceed [maxResults], this value can \
+         be used to retrieve the next page of results. This value is [null] when there are no more \
+         results to return."]
+  service_arns : string_list option;
+      [@ocaml.doc
+        "The list of full ARN entries for each service that's associated with the specified \
+         cluster."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_services_request = {
+  resource_management_type : resource_management_type option;
+      [@ocaml.doc
+        "The resourceManagementType type to use when filtering the [ListServices] results."]
+  scheduling_strategy : scheduling_strategy option;
+      [@ocaml.doc "The scheduling strategy to use when filtering the [ListServices] results."]
+  launch_type : launch_type option;
+      [@ocaml.doc "The launch type to use when filtering the [ListServices] results."]
+  max_results : boxed_integer option;
+      [@ocaml.doc
+        "The maximum number of service results that [ListServices] returned in paginated output. \
+         When this parameter is used, [ListServices] only returns \
+         {!type-list_services_request.max_results} results in a single page along with a \
+         {!type-list_services_request.next_token} response element. The remaining results of the \
+         initial request can be seen by sending another [ListServices] request with the returned \
+         {!type-list_services_request.next_token} value. This value can be between 1 and 100. If \
+         this parameter isn't used, then [ListServices] returns up to 10 results and a \
+         {!type-list_services_request.next_token} value if applicable."]
+  next_token : string_ option;
+      [@ocaml.doc
+        "The {!type-list_services_request.next_token} value returned from a [ListServices] request \
+         indicating that more results are available to fulfill the request and further calls will \
+         be needed. If {!type-list_services_request.max_results} was provided, it is possible the \
+         number of results to be fewer than {!type-list_services_request.max_results}.\n\n\
+        \  This token should be treated as an opaque identifier that is only used to retrieve the \
+         next items in a list and not for other programmatic purposes."]
+  cluster : string_ option;
+      [@ocaml.doc
+        "The short name or full Amazon Resource Name (ARN) of the cluster to use when filtering \
+         the [ListServices] results. If you do not specify a cluster, the default cluster is \
+         assumed."]
+}
+[@@ocaml.doc ""]
 
 type nonrec service_deployment_status =
   | ROLLBACK_FAILED [@ocaml.doc ""]
@@ -7786,6 +8514,620 @@ type nonrec service_deployment_brief = {
   \ This provides a high-level overview of the service deployment."]
 
 type nonrec service_deployments_brief = service_deployment_brief list [@@ocaml.doc ""]
+
+type nonrec list_service_deployments_response = {
+  next_token : string_ option;
+      [@ocaml.doc
+        "The {!type-list_service_deployments_response.next_token} value to include in a future \
+         [ListServiceDeployments] request. When the results of a [ListServiceDeployments] request \
+         exceed [maxResults], this value can be used to retrieve the next page of results. This \
+         value is null when there are no more results to return."]
+  service_deployments : service_deployments_brief option;
+      [@ocaml.doc
+        "An overview of the service deployment, including the following properties:\n\n\
+        \ \n\
+         {ul {- The ARN of the service deployment.} {- The ARN of the service being deployed.} {- \
+         The ARN of the cluster that hosts the service in the service deployment.} {- The time \
+         that the service deployment started.} {- The time that the service deployment completed.} \
+         {- The service deployment status.} {- Information about why the service deployment is in \
+         the current state.} {- The ARN of the service revision that is being deployed.}}"]
+}
+[@@ocaml.doc ""]
+
+type nonrec service_deployment_status_list = service_deployment_status list [@@ocaml.doc ""]
+
+type nonrec created_at = {
+  after : timestamp option;
+      [@ocaml.doc
+        "Include service deployments in the result that were created after this time. The format \
+         is yyyy-MM-dd HH:mm:ss.SSSSSS."]
+  before : timestamp option;
+      [@ocaml.doc
+        "Include service deployments in the result that were created before this time. The format \
+         is yyyy-MM-dd HH:mm:ss.SSSSSS."]
+}
+[@@ocaml.doc
+  "The optional filter to narrow the [ListServiceDeployment] results.\n\n\
+  \  If you do not specify a value, service deployments that were created before the current time \
+   are included in the result."]
+
+type nonrec list_service_deployments_request = {
+  max_results : boxed_integer option;
+      [@ocaml.doc
+        "The maximum number of service deployment results that [ListServiceDeployments] returned \
+         in paginated output. When this parameter is used, [ListServiceDeployments] only returns \
+         {!type-list_service_deployments_request.max_results} results in a single page along with \
+         a {!type-list_service_deployments_request.next_token} response element. The remaining \
+         results of the initial request can be seen by sending another [ListServiceDeployments] \
+         request with the returned {!type-list_service_deployments_request.next_token} value. This \
+         value can be between 1 and 100. If this parameter isn't used, then \
+         [ListServiceDeployments] returns up to 20 results and a \
+         {!type-list_service_deployments_request.next_token} value if applicable."]
+  next_token : string_ option;
+      [@ocaml.doc
+        "The {!type-list_service_deployments_request.next_token} value returned from a \
+         [ListServiceDeployments] request indicating that more results are available to fulfill \
+         the request and further calls are needed. If you provided \
+         {!type-list_service_deployments_request.max_results}, it's possible the number of results \
+         is fewer than {!type-list_service_deployments_request.max_results}."]
+  created_at : created_at option;
+      [@ocaml.doc
+        "An optional filter you can use to narrow the results by the service creation date. If you \
+         do not specify a value, the result includes all services created before the current time. \
+         The format is yyyy-MM-dd HH:mm:ss.SSSSSS."]
+  status : service_deployment_status_list option;
+      [@ocaml.doc
+        "An optional filter you can use to narrow the results. If you do not specify a status, \
+         then all status values are included in the result."]
+  cluster : string_ option;
+      [@ocaml.doc
+        "The cluster that hosts the service. This can either be the cluster name or ARN. Starting \
+         April 15, 2023, Amazon Web Services will not onboard new customers to Amazon Elastic \
+         Inference (EI), and will help current customers migrate their workloads to options that \
+         offer better price and performance. If you don't specify a cluster, [default] is used."]
+  service : string_; [@ocaml.doc "The ARN or name of the service"]
+}
+[@@ocaml.doc ""]
+
+type nonrec describe_services_response = {
+  failures : failures option; [@ocaml.doc "Any failures associated with the call."]
+  services : services option; [@ocaml.doc "The list of services described."]
+}
+[@@ocaml.doc ""]
+
+type nonrec service_field =
+  | TAGS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec service_field_list = service_field list [@@ocaml.doc ""]
+
+type nonrec describe_services_request = {
+  include_ : service_field_list option;
+      [@ocaml.doc
+        "Determines whether you want to see the resource tags for the service. If [TAGS] is \
+         specified, the tags are included in the response. If this field is omitted, tags aren't \
+         included in the response."]
+  services : string_list;
+      [@ocaml.doc
+        "A list of services to describe. You may specify up to 10 services to describe in a single \
+         operation."]
+  cluster : string_ option;
+      [@ocaml.doc
+        "The short name or full Amazon Resource Name (ARN)the cluster that hosts the service to \
+         describe. If you do not specify a cluster, the default cluster is assumed. This parameter \
+         is required if the service or services you are describing were launched in any cluster \
+         other than the default cluster."]
+}
+[@@ocaml.doc ""]
+
+type nonrec express_gateway_service_configurations = express_gateway_service_configuration list
+[@@ocaml.doc ""]
+
+type nonrec ecs_express_gateway_service = {
+  updated_at : timestamp option;
+      [@ocaml.doc "The Unix timestamp for when the Express service was last updated."]
+  created_at : timestamp option;
+      [@ocaml.doc "The Unix timestamp for when the Express service was created."]
+  tags : tags option; [@ocaml.doc "The metadata applied to the Express service."]
+  active_configurations : express_gateway_service_configurations option;
+      [@ocaml.doc "The list of active service configurations for the Express service."]
+  current_deployment : string_ option;
+      [@ocaml.doc "The current deployment configuration for the Express service."]
+  status : express_gateway_service_status option;
+      [@ocaml.doc "The current status of the Express service."]
+  infrastructure_role_arn : string_ option;
+      [@ocaml.doc
+        "The ARN of the infrastructure role that manages Amazon Web Services resources for the \
+         Express service."]
+  service_arn : string_ option; [@ocaml.doc "The ARN that identifies the Express service."]
+  service_name : string_ option; [@ocaml.doc "The name of the Express service."]
+  cluster : string_ option;
+      [@ocaml.doc "The short name or full ARN of the cluster that hosts the Express service."]
+}
+[@@ocaml.doc
+  "Represents an Express service, which provides a simplified way to deploy containerized web \
+   applications on Amazon ECS with managed Amazon Web Services infrastructure. An Express service \
+   automatically provisions and manages Application Load Balancers, target groups, security \
+   groups, and auto-scaling policies.\n\n\
+  \ Express services use a service revision architecture where each service can have multiple \
+   active configurations, enabling blue-green deployments and gradual rollouts. The service \
+   maintains a list of active configurations and manages the lifecycle of the underlying Amazon \
+   Web Services resources."]
+
+type nonrec describe_express_gateway_service_response = {
+  service : ecs_express_gateway_service option;
+      [@ocaml.doc "The full description of the described express service."]
+}
+[@@ocaml.doc ""]
+
+type nonrec express_gateway_service_include =
+  | TAGS [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec express_gateway_service_include_list = express_gateway_service_include list
+[@@ocaml.doc ""]
+
+type nonrec describe_express_gateway_service_request = {
+  include_ : express_gateway_service_include_list option;
+      [@ocaml.doc
+        "Specifies additional information to include in the response. Valid values are [TAGS] to \
+         include resource tags associated with the Express service."]
+  service_arn : string_;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the Express service to describe. The ARN uniquely \
+         identifies the service within your Amazon Web Services account and region."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_service_response = {
+  service : service option; [@ocaml.doc "The full description of the deleted service."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_service_request = {
+  force : boxed_boolean option;
+      [@ocaml.doc
+        "If [true], allows you to delete a service even if it wasn't scaled down to zero tasks. \
+         It's only necessary to use this if the service uses the [REPLICA] scheduling strategy."]
+  service : string_; [@ocaml.doc "The name of the service to delete."]
+  cluster : string_ option;
+      [@ocaml.doc
+        "The short name or full Amazon Resource Name (ARN) of the cluster that hosts the service \
+         to delete. If you do not specify a cluster, the default cluster is assumed."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_express_gateway_service_response = {
+  service : ecs_express_gateway_service option;
+      [@ocaml.doc "The full description of the deleted express service."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_express_gateway_service_request = {
+  service_arn : string_;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the Express service to delete. The ARN uniquely \
+         identifies the service within your Amazon Web Services account and region."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_service_response = {
+  service : service option;
+      [@ocaml.doc
+        "The full description of your service following the create call.\n\n\
+        \ A service will return either a [capacityProviderStrategy] or [launchType] parameter, but \
+         not both, depending where one was specified when it was created.\n\n\
+        \ If a service is using the [ECS] deployment controller, the [deploymentController] and \
+         [taskSets] parameters will not be returned.\n\n\
+        \ if the service uses the [CODE_DEPLOY] deployment controller, the [deploymentController], \
+         [taskSets] and [deployments] parameters will be returned, however the [deployments] \
+         parameter will be an empty list.\n\n\
+        \ The response includes a [lifecycleHookDetails] field, which is an empty array when the \
+         service is created or updated. The values are populated when a lifecycle hook executes \
+         and are available as part of the service deployment details ({{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DescribeServiceDeployments.html \
+         }DescribeServiceDeployments})."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_service_request = {
+  monitoring : monitoring_configuration option;
+      [@ocaml.doc
+        "The optional monitoring configuration for the service, which defines the resolution for \
+         the service-level [CPUUtilization] and [MemoryUtilization] Amazon CloudWatch metrics. \
+         When not specified, Amazon ECS uses the default resolution of [60] seconds."]
+  vpc_lattice_configurations : vpc_lattice_configurations option;
+      [@ocaml.doc "The VPC Lattice configuration for the service being created."]
+  volume_configurations : service_volume_configurations option;
+      [@ocaml.doc
+        "The configuration for a volume specified in the task definition as a volume that is \
+         configured at launch time. Currently, the only supported volume type is an Amazon EBS \
+         volume."]
+  service_connect_configuration : service_connect_configuration option;
+      [@ocaml.doc
+        "The configuration for this service to discover and connect to services, and be discovered \
+         by, and connected from, other services within a namespace.\n\n\
+        \ Tasks that run in a namespace can use short names to connect to services in the \
+         namespace. Tasks can connect to services across all of the clusters in the namespace. \
+         Tasks connect through a managed proxy container that collects logs and metrics for \
+         increased visibility. Only the tasks that Amazon ECS services create are supported with \
+         Service Connect. For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-connect.html }Service \
+         Connect} in the {i Amazon Elastic Container Service Developer Guide}."]
+  enable_execute_command : boolean_ option;
+      [@ocaml.doc
+        "Determines whether the execute command functionality is turned on for the service. If \
+         [true], this enables execute command functionality on all containers in the service \
+         tasks."]
+  propagate_tags : propagate_tags option;
+      [@ocaml.doc
+        "Specifies whether to propagate the tags from the task definition to the task. If no value \
+         is specified, the tags aren't propagated. Tags can only be propagated to the task during \
+         task creation. To add tags to a task after task creation, use the {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_TagResource.html \
+         }TagResource} API action.\n\n\
+        \ You must set this to a value other than [NONE] when you use Cost Explorer. For more \
+         information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/usage-reports.html }Amazon \
+         ECS usage reports} in the {i Amazon Elastic Container Service Developer Guide}.\n\n\
+        \ The default is [NONE]."]
+  enable_ecs_managed_tags : boolean_ option;
+      [@ocaml.doc
+        "Specifies whether to turn on Amazon ECS managed tags for the tasks within the service. \
+         For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-using-tags.html }Tagging \
+         your Amazon ECS resources} in the {i Amazon Elastic Container Service Developer Guide}.\n\n\
+        \ When you use Amazon ECS managed tags, you must set the \
+         {!type-create_service_request.propagate_tags} request parameter."]
+  tags : tags option;
+      [@ocaml.doc
+        "The metadata that you apply to the service to help you categorize and organize them. Each \
+         tag consists of a key and an optional value, both of which you define. When a service is \
+         deleted, the tags are deleted as well.\n\n\
+        \ The following basic restrictions apply to tags:\n\n\
+        \ \n\
+         {ul {- Maximum number of tags per resource - 50} {- For each resource, each tag key must \
+         be unique, and each tag key can have only one value.} {- Maximum key length - 128 Unicode \
+         characters in UTF-8} {- Maximum value length - 256 Unicode characters in UTF-8} {- If \
+         your tagging schema is used across multiple services and resources, remember that other \
+         services may have restrictions on allowed characters. Generally allowed characters are: \
+         letters, numbers, and spaces representable in UTF-8, and the following characters: + - = \
+         . _ : / \\@.} {- Tag keys and values are case-sensitive.} {- Do not use [aws:], [AWS:], \
+         or any upper or lowercase combination of such as a prefix for either keys or values as it \
+         is reserved for Amazon Web Services use. You cannot edit or delete tag keys or values \
+         with this prefix. Tags with this prefix do not count against your tags per resource \
+         limit.}}"]
+  deployment_controller : deployment_controller option;
+      [@ocaml.doc
+        "The deployment controller to use for the service. If no deployment controller is \
+         specified, the default value of [ECS] is used."]
+  scheduling_strategy : scheduling_strategy option;
+      [@ocaml.doc
+        "The scheduling strategy to use for the service. For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html \
+         }Services}.\n\n\
+        \ There are two service scheduler strategies available:\n\n\
+        \ \n\
+         {ul {- [REPLICA]-The replica scheduling strategy places and maintains the desired number \
+         of tasks across your cluster. By default, the service scheduler spreads tasks across \
+         Availability Zones. You can use task placement strategies and constraints to customize \
+         task placement decisions. This scheduler strategy is required if the service uses the \
+         [CODE_DEPLOY] or [EXTERNAL] deployment controller types.} {- [DAEMON]-The daemon \
+         scheduling strategy deploys exactly one task on each active container instance that meets \
+         all of the task placement constraints that you specify in your cluster. The service \
+         scheduler also evaluates the task placement constraints for running tasks and will stop \
+         tasks that don't meet the placement constraints. When you're using this strategy, you \
+         don't need to specify a desired number of tasks, a task placement strategy, or use \
+         Service Auto Scaling policies.\n\n\
+        \  Tasks using the Fargate launch type or the [CODE_DEPLOY] or [EXTERNAL] deployment \
+         controller types don't support the [DAEMON] scheduling strategy.}}"]
+  health_check_grace_period_seconds : boxed_integer option;
+      [@ocaml.doc
+        "The period of time, in seconds, that the Amazon ECS service scheduler ignores unhealthy \
+         Elastic Load Balancing, VPC Lattice, and container health checks after a task has first \
+         started. If you do not specify a health check grace period value, the default value of 0 \
+         is used. If you do not use any of the health checks, then \
+         {!type-create_service_request.health_check_grace_period_seconds} is unused.\n\n\
+        \ If your service has more running tasks than desired, unhealthy tasks in the grace period \
+         might be stopped to reach the desired count."]
+  network_configuration : network_configuration option;
+      [@ocaml.doc
+        "The network configuration for the service. This parameter is required for task \
+         definitions that use the [awsvpc] network mode to receive their own elastic network \
+         interface, and it isn't supported for other network modes. For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-networking.html }Task \
+         networking} in the {i Amazon Elastic Container Service Developer Guide}."]
+  placement_strategy : placement_strategies option;
+      [@ocaml.doc
+        "The placement strategy objects to use for tasks in your service. You can specify a \
+         maximum of 5 strategy rules for each service."]
+  placement_constraints : placement_constraints option;
+      [@ocaml.doc
+        "An array of placement constraint objects to use for tasks in your service. You can \
+         specify a maximum of 10 constraints for each task. This limit includes constraints in the \
+         task definition and those specified at runtime."]
+  deployment_configuration : deployment_configuration option;
+      [@ocaml.doc
+        "Optional deployment parameters that control how many tasks run during the deployment and \
+         the ordering of stopping and starting tasks."]
+  role : string_ option;
+      [@ocaml.doc
+        "The name or full Amazon Resource Name (ARN) of the IAM role that allows Amazon ECS to \
+         make calls to your load balancer on your behalf. This parameter is only permitted if you \
+         are using a load balancer with your service and your task definition doesn't use the \
+         [awsvpc] network mode. If you specify the {!type-create_service_request.role} parameter, \
+         you must also specify a load balancer object with the \
+         {!type-create_service_request.load_balancers} parameter.\n\n\
+        \  If your account has already created the Amazon ECS service-linked role, that role is \
+         used for your service unless you specify a role here. The service-linked role is required \
+         if your task definition uses the [awsvpc] network mode or if the service is configured to \
+         use service discovery, an external deployment controller, multiple target groups, or \
+         Elastic Inference accelerators in which case you don't specify a role here. For more \
+         information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using-service-linked-roles.html \
+         }Using service-linked roles for Amazon ECS} in the {i Amazon Elastic Container Service \
+         Developer Guide}.\n\n\
+        \  If your specified role has a path other than [/], then you must either specify the full \
+         role ARN (this is recommended) or prefix the role name with the path. For example, if a \
+         role with the name [bar] has a path of [/foo/] then you would specify [/foo/bar] as the \
+         role name. For more information, see {{: \
+         https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html#identifiers-friendly-names \
+         }Friendly names and paths} in the {i IAM User Guide}."]
+  platform_version : string_ option;
+      [@ocaml.doc
+        "The platform version that your tasks in the service are running on. A platform version is \
+         specified only for tasks using the Fargate launch type. If one isn't specified, the \
+         [LATEST] platform version is used. For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/platform_versions.html \
+         }Fargate platform versions} in the {i Amazon Elastic Container Service Developer Guide}."]
+  capacity_provider_strategy : capacity_provider_strategy option;
+      [@ocaml.doc
+        "The capacity provider strategy to use for the service.\n\n\
+        \  If you want to use Amazon ECS Managed Instances, you must use the \
+         {!type-create_service_request.capacity_provider_strategy} request parameter and omit the \
+         {!type-create_service_request.launch_type} request parameter.\n\n\
+        \  If a {!type-create_service_request.capacity_provider_strategy} is specified, the \
+         {!type-create_service_request.launch_type} parameter must be omitted. If no \
+         {!type-create_service_request.capacity_provider_strategy} or \
+         {!type-create_service_request.launch_type} is specified, the \
+         [defaultCapacityProviderStrategy] for the cluster is used.\n\n\
+        \ A capacity provider strategy can contain a maximum of 20 capacity providers."]
+  launch_type : launch_type option;
+      [@ocaml.doc
+        "The infrastructure that you run your service on. For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_types.html }Amazon ECS \
+         launch types} in the {i Amazon Elastic Container Service Developer Guide}.\n\n\
+        \  If you want to use Amazon ECS Managed Instances, you must use the \
+         {!type-create_service_request.capacity_provider_strategy} request parameter and omit the \
+         {!type-create_service_request.launch_type} request parameter.\n\n\
+        \  The [FARGATE] launch type runs your tasks on Fargate On-Demand infrastructure.\n\n\
+        \  Fargate Spot infrastructure is available for use but a capacity provider strategy must \
+         be used. For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html \
+         }Fargate capacity providers} in the {i Amazon ECS Developer Guide}.\n\n\
+        \  The [EC2] launch type runs your tasks on Amazon EC2 instances registered to your \
+         cluster.\n\n\
+        \ The [EXTERNAL] launch type runs your tasks on your on-premises server or virtual machine \
+         (VM) capacity registered to your cluster.\n\n\
+        \ A service can use either a launch type or a capacity provider strategy. If a \
+         {!type-create_service_request.launch_type} is specified, the \
+         {!type-create_service_request.capacity_provider_strategy} parameter must be omitted."]
+  client_token : string_ option;
+      [@ocaml.doc
+        "An identifier that you provide to ensure the idempotency of the request. It must be \
+         unique and is case sensitive. Up to 36 ASCII characters in the range of 33-126 \
+         (inclusive) are allowed."]
+  desired_count : boxed_integer option;
+      [@ocaml.doc
+        "The number of instantiations of the specified task definition to place and keep running \
+         in your service.\n\n\
+        \ This is required if {!type-create_service_request.scheduling_strategy} is [REPLICA] or \
+         isn't specified. If {!type-create_service_request.scheduling_strategy} is [DAEMON] then \
+         this isn't required."]
+  service_registries : service_registries option;
+      [@ocaml.doc
+        "The details of the service discovery registry to associate with this service. For more \
+         information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-discovery.html \
+         }Service discovery}.\n\n\
+        \  Each service may be associated with one service registry. Multiple service registries \
+         for each service isn't supported."]
+  load_balancers : load_balancers option;
+      [@ocaml.doc
+        "A load balancer object representing the load balancers to use with your service. For more \
+         information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-load-balancing.html \
+         }Service load balancing} in the {i Amazon Elastic Container Service Developer Guide}.\n\n\
+        \ If the service uses the [ECS] deployment controller and using either an Application Load \
+         Balancer or Network Load Balancer, you must specify one or more target group ARNs to \
+         attach to the service. The service-linked role is required for services that use multiple \
+         target groups. For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using-service-linked-roles.html \
+         }Using service-linked roles for Amazon ECS} in the {i Amazon Elastic Container Service \
+         Developer Guide}.\n\n\
+        \ If the service uses the [CODE_DEPLOY] deployment controller, the service is required to \
+         use either an Application Load Balancer or Network Load Balancer. When creating an \
+         CodeDeploy deployment group, you specify two target groups (referred to as a \
+         [targetGroupPair]). During a deployment, CodeDeploy determines which task set in your \
+         service has the status [PRIMARY], and it associates one target group with it. Then, it \
+         also associates the other target group with the replacement task set. The load balancer \
+         can also have up to two listeners: a required listener for production traffic and an \
+         optional listener that you can use to perform validation tests with Lambda functions \
+         before routing production traffic to it.\n\n\
+        \ If you use the [CODE_DEPLOY] deployment controller, these values can be changed when \
+         updating the service.\n\n\
+        \ For Application Load Balancers and Network Load Balancers, this object must contain the \
+         load balancer target group ARN, the container name, and the container port to access from \
+         the load balancer. The container name must be as it appears in a container definition. \
+         The load balancer name parameter must be omitted. When a task from this service is placed \
+         on a container instance, the container instance and port combination is registered as a \
+         target in the target group that's specified here.\n\n\
+        \ For Classic Load Balancers, this object must contain the load balancer name, the \
+         container name , and the container port to access from the load balancer. The container \
+         name must be as it appears in a container definition. The target group ARN parameter must \
+         be omitted. When a task from this service is placed on a container instance, the \
+         container instance is registered with the load balancer that's specified here.\n\n\
+        \ Services with tasks that use the [awsvpc] network mode (for example, those with the \
+         Fargate launch type) only support Application Load Balancers and Network Load Balancers. \
+         Classic Load Balancers aren't supported. Also, when you create any target groups for \
+         these services, you must choose [ip] as the target type, not [instance]. This is because \
+         tasks that use the [awsvpc] network mode are associated with an elastic network \
+         interface, not an Amazon EC2 instance."]
+  availability_zone_rebalancing : availability_zone_rebalancing option;
+      [@ocaml.doc
+        "Indicates whether to use Availability Zone rebalancing for the service.\n\n\
+        \ For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-rebalancing.html \
+         }Balancing an Amazon ECS service across Availability Zones} in the {i  {i Amazon Elastic \
+         Container Service Developer Guide} }.\n\n\
+        \ The default behavior of {!type-availability_zone_rebalancing} differs between create and \
+         update requests:\n\n\
+        \ \n\
+         {ul {- For create service requests, when no value is specified for \
+         {!type-availability_zone_rebalancing}, Amazon ECS defaults the value to [ENABLED].} {- \
+         For update service requests, when no value is specified for \
+         {!type-availability_zone_rebalancing}, Amazon ECS defaults to the existing \
+         service\226\128\153s {!type-availability_zone_rebalancing} value. If the service never \
+         had an {!type-availability_zone_rebalancing} value set, Amazon ECS treats this as \
+         [DISABLED].}}"]
+  task_definition : string_ option;
+      [@ocaml.doc
+        "The [family] and [revision] ([family:revision]) or full ARN of the task definition to run \
+         in your service. If a [revision] isn't specified, the latest [ACTIVE] revision is used.\n\n\
+        \ A task definition must be specified if the service uses either the [ECS] or \
+         [CODE_DEPLOY] deployment controllers.\n\n\
+        \ For more information about deployment types, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-types.html }Amazon \
+         ECS deployment types}."]
+  service_name : string_;
+      [@ocaml.doc
+        "The name of your service. Up to 255 letters (uppercase and lowercase), numbers, \
+         underscores, and hyphens are allowed. Service names must be unique within a cluster, but \
+         you can have similarly named services in multiple clusters within a Region or across \
+         multiple Regions."]
+  cluster : string_ option;
+      [@ocaml.doc
+        "The short name or full Amazon Resource Name (ARN) of the cluster that you run your \
+         service on. If you do not specify a cluster, the default cluster is assumed."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_express_gateway_service_response = {
+  service : ecs_express_gateway_service option;
+      [@ocaml.doc "The full description of your Express service following the create operation."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_express_gateway_service_request = {
+  task_definition_arn : string_ option;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of a task definition to use to create the Express Gateway \
+         service. This allows you to manage your own task definition, giving you more control over \
+         the service configuration such as adding sidecar containers.\n\n\
+        \ The task definition must have a container named [Main] with a single TCP port mapping \
+         that includes a container port and port name. The task definition must also have \
+         [FARGATE] compatibility.\n\n\
+        \ If you provide a task definition ARN, you cannot also specify \
+         {!type-create_express_gateway_service_request.primary_container}, \
+         {!type-create_express_gateway_service_request.execution_role_arn}, \
+         {!type-create_express_gateway_service_request.task_role_arn}, \
+         {!type-create_express_gateway_service_request.cpu}, or \
+         {!type-create_express_gateway_service_request.memory}."]
+  tags : tags option;
+      [@ocaml.doc
+        "The metadata that you apply to the Express service to help categorize and organize it. \
+         Each tag consists of a key and an optional value. You can apply up to 50 tags to a \
+         service."]
+  scaling_target : express_gateway_scaling_target option;
+      [@ocaml.doc
+        "The auto-scaling configuration for the Express service. This defines how the service \
+         automatically adjusts the number of running tasks based on demand.\n\n\
+        \ You can specify the minimum and maximum number of tasks, the scaling metric (CPU \
+         utilization, memory utilization, or request count per target), and the target value for \
+         the metric. If not specified, the default target value for an Express service is 60."]
+  memory : string_ option;
+      [@ocaml.doc
+        "The amount of memory (in MiB) used by the task. This parameter determines the memory \
+         allocation for each task in the Express service. The default value for an express service \
+         is 512 MiB."]
+  cpu : string_ option;
+      [@ocaml.doc
+        "The number of CPU units used by the task. This parameter determines the CPU allocation \
+         for each task in the Express service. The default value for an Express service is 256 \
+         (.25 vCPU)."]
+  network_configuration : express_gateway_service_network_configuration option;
+      [@ocaml.doc
+        "The network configuration for the Express service tasks. This specifies the VPC subnets \
+         and security groups for the tasks.\n\n\
+        \ For Express services, you can specify custom security groups and subnets. If not \
+         provided, Amazon ECS will use the default VPC configuration and create appropriate \
+         security groups automatically. The network configuration determines how your service \
+         integrates with your VPC and what network access it has."]
+  task_role_arn : string_ option;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the IAM role that containers in this task can assume. \
+         This role allows your application code to access other Amazon Web Services services \
+         securely.\n\n\
+        \ The task role is different from the execution role. While the execution role is used by \
+         the Amazon ECS agent to set up the task, the task role is used by your application code \
+         running inside the container to make Amazon Web Services API calls. If your application \
+         doesn't need to access Amazon Web Services services, you can omit this parameter."]
+  primary_container : express_gateway_container option;
+      [@ocaml.doc
+        "The primary container configuration for the Express service. This defines the main \
+         application container that will receive traffic from the Application Load Balancer.\n\n\
+        \ The primary container must specify at minimum a container image. You can also configure \
+         the container port (defaults to 80), logging configuration, environment variables, \
+         secrets, and startup commands. The container image can be from Amazon ECR, Docker Hub, or \
+         any other container registry accessible to your execution role."]
+  health_check_path : string_ option;
+      [@ocaml.doc
+        "The path on the container that the Application Load Balancer uses for health checks. This \
+         should be a valid HTTP endpoint that returns a successful response (HTTP 200) when the \
+         application is healthy.\n\n\
+        \ If not specified, the default health check path is [/ping]. The health check path must \
+         start with a forward slash and can include query parameters. Examples: [/health], \
+         [/api/status], [/ping?format=json]."]
+  cluster : string_ option;
+      [@ocaml.doc
+        "The short name or full Amazon Resource Name (ARN) of the cluster on which to create the \
+         Express service. If you do not specify a cluster, the [default] cluster is assumed."]
+  service_name : string_ option;
+      [@ocaml.doc
+        "The name of the Express service. This name must be unique within the specified cluster \
+         and can contain up to 255 letters (uppercase and lowercase), numbers, underscores, and \
+         hyphens. The name is used to identify the service in the Amazon ECS console and API \
+         operations.\n\n\
+        \ If you don't specify a service name, Amazon ECS generates a unique name for the service. \
+         The service name becomes part of the service ARN and cannot be changed after the service \
+         is created."]
+  infrastructure_role_arn : string_;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the infrastructure role that grants Amazon ECS \
+         permission to create and manage Amazon Web Services resources on your behalf for the \
+         Express service. This role is used to provision and manage Application Load Balancers, \
+         target groups, security groups, auto-scaling policies, and other Amazon Web Services \
+         infrastructure components.\n\n\
+        \ The infrastructure role must include permissions for Elastic Load Balancing, Application \
+         Auto Scaling, Amazon EC2 (for security groups), and other services required for managed \
+         infrastructure. This role is only used during Express service creation, updates, and \
+         deletion operations."]
+  execution_role_arn : string_ option;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the task execution role that grants the Amazon ECS \
+         container agent permission to make Amazon Web Services API calls on your behalf. This \
+         role is required for Amazon ECS to pull container images from Amazon ECR, send container \
+         logs to Amazon CloudWatch Logs, and retrieve sensitive data from Amazon Web Services \
+         Systems Manager Parameter Store or Amazon Web Services Secrets Manager.\n\n\
+        \ The execution role must include the [AmazonECSTaskExecutionRolePolicy] managed policy or \
+         equivalent permissions. For Express services, this role is used during task startup and \
+         runtime for container management operations."]
+}
+[@@ocaml.doc ""]
+
+type nonrec service_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec service_deployment_lifecycle_stage =
   | CLEAN_UP [@ocaml.doc ""]
@@ -7991,417 +9333,30 @@ type nonrec service_deployment = {
 
 type nonrec service_deployments = service_deployment list [@@ocaml.doc ""]
 
-type nonrec service_deployment_status_list = service_deployment_status list [@@ocaml.doc ""]
-
-type nonrec service_deployment_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec run_task_response = {
+type nonrec describe_service_deployments_response = {
   failures : failures option;
       [@ocaml.doc
         "Any failures associated with the call.\n\n\
-        \ For information about how to address failures, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages.html#service-event-messages-list \
-         }Service event messages} and {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/api_failures_messages.html \
-         }API failure reasons} in the {i Amazon Elastic Container Service Developer Guide}."]
-  tasks : tasks option;
-      [@ocaml.doc
-        "A full description of the tasks that were run. The tasks that were successfully placed on \
-         your cluster are described here."]
+        \ If you decsribe a deployment with a service revision created before October 25, 2024, \
+         the call fails. The failure includes the service revision ARN and the reason set to \
+         [MISSING]."]
+  service_deployments : service_deployments option;
+      [@ocaml.doc "The list of service deployments described."]
 }
 [@@ocaml.doc ""]
 
-type nonrec run_task_request = {
-  volume_configurations : task_volume_configurations option;
-      [@ocaml.doc
-        "The details of the volume that was [configuredAtLaunch]. You can configure the size, \
-         volumeType, IOPS, throughput, snapshot and encryption in {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_TaskManagedEBSVolumeConfiguration.html \
-         }TaskManagedEBSVolumeConfiguration}. The [name] of the volume must match the [name] from \
-         the task definition."]
-  client_token : string_ option;
-      [@ocaml.doc
-        "An identifier that you provide to ensure the idempotency of the request. It must be \
-         unique and is case sensitive. Up to 64 characters are allowed. The valid characters are \
-         characters in the range of 33-126, inclusive. For more information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/ECS_Idempotency.html }Ensuring \
-         idempotency}."]
-  task_definition : string_;
-      [@ocaml.doc
-        "The [family] and [revision] ([family:revision]) or full ARN of the task definition to \
-         run. If a [revision] isn't specified, the latest [ACTIVE] revision is used.\n\n\
-        \ The full ARN value must match the value that you specified as the {!type-resource} of \
-         the principal's permissions policy.\n\n\
-        \ When you specify a task definition, you must either specify a specific revision, or all \
-         revisions in the ARN.\n\n\
-        \ To specify a specific revision, include the revision number in the ARN. For example, to \
-         specify revision 2, use \
-         [arn:aws:ecs:us-east-1:111122223333:task-definition/TaskFamilyName:2].\n\n\
-        \ To specify all revisions, use the wildcard (*) in the ARN. For example, to specify all \
-         revisions, use [arn:aws:ecs:us-east-1:111122223333:task-definition/TaskFamilyName:*].\n\n\
-        \ For more information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security_iam_service-with-iam.html#security_iam_service-with-iam-id-based-policies-resources \
-         }Policy Resources for Amazon ECS} in the Amazon Elastic Container Service Developer \
-         Guide."]
-  tags : tags option;
-      [@ocaml.doc
-        "The metadata that you apply to the task to help you categorize and organize them. Each \
-         tag consists of a key and an optional value, both of which you define.\n\n\
-        \ The following basic restrictions apply to tags:\n\n\
-        \ \n\
-         {ul {- Maximum number of tags per resource - 50} {- For each resource, each tag key must \
-         be unique, and each tag key can have only one value.} {- Maximum key length - 128 Unicode \
-         characters in UTF-8} {- Maximum value length - 256 Unicode characters in UTF-8} {- If \
-         your tagging schema is used across multiple services and resources, remember that other \
-         services may have restrictions on allowed characters. Generally allowed characters are: \
-         letters, numbers, and spaces representable in UTF-8, and the following characters: + - = \
-         . _ : / \\@.} {- Tag keys and values are case-sensitive.} {- Do not use [aws:], [AWS:], \
-         or any upper or lowercase combination of such as a prefix for either keys or values as it \
-         is reserved for Amazon Web Services use. You cannot edit or delete tag keys or values \
-         with this prefix. Tags with this prefix do not count against your tags per resource \
-         limit.}}"]
-  started_by : string_ option;
-      [@ocaml.doc
-        "An optional tag specified when a task is started. For example, if you automatically \
-         trigger a task to run a batch process job, you could apply a unique identifier for that \
-         job to your task with the {!type-run_task_request.started_by} parameter. You can then \
-         identify which tasks belong to that job by filtering the results of a {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListTasks.html }ListTasks} \
-         call with the {!type-run_task_request.started_by} value. Up to 128 letters (uppercase and \
-         lowercase), numbers, hyphens (-), forward slash (/), and underscores (_) are allowed.\n\n\
-        \ If a task is started by an Amazon ECS service, then the \
-         {!type-run_task_request.started_by} parameter contains the deployment ID of the service \
-         that starts it."]
-  reference_id : string_ option;
-      [@ocaml.doc
-        "This parameter is only used by Amazon ECS. It is not intended for use by customers."]
-  propagate_tags : propagate_tags option;
-      [@ocaml.doc
-        "Specifies whether to propagate the tags from the task definition to the task. If no value \
-         is specified, the tags aren't propagated. Tags can only be propagated to the task during \
-         task creation. To add tags to a task after task creation, use the{{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_TagResource.html \
-         }TagResource} API action.\n\n\
-        \  An error will be received if you specify the [SERVICE] option when running a task."]
-  platform_version : string_ option;
-      [@ocaml.doc
-        "The platform version the task uses. A platform version is only specified for tasks hosted \
-         on Fargate. If one isn't specified, the [LATEST] platform version is used. For more \
-         information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/platform_versions.html \
-         }Fargate platform versions} in the {i Amazon Elastic Container Service Developer Guide}."]
-  placement_strategy : placement_strategies option;
-      [@ocaml.doc
-        "The placement strategy objects to use for the task. You can specify a maximum of 5 \
-         strategy rules for each task."]
-  placement_constraints : placement_constraints option;
-      [@ocaml.doc
-        "An array of placement constraint objects to use for the task. You can specify up to 10 \
-         constraints for each task (including constraints in the task definition and those \
-         specified at runtime)."]
-  overrides : task_override option;
-      [@ocaml.doc
-        "A list of container overrides in JSON format that specify the name of a container in the \
-         specified task definition and the overrides it should receive. You can override the \
-         default command for a container (that's specified in the task definition or Docker image) \
-         with a [command] override. You can also override existing environment variables (that are \
-         specified in the task definition or Docker image) on a container or add new environment \
-         variables to it with an [environment] override.\n\n\
-        \ A total of 8192 characters are allowed for overrides. This limit includes the JSON \
-         formatting characters of the override structure."]
-  network_configuration : network_configuration option;
-      [@ocaml.doc
-        "The network configuration for the task. This parameter is required for task definitions \
-         that use the [awsvpc] network mode to receive their own elastic network interface, and it \
-         isn't supported for other network modes. For more information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-networking.html }Task \
-         networking} in the {i Amazon Elastic Container Service Developer Guide}."]
-  launch_type : launch_type option;
-      [@ocaml.doc
-        "The infrastructure to run your standalone task on. For more information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_types.html }Amazon ECS \
-         launch types} in the {i Amazon Elastic Container Service Developer Guide}.\n\n\
-        \  If you want to use Amazon ECS Managed Instances, you must use the \
-         {!type-run_task_request.capacity_provider_strategy} request parameter and omit the \
-         {!type-run_task_request.launch_type} request parameter.\n\n\
-        \  The [FARGATE] launch type runs your tasks on Fargate On-Demand infrastructure.\n\n\
-        \  Fargate Spot infrastructure is available for use but a capacity provider strategy must \
-         be used. For more information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html \
-         }Fargate capacity providers} in the {i Amazon ECS Developer Guide}.\n\n\
-        \  The [EC2] launch type runs your tasks on Amazon EC2 instances registered to your \
-         cluster.\n\n\
-        \ The [EXTERNAL] launch type runs your tasks on your on-premises server or virtual machine \
-         (VM) capacity registered to your cluster.\n\n\
-        \ A task can use either a launch type or a capacity provider strategy. If a \
-         {!type-run_task_request.launch_type} is specified, the \
-         {!type-run_task_request.capacity_provider_strategy} parameter must be omitted.\n\n\
-        \ When you use cluster auto scaling, you must specify \
-         {!type-run_task_request.capacity_provider_strategy} and not \
-         {!type-run_task_request.launch_type}."]
-  group : string_ option;
-      [@ocaml.doc
-        "The name of the task group to associate with the task. The default value is the family \
-         name of the task definition (for example, [family:my-family-name])."]
-  enable_execute_command : boolean_ option;
-      [@ocaml.doc
-        "Determines whether to use the execute command functionality for the containers in this \
-         task. If [true], this enables execute command functionality on all containers in the \
-         task.\n\n\
-        \ If [true], then the task definition must have a task role, or you must provide one as an \
-         override."]
-  enable_ecs_managed_tags : boolean_ option;
-      [@ocaml.doc
-        "Specifies whether to use Amazon ECS managed tags for the task. For more information, see \
-         {{: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-using-tags.html \
-         }Tagging Your Amazon ECS Resources} in the {i Amazon Elastic Container Service Developer \
-         Guide}."]
-  count : boxed_integer option;
-      [@ocaml.doc
-        "The number of instantiations of the specified task to place on your cluster. You can \
-         specify up to 10 tasks for each call."]
-  cluster : string_ option;
-      [@ocaml.doc
-        "The short name or full Amazon Resource Name (ARN) of the cluster to run your task on. If \
-         you do not specify a cluster, the default cluster is assumed.\n\n\
-        \ Each account receives a default cluster the first time you use the service, but you may \
-         also create other clusters."]
-  capacity_provider_strategy : capacity_provider_strategy option;
-      [@ocaml.doc
-        "The capacity provider strategy to use for the task.\n\n\
-        \  If you want to use Amazon ECS Managed Instances, you must use the \
-         {!type-run_task_request.capacity_provider_strategy} request parameter and omit the \
-         {!type-run_task_request.launch_type} request parameter.\n\n\
-        \  If a {!type-run_task_request.capacity_provider_strategy} is specified, the \
-         {!type-run_task_request.launch_type} parameter must be omitted. If no \
-         {!type-run_task_request.capacity_provider_strategy} or \
-         {!type-run_task_request.launch_type} is specified, the [defaultCapacityProviderStrategy] \
-         for the cluster is used.\n\n\
-        \ When you use cluster auto scaling, you must specify \
-         {!type-run_task_request.capacity_provider_strategy} and not \
-         {!type-run_task_request.launch_type}. \n\n\
-        \ A capacity provider strategy can contain a maximum of 20 capacity providers."]
+type nonrec describe_service_deployments_request = {
+  service_deployment_arns : string_list;
+      [@ocaml.doc "The ARN of the service deployment.\n\n You can specify a maximum of 20 ARNs."]
 }
 [@@ocaml.doc ""]
 
-type nonrec blocked_exception = {
-  message : string_ option; [@ocaml.doc "Message that describes the cause of the exception."]
-}
-[@@ocaml.doc
-  "Your Amazon Web Services account was blocked. For more information, contact {{: \
-   http://aws.amazon.com/contact-us/ } Amazon Web Services Support}."]
+type nonrec service_deployment_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec resource_in_use_exception = {
   message : string_ option; [@ocaml.doc "Message that describes the cause of the exception."]
 }
 [@@ocaml.doc "The specified resource is in-use and can't be removed."]
-
-type nonrec register_task_definition_response = {
-  tags : tags option; [@ocaml.doc "The list of tags associated with the task definition."]
-  task_definition : task_definition option;
-      [@ocaml.doc "The full description of the registered task definition."]
-}
-[@@ocaml.doc ""]
-
-type nonrec register_task_definition_request = {
-  enable_fault_injection : boxed_boolean option;
-      [@ocaml.doc
-        "Enables fault injection when you register your task definition and allows for fault \
-         injection requests to be accepted from the task's containers. The default value is \
-         [false]."]
-  runtime_platform : runtime_platform option;
-      [@ocaml.doc "The operating system that your tasks definitions run on."]
-  ephemeral_storage : ephemeral_storage option;
-      [@ocaml.doc
-        "The amount of ephemeral storage to allocate for the task. This parameter is used to \
-         expand the total amount of ephemeral storage available, beyond the default amount, for \
-         tasks hosted on Fargate. For more information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_data_volumes.html \
-         }Using data volumes in tasks} in the {i Amazon ECS Developer Guide}.\n\n\
-        \  For tasks using the Fargate launch type, the task requires the following platforms:\n\n\
-        \ \n\
-         {ul {- Linux platform version [1.4.0] or later.} {- Windows platform version [1.0.0] or \
-         later.}}"]
-  inference_accelerators : inference_accelerators option;
-      [@ocaml.doc "The Elastic Inference accelerators to use for the containers in the task."]
-  proxy_configuration : proxy_configuration option;
-      [@ocaml.doc
-        "The configuration details for the App Mesh proxy.\n\n\
-        \ For tasks hosted on Amazon EC2 instances, the container instances require at least \
-         version [1.26.0] of the container agent and at least version [1.26.0-1] of the [ecs-init] \
-         package to use a proxy configuration. If your container instances are launched from the \
-         Amazon ECS-optimized AMI version [20190301] or later, then they contain the required \
-         versions of the container agent and [ecs-init]. For more information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-ami-versions.html }Amazon \
-         ECS-optimized AMI versions} in the {i Amazon Elastic Container Service Developer Guide}."]
-  ipc_mode : ipc_mode option;
-      [@ocaml.doc
-        "The IPC resource namespace to use for the containers in the task. The valid values are \
-         [host], [task], or [none]. If [host] is specified, then all containers within the tasks \
-         that specified the [host] IPC mode on the same container instance share the same IPC \
-         resources with the host Amazon EC2 instance. If [task] is specified, all containers \
-         within the specified task share the same IPC resources. If [none] is specified, then IPC \
-         resources within the containers of a task are private and not shared with other \
-         containers in a task or on the container instance. If no value is specified, then the IPC \
-         resource namespace sharing depends on the Docker daemon setting on the container \
-         instance.\n\n\
-        \ If the [host] IPC mode is used, be aware that there is a heightened risk of undesired \
-         IPC namespace expose.\n\n\
-        \ If you are setting namespaced kernel parameters using [systemControls] for the \
-         containers in the task, the following will apply to your IPC resource namespace. For more \
-         information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html \
-         }System Controls} in the {i Amazon Elastic Container Service Developer Guide}.\n\n\
-        \ \n\
-         {ul {- For tasks that use the [host] IPC mode, IPC namespace related [systemControls] are \
-         not supported.} {- For tasks that use the [task] IPC mode, IPC namespace related \
-         [systemControls] will apply to all containers within a task.}}\n\
-        \  This parameter is not supported for Windows containers or tasks run on Fargate."]
-  pid_mode : pid_mode option;
-      [@ocaml.doc
-        "The process namespace to use for the containers in the task. The valid values are [host] \
-         or [task]. On Fargate for Linux containers, the only valid value is [task]. For example, \
-         monitoring sidecars might need {!type-register_task_definition_request.pid_mode} to \
-         access information about other containers running in the same task.\n\n\
-        \ If [host] is specified, all containers within the tasks that specified the [host] PID \
-         mode on the same container instance share the same process namespace with the host Amazon \
-         EC2 instance.\n\n\
-        \ If [task] is specified, all containers within the specified task share the same process \
-         namespace.\n\n\
-        \ If no value is specified, the The default is a private namespace for each container.\n\n\
-        \ If the [host] PID mode is used, there's a heightened risk of undesired process namespace \
-         exposure.\n\n\
-        \  This parameter is not supported for Windows containers.\n\n\
-        \   This parameter is only supported for tasks that are hosted on Fargate if the tasks are \
-         using platform version [1.4.0] or later (Linux). This isn't supported for Windows \
-         containers on Fargate."]
-  tags : tags option;
-      [@ocaml.doc
-        "The metadata that you apply to the task definition to help you categorize and organize \
-         them. Each tag consists of a key and an optional value. You define both of them.\n\n\
-        \ The following basic restrictions apply to tags:\n\n\
-        \ \n\
-         {ul {- Maximum number of tags per resource - 50} {- For each resource, each tag key must \
-         be unique, and each tag key can have only one value.} {- Maximum key length - 128 Unicode \
-         characters in UTF-8} {- Maximum value length - 256 Unicode characters in UTF-8} {- If \
-         your tagging schema is used across multiple services and resources, remember that other \
-         services may have restrictions on allowed characters. Generally allowed characters are: \
-         letters, numbers, and spaces representable in UTF-8, and the following characters: + - = \
-         . _ : / \\@.} {- Tag keys and values are case-sensitive.} {- Do not use [aws:], [AWS:], \
-         or any upper or lowercase combination of such as a prefix for either keys or values as it \
-         is reserved for Amazon Web Services use. You cannot edit or delete tag keys or values \
-         with this prefix. Tags with this prefix do not count against your tags per resource \
-         limit.}}"]
-  memory : string_ option;
-      [@ocaml.doc
-        "The amount of memory (in MiB) used by the task. It can be expressed as an integer using \
-         MiB (for example ,[1024]) or as a string using GB (for example, [1GB] or [1 GB]) in a \
-         task definition. String values are converted to an integer indicating the MiB when the \
-         task definition is registered.\n\n\
-        \  Task-level CPU and memory parameters are ignored for Windows containers. We recommend \
-         specifying container-level resources for Windows containers.\n\n\
-        \  If using the EC2 launch type, this field is optional.\n\n\
-        \ If using the Fargate launch type, this field is required and you must use one of the \
-         following values. This determines your range of supported values for the \
-         {!type-register_task_definition_request.cpu} parameter.\n\n\
-        \ The CPU units cannot be less than 1 vCPU when you use Windows containers on Fargate.\n\n\
-        \ \n\
-         {ul {- 512 (0.5 GB), 1024 (1 GB), 2048 (2 GB) - Available \
-         {!type-register_task_definition_request.cpu} values: 256 (.25 vCPU)} {- 1024 (1 GB), 2048 \
-         (2 GB), 3072 (3 GB), 4096 (4 GB) - Available {!type-register_task_definition_request.cpu} \
-         values: 512 (.5 vCPU)} {- 2048 (2 GB), 3072 (3 GB), 4096 (4 GB), 5120 (5 GB), 6144 (6 \
-         GB), 7168 (7 GB), 8192 (8 GB) - Available {!type-register_task_definition_request.cpu} \
-         values: 1024 (1 vCPU)} {- Between 4096 (4 GB) and 16384 (16 GB) in increments of 1024 (1 \
-         GB) - Available {!type-register_task_definition_request.cpu} values: 2048 (2 vCPU)} {- \
-         Between 8192 (8 GB) and 30720 (30 GB) in increments of 1024 (1 GB) - Available \
-         {!type-register_task_definition_request.cpu} values: 4096 (4 vCPU)} {- Between 16 GB and \
-         60 GB in 4 GB increments - Available {!type-register_task_definition_request.cpu} values: \
-         8192 (8 vCPU)\n\n\
-        \ This option requires Linux platform [1.4.0] or later.} {- Between 32GB and 120 GB in 8 \
-         GB increments - Available {!type-register_task_definition_request.cpu} values: 16384 (16 \
-         vCPU)\n\n\
-        \ This option requires Linux platform [1.4.0] or later.}}"]
-  cpu : string_ option;
-      [@ocaml.doc
-        "The number of CPU units used by the task. It can be expressed as an integer using CPU \
-         units (for example, [1024]) or as a string using vCPUs (for example, [1 vCPU] or [1 \
-         vcpu]) in a task definition. String values are converted to an integer indicating the CPU \
-         units when the task definition is registered.\n\n\
-        \  Task-level CPU and memory parameters are ignored for Windows containers. We recommend \
-         specifying container-level resources for Windows containers.\n\n\
-        \  If you're using the EC2 launch type or external launch type, this field is optional. \
-         Supported values are between [128] CPU units ([0.125] vCPUs) and [196608] CPU units \
-         ([192] vCPUs). If you do not specify a value, the parameter is ignored.\n\n\
-        \ This field is required for Fargate. For information about the valid values, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#task_size \
-         }Task size} in the {i Amazon Elastic Container Service Developer Guide}."]
-  requires_compatibilities : compatibility_list option;
-      [@ocaml.doc
-        "The task launch type that Amazon ECS validates the task definition against. A client \
-         exception is returned if the task definition doesn't validate against the compatibilities \
-         specified. If no value is specified, the parameter is omitted from the response."]
-  placement_constraints : task_definition_placement_constraints option;
-      [@ocaml.doc
-        "An array of placement constraint objects to use for the task. You can specify a maximum \
-         of 10 constraints for each task. This limit includes constraints in the task definition \
-         and those specified at runtime."]
-  volumes : volume_list option;
-      [@ocaml.doc
-        "A list of volume definitions in JSON format that containers in your task might use."]
-  container_definitions : container_definitions;
-      [@ocaml.doc
-        "A list of container definitions in JSON format that describe the different containers \
-         that make up your task."]
-  network_mode : network_mode option;
-      [@ocaml.doc
-        "The Docker networking mode to use for the containers in the task. The valid values are \
-         [none], [bridge], [awsvpc], and [host]. If no network mode is specified, the default is \
-         [bridge].\n\n\
-        \ For Amazon ECS tasks on Fargate, the [awsvpc] network mode is required. For Amazon ECS \
-         tasks on Amazon EC2 Linux instances, any network mode can be used. For Amazon ECS tasks \
-         on Amazon EC2 Windows instances, [<default>] or [awsvpc] can be used. If the network mode \
-         is set to [none], you cannot specify port mappings in your container definitions, and the \
-         tasks containers do not have external connectivity. The [host] and [awsvpc] network modes \
-         offer the highest networking performance for containers because they use the EC2 network \
-         stack instead of the virtualized network stack provided by the [bridge] mode.\n\n\
-        \ With the [host] and [awsvpc] network modes, exposed container ports are mapped directly \
-         to the corresponding host port (for the [host] network mode) or the attached elastic \
-         network interface port (for the [awsvpc] network mode), so you cannot take advantage of \
-         dynamic host port mappings. \n\n\
-        \  When using the [host] network mode, you should not run containers using the root user \
-         (UID 0). It is considered best practice to use a non-root user.\n\n\
-        \  If the network mode is [awsvpc], the task is allocated an elastic network interface, \
-         and you must specify a {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_NetworkConfiguration.html \
-         }NetworkConfiguration} value when you create a service or run a task with the task \
-         definition. For more information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-networking.html }Task \
-         Networking} in the {i Amazon Elastic Container Service Developer Guide}.\n\n\
-        \ If the network mode is [host], you cannot run multiple instantiations of the same task \
-         on a single container instance when port mappings are used."]
-  execution_role_arn : string_ option;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the task execution role that grants the Amazon ECS \
-         container agent permission to make Amazon Web Services API calls on your behalf. For \
-         informationabout the required IAM roles for Amazon ECS, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-ecs-iam-role-overview.html \
-         }IAM roles for Amazon ECS} in the {i Amazon Elastic Container Service Developer Guide}."]
-  task_role_arn : string_ option;
-      [@ocaml.doc
-        "The short name or full Amazon Resource Name (ARN) of the IAM role that containers in this \
-         task can assume. All containers in this task are granted the permissions that are \
-         specified in this role. For more information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html }IAM \
-         Roles for Tasks} in the {i Amazon Elastic Container Service Developer Guide}."]
-  family : string_;
-      [@ocaml.doc
-        "You must specify a {!type-register_task_definition_request.family} for a task definition. \
-         You can use it track multiple versions of the same task definition. The \
-         {!type-register_task_definition_request.family} is used as a name for your task \
-         definition. Up to 255 letters (uppercase and lowercase), numbers, underscores, and \
-         hyphens are allowed."]
-}
-[@@ocaml.doc ""]
 
 type nonrec register_daemon_task_definition_response = {
   daemon_task_definition_arn : string_ option;
@@ -9085,62 +10040,6 @@ type nonrec list_tasks_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec list_task_definitions_response = {
-  next_token : string_ option;
-      [@ocaml.doc
-        "The {!type-list_task_definitions_response.next_token} value to include in a future \
-         [ListTaskDefinitions] request. When the results of a [ListTaskDefinitions] request exceed \
-         [maxResults], this value can be used to retrieve the next page of results. This value is \
-         [null] when there are no more results to return."]
-  task_definition_arns : string_list option;
-      [@ocaml.doc
-        "The list of task definition Amazon Resource Name (ARN) entries for the \
-         [ListTaskDefinitions] request."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_task_definitions_request = {
-  max_results : boxed_integer option;
-      [@ocaml.doc
-        "The maximum number of task definition results that [ListTaskDefinitions] returned in \
-         paginated output. When this parameter is used, [ListTaskDefinitions] only returns \
-         {!type-list_task_definitions_request.max_results} results in a single page along with a \
-         {!type-list_task_definitions_request.next_token} response element. The remaining results \
-         of the initial request can be seen by sending another [ListTaskDefinitions] request with \
-         the returned {!type-list_task_definitions_request.next_token} value. This value can be \
-         between 1 and 100. If this parameter isn't used, then [ListTaskDefinitions] returns up to \
-         100 results and a {!type-list_task_definitions_request.next_token} value if applicable."]
-  next_token : string_ option;
-      [@ocaml.doc
-        "The {!type-list_task_definitions_request.next_token} value returned from a \
-         [ListTaskDefinitions] request indicating that more results are available to fulfill the \
-         request and further calls will be needed. If \
-         {!type-list_task_definitions_request.max_results} was provided, it is possible the number \
-         of results to be fewer than {!type-list_task_definitions_request.max_results}.\n\n\
-        \  This token should be treated as an opaque identifier that is only used to retrieve the \
-         next items in a list and not for other programmatic purposes."]
-  sort : sort_order option;
-      [@ocaml.doc
-        "The order to sort the results in. Valid values are [ASC] and [DESC]. By default, ([ASC]) \
-         task definitions are listed lexicographically by family name and in ascending numerical \
-         order by revision so that the newest task definitions in a family are listed last. \
-         Setting this parameter to [DESC] reverses the sort order on family name and revision. \
-         This is so that the newest task definitions in a family are listed first."]
-  status : task_definition_status option;
-      [@ocaml.doc
-        "The task definition status to filter the [ListTaskDefinitions] results with. By default, \
-         only [ACTIVE] task definitions are listed. By setting this parameter to [INACTIVE], you \
-         can view task definitions that are [INACTIVE] as long as an active task or service still \
-         references them. If you paginate the resulting output, be sure to keep the \
-         {!type-list_task_definitions_request.status} value constant in each subsequent request."]
-  family_prefix : string_ option;
-      [@ocaml.doc
-        "The full family name to filter the [ListTaskDefinitions] results with. Specifying a \
-         {!type-list_task_definitions_request.family_prefix} limits the listed task definitions to \
-         task definition revisions that belong to that family."]
-}
-[@@ocaml.doc ""]
-
 type nonrec list_task_definition_families_response = {
   next_token : string_ option;
       [@ocaml.doc
@@ -9213,54 +10112,6 @@ type nonrec list_tags_for_resource_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec list_services_response = {
-  next_token : string_ option;
-      [@ocaml.doc
-        "The {!type-list_services_response.next_token} value to include in a future [ListServices] \
-         request. When the results of a [ListServices] request exceed [maxResults], this value can \
-         be used to retrieve the next page of results. This value is [null] when there are no more \
-         results to return."]
-  service_arns : string_list option;
-      [@ocaml.doc
-        "The list of full ARN entries for each service that's associated with the specified \
-         cluster."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_services_request = {
-  resource_management_type : resource_management_type option;
-      [@ocaml.doc
-        "The resourceManagementType type to use when filtering the [ListServices] results."]
-  scheduling_strategy : scheduling_strategy option;
-      [@ocaml.doc "The scheduling strategy to use when filtering the [ListServices] results."]
-  launch_type : launch_type option;
-      [@ocaml.doc "The launch type to use when filtering the [ListServices] results."]
-  max_results : boxed_integer option;
-      [@ocaml.doc
-        "The maximum number of service results that [ListServices] returned in paginated output. \
-         When this parameter is used, [ListServices] only returns \
-         {!type-list_services_request.max_results} results in a single page along with a \
-         {!type-list_services_request.next_token} response element. The remaining results of the \
-         initial request can be seen by sending another [ListServices] request with the returned \
-         {!type-list_services_request.next_token} value. This value can be between 1 and 100. If \
-         this parameter isn't used, then [ListServices] returns up to 10 results and a \
-         {!type-list_services_request.next_token} value if applicable."]
-  next_token : string_ option;
-      [@ocaml.doc
-        "The {!type-list_services_request.next_token} value returned from a [ListServices] request \
-         indicating that more results are available to fulfill the request and further calls will \
-         be needed. If {!type-list_services_request.max_results} was provided, it is possible the \
-         number of results to be fewer than {!type-list_services_request.max_results}.\n\n\
-        \  This token should be treated as an opaque identifier that is only used to retrieve the \
-         next items in a list and not for other programmatic purposes."]
-  cluster : string_ option;
-      [@ocaml.doc
-        "The short name or full Amazon Resource Name (ARN) of the cluster to use when filtering \
-         the [ListServices] results. If you do not specify a cluster, the default cluster is \
-         assumed."]
-}
-[@@ocaml.doc ""]
-
 type nonrec list_services_by_namespace_response = {
   next_token : string_ option;
       [@ocaml.doc
@@ -9305,78 +10156,6 @@ type nonrec list_services_by_namespace_request = {
          Service Connect. For more information, see {{: \
          https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-connect.html }Service \
          Connect} in the {i Amazon Elastic Container Service Developer Guide}."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_service_deployments_response = {
-  next_token : string_ option;
-      [@ocaml.doc
-        "The {!type-list_service_deployments_response.next_token} value to include in a future \
-         [ListServiceDeployments] request. When the results of a [ListServiceDeployments] request \
-         exceed [maxResults], this value can be used to retrieve the next page of results. This \
-         value is null when there are no more results to return."]
-  service_deployments : service_deployments_brief option;
-      [@ocaml.doc
-        "An overview of the service deployment, including the following properties:\n\n\
-        \ \n\
-         {ul {- The ARN of the service deployment.} {- The ARN of the service being deployed.} {- \
-         The ARN of the cluster that hosts the service in the service deployment.} {- The time \
-         that the service deployment started.} {- The time that the service deployment completed.} \
-         {- The service deployment status.} {- Information about why the service deployment is in \
-         the current state.} {- The ARN of the service revision that is being deployed.}}"]
-}
-[@@ocaml.doc ""]
-
-type nonrec created_at = {
-  after : timestamp option;
-      [@ocaml.doc
-        "Include service deployments in the result that were created after this time. The format \
-         is yyyy-MM-dd HH:mm:ss.SSSSSS."]
-  before : timestamp option;
-      [@ocaml.doc
-        "Include service deployments in the result that were created before this time. The format \
-         is yyyy-MM-dd HH:mm:ss.SSSSSS."]
-}
-[@@ocaml.doc
-  "The optional filter to narrow the [ListServiceDeployment] results.\n\n\
-  \  If you do not specify a value, service deployments that were created before the current time \
-   are included in the result."]
-
-type nonrec list_service_deployments_request = {
-  max_results : boxed_integer option;
-      [@ocaml.doc
-        "The maximum number of service deployment results that [ListServiceDeployments] returned \
-         in paginated output. When this parameter is used, [ListServiceDeployments] only returns \
-         {!type-list_service_deployments_request.max_results} results in a single page along with \
-         a {!type-list_service_deployments_request.next_token} response element. The remaining \
-         results of the initial request can be seen by sending another [ListServiceDeployments] \
-         request with the returned {!type-list_service_deployments_request.next_token} value. This \
-         value can be between 1 and 100. If this parameter isn't used, then \
-         [ListServiceDeployments] returns up to 20 results and a \
-         {!type-list_service_deployments_request.next_token} value if applicable."]
-  next_token : string_ option;
-      [@ocaml.doc
-        "The {!type-list_service_deployments_request.next_token} value returned from a \
-         [ListServiceDeployments] request indicating that more results are available to fulfill \
-         the request and further calls are needed. If you provided \
-         {!type-list_service_deployments_request.max_results}, it's possible the number of results \
-         is fewer than {!type-list_service_deployments_request.max_results}."]
-  created_at : created_at option;
-      [@ocaml.doc
-        "An optional filter you can use to narrow the results by the service creation date. If you \
-         do not specify a value, the result includes all services created before the current time. \
-         The format is yyyy-MM-dd HH:mm:ss.SSSSSS."]
-  status : service_deployment_status_list option;
-      [@ocaml.doc
-        "An optional filter you can use to narrow the results. If you do not specify a status, \
-         then all status values are included in the result."]
-  cluster : string_ option;
-      [@ocaml.doc
-        "The cluster that hosts the service. This can either be the cluster name or ARN. Starting \
-         April 15, 2023, Amazon Web Services will not onboard new customers to Amazon Elastic \
-         Inference (EI), and will help current customers migrate their workloads to options that \
-         offer better price and performance. If you don't specify a cluster, [default] is used."]
-  service : string_; [@ocaml.doc "The ARN or name of the service"]
 }
 [@@ocaml.doc ""]
 
@@ -9798,39 +10577,6 @@ type nonrec list_account_settings_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec get_task_protection_response = {
-  failures : failures option; [@ocaml.doc "Any failures associated with the call."]
-  protected_tasks : protected_tasks option;
-      [@ocaml.doc
-        "A list of tasks with the following information.\n\n\
-        \ \n\
-         {ul {- [taskArn]: The task ARN.} {- [protectionEnabled]: The protection status of the \
-         task. If scale-in protection is turned on for a task, the value is [true]. Otherwise, it \
-         is [false].} {- [expirationDate]: The epoch time when protection for the task will \
-         expire.}}"]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_task_protection_request = {
-  tasks : string_list option; [@ocaml.doc "A list of up to 100 task IDs or full ARN entries."]
-  cluster : string_;
-      [@ocaml.doc
-        "The short name or full Amazon Resource Name (ARN) of the cluster that hosts the service \
-         that the task sets exist in."]
-}
-[@@ocaml.doc ""]
-
-type nonrec express_gateway_service_include =
-  | TAGS [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec express_gateway_service_include_list = express_gateway_service_include list
-[@@ocaml.doc ""]
-
-type nonrec express_gateway_service_configurations = express_gateway_service_configuration list
-[@@ocaml.doc ""]
-
 type nonrec execute_command_response = {
   task_arn : string_ option; [@ocaml.doc "The Amazon Resource Name (ARN) of the task."]
   session : session option;
@@ -9862,37 +10608,6 @@ type nonrec execute_command_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec ecs_express_gateway_service = {
-  updated_at : timestamp option;
-      [@ocaml.doc "The Unix timestamp for when the Express service was last updated."]
-  created_at : timestamp option;
-      [@ocaml.doc "The Unix timestamp for when the Express service was created."]
-  tags : tags option; [@ocaml.doc "The metadata applied to the Express service."]
-  active_configurations : express_gateway_service_configurations option;
-      [@ocaml.doc "The list of active service configurations for the Express service."]
-  current_deployment : string_ option;
-      [@ocaml.doc "The current deployment configuration for the Express service."]
-  status : express_gateway_service_status option;
-      [@ocaml.doc "The current status of the Express service."]
-  infrastructure_role_arn : string_ option;
-      [@ocaml.doc
-        "The ARN of the infrastructure role that manages Amazon Web Services resources for the \
-         Express service."]
-  service_arn : string_ option; [@ocaml.doc "The ARN that identifies the Express service."]
-  service_name : string_ option; [@ocaml.doc "The name of the Express service."]
-  cluster : string_ option;
-      [@ocaml.doc "The short name or full ARN of the cluster that hosts the Express service."]
-}
-[@@ocaml.doc
-  "Represents an Express service, which provides a simplified way to deploy containerized web \
-   applications on Amazon ECS with managed Amazon Web Services infrastructure. An Express service \
-   automatically provisions and manages Application Load Balancers, target groups, security \
-   groups, and auto-scaling policies.\n\n\
-  \ Express services use a service revision architecture where each service can have multiple \
-   active configurations, enabling blue-green deployments and gradual rollouts. The service \
-   maintains a list of active configurations and manages the lifecycle of the underlying Amazon \
-   Web Services resources."]
-
 type nonrec discover_poll_endpoint_response = {
   service_connect_endpoint : string_ option;
       [@ocaml.doc
@@ -9917,51 +10632,6 @@ type nonrec discover_poll_endpoint_request = {
          about the ARN format, see {{: \
          https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-account-settings.html#ecs-resource-ids \
          }Amazon Resource Name (ARN)} in the {i Amazon ECS Developer Guide}."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_tasks_response = {
-  failures : failures option; [@ocaml.doc "Any failures associated with the call."]
-  tasks : tasks option; [@ocaml.doc "The list of tasks."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_tasks_request = {
-  include_ : task_field_list option;
-      [@ocaml.doc
-        "Specifies whether you want to see the resource tags for the task. If [TAGS] is specified, \
-         the tags are included in the response. If this field is omitted, tags aren't included in \
-         the response."]
-  tasks : string_list; [@ocaml.doc "A list of up to 100 task IDs or full ARN entries."]
-  cluster : string_ option;
-      [@ocaml.doc
-        "The short name or full Amazon Resource Name (ARN) of the cluster that hosts the task or \
-         tasks to describe. If you do not specify a cluster, the default cluster is assumed."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_task_sets_response = {
-  failures : failures option; [@ocaml.doc "Any failures associated with the call."]
-  task_sets : task_sets option; [@ocaml.doc "The list of task sets described."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_task_sets_request = {
-  include_ : task_set_field_list option;
-      [@ocaml.doc
-        "Specifies whether to see the resource tags for the task set. If [TAGS] is specified, the \
-         tags are included in the response. If this field is omitted, tags aren't included in the \
-         response."]
-  task_sets : string_list option;
-      [@ocaml.doc "The ID or full Amazon Resource Name (ARN) of task sets to describe."]
-  service : string_;
-      [@ocaml.doc
-        "The short name or full Amazon Resource Name (ARN) of the service that the task sets exist \
-         in."]
-  cluster : string_;
-      [@ocaml.doc
-        "The short name or full Amazon Resource Name (ARN) of the cluster that hosts the service \
-         that the task sets exist in."]
 }
 [@@ocaml.doc ""]
 
@@ -9998,85 +10668,6 @@ type nonrec describe_task_definition_request = {
         "The [family] for the latest [ACTIVE] revision, [family] and [revision] \
          ([family:revision]) for a specific revision in the family, or full Amazon Resource Name \
          (ARN) of the task definition to describe."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_services_response = {
-  failures : failures option; [@ocaml.doc "Any failures associated with the call."]
-  services : services option; [@ocaml.doc "The list of services described."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_services_request = {
-  include_ : service_field_list option;
-      [@ocaml.doc
-        "Determines whether you want to see the resource tags for the service. If [TAGS] is \
-         specified, the tags are included in the response. If this field is omitted, tags aren't \
-         included in the response."]
-  services : string_list;
-      [@ocaml.doc
-        "A list of services to describe. You may specify up to 10 services to describe in a single \
-         operation."]
-  cluster : string_ option;
-      [@ocaml.doc
-        "The short name or full Amazon Resource Name (ARN)the cluster that hosts the service to \
-         describe. If you do not specify a cluster, the default cluster is assumed. This parameter \
-         is required if the service or services you are describing were launched in any cluster \
-         other than the default cluster."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_service_revisions_response = {
-  failures : failures option; [@ocaml.doc "Any failures associated with the call."]
-  service_revisions : service_revisions option;
-      [@ocaml.doc "The list of service revisions described."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_service_revisions_request = {
-  service_revision_arns : string_list;
-      [@ocaml.doc
-        "The ARN of the service revision. \n\n\
-        \ You can specify a maximum of 20 ARNs.\n\n\
-        \ You can call {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListServiceDeployments.html \
-         }ListServiceDeployments} to get the ARNs."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_service_deployments_response = {
-  failures : failures option;
-      [@ocaml.doc
-        "Any failures associated with the call.\n\n\
-        \ If you decsribe a deployment with a service revision created before October 25, 2024, \
-         the call fails. The failure includes the service revision ARN and the reason set to \
-         [MISSING]."]
-  service_deployments : service_deployments option;
-      [@ocaml.doc "The list of service deployments described."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_service_deployments_request = {
-  service_deployment_arns : string_list;
-      [@ocaml.doc "The ARN of the service deployment.\n\n You can specify a maximum of 20 ARNs."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_express_gateway_service_response = {
-  service : ecs_express_gateway_service option;
-      [@ocaml.doc "The full description of the described express service."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_express_gateway_service_request = {
-  include_ : express_gateway_service_include_list option;
-      [@ocaml.doc
-        "Specifies additional information to include in the response. Valid values are [TAGS] to \
-         include resource tags associated with the Express service."]
-  service_arn : string_;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the Express service to describe. The ARN uniquely \
-         identifies the service within your Amazon Web Services account and region."]
 }
 [@@ocaml.doc ""]
 
@@ -10563,76 +11154,6 @@ type nonrec deregister_container_instance_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec delete_task_set_response = {
-  task_set : task_set option; [@ocaml.doc "Details about the task set."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_task_set_request = {
-  force : boxed_boolean option;
-      [@ocaml.doc
-        "If [true], you can delete a task set even if it hasn't been scaled down to zero."]
-  task_set : string_;
-      [@ocaml.doc "The task set ID or full Amazon Resource Name (ARN) of the task set to delete."]
-  service : string_;
-      [@ocaml.doc
-        "The short name or full Amazon Resource Name (ARN) of the service that hosts the task set \
-         to delete."]
-  cluster : string_;
-      [@ocaml.doc
-        "The short name or full Amazon Resource Name (ARN) of the cluster that hosts the service \
-         that the task set found in to delete."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_task_definitions_response = {
-  failures : failures option; [@ocaml.doc "Any failures associated with the call."]
-  task_definitions : task_definition_list option;
-      [@ocaml.doc "The list of deleted task definitions."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_task_definitions_request = {
-  task_definitions : string_list;
-      [@ocaml.doc
-        "The [family] and [revision] ([family:revision]) or full Amazon Resource Name (ARN) of the \
-         task definition to delete. You must specify a [revision].\n\n\
-        \ You can specify up to 10 task definitions as a comma separated list."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_service_response = {
-  service : service option; [@ocaml.doc "The full description of the deleted service."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_service_request = {
-  force : boxed_boolean option;
-      [@ocaml.doc
-        "If [true], allows you to delete a service even if it wasn't scaled down to zero tasks. \
-         It's only necessary to use this if the service uses the [REPLICA] scheduling strategy."]
-  service : string_; [@ocaml.doc "The name of the service to delete."]
-  cluster : string_ option;
-      [@ocaml.doc
-        "The short name or full Amazon Resource Name (ARN) of the cluster that hosts the service \
-         to delete. If you do not specify a cluster, the default cluster is assumed."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_express_gateway_service_response = {
-  service : ecs_express_gateway_service option;
-      [@ocaml.doc "The full description of the deleted express service."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_express_gateway_service_request = {
-  service_arn : string_;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the Express service to delete. The ARN uniquely \
-         identifies the service within your Amazon Web Services account and region."]
-}
-[@@ocaml.doc ""]
-
 type nonrec delete_daemon_task_definition_response = {
   daemon_task_definition_arn : string_ option;
       [@ocaml.doc "The full Amazon Resource Name (ARN) of the deleted daemon task definition."]
@@ -10781,571 +11302,6 @@ type nonrec daemon_task_definition_resource = Smaws_Lib.CoreTypes.Resource.t [@@
 
 type nonrec daemon_revision_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
-type nonrec daemon_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec daemon_deployment_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec create_task_set_response = {
-  task_set : task_set option;
-      [@ocaml.doc
-        "Information about a set of Amazon ECS tasks in either an CodeDeploy or an [EXTERNAL] \
-         deployment. A task set includes details such as the desired number of tasks, how many \
-         tasks are running, and whether the task set serves production traffic."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_task_set_request = {
-  tags : tags option;
-      [@ocaml.doc
-        "The metadata that you apply to the task set to help you categorize and organize them. \
-         Each tag consists of a key and an optional value. You define both. When a service is \
-         deleted, the tags are deleted.\n\n\
-        \ The following basic restrictions apply to tags:\n\n\
-        \ \n\
-         {ul {- Maximum number of tags per resource - 50} {- For each resource, each tag key must \
-         be unique, and each tag key can have only one value.} {- Maximum key length - 128 Unicode \
-         characters in UTF-8} {- Maximum value length - 256 Unicode characters in UTF-8} {- If \
-         your tagging schema is used across multiple services and resources, remember that other \
-         services may have restrictions on allowed characters. Generally allowed characters are: \
-         letters, numbers, and spaces representable in UTF-8, and the following characters: + - = \
-         . _ : / \\@.} {- Tag keys and values are case-sensitive.} {- Do not use [aws:], [AWS:], \
-         or any upper or lowercase combination of such as a prefix for either keys or values as it \
-         is reserved for Amazon Web Services use. You cannot edit or delete tag keys or values \
-         with this prefix. Tags with this prefix do not count against your tags per resource \
-         limit.}}"]
-  client_token : string_ option;
-      [@ocaml.doc
-        "An identifier that you provide to ensure the idempotency of the request. It must be \
-         unique and is case sensitive. Up to 36 ASCII characters in the range of 33-126 \
-         (inclusive) are allowed."]
-  scale : scale option;
-      [@ocaml.doc
-        "A floating-point percentage of the desired number of tasks to place and keep running in \
-         the task set."]
-  platform_version : string_ option;
-      [@ocaml.doc
-        "The platform version that the tasks in the task set uses. A platform version is specified \
-         only for tasks using the Fargate launch type. If one isn't specified, the [LATEST] \
-         platform version is used."]
-  capacity_provider_strategy : capacity_provider_strategy option;
-      [@ocaml.doc
-        "The capacity provider strategy to use for the task set.\n\n\
-        \ A capacity provider strategy consists of one or more capacity providers along with the \
-         [base] and [weight] to assign to them. A capacity provider must be associated with the \
-         cluster to be used in a capacity provider strategy. The {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_PutClusterCapacityProviders.html \
-         }PutClusterCapacityProviders} API is used to associate a capacity provider with a \
-         cluster. Only capacity providers with an [ACTIVE] or [UPDATING] status can be used.\n\n\
-        \ If a {!type-create_task_set_request.capacity_provider_strategy} is specified, the \
-         {!type-create_task_set_request.launch_type} parameter must be omitted. If no \
-         {!type-create_task_set_request.capacity_provider_strategy} or \
-         {!type-create_task_set_request.launch_type} is specified, the \
-         [defaultCapacityProviderStrategy] for the cluster is used.\n\n\
-        \ If specifying a capacity provider that uses an Auto Scaling group, the capacity provider \
-         must already be created. New capacity providers can be created with the {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_CreateCapacityProviderProvider.html \
-         }CreateCapacityProviderProvider}API operation.\n\n\
-        \ To use a Fargate capacity provider, specify either the [FARGATE] or [FARGATE_SPOT] \
-         capacity providers. The Fargate capacity providers are available to all accounts and only \
-         need to be associated with a cluster to be used.\n\n\
-        \ The {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_PutClusterCapacityProviders.html \
-         }PutClusterCapacityProviders} API operation is used to update the list of available \
-         capacity providers for a cluster after the cluster is created."]
-  launch_type : launch_type option;
-      [@ocaml.doc
-        "The launch type that new tasks in the task set uses. For more information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_types.html }Amazon ECS \
-         launch types} in the {i Amazon Elastic Container Service Developer Guide}.\n\n\
-        \ If a {!type-create_task_set_request.launch_type} is specified, the \
-         {!type-create_task_set_request.capacity_provider_strategy} parameter must be omitted."]
-  service_registries : service_registries option;
-      [@ocaml.doc
-        "The details of the service discovery registries to assign to this task set. For more \
-         information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-discovery.html \
-         }Service discovery}."]
-  load_balancers : load_balancers option;
-      [@ocaml.doc
-        "A load balancer object representing the load balancer to use with the task set. The \
-         supported load balancer types are either an Application Load Balancer or a Network Load \
-         Balancer."]
-  network_configuration : network_configuration option;
-      [@ocaml.doc "An object representing the network configuration for a task set."]
-  task_definition : string_;
-      [@ocaml.doc
-        "The task definition for the tasks in the task set to use. If a revision isn't specified, \
-         the latest [ACTIVE] revision is used."]
-  external_id : string_ option;
-      [@ocaml.doc
-        "An optional non-unique tag that identifies this task set in external systems. If the task \
-         set is associated with a service discovery registry, the tasks in this task set will have \
-         the [ECS_TASK_SET_EXTERNAL_ID] Cloud Map attribute set to the provided value."]
-  cluster : string_;
-      [@ocaml.doc
-        "The short name or full Amazon Resource Name (ARN) of the cluster that hosts the service \
-         to create the task set in."]
-  service : string_;
-      [@ocaml.doc
-        "The short name or full Amazon Resource Name (ARN) of the service to create the task set \
-         in."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_service_response = {
-  service : service option;
-      [@ocaml.doc
-        "The full description of your service following the create call.\n\n\
-        \ A service will return either a [capacityProviderStrategy] or [launchType] parameter, but \
-         not both, depending where one was specified when it was created.\n\n\
-        \ If a service is using the [ECS] deployment controller, the [deploymentController] and \
-         [taskSets] parameters will not be returned.\n\n\
-        \ if the service uses the [CODE_DEPLOY] deployment controller, the [deploymentController], \
-         [taskSets] and [deployments] parameters will be returned, however the [deployments] \
-         parameter will be an empty list.\n\n\
-        \ The response includes a [lifecycleHookDetails] field, which is an empty array when the \
-         service is created or updated. The values are populated when a lifecycle hook executes \
-         and are available as part of the service deployment details ({{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DescribeServiceDeployments.html \
-         }DescribeServiceDeployments})."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_service_request = {
-  monitoring : monitoring_configuration option;
-      [@ocaml.doc
-        "The optional monitoring configuration for the service, which defines the resolution for \
-         the service-level [CPUUtilization] and [MemoryUtilization] Amazon CloudWatch metrics. \
-         When not specified, Amazon ECS uses the default resolution of [60] seconds."]
-  vpc_lattice_configurations : vpc_lattice_configurations option;
-      [@ocaml.doc "The VPC Lattice configuration for the service being created."]
-  volume_configurations : service_volume_configurations option;
-      [@ocaml.doc
-        "The configuration for a volume specified in the task definition as a volume that is \
-         configured at launch time. Currently, the only supported volume type is an Amazon EBS \
-         volume."]
-  service_connect_configuration : service_connect_configuration option;
-      [@ocaml.doc
-        "The configuration for this service to discover and connect to services, and be discovered \
-         by, and connected from, other services within a namespace.\n\n\
-        \ Tasks that run in a namespace can use short names to connect to services in the \
-         namespace. Tasks can connect to services across all of the clusters in the namespace. \
-         Tasks connect through a managed proxy container that collects logs and metrics for \
-         increased visibility. Only the tasks that Amazon ECS services create are supported with \
-         Service Connect. For more information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-connect.html }Service \
-         Connect} in the {i Amazon Elastic Container Service Developer Guide}."]
-  enable_execute_command : boolean_ option;
-      [@ocaml.doc
-        "Determines whether the execute command functionality is turned on for the service. If \
-         [true], this enables execute command functionality on all containers in the service \
-         tasks."]
-  propagate_tags : propagate_tags option;
-      [@ocaml.doc
-        "Specifies whether to propagate the tags from the task definition to the task. If no value \
-         is specified, the tags aren't propagated. Tags can only be propagated to the task during \
-         task creation. To add tags to a task after task creation, use the {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_TagResource.html \
-         }TagResource} API action.\n\n\
-        \ You must set this to a value other than [NONE] when you use Cost Explorer. For more \
-         information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/usage-reports.html }Amazon \
-         ECS usage reports} in the {i Amazon Elastic Container Service Developer Guide}.\n\n\
-        \ The default is [NONE]."]
-  enable_ecs_managed_tags : boolean_ option;
-      [@ocaml.doc
-        "Specifies whether to turn on Amazon ECS managed tags for the tasks within the service. \
-         For more information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-using-tags.html }Tagging \
-         your Amazon ECS resources} in the {i Amazon Elastic Container Service Developer Guide}.\n\n\
-        \ When you use Amazon ECS managed tags, you must set the \
-         {!type-create_service_request.propagate_tags} request parameter."]
-  tags : tags option;
-      [@ocaml.doc
-        "The metadata that you apply to the service to help you categorize and organize them. Each \
-         tag consists of a key and an optional value, both of which you define. When a service is \
-         deleted, the tags are deleted as well.\n\n\
-        \ The following basic restrictions apply to tags:\n\n\
-        \ \n\
-         {ul {- Maximum number of tags per resource - 50} {- For each resource, each tag key must \
-         be unique, and each tag key can have only one value.} {- Maximum key length - 128 Unicode \
-         characters in UTF-8} {- Maximum value length - 256 Unicode characters in UTF-8} {- If \
-         your tagging schema is used across multiple services and resources, remember that other \
-         services may have restrictions on allowed characters. Generally allowed characters are: \
-         letters, numbers, and spaces representable in UTF-8, and the following characters: + - = \
-         . _ : / \\@.} {- Tag keys and values are case-sensitive.} {- Do not use [aws:], [AWS:], \
-         or any upper or lowercase combination of such as a prefix for either keys or values as it \
-         is reserved for Amazon Web Services use. You cannot edit or delete tag keys or values \
-         with this prefix. Tags with this prefix do not count against your tags per resource \
-         limit.}}"]
-  deployment_controller : deployment_controller option;
-      [@ocaml.doc
-        "The deployment controller to use for the service. If no deployment controller is \
-         specified, the default value of [ECS] is used."]
-  scheduling_strategy : scheduling_strategy option;
-      [@ocaml.doc
-        "The scheduling strategy to use for the service. For more information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html \
-         }Services}.\n\n\
-        \ There are two service scheduler strategies available:\n\n\
-        \ \n\
-         {ul {- [REPLICA]-The replica scheduling strategy places and maintains the desired number \
-         of tasks across your cluster. By default, the service scheduler spreads tasks across \
-         Availability Zones. You can use task placement strategies and constraints to customize \
-         task placement decisions. This scheduler strategy is required if the service uses the \
-         [CODE_DEPLOY] or [EXTERNAL] deployment controller types.} {- [DAEMON]-The daemon \
-         scheduling strategy deploys exactly one task on each active container instance that meets \
-         all of the task placement constraints that you specify in your cluster. The service \
-         scheduler also evaluates the task placement constraints for running tasks and will stop \
-         tasks that don't meet the placement constraints. When you're using this strategy, you \
-         don't need to specify a desired number of tasks, a task placement strategy, or use \
-         Service Auto Scaling policies.\n\n\
-        \  Tasks using the Fargate launch type or the [CODE_DEPLOY] or [EXTERNAL] deployment \
-         controller types don't support the [DAEMON] scheduling strategy.}}"]
-  health_check_grace_period_seconds : boxed_integer option;
-      [@ocaml.doc
-        "The period of time, in seconds, that the Amazon ECS service scheduler ignores unhealthy \
-         Elastic Load Balancing, VPC Lattice, and container health checks after a task has first \
-         started. If you do not specify a health check grace period value, the default value of 0 \
-         is used. If you do not use any of the health checks, then \
-         {!type-create_service_request.health_check_grace_period_seconds} is unused.\n\n\
-        \ If your service has more running tasks than desired, unhealthy tasks in the grace period \
-         might be stopped to reach the desired count."]
-  network_configuration : network_configuration option;
-      [@ocaml.doc
-        "The network configuration for the service. This parameter is required for task \
-         definitions that use the [awsvpc] network mode to receive their own elastic network \
-         interface, and it isn't supported for other network modes. For more information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-networking.html }Task \
-         networking} in the {i Amazon Elastic Container Service Developer Guide}."]
-  placement_strategy : placement_strategies option;
-      [@ocaml.doc
-        "The placement strategy objects to use for tasks in your service. You can specify a \
-         maximum of 5 strategy rules for each service."]
-  placement_constraints : placement_constraints option;
-      [@ocaml.doc
-        "An array of placement constraint objects to use for tasks in your service. You can \
-         specify a maximum of 10 constraints for each task. This limit includes constraints in the \
-         task definition and those specified at runtime."]
-  deployment_configuration : deployment_configuration option;
-      [@ocaml.doc
-        "Optional deployment parameters that control how many tasks run during the deployment and \
-         the ordering of stopping and starting tasks."]
-  role : string_ option;
-      [@ocaml.doc
-        "The name or full Amazon Resource Name (ARN) of the IAM role that allows Amazon ECS to \
-         make calls to your load balancer on your behalf. This parameter is only permitted if you \
-         are using a load balancer with your service and your task definition doesn't use the \
-         [awsvpc] network mode. If you specify the {!type-create_service_request.role} parameter, \
-         you must also specify a load balancer object with the \
-         {!type-create_service_request.load_balancers} parameter.\n\n\
-        \  If your account has already created the Amazon ECS service-linked role, that role is \
-         used for your service unless you specify a role here. The service-linked role is required \
-         if your task definition uses the [awsvpc] network mode or if the service is configured to \
-         use service discovery, an external deployment controller, multiple target groups, or \
-         Elastic Inference accelerators in which case you don't specify a role here. For more \
-         information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using-service-linked-roles.html \
-         }Using service-linked roles for Amazon ECS} in the {i Amazon Elastic Container Service \
-         Developer Guide}.\n\n\
-        \  If your specified role has a path other than [/], then you must either specify the full \
-         role ARN (this is recommended) or prefix the role name with the path. For example, if a \
-         role with the name [bar] has a path of [/foo/] then you would specify [/foo/bar] as the \
-         role name. For more information, see {{: \
-         https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html#identifiers-friendly-names \
-         }Friendly names and paths} in the {i IAM User Guide}."]
-  platform_version : string_ option;
-      [@ocaml.doc
-        "The platform version that your tasks in the service are running on. A platform version is \
-         specified only for tasks using the Fargate launch type. If one isn't specified, the \
-         [LATEST] platform version is used. For more information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/platform_versions.html \
-         }Fargate platform versions} in the {i Amazon Elastic Container Service Developer Guide}."]
-  capacity_provider_strategy : capacity_provider_strategy option;
-      [@ocaml.doc
-        "The capacity provider strategy to use for the service.\n\n\
-        \  If you want to use Amazon ECS Managed Instances, you must use the \
-         {!type-create_service_request.capacity_provider_strategy} request parameter and omit the \
-         {!type-create_service_request.launch_type} request parameter.\n\n\
-        \  If a {!type-create_service_request.capacity_provider_strategy} is specified, the \
-         {!type-create_service_request.launch_type} parameter must be omitted. If no \
-         {!type-create_service_request.capacity_provider_strategy} or \
-         {!type-create_service_request.launch_type} is specified, the \
-         [defaultCapacityProviderStrategy] for the cluster is used.\n\n\
-        \ A capacity provider strategy can contain a maximum of 20 capacity providers."]
-  launch_type : launch_type option;
-      [@ocaml.doc
-        "The infrastructure that you run your service on. For more information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_types.html }Amazon ECS \
-         launch types} in the {i Amazon Elastic Container Service Developer Guide}.\n\n\
-        \  If you want to use Amazon ECS Managed Instances, you must use the \
-         {!type-create_service_request.capacity_provider_strategy} request parameter and omit the \
-         {!type-create_service_request.launch_type} request parameter.\n\n\
-        \  The [FARGATE] launch type runs your tasks on Fargate On-Demand infrastructure.\n\n\
-        \  Fargate Spot infrastructure is available for use but a capacity provider strategy must \
-         be used. For more information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html \
-         }Fargate capacity providers} in the {i Amazon ECS Developer Guide}.\n\n\
-        \  The [EC2] launch type runs your tasks on Amazon EC2 instances registered to your \
-         cluster.\n\n\
-        \ The [EXTERNAL] launch type runs your tasks on your on-premises server or virtual machine \
-         (VM) capacity registered to your cluster.\n\n\
-        \ A service can use either a launch type or a capacity provider strategy. If a \
-         {!type-create_service_request.launch_type} is specified, the \
-         {!type-create_service_request.capacity_provider_strategy} parameter must be omitted."]
-  client_token : string_ option;
-      [@ocaml.doc
-        "An identifier that you provide to ensure the idempotency of the request. It must be \
-         unique and is case sensitive. Up to 36 ASCII characters in the range of 33-126 \
-         (inclusive) are allowed."]
-  desired_count : boxed_integer option;
-      [@ocaml.doc
-        "The number of instantiations of the specified task definition to place and keep running \
-         in your service.\n\n\
-        \ This is required if {!type-create_service_request.scheduling_strategy} is [REPLICA] or \
-         isn't specified. If {!type-create_service_request.scheduling_strategy} is [DAEMON] then \
-         this isn't required."]
-  service_registries : service_registries option;
-      [@ocaml.doc
-        "The details of the service discovery registry to associate with this service. For more \
-         information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-discovery.html \
-         }Service discovery}.\n\n\
-        \  Each service may be associated with one service registry. Multiple service registries \
-         for each service isn't supported."]
-  load_balancers : load_balancers option;
-      [@ocaml.doc
-        "A load balancer object representing the load balancers to use with your service. For more \
-         information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-load-balancing.html \
-         }Service load balancing} in the {i Amazon Elastic Container Service Developer Guide}.\n\n\
-        \ If the service uses the [ECS] deployment controller and using either an Application Load \
-         Balancer or Network Load Balancer, you must specify one or more target group ARNs to \
-         attach to the service. The service-linked role is required for services that use multiple \
-         target groups. For more information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using-service-linked-roles.html \
-         }Using service-linked roles for Amazon ECS} in the {i Amazon Elastic Container Service \
-         Developer Guide}.\n\n\
-        \ If the service uses the [CODE_DEPLOY] deployment controller, the service is required to \
-         use either an Application Load Balancer or Network Load Balancer. When creating an \
-         CodeDeploy deployment group, you specify two target groups (referred to as a \
-         [targetGroupPair]). During a deployment, CodeDeploy determines which task set in your \
-         service has the status [PRIMARY], and it associates one target group with it. Then, it \
-         also associates the other target group with the replacement task set. The load balancer \
-         can also have up to two listeners: a required listener for production traffic and an \
-         optional listener that you can use to perform validation tests with Lambda functions \
-         before routing production traffic to it.\n\n\
-        \ If you use the [CODE_DEPLOY] deployment controller, these values can be changed when \
-         updating the service.\n\n\
-        \ For Application Load Balancers and Network Load Balancers, this object must contain the \
-         load balancer target group ARN, the container name, and the container port to access from \
-         the load balancer. The container name must be as it appears in a container definition. \
-         The load balancer name parameter must be omitted. When a task from this service is placed \
-         on a container instance, the container instance and port combination is registered as a \
-         target in the target group that's specified here.\n\n\
-        \ For Classic Load Balancers, this object must contain the load balancer name, the \
-         container name , and the container port to access from the load balancer. The container \
-         name must be as it appears in a container definition. The target group ARN parameter must \
-         be omitted. When a task from this service is placed on a container instance, the \
-         container instance is registered with the load balancer that's specified here.\n\n\
-        \ Services with tasks that use the [awsvpc] network mode (for example, those with the \
-         Fargate launch type) only support Application Load Balancers and Network Load Balancers. \
-         Classic Load Balancers aren't supported. Also, when you create any target groups for \
-         these services, you must choose [ip] as the target type, not [instance]. This is because \
-         tasks that use the [awsvpc] network mode are associated with an elastic network \
-         interface, not an Amazon EC2 instance."]
-  availability_zone_rebalancing : availability_zone_rebalancing option;
-      [@ocaml.doc
-        "Indicates whether to use Availability Zone rebalancing for the service.\n\n\
-        \ For more information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-rebalancing.html \
-         }Balancing an Amazon ECS service across Availability Zones} in the {i  {i Amazon Elastic \
-         Container Service Developer Guide} }.\n\n\
-        \ The default behavior of {!type-availability_zone_rebalancing} differs between create and \
-         update requests:\n\n\
-        \ \n\
-         {ul {- For create service requests, when no value is specified for \
-         {!type-availability_zone_rebalancing}, Amazon ECS defaults the value to [ENABLED].} {- \
-         For update service requests, when no value is specified for \
-         {!type-availability_zone_rebalancing}, Amazon ECS defaults to the existing \
-         service\226\128\153s {!type-availability_zone_rebalancing} value. If the service never \
-         had an {!type-availability_zone_rebalancing} value set, Amazon ECS treats this as \
-         [DISABLED].}}"]
-  task_definition : string_ option;
-      [@ocaml.doc
-        "The [family] and [revision] ([family:revision]) or full ARN of the task definition to run \
-         in your service. If a [revision] isn't specified, the latest [ACTIVE] revision is used.\n\n\
-        \ A task definition must be specified if the service uses either the [ECS] or \
-         [CODE_DEPLOY] deployment controllers.\n\n\
-        \ For more information about deployment types, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-types.html }Amazon \
-         ECS deployment types}."]
-  service_name : string_;
-      [@ocaml.doc
-        "The name of your service. Up to 255 letters (uppercase and lowercase), numbers, \
-         underscores, and hyphens are allowed. Service names must be unique within a cluster, but \
-         you can have similarly named services in multiple clusters within a Region or across \
-         multiple Regions."]
-  cluster : string_ option;
-      [@ocaml.doc
-        "The short name or full Amazon Resource Name (ARN) of the cluster that you run your \
-         service on. If you do not specify a cluster, the default cluster is assumed."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_managed_instances_provider_configuration = {
-  auto_repair_configuration : auto_repair_configuration option;
-      [@ocaml.doc
-        "The auto repair configuration for the Amazon ECS Managed Instances capacity provider. Use \
-         this to enable or disable automatic replacement of container instances that are detected \
-         as unhealthy."]
-  infrastructure_optimization : infrastructure_optimization option;
-      [@ocaml.doc
-        "Defines how Amazon ECS Managed Instances optimizes the infrastastructure in your capacity \
-         provider. Provides control over the delay between when EC2 instances become idle or \
-         underutilized and when Amazon ECS optimizes them."]
-  propagate_tags : propagate_mi_tags option;
-      [@ocaml.doc
-        "Specifies whether to propagate tags from the capacity provider to the Amazon ECS Managed \
-         Instances. When enabled, tags applied to the capacity provider are automatically applied \
-         to all instances launched by this provider."]
-  instance_launch_template : instance_launch_template;
-      [@ocaml.doc
-        "The launch template configuration that specifies how Amazon ECS should launch Amazon EC2 \
-         instances. This includes the instance profile, network configuration, storage settings, \
-         and instance requirements for attribute-based instance type selection.\n\n\
-        \ For more information, see {{: \
-         https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-templates.html }Store \
-         instance launch parameters in Amazon EC2 launch templates} in the {i Amazon EC2 User \
-         Guide}."]
-  infrastructure_role_arn : string_;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the infrastructure role that Amazon ECS uses to manage \
-         instances on your behalf. This role must have permissions to launch, terminate, and \
-         manage Amazon EC2 instances, as well as access to other Amazon Web Services services \
-         required for Amazon ECS Managed Instances functionality.\n\n\
-        \ For more information, see {{: \
-         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/infrastructure_IAM_role.html \
-         }Amazon ECS infrastructure IAM role} in the {i Amazon ECS Developer Guide}."]
-}
-[@@ocaml.doc
-  "The configuration for creating a Amazon ECS Managed Instances provider. This specifies how \
-   Amazon ECS should manage Amazon EC2 instances, including the infrastructure role, instance \
-   launch template, and whether to propagate tags from the capacity provider to the instances."]
-
-type nonrec create_express_gateway_service_response = {
-  service : ecs_express_gateway_service option;
-      [@ocaml.doc "The full description of your Express service following the create operation."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_express_gateway_service_request = {
-  task_definition_arn : string_ option;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of a task definition to use to create the Express Gateway \
-         service. This allows you to manage your own task definition, giving you more control over \
-         the service configuration such as adding sidecar containers.\n\n\
-        \ The task definition must have a container named [Main] with a single TCP port mapping \
-         that includes a container port and port name. The task definition must also have \
-         [FARGATE] compatibility.\n\n\
-        \ If you provide a task definition ARN, you cannot also specify \
-         {!type-create_express_gateway_service_request.primary_container}, \
-         {!type-create_express_gateway_service_request.execution_role_arn}, \
-         {!type-create_express_gateway_service_request.task_role_arn}, \
-         {!type-create_express_gateway_service_request.cpu}, or \
-         {!type-create_express_gateway_service_request.memory}."]
-  tags : tags option;
-      [@ocaml.doc
-        "The metadata that you apply to the Express service to help categorize and organize it. \
-         Each tag consists of a key and an optional value. You can apply up to 50 tags to a \
-         service."]
-  scaling_target : express_gateway_scaling_target option;
-      [@ocaml.doc
-        "The auto-scaling configuration for the Express service. This defines how the service \
-         automatically adjusts the number of running tasks based on demand.\n\n\
-        \ You can specify the minimum and maximum number of tasks, the scaling metric (CPU \
-         utilization, memory utilization, or request count per target), and the target value for \
-         the metric. If not specified, the default target value for an Express service is 60."]
-  memory : string_ option;
-      [@ocaml.doc
-        "The amount of memory (in MiB) used by the task. This parameter determines the memory \
-         allocation for each task in the Express service. The default value for an express service \
-         is 512 MiB."]
-  cpu : string_ option;
-      [@ocaml.doc
-        "The number of CPU units used by the task. This parameter determines the CPU allocation \
-         for each task in the Express service. The default value for an Express service is 256 \
-         (.25 vCPU)."]
-  network_configuration : express_gateway_service_network_configuration option;
-      [@ocaml.doc
-        "The network configuration for the Express service tasks. This specifies the VPC subnets \
-         and security groups for the tasks.\n\n\
-        \ For Express services, you can specify custom security groups and subnets. If not \
-         provided, Amazon ECS will use the default VPC configuration and create appropriate \
-         security groups automatically. The network configuration determines how your service \
-         integrates with your VPC and what network access it has."]
-  task_role_arn : string_ option;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the IAM role that containers in this task can assume. \
-         This role allows your application code to access other Amazon Web Services services \
-         securely.\n\n\
-        \ The task role is different from the execution role. While the execution role is used by \
-         the Amazon ECS agent to set up the task, the task role is used by your application code \
-         running inside the container to make Amazon Web Services API calls. If your application \
-         doesn't need to access Amazon Web Services services, you can omit this parameter."]
-  primary_container : express_gateway_container option;
-      [@ocaml.doc
-        "The primary container configuration for the Express service. This defines the main \
-         application container that will receive traffic from the Application Load Balancer.\n\n\
-        \ The primary container must specify at minimum a container image. You can also configure \
-         the container port (defaults to 80), logging configuration, environment variables, \
-         secrets, and startup commands. The container image can be from Amazon ECR, Docker Hub, or \
-         any other container registry accessible to your execution role."]
-  health_check_path : string_ option;
-      [@ocaml.doc
-        "The path on the container that the Application Load Balancer uses for health checks. This \
-         should be a valid HTTP endpoint that returns a successful response (HTTP 200) when the \
-         application is healthy.\n\n\
-        \ If not specified, the default health check path is [/ping]. The health check path must \
-         start with a forward slash and can include query parameters. Examples: [/health], \
-         [/api/status], [/ping?format=json]."]
-  cluster : string_ option;
-      [@ocaml.doc
-        "The short name or full Amazon Resource Name (ARN) of the cluster on which to create the \
-         Express service. If you do not specify a cluster, the [default] cluster is assumed."]
-  service_name : string_ option;
-      [@ocaml.doc
-        "The name of the Express service. This name must be unique within the specified cluster \
-         and can contain up to 255 letters (uppercase and lowercase), numbers, underscores, and \
-         hyphens. The name is used to identify the service in the Amazon ECS console and API \
-         operations.\n\n\
-        \ If you don't specify a service name, Amazon ECS generates a unique name for the service. \
-         The service name becomes part of the service ARN and cannot be changed after the service \
-         is created."]
-  infrastructure_role_arn : string_;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the infrastructure role that grants Amazon ECS \
-         permission to create and manage Amazon Web Services resources on your behalf for the \
-         Express service. This role is used to provision and manage Application Load Balancers, \
-         target groups, security groups, auto-scaling policies, and other Amazon Web Services \
-         infrastructure components.\n\n\
-        \ The infrastructure role must include permissions for Elastic Load Balancing, Application \
-         Auto Scaling, Amazon EC2 (for security groups), and other services required for managed \
-         infrastructure. This role is only used during Express service creation, updates, and \
-         deletion operations."]
-  execution_role_arn : string_ option;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the task execution role that grants the Amazon ECS \
-         container agent permission to make Amazon Web Services API calls on your behalf. This \
-         role is required for Amazon ECS to pull container images from Amazon ECR, send container \
-         logs to Amazon CloudWatch Logs, and retrieve sensitive data from Amazon Web Services \
-         Systems Manager Parameter Store or Amazon Web Services Secrets Manager.\n\n\
-        \ The execution role must include the [AmazonECSTaskExecutionRolePolicy] managed policy or \
-         equivalent permissions. For Express services, this role is used during task startup and \
-         runtime for container management operations."]
-}
-[@@ocaml.doc ""]
-
 type nonrec create_daemon_response = {
   deployment_arn : string_ option;
       [@ocaml.doc
@@ -11417,6 +11373,50 @@ type nonrec create_daemon_request = {
          underscores, and hyphens are allowed."]
 }
 [@@ocaml.doc ""]
+
+type nonrec daemon_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec daemon_deployment_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec create_managed_instances_provider_configuration = {
+  auto_repair_configuration : auto_repair_configuration option;
+      [@ocaml.doc
+        "The auto repair configuration for the Amazon ECS Managed Instances capacity provider. Use \
+         this to enable or disable automatic replacement of container instances that are detected \
+         as unhealthy."]
+  infrastructure_optimization : infrastructure_optimization option;
+      [@ocaml.doc
+        "Defines how Amazon ECS Managed Instances optimizes the infrastastructure in your capacity \
+         provider. Provides control over the delay between when EC2 instances become idle or \
+         underutilized and when Amazon ECS optimizes them."]
+  propagate_tags : propagate_mi_tags option;
+      [@ocaml.doc
+        "Specifies whether to propagate tags from the capacity provider to the Amazon ECS Managed \
+         Instances. When enabled, tags applied to the capacity provider are automatically applied \
+         to all instances launched by this provider."]
+  instance_launch_template : instance_launch_template;
+      [@ocaml.doc
+        "The launch template configuration that specifies how Amazon ECS should launch Amazon EC2 \
+         instances. This includes the instance profile, network configuration, storage settings, \
+         and instance requirements for attribute-based instance type selection.\n\n\
+        \ For more information, see {{: \
+         https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-templates.html }Store \
+         instance launch parameters in Amazon EC2 launch templates} in the {i Amazon EC2 User \
+         Guide}."]
+  infrastructure_role_arn : string_;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the infrastructure role that Amazon ECS uses to manage \
+         instances on your behalf. This role must have permissions to launch, terminate, and \
+         manage Amazon EC2 instances, as well as access to other Amazon Web Services services \
+         required for Amazon ECS Managed Instances functionality.\n\n\
+        \ For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonECS/latest/developerguide/infrastructure_IAM_role.html \
+         }Amazon ECS infrastructure IAM role} in the {i Amazon ECS Developer Guide}."]
+}
+[@@ocaml.doc
+  "The configuration for creating a Amazon ECS Managed Instances provider. This specifies how \
+   Amazon ECS should manage Amazon EC2 instances, including the infrastructure role, instance \
+   launch template, and whether to propagate tags from the capacity provider to the instances."]
 
 type nonrec create_cluster_response = {
   cluster : cluster option; [@ocaml.doc "The full description of your new cluster."]

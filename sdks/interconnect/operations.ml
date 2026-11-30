@@ -12,104 +12,6 @@ module Errors = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 end
 
-module CreateConnection = struct
-  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    let open Smaws_Lib.Protocols.AwsJson in
-    error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_connection_request) -> [])
-      ~input_serializer:(fun (request : create_connection_request) ->
-        Json_serializers.create_connection_request_to_yojson request)
-      ~shape_name:"Interconnect.CreateConnection" ~service
-      ~output_deserializer:Json_deserializers.create_connection_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : create_connection_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_connection_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteConnection = struct
-  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    let open Smaws_Lib.Protocols.AwsJson in
-    error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_connection_request) -> [])
-      ~input_serializer:(fun (request : delete_connection_request) ->
-        Json_serializers.delete_connection_request_to_yojson request)
-      ~shape_name:"Interconnect.DeleteConnection" ~service
-      ~output_deserializer:Json_deserializers.delete_connection_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_connection_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_connection_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetConnection = struct
-  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    let open Smaws_Lib.Protocols.AwsJson in
-    error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_connection_request) -> [])
-      ~input_serializer:(fun (request : get_connection_request) ->
-        Json_serializers.get_connection_request_to_yojson request)
-      ~shape_name:"Interconnect.GetConnection" ~service
-      ~output_deserializer:Json_deserializers.get_connection_response_of_yojson ~error_deserializer
-
-  let request context (request : get_connection_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_connection_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetEnvironment = struct
-  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    let open Smaws_Lib.Protocols.AwsJson in
-    error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_environment_request) -> [])
-      ~input_serializer:(fun (request : get_environment_request) ->
-        Json_serializers.get_environment_request_to_yojson request)
-      ~shape_name:"Interconnect.GetEnvironment" ~service
-      ~output_deserializer:Json_deserializers.get_environment_response_of_yojson ~error_deserializer
-
-  let request context (request : get_environment_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_environment_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
 module AcceptConnectionProposal = struct
   type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
 
@@ -157,6 +59,104 @@ module DescribeConnectionProposal = struct
     Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : describe_connection_proposal_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateConnection = struct
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_connection_request) -> [])
+      ~input_serializer:(fun (request : create_connection_request) ->
+        Json_serializers.create_connection_request_to_yojson request)
+      ~shape_name:"Interconnect.CreateConnection" ~service
+      ~output_deserializer:Json_deserializers.create_connection_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : create_connection_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_connection_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetConnection = struct
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_connection_request) -> [])
+      ~input_serializer:(fun (request : get_connection_request) ->
+        Json_serializers.get_connection_request_to_yojson request)
+      ~shape_name:"Interconnect.GetConnection" ~service
+      ~output_deserializer:Json_deserializers.get_connection_response_of_yojson ~error_deserializer
+
+  let request context (request : get_connection_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_connection_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteConnection = struct
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_connection_request) -> [])
+      ~input_serializer:(fun (request : delete_connection_request) ->
+        Json_serializers.delete_connection_request_to_yojson request)
+      ~shape_name:"Interconnect.DeleteConnection" ~service
+      ~output_deserializer:Json_deserializers.delete_connection_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_connection_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_connection_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetEnvironment = struct
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    let open Smaws_Lib.Protocols.AwsJson in
+    error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_environment_request) -> [])
+      ~input_serializer:(fun (request : get_environment_request) ->
+        Json_serializers.get_environment_request_to_yojson request)
+      ~shape_name:"Interconnect.GetEnvironment" ~service
+      ~output_deserializer:Json_deserializers.get_environment_response_of_yojson ~error_deserializer
+
+  let request context (request : get_environment_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_environment_request) =
     Smaws_Lib.Direct.call context operation request
 end
 
@@ -389,33 +389,35 @@ end
 
 module Waiters = struct
   let rec jmespath_of_get_connection_response (x : get_connection_response) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "connection",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_connection v) x.connection );
+        Smaws_Lib.Waiter.Convert.optional "connection"
+          (fun v -> jmespath_of_connection v)
+          x.connection;
       ]
 
   and jmespath_of_connection (x : connection) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("tags", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_tag_map v) x.tags);
-        ("activationKey", Smaws_Lib.Jmespath.String x.activation_key);
-        ("ownerAccount", Smaws_Lib.Jmespath.String x.owner_account);
-        ( "billingTier",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.billing_tier );
-        ("sharedId", Smaws_Lib.Jmespath.String x.shared_id);
-        ("state", jmespath_of_connection_state x.state);
-        ("type", Smaws_Lib.Jmespath.String x.type_);
-        ("location", Smaws_Lib.Jmespath.String x.location);
-        ("provider", jmespath_of_provider x.provider);
-        ("environmentId", Smaws_Lib.Jmespath.String x.environment_id);
-        ("attachPoint", jmespath_of_attach_point x.attach_point);
-        ("bandwidth", Smaws_Lib.Jmespath.String x.bandwidth);
-        ("description", Smaws_Lib.Jmespath.String x.description);
-        ("arn", Smaws_Lib.Jmespath.String x.arn);
-        ("id", Smaws_Lib.Jmespath.String x.id);
+        Smaws_Lib.Waiter.Convert.optional "tags" (fun v -> jmespath_of_tag_map v) x.tags;
+        Smaws_Lib.Waiter.Convert.required "activationKey"
+          (Smaws_Lib.Jmespath.String x.activation_key);
+        Smaws_Lib.Waiter.Convert.required "ownerAccount" (Smaws_Lib.Jmespath.String x.owner_account);
+        Smaws_Lib.Waiter.Convert.optional "billingTier"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.billing_tier;
+        Smaws_Lib.Waiter.Convert.required "sharedId" (Smaws_Lib.Jmespath.String x.shared_id);
+        Smaws_Lib.Waiter.Convert.required "state" (jmespath_of_connection_state x.state);
+        Smaws_Lib.Waiter.Convert.required "type" (Smaws_Lib.Jmespath.String x.type_);
+        Smaws_Lib.Waiter.Convert.required "location" (Smaws_Lib.Jmespath.String x.location);
+        Smaws_Lib.Waiter.Convert.required "provider" (jmespath_of_provider x.provider);
+        Smaws_Lib.Waiter.Convert.required "environmentId"
+          (Smaws_Lib.Jmespath.String x.environment_id);
+        Smaws_Lib.Waiter.Convert.required "attachPoint" (jmespath_of_attach_point x.attach_point);
+        Smaws_Lib.Waiter.Convert.required "bandwidth" (Smaws_Lib.Jmespath.String x.bandwidth);
+        Smaws_Lib.Waiter.Convert.required "description" (Smaws_Lib.Jmespath.String x.description);
+        Smaws_Lib.Waiter.Convert.required "arn" (Smaws_Lib.Jmespath.String x.arn);
+        Smaws_Lib.Waiter.Convert.required "id" (Smaws_Lib.Jmespath.String x.id);
       ]
 
   and jmespath_of_tag_map (x : tag_map) =

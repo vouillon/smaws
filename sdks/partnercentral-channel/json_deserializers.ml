@@ -307,6 +307,20 @@ let relationship_summary_of_yojson tree path =
 let relationship_summaries_of_yojson tree path =
   list_of_yojson relationship_summary_of_yojson tree path
 
+let next_token_of_yojson = string_of_yojson
+
+let list_relationships_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
+     items = option_of_yojson (value_for_key relationship_summaries_of_yojson "items") _list path;
+   }
+    : list_relationships_response)
+
+let delete_relationship_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
 let relationship_detail_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -334,6 +348,34 @@ let relationship_detail_of_yojson tree path =
      arn = option_of_yojson (value_for_key arn_of_yojson "arn") _list path;
    }
     : relationship_detail)
+
+let get_relationship_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     relationship_detail =
+       option_of_yojson
+         (value_for_key relationship_detail_of_yojson "relationshipDetail")
+         _list path;
+   }
+    : get_relationship_response)
+
+let create_relationship_detail_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     id = option_of_yojson (value_for_key relationship_id_of_yojson "id") _list path;
+     arn = option_of_yojson (value_for_key arn_of_yojson "arn") _list path;
+   }
+    : create_relationship_detail)
+
+let create_relationship_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     relationship_detail =
+       option_of_yojson
+         (value_for_key create_relationship_detail_of_yojson "relationshipDetail")
+         _list path;
+   }
+    : create_relationship_response)
 
 let channel_handshake_id_of_yojson = string_of_yojson
 
@@ -414,28 +456,6 @@ let program_management_account_summary_of_yojson tree path =
 let program_management_account_summaries_of_yojson tree path =
   list_of_yojson program_management_account_summary_of_yojson tree path
 
-let program_management_account_handshake_detail_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ program = option_of_yojson (value_for_key program_of_yojson "program") _list path }
-    : program_management_account_handshake_detail)
-
-let partner_profile_display_name_of_yojson = string_of_yojson
-
-let list_tags_for_resource_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path }
-    : list_tags_for_resource_response)
-
-let next_token_of_yojson = string_of_yojson
-
-let list_relationships_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     items = option_of_yojson (value_for_key relationship_summaries_of_yojson "items") _list path;
-   }
-    : list_relationships_response)
-
 let list_program_management_accounts_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -446,6 +466,74 @@ let list_program_management_accounts_response_of_yojson tree path =
          _list path;
    }
     : list_program_management_accounts_response)
+
+let delete_program_management_account_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let create_program_management_account_detail_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     arn = option_of_yojson (value_for_key arn_of_yojson "arn") _list path;
+     id = option_of_yojson (value_for_key program_management_account_id_of_yojson "id") _list path;
+   }
+    : create_program_management_account_detail)
+
+let create_program_management_account_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     program_management_account_detail =
+       option_of_yojson
+         (value_for_key create_program_management_account_detail_of_yojson
+            "programManagementAccountDetail")
+         _list path;
+   }
+    : create_program_management_account_response)
+
+let program_management_account_handshake_detail_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ program = option_of_yojson (value_for_key program_of_yojson "program") _list path }
+    : program_management_account_handshake_detail)
+
+let partner_profile_display_name_of_yojson = string_of_yojson
+
+let cancel_channel_handshake_detail_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     status = option_of_yojson (value_for_key handshake_status_of_yojson "status") _list path;
+     arn = option_of_yojson (value_for_key arn_of_yojson "arn") _list path;
+     id = option_of_yojson (value_for_key channel_handshake_id_of_yojson "id") _list path;
+   }
+    : cancel_channel_handshake_detail)
+
+let cancel_channel_handshake_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     channel_handshake_detail =
+       option_of_yojson
+         (value_for_key cancel_channel_handshake_detail_of_yojson "channelHandshakeDetail")
+         _list path;
+   }
+    : cancel_channel_handshake_response)
+
+let accept_channel_handshake_detail_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     status = option_of_yojson (value_for_key handshake_status_of_yojson "status") _list path;
+     arn = option_of_yojson (value_for_key arn_of_yojson "arn") _list path;
+     id = option_of_yojson (value_for_key channel_handshake_id_of_yojson "id") _list path;
+   }
+    : accept_channel_handshake_detail)
+
+let accept_channel_handshake_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     channel_handshake_detail =
+       option_of_yojson
+         (value_for_key accept_channel_handshake_detail_of_yojson "channelHandshakeDetail")
+         _list path;
+   }
+    : accept_channel_handshake_response)
 
 let handshake_type_of_yojson (tree : t) path =
   ((match tree with
@@ -515,61 +603,6 @@ let list_channel_handshakes_response_of_yojson tree path =
    }
     : list_channel_handshakes_response)
 
-let get_relationship_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     relationship_detail =
-       option_of_yojson
-         (value_for_key relationship_detail_of_yojson "relationshipDetail")
-         _list path;
-   }
-    : get_relationship_response)
-
-let delete_relationship_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let delete_program_management_account_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let create_relationship_detail_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     id = option_of_yojson (value_for_key relationship_id_of_yojson "id") _list path;
-     arn = option_of_yojson (value_for_key arn_of_yojson "arn") _list path;
-   }
-    : create_relationship_detail)
-
-let create_relationship_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     relationship_detail =
-       option_of_yojson
-         (value_for_key create_relationship_detail_of_yojson "relationshipDetail")
-         _list path;
-   }
-    : create_relationship_response)
-
-let create_program_management_account_detail_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     arn = option_of_yojson (value_for_key arn_of_yojson "arn") _list path;
-     id = option_of_yojson (value_for_key program_management_account_id_of_yojson "id") _list path;
-   }
-    : create_program_management_account_detail)
-
-let create_program_management_account_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     program_management_account_detail =
-       option_of_yojson
-         (value_for_key create_program_management_account_detail_of_yojson
-            "programManagementAccountDetail")
-         _list path;
-   }
-    : create_program_management_account_response)
-
 let create_channel_handshake_detail_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -588,40 +621,7 @@ let create_channel_handshake_response_of_yojson tree path =
    }
     : create_channel_handshake_response)
 
-let cancel_channel_handshake_detail_of_yojson tree path =
+let list_tags_for_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     status = option_of_yojson (value_for_key handshake_status_of_yojson "status") _list path;
-     arn = option_of_yojson (value_for_key arn_of_yojson "arn") _list path;
-     id = option_of_yojson (value_for_key channel_handshake_id_of_yojson "id") _list path;
-   }
-    : cancel_channel_handshake_detail)
-
-let cancel_channel_handshake_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     channel_handshake_detail =
-       option_of_yojson
-         (value_for_key cancel_channel_handshake_detail_of_yojson "channelHandshakeDetail")
-         _list path;
-   }
-    : cancel_channel_handshake_response)
-
-let accept_channel_handshake_detail_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     status = option_of_yojson (value_for_key handshake_status_of_yojson "status") _list path;
-     arn = option_of_yojson (value_for_key arn_of_yojson "arn") _list path;
-     id = option_of_yojson (value_for_key channel_handshake_id_of_yojson "id") _list path;
-   }
-    : accept_channel_handshake_detail)
-
-let accept_channel_handshake_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     channel_handshake_detail =
-       option_of_yojson
-         (value_for_key accept_channel_handshake_detail_of_yojson "channelHandshakeDetail")
-         _list path;
-   }
-    : accept_channel_handshake_response)
+  ({ tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path }
+    : list_tags_for_resource_response)

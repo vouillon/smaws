@@ -5,9 +5,9 @@ module Errors : sig
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `IllegalStateException of illegal_state_exception
     | `IllegalArgumentException of illegal_argument_exception
-    | `InternalServerException of internal_server_exception ]
+    | `InternalServerException of internal_server_exception
+    | `IllegalStateException of illegal_state_exception ]
 
   val error_to_string : t -> string
 end
@@ -576,6 +576,28 @@ end
    You can also provide a description, execution role, recovery time objective, associated alarms, \
    triggers, and workflows that define the steps to execute during a Region switch."]
 
+module GetPlan : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (get_plan_request, get_plan_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t -> get_plan_request -> (get_plan_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_plan_request ->
+    (get_plan_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc
+  "Retrieves detailed information about a Region switch plan. You must specify the ARN of the plan."]
+
 module DeletePlan : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -601,28 +623,6 @@ end
 [@@ocaml.doc
   "Deletes a Region switch plan. You must specify the ARN of the plan to delete.\n\n\
   \ You cannot delete a plan that has an active execution in progress."]
-
-module GetPlan : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation : (get_plan_request, get_plan_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t -> get_plan_request -> (get_plan_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_plan_request ->
-    (get_plan_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc
-  "Retrieves detailed information about a Region switch plan. You must specify the ARN of the plan."]
 
 module ListPlans : sig
   type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]

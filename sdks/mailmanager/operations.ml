@@ -4,1175 +4,42 @@ open Service_metadata
 module Errors = struct
   type t =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
+    | `AccessDeniedException of access_denied_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ValidationException of validation_exception
     | `ThrottlingException of throttling_exception
-    | `AccessDeniedException of access_denied_exception ]
+    | `ValidationException of validation_exception
+    | `ConflictException of conflict_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
 
   let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.mailmanager#ConflictException"
-    | `ResourceNotFoundException _ -> "com.amazonaws.mailmanager#ResourceNotFoundException"
-    | `ServiceQuotaExceededException _ -> "com.amazonaws.mailmanager#ServiceQuotaExceededException"
-    | `ValidationException _ -> "com.amazonaws.mailmanager#ValidationException"
-    | `ThrottlingException _ -> "com.amazonaws.mailmanager#ThrottlingException"
     | `AccessDeniedException _ -> "com.amazonaws.mailmanager#AccessDeniedException"
+    | `ResourceNotFoundException _ -> "com.amazonaws.mailmanager#ResourceNotFoundException"
+    | `ThrottlingException _ -> "com.amazonaws.mailmanager#ThrottlingException"
+    | `ValidationException _ -> "com.amazonaws.mailmanager#ValidationException"
+    | `ConflictException _ -> "com.amazonaws.mailmanager#ConflictException"
+    | `ServiceQuotaExceededException _ -> "com.amazonaws.mailmanager#ServiceQuotaExceededException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
     let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
+      | _, "AccessDeniedException" ->
+          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
       | _, "ResourceNotFoundException" ->
           `ResourceNotFoundException
             (Json_deserializers.resource_not_found_exception_of_yojson tree path)
+      | _, "ThrottlingException" ->
+          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
+      | _, "ValidationException" ->
+          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
+      | _, "ConflictException" ->
+          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
       | _, "ServiceQuotaExceededException" ->
           `ServiceQuotaExceededException
             (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
-end
-
-module CreateAddonInstance = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_addon_instance_request) -> [])
-      ~input_serializer:(fun (request : create_addon_instance_request) ->
-        Json_serializers.create_addon_instance_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.CreateAddonInstance" ~service
-      ~output_deserializer:Json_deserializers.create_addon_instance_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : create_addon_instance_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_addon_instance_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateAddonSubscription = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_addon_subscription_request) -> [])
-      ~input_serializer:(fun (request : create_addon_subscription_request) ->
-        Json_serializers.create_addon_subscription_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.CreateAddonSubscription" ~service
-      ~output_deserializer:Json_deserializers.create_addon_subscription_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : create_addon_subscription_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_addon_subscription_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateAddressList = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_address_list_request) -> [])
-      ~input_serializer:(fun (request : create_address_list_request) ->
-        Json_serializers.create_address_list_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.CreateAddressList" ~service
-      ~output_deserializer:Json_deserializers.create_address_list_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : create_address_list_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_address_list_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateArchive = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_archive_request) -> [])
-      ~input_serializer:(fun (request : create_archive_request) ->
-        Json_serializers.create_archive_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.CreateArchive" ~service
-      ~output_deserializer:Json_deserializers.create_archive_response_of_yojson ~error_deserializer
-
-  let request context (request : create_archive_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_archive_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateIngressPoint = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_ingress_point_request) -> [])
-      ~input_serializer:(fun (request : create_ingress_point_request) ->
-        Json_serializers.create_ingress_point_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.CreateIngressPoint" ~service
-      ~output_deserializer:Json_deserializers.create_ingress_point_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : create_ingress_point_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_ingress_point_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateRelay = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_relay_request) -> [])
-      ~input_serializer:(fun (request : create_relay_request) ->
-        Json_serializers.create_relay_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.CreateRelay" ~service
-      ~output_deserializer:Json_deserializers.create_relay_response_of_yojson ~error_deserializer
-
-  let request context (request : create_relay_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_relay_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateRuleSet = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_rule_set_request) -> [])
-      ~input_serializer:(fun (request : create_rule_set_request) ->
-        Json_serializers.create_rule_set_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.CreateRuleSet" ~service
-      ~output_deserializer:Json_deserializers.create_rule_set_response_of_yojson ~error_deserializer
-
-  let request context (request : create_rule_set_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_rule_set_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateTrafficPolicy = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_traffic_policy_request) -> [])
-      ~input_serializer:(fun (request : create_traffic_policy_request) ->
-        Json_serializers.create_traffic_policy_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.CreateTrafficPolicy" ~service
-      ~output_deserializer:Json_deserializers.create_traffic_policy_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : create_traffic_policy_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_traffic_policy_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteAddonInstance = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_addon_instance_request) -> [])
-      ~input_serializer:(fun (request : delete_addon_instance_request) ->
-        Json_serializers.delete_addon_instance_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.DeleteAddonInstance" ~service
-      ~output_deserializer:Json_deserializers.delete_addon_instance_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_addon_instance_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_addon_instance_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteAddonSubscription = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_addon_subscription_request) -> [])
-      ~input_serializer:(fun (request : delete_addon_subscription_request) ->
-        Json_serializers.delete_addon_subscription_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.DeleteAddonSubscription" ~service
-      ~output_deserializer:Json_deserializers.delete_addon_subscription_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_addon_subscription_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_addon_subscription_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteAddressList = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_address_list_request) -> [])
-      ~input_serializer:(fun (request : delete_address_list_request) ->
-        Json_serializers.delete_address_list_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.DeleteAddressList" ~service
-      ~output_deserializer:Json_deserializers.delete_address_list_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_address_list_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_address_list_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteArchive = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_archive_request) -> [])
-      ~input_serializer:(fun (request : delete_archive_request) ->
-        Json_serializers.delete_archive_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.DeleteArchive" ~service
-      ~output_deserializer:Json_deserializers.delete_archive_response_of_yojson ~error_deserializer
-
-  let request context (request : delete_archive_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_archive_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteIngressPoint = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_ingress_point_request) -> [])
-      ~input_serializer:(fun (request : delete_ingress_point_request) ->
-        Json_serializers.delete_ingress_point_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.DeleteIngressPoint" ~service
-      ~output_deserializer:Json_deserializers.delete_ingress_point_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_ingress_point_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_ingress_point_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteRelay = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_relay_request) -> [])
-      ~input_serializer:(fun (request : delete_relay_request) ->
-        Json_serializers.delete_relay_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.DeleteRelay" ~service
-      ~output_deserializer:Json_deserializers.delete_relay_response_of_yojson ~error_deserializer
-
-  let request context (request : delete_relay_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_relay_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteRuleSet = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_rule_set_request) -> [])
-      ~input_serializer:(fun (request : delete_rule_set_request) ->
-        Json_serializers.delete_rule_set_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.DeleteRuleSet" ~service
-      ~output_deserializer:Json_deserializers.delete_rule_set_response_of_yojson ~error_deserializer
-
-  let request context (request : delete_rule_set_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_rule_set_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteTrafficPolicy = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_traffic_policy_request) -> [])
-      ~input_serializer:(fun (request : delete_traffic_policy_request) ->
-        Json_serializers.delete_traffic_policy_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.DeleteTrafficPolicy" ~service
-      ~output_deserializer:Json_deserializers.delete_traffic_policy_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_traffic_policy_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_traffic_policy_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetAddonInstance = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_addon_instance_request) -> [])
-      ~input_serializer:(fun (request : get_addon_instance_request) ->
-        Json_serializers.get_addon_instance_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.GetAddonInstance" ~service
-      ~output_deserializer:Json_deserializers.get_addon_instance_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : get_addon_instance_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_addon_instance_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetAddonSubscription = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_addon_subscription_request) -> [])
-      ~input_serializer:(fun (request : get_addon_subscription_request) ->
-        Json_serializers.get_addon_subscription_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.GetAddonSubscription" ~service
-      ~output_deserializer:Json_deserializers.get_addon_subscription_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : get_addon_subscription_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_addon_subscription_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetAddressList = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_address_list_request) -> [])
-      ~input_serializer:(fun (request : get_address_list_request) ->
-        Json_serializers.get_address_list_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.GetAddressList" ~service
-      ~output_deserializer:Json_deserializers.get_address_list_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : get_address_list_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_address_list_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetArchive = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_archive_request) -> [])
-      ~input_serializer:(fun (request : get_archive_request) ->
-        Json_serializers.get_archive_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.GetArchive" ~service
-      ~output_deserializer:Json_deserializers.get_archive_response_of_yojson ~error_deserializer
-
-  let request context (request : get_archive_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_archive_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetIngressPoint = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_ingress_point_request) -> [])
-      ~input_serializer:(fun (request : get_ingress_point_request) ->
-        Json_serializers.get_ingress_point_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.GetIngressPoint" ~service
-      ~output_deserializer:Json_deserializers.get_ingress_point_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : get_ingress_point_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_ingress_point_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetRelay = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_relay_request) -> [])
-      ~input_serializer:(fun (request : get_relay_request) ->
-        Json_serializers.get_relay_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.GetRelay" ~service
-      ~output_deserializer:Json_deserializers.get_relay_response_of_yojson ~error_deserializer
-
-  let request context (request : get_relay_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_relay_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetRuleSet = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_rule_set_request) -> [])
-      ~input_serializer:(fun (request : get_rule_set_request) ->
-        Json_serializers.get_rule_set_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.GetRuleSet" ~service
-      ~output_deserializer:Json_deserializers.get_rule_set_response_of_yojson ~error_deserializer
-
-  let request context (request : get_rule_set_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_rule_set_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetTrafficPolicy = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_traffic_policy_request) -> [])
-      ~input_serializer:(fun (request : get_traffic_policy_request) ->
-        Json_serializers.get_traffic_policy_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.GetTrafficPolicy" ~service
-      ~output_deserializer:Json_deserializers.get_traffic_policy_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : get_traffic_policy_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_traffic_policy_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module ListAddonInstances = struct
-  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_addon_instances_request) -> [])
-      ~input_serializer:(fun (request : list_addon_instances_request) ->
-        Json_serializers.list_addon_instances_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.ListAddonInstances" ~service
-      ~output_deserializer:Json_deserializers.list_addon_instances_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : list_addon_instances_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_addon_instances_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_addon_instances_request) (output : list_addon_instances_response) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_addon_instances_request) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_addon_instances_response) =
-    match output.addon_instances with Some items -> items | None -> []
-end
-
-module ListAddonSubscriptions = struct
-  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_addon_subscriptions_request) -> [])
-      ~input_serializer:(fun (request : list_addon_subscriptions_request) ->
-        Json_serializers.list_addon_subscriptions_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.ListAddonSubscriptions" ~service
-      ~output_deserializer:Json_deserializers.list_addon_subscriptions_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : list_addon_subscriptions_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_addon_subscriptions_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_addon_subscriptions_request)
-          (output : list_addon_subscriptions_response)
-        ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_addon_subscriptions_request) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_addon_subscriptions_response) =
-    match output.addon_subscriptions with Some items -> items | None -> []
-end
-
-module ListAddressLists = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_address_lists_request) -> [])
-      ~input_serializer:(fun (request : list_address_lists_request) ->
-        Json_serializers.list_address_lists_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.ListAddressLists" ~service
-      ~output_deserializer:Json_deserializers.list_address_lists_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : list_address_lists_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_address_lists_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_address_lists_request) (output : list_address_lists_response) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_address_lists_request) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_address_lists_response) =
-    match Some output.address_lists with Some items -> items | None -> []
-end
-
-module ListArchives = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_archives_request) -> [])
-      ~input_serializer:(fun (request : list_archives_request) ->
-        Json_serializers.list_archives_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.ListArchives" ~service
-      ~output_deserializer:Json_deserializers.list_archives_response_of_yojson ~error_deserializer
-
-  let request context (request : list_archives_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_archives_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_archives_request) (output : list_archives_response) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_archives_request) = Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_archives_response) =
-    match Some output.archives with Some items -> items | None -> []
-end
-
-module ListIngressPoints = struct
-  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_ingress_points_request) -> [])
-      ~input_serializer:(fun (request : list_ingress_points_request) ->
-        Json_serializers.list_ingress_points_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.ListIngressPoints" ~service
-      ~output_deserializer:Json_deserializers.list_ingress_points_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : list_ingress_points_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_ingress_points_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_ingress_points_request) (output : list_ingress_points_response) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_ingress_points_request) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_ingress_points_response) =
-    match output.ingress_points with Some items -> items | None -> []
-end
-
-module ListRelays = struct
-  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_relays_request) -> [])
-      ~input_serializer:(fun (request : list_relays_request) ->
-        Json_serializers.list_relays_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.ListRelays" ~service
-      ~output_deserializer:Json_deserializers.list_relays_response_of_yojson ~error_deserializer
-
-  let request context (request : list_relays_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_relays_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_relays_request) (output : list_relays_response) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_relays_request) = Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_relays_response) =
-    match Some output.relays with Some items -> items | None -> []
-end
-
-module ListRuleSets = struct
-  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_rule_sets_request) -> [])
-      ~input_serializer:(fun (request : list_rule_sets_request) ->
-        Json_serializers.list_rule_sets_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.ListRuleSets" ~service
-      ~output_deserializer:Json_deserializers.list_rule_sets_response_of_yojson ~error_deserializer
-
-  let request context (request : list_rule_sets_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_rule_sets_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_rule_sets_request) (output : list_rule_sets_response) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_rule_sets_request) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_rule_sets_response) =
-    match Some output.rule_sets with Some items -> items | None -> []
-end
-
-module ListTrafficPolicies = struct
-  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_traffic_policies_request) -> [])
-      ~input_serializer:(fun (request : list_traffic_policies_request) ->
-        Json_serializers.list_traffic_policies_request_to_yojson request)
-      ~shape_name:"MailManagerSvc.ListTrafficPolicies" ~service
-      ~output_deserializer:Json_deserializers.list_traffic_policies_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : list_traffic_policies_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_traffic_policies_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_traffic_policies_request) (output : list_traffic_policies_response) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_traffic_policies_request) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_traffic_policies_response) =
-    match output.traffic_policies with Some items -> items | None -> []
 end
 
 module CreateAddressListImportJob = struct
@@ -1708,6 +575,726 @@ module ListTagsForResource = struct
     Smaws_Lib.Direct.call context operation request
 end
 
+module CreateAddonInstance = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_addon_instance_request) -> [])
+      ~input_serializer:(fun (request : create_addon_instance_request) ->
+        Json_serializers.create_addon_instance_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.CreateAddonInstance" ~service
+      ~output_deserializer:Json_deserializers.create_addon_instance_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : create_addon_instance_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_addon_instance_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetAddonInstance = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_addon_instance_request) -> [])
+      ~input_serializer:(fun (request : get_addon_instance_request) ->
+        Json_serializers.get_addon_instance_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.GetAddonInstance" ~service
+      ~output_deserializer:Json_deserializers.get_addon_instance_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : get_addon_instance_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_addon_instance_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteAddonInstance = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_addon_instance_request) -> [])
+      ~input_serializer:(fun (request : delete_addon_instance_request) ->
+        Json_serializers.delete_addon_instance_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.DeleteAddonInstance" ~service
+      ~output_deserializer:Json_deserializers.delete_addon_instance_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_addon_instance_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_addon_instance_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListAddonInstances = struct
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_addon_instances_request) -> [])
+      ~input_serializer:(fun (request : list_addon_instances_request) ->
+        Json_serializers.list_addon_instances_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.ListAddonInstances" ~service
+      ~output_deserializer:Json_deserializers.list_addon_instances_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : list_addon_instances_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_addon_instances_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_addon_instances_request) (output : list_addon_instances_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_addon_instances_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_addon_instances_response) =
+    match output.addon_instances with Some items -> items | None -> []
+end
+
+module CreateAddonSubscription = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_addon_subscription_request) -> [])
+      ~input_serializer:(fun (request : create_addon_subscription_request) ->
+        Json_serializers.create_addon_subscription_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.CreateAddonSubscription" ~service
+      ~output_deserializer:Json_deserializers.create_addon_subscription_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : create_addon_subscription_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_addon_subscription_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetAddonSubscription = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_addon_subscription_request) -> [])
+      ~input_serializer:(fun (request : get_addon_subscription_request) ->
+        Json_serializers.get_addon_subscription_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.GetAddonSubscription" ~service
+      ~output_deserializer:Json_deserializers.get_addon_subscription_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : get_addon_subscription_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_addon_subscription_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteAddonSubscription = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_addon_subscription_request) -> [])
+      ~input_serializer:(fun (request : delete_addon_subscription_request) ->
+        Json_serializers.delete_addon_subscription_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.DeleteAddonSubscription" ~service
+      ~output_deserializer:Json_deserializers.delete_addon_subscription_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_addon_subscription_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_addon_subscription_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListAddonSubscriptions = struct
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_addon_subscriptions_request) -> [])
+      ~input_serializer:(fun (request : list_addon_subscriptions_request) ->
+        Json_serializers.list_addon_subscriptions_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.ListAddonSubscriptions" ~service
+      ~output_deserializer:Json_deserializers.list_addon_subscriptions_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : list_addon_subscriptions_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_addon_subscriptions_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_addon_subscriptions_request)
+          (output : list_addon_subscriptions_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_addon_subscriptions_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_addon_subscriptions_response) =
+    match output.addon_subscriptions with Some items -> items | None -> []
+end
+
+module CreateAddressList = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_address_list_request) -> [])
+      ~input_serializer:(fun (request : create_address_list_request) ->
+        Json_serializers.create_address_list_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.CreateAddressList" ~service
+      ~output_deserializer:Json_deserializers.create_address_list_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : create_address_list_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_address_list_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetAddressList = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_address_list_request) -> [])
+      ~input_serializer:(fun (request : get_address_list_request) ->
+        Json_serializers.get_address_list_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.GetAddressList" ~service
+      ~output_deserializer:Json_deserializers.get_address_list_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : get_address_list_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_address_list_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteAddressList = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_address_list_request) -> [])
+      ~input_serializer:(fun (request : delete_address_list_request) ->
+        Json_serializers.delete_address_list_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.DeleteAddressList" ~service
+      ~output_deserializer:Json_deserializers.delete_address_list_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_address_list_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_address_list_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListAddressLists = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_address_lists_request) -> [])
+      ~input_serializer:(fun (request : list_address_lists_request) ->
+        Json_serializers.list_address_lists_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.ListAddressLists" ~service
+      ~output_deserializer:Json_deserializers.list_address_lists_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : list_address_lists_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_address_lists_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_address_lists_request) (output : list_address_lists_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_address_lists_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_address_lists_response) =
+    match Some output.address_lists with Some items -> items | None -> []
+end
+
+module CreateArchive = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_archive_request) -> [])
+      ~input_serializer:(fun (request : create_archive_request) ->
+        Json_serializers.create_archive_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.CreateArchive" ~service
+      ~output_deserializer:Json_deserializers.create_archive_response_of_yojson ~error_deserializer
+
+  let request context (request : create_archive_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_archive_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetArchive = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_archive_request) -> [])
+      ~input_serializer:(fun (request : get_archive_request) ->
+        Json_serializers.get_archive_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.GetArchive" ~service
+      ~output_deserializer:Json_deserializers.get_archive_response_of_yojson ~error_deserializer
+
+  let request context (request : get_archive_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_archive_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteArchive = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_archive_request) -> [])
+      ~input_serializer:(fun (request : delete_archive_request) ->
+        Json_serializers.delete_archive_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.DeleteArchive" ~service
+      ~output_deserializer:Json_deserializers.delete_archive_response_of_yojson ~error_deserializer
+
+  let request context (request : delete_archive_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_archive_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListArchives = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_archives_request) -> [])
+      ~input_serializer:(fun (request : list_archives_request) ->
+        Json_serializers.list_archives_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.ListArchives" ~service
+      ~output_deserializer:Json_deserializers.list_archives_response_of_yojson ~error_deserializer
+
+  let request context (request : list_archives_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_archives_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_archives_request) (output : list_archives_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_archives_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_archives_response) =
+    match Some output.archives with Some items -> items | None -> []
+end
+
+module CreateIngressPoint = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_ingress_point_request) -> [])
+      ~input_serializer:(fun (request : create_ingress_point_request) ->
+        Json_serializers.create_ingress_point_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.CreateIngressPoint" ~service
+      ~output_deserializer:Json_deserializers.create_ingress_point_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : create_ingress_point_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_ingress_point_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetIngressPoint = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_ingress_point_request) -> [])
+      ~input_serializer:(fun (request : get_ingress_point_request) ->
+        Json_serializers.get_ingress_point_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.GetIngressPoint" ~service
+      ~output_deserializer:Json_deserializers.get_ingress_point_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : get_ingress_point_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_ingress_point_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteIngressPoint = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_ingress_point_request) -> [])
+      ~input_serializer:(fun (request : delete_ingress_point_request) ->
+        Json_serializers.delete_ingress_point_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.DeleteIngressPoint" ~service
+      ~output_deserializer:Json_deserializers.delete_ingress_point_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_ingress_point_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_ingress_point_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListIngressPoints = struct
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_ingress_points_request) -> [])
+      ~input_serializer:(fun (request : list_ingress_points_request) ->
+        Json_serializers.list_ingress_points_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.ListIngressPoints" ~service
+      ~output_deserializer:Json_deserializers.list_ingress_points_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : list_ingress_points_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_ingress_points_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_ingress_points_request) (output : list_ingress_points_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_ingress_points_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_ingress_points_response) =
+    match output.ingress_points with Some items -> items | None -> []
+end
+
 module RegisterMemberToAddressList = struct
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1735,6 +1322,278 @@ module RegisterMemberToAddressList = struct
 
   let request_with_metadata context (request : register_member_to_address_list_request) =
     Smaws_Lib.Direct.call context operation request
+end
+
+module CreateRelay = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_relay_request) -> [])
+      ~input_serializer:(fun (request : create_relay_request) ->
+        Json_serializers.create_relay_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.CreateRelay" ~service
+      ~output_deserializer:Json_deserializers.create_relay_response_of_yojson ~error_deserializer
+
+  let request context (request : create_relay_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_relay_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetRelay = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_relay_request) -> [])
+      ~input_serializer:(fun (request : get_relay_request) ->
+        Json_serializers.get_relay_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.GetRelay" ~service
+      ~output_deserializer:Json_deserializers.get_relay_response_of_yojson ~error_deserializer
+
+  let request context (request : get_relay_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_relay_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteRelay = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_relay_request) -> [])
+      ~input_serializer:(fun (request : delete_relay_request) ->
+        Json_serializers.delete_relay_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.DeleteRelay" ~service
+      ~output_deserializer:Json_deserializers.delete_relay_response_of_yojson ~error_deserializer
+
+  let request context (request : delete_relay_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_relay_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListRelays = struct
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_relays_request) -> [])
+      ~input_serializer:(fun (request : list_relays_request) ->
+        Json_serializers.list_relays_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.ListRelays" ~service
+      ~output_deserializer:Json_deserializers.list_relays_response_of_yojson ~error_deserializer
+
+  let request context (request : list_relays_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_relays_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_relays_request) (output : list_relays_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_relays_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_relays_response) =
+    match Some output.relays with Some items -> items | None -> []
+end
+
+module CreateRuleSet = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_rule_set_request) -> [])
+      ~input_serializer:(fun (request : create_rule_set_request) ->
+        Json_serializers.create_rule_set_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.CreateRuleSet" ~service
+      ~output_deserializer:Json_deserializers.create_rule_set_response_of_yojson ~error_deserializer
+
+  let request context (request : create_rule_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_rule_set_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetRuleSet = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_rule_set_request) -> [])
+      ~input_serializer:(fun (request : get_rule_set_request) ->
+        Json_serializers.get_rule_set_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.GetRuleSet" ~service
+      ~output_deserializer:Json_deserializers.get_rule_set_response_of_yojson ~error_deserializer
+
+  let request context (request : get_rule_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_rule_set_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteRuleSet = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_rule_set_request) -> [])
+      ~input_serializer:(fun (request : delete_rule_set_request) ->
+        Json_serializers.delete_rule_set_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.DeleteRuleSet" ~service
+      ~output_deserializer:Json_deserializers.delete_rule_set_response_of_yojson ~error_deserializer
+
+  let request context (request : delete_rule_set_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_rule_set_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListRuleSets = struct
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_rule_sets_request) -> [])
+      ~input_serializer:(fun (request : list_rule_sets_request) ->
+        Json_serializers.list_rule_sets_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.ListRuleSets" ~service
+      ~output_deserializer:Json_deserializers.list_rule_sets_response_of_yojson ~error_deserializer
+
+  let request context (request : list_rule_sets_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_rule_sets_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_rule_sets_request) (output : list_rule_sets_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_rule_sets_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_rule_sets_response) =
+    match Some output.rule_sets with Some items -> items | None -> []
 end
 
 module StartAddressListImportJob = struct
@@ -1957,6 +1816,147 @@ module TagResource = struct
 
   let request_with_metadata context (request : tag_resource_request) =
     Smaws_Lib.Direct.call context operation request
+end
+
+module CreateTrafficPolicy = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_traffic_policy_request) -> [])
+      ~input_serializer:(fun (request : create_traffic_policy_request) ->
+        Json_serializers.create_traffic_policy_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.CreateTrafficPolicy" ~service
+      ~output_deserializer:Json_deserializers.create_traffic_policy_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : create_traffic_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_traffic_policy_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetTrafficPolicy = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_traffic_policy_request) -> [])
+      ~input_serializer:(fun (request : get_traffic_policy_request) ->
+        Json_serializers.get_traffic_policy_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.GetTrafficPolicy" ~service
+      ~output_deserializer:Json_deserializers.get_traffic_policy_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : get_traffic_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_traffic_policy_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteTrafficPolicy = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_traffic_policy_request) -> [])
+      ~input_serializer:(fun (request : delete_traffic_policy_request) ->
+        Json_serializers.delete_traffic_policy_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.DeleteTrafficPolicy" ~service
+      ~output_deserializer:Json_deserializers.delete_traffic_policy_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_traffic_policy_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_traffic_policy_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListTrafficPolicies = struct
+  type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_traffic_policies_request) -> [])
+      ~input_serializer:(fun (request : list_traffic_policies_request) ->
+        Json_serializers.list_traffic_policies_request_to_yojson request)
+      ~shape_name:"MailManagerSvc.ListTrafficPolicies" ~service
+      ~output_deserializer:Json_deserializers.list_traffic_policies_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : list_traffic_policies_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_traffic_policies_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_traffic_policies_request) (output : list_traffic_policies_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_traffic_policies_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_traffic_policies_response) =
+    match output.traffic_policies with Some items -> items | None -> []
 end
 
 module UntagResource = struct

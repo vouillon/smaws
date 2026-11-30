@@ -40,6 +40,114 @@ let make_watchlist ?updated_at:(updated_at_ : timestamp option)
 let make_voice_spoofing_risk ~risk_score:(risk_score_ : score) () =
   ({ risk_score = risk_score_ } : voice_spoofing_risk)
 
+let make_server_side_encryption_configuration ~kms_key_id:(kms_key_id_ : kms_key_id) () =
+  ({ kms_key_id = kms_key_id_ } : server_side_encryption_configuration)
+
+let make_server_side_encryption_update_details ?message:(message_ : string_ option)
+    ?update_status:(update_status_ : server_side_encryption_update_status option)
+    ?old_kms_key_id:(old_kms_key_id_ : kms_key_id option) () =
+  ({ message = message_; update_status = update_status_; old_kms_key_id = old_kms_key_id_ }
+    : server_side_encryption_update_details)
+
+let make_domain_summary ?watchlist_details:(watchlist_details_ : watchlist_details option)
+    ?server_side_encryption_update_details:
+      (server_side_encryption_update_details_ : server_side_encryption_update_details option)
+    ?updated_at:(updated_at_ : timestamp option) ?created_at:(created_at_ : timestamp option)
+    ?server_side_encryption_configuration:
+      (server_side_encryption_configuration_ : server_side_encryption_configuration option)
+    ?domain_status:(domain_status_ : domain_status option)
+    ?description:(description_ : description option) ?name:(name_ : domain_name option)
+    ?arn:(arn_ : arn option) ?domain_id:(domain_id_ : domain_id option) () =
+  ({
+     watchlist_details = watchlist_details_;
+     server_side_encryption_update_details = server_side_encryption_update_details_;
+     updated_at = updated_at_;
+     created_at = created_at_;
+     server_side_encryption_configuration = server_side_encryption_configuration_;
+     domain_status = domain_status_;
+     description = description_;
+     name = name_;
+     arn = arn_;
+     domain_id = domain_id_;
+   }
+    : domain_summary)
+
+let make_list_domains_response ?next_token:(next_token_ : string_ option)
+    ?domain_summaries:(domain_summaries_ : domain_summaries option) () =
+  ({ next_token = next_token_; domain_summaries = domain_summaries_ } : list_domains_response)
+
+let make_list_domains_request ?next_token:(next_token_ : next_token option)
+    ?max_results:(max_results_ : max_results_for_list_domain_fe option) () =
+  ({ next_token = next_token_; max_results = max_results_ } : list_domains_request)
+
+let make_delete_domain_request ~domain_id:(domain_id_ : domain_id) () =
+  ({ domain_id = domain_id_ } : delete_domain_request)
+
+let make_domain ?watchlist_details:(watchlist_details_ : watchlist_details option)
+    ?server_side_encryption_update_details:
+      (server_side_encryption_update_details_ : server_side_encryption_update_details option)
+    ?updated_at:(updated_at_ : timestamp option) ?created_at:(created_at_ : timestamp option)
+    ?server_side_encryption_configuration:
+      (server_side_encryption_configuration_ : server_side_encryption_configuration option)
+    ?domain_status:(domain_status_ : domain_status option)
+    ?description:(description_ : description option) ?name:(name_ : domain_name option)
+    ?arn:(arn_ : arn option) ?domain_id:(domain_id_ : domain_id option) () =
+  ({
+     watchlist_details = watchlist_details_;
+     server_side_encryption_update_details = server_side_encryption_update_details_;
+     updated_at = updated_at_;
+     created_at = created_at_;
+     server_side_encryption_configuration = server_side_encryption_configuration_;
+     domain_status = domain_status_;
+     description = description_;
+     name = name_;
+     arn = arn_;
+     domain_id = domain_id_;
+   }
+    : domain)
+
+let make_update_domain_response ?domain:(domain_ : domain option) () =
+  ({ domain = domain_ } : update_domain_response)
+
+let make_update_domain_request ?description:(description_ : description option)
+    ~server_side_encryption_configuration:
+      (server_side_encryption_configuration_ : server_side_encryption_configuration)
+    ~name:(name_ : domain_name) ~domain_id:(domain_id_ : domain_id) () =
+  ({
+     server_side_encryption_configuration = server_side_encryption_configuration_;
+     description = description_;
+     name = name_;
+     domain_id = domain_id_;
+   }
+    : update_domain_request)
+
+let make_describe_domain_response ?domain:(domain_ : domain option) () =
+  ({ domain = domain_ } : describe_domain_response)
+
+let make_describe_domain_request ~domain_id:(domain_id_ : domain_id) () =
+  ({ domain_id = domain_id_ } : describe_domain_request)
+
+let make_create_domain_response ?domain:(domain_ : domain option) () =
+  ({ domain = domain_ } : create_domain_response)
+
+let make_tag ~value:(value_ : tag_value) ~key:(key_ : tag_key) () =
+  ({ value = value_; key = key_ } : tag)
+
+let make_create_domain_request ?tags:(tags_ : tag_list option)
+    ?client_token:(client_token_ : client_token_string option)
+    ?description:(description_ : description option)
+    ~server_side_encryption_configuration:
+      (server_side_encryption_configuration_ : server_side_encryption_configuration)
+    ~name:(name_ : domain_name) () =
+  ({
+     tags = tags_;
+     client_token = client_token_;
+     server_side_encryption_configuration = server_side_encryption_configuration_;
+     description = description_;
+     name = name_;
+   }
+    : create_domain_request)
+
 let make_update_watchlist_response ?watchlist:(watchlist_ : watchlist option) () =
   ({ watchlist = watchlist_ } : update_watchlist_response)
 
@@ -61,9 +169,6 @@ let make_untag_resource_request ~tag_keys:(tag_keys_ : tag_key_list)
   ({ tag_keys = tag_keys_; resource_arn = resource_arn_ } : untag_resource_request)
 
 let make_tag_resource_response () = (() : unit)
-
-let make_tag ~value:(value_ : tag_value) ~key:(key_ : tag_key) () =
-  ({ value = value_; key = key_ } : tag)
 
 let make_tag_resource_request ~tags:(tags_ : tag_list)
     ~resource_arn:(resource_arn_ : amazon_resource_name) () =
@@ -507,108 +612,3 @@ let make_associate_fraudster_request ~fraudster_id:(fraudster_id_ : fraudster_id
     ~watchlist_id:(watchlist_id_ : watchlist_id) ~domain_id:(domain_id_ : domain_id) () =
   ({ fraudster_id = fraudster_id_; watchlist_id = watchlist_id_; domain_id = domain_id_ }
     : associate_fraudster_request)
-
-let make_server_side_encryption_configuration ~kms_key_id:(kms_key_id_ : kms_key_id) () =
-  ({ kms_key_id = kms_key_id_ } : server_side_encryption_configuration)
-
-let make_server_side_encryption_update_details ?message:(message_ : string_ option)
-    ?update_status:(update_status_ : server_side_encryption_update_status option)
-    ?old_kms_key_id:(old_kms_key_id_ : kms_key_id option) () =
-  ({ message = message_; update_status = update_status_; old_kms_key_id = old_kms_key_id_ }
-    : server_side_encryption_update_details)
-
-let make_domain ?watchlist_details:(watchlist_details_ : watchlist_details option)
-    ?server_side_encryption_update_details:
-      (server_side_encryption_update_details_ : server_side_encryption_update_details option)
-    ?updated_at:(updated_at_ : timestamp option) ?created_at:(created_at_ : timestamp option)
-    ?server_side_encryption_configuration:
-      (server_side_encryption_configuration_ : server_side_encryption_configuration option)
-    ?domain_status:(domain_status_ : domain_status option)
-    ?description:(description_ : description option) ?name:(name_ : domain_name option)
-    ?arn:(arn_ : arn option) ?domain_id:(domain_id_ : domain_id option) () =
-  ({
-     watchlist_details = watchlist_details_;
-     server_side_encryption_update_details = server_side_encryption_update_details_;
-     updated_at = updated_at_;
-     created_at = created_at_;
-     server_side_encryption_configuration = server_side_encryption_configuration_;
-     domain_status = domain_status_;
-     description = description_;
-     name = name_;
-     arn = arn_;
-     domain_id = domain_id_;
-   }
-    : domain)
-
-let make_update_domain_response ?domain:(domain_ : domain option) () =
-  ({ domain = domain_ } : update_domain_response)
-
-let make_update_domain_request ?description:(description_ : description option)
-    ~server_side_encryption_configuration:
-      (server_side_encryption_configuration_ : server_side_encryption_configuration)
-    ~name:(name_ : domain_name) ~domain_id:(domain_id_ : domain_id) () =
-  ({
-     server_side_encryption_configuration = server_side_encryption_configuration_;
-     description = description_;
-     name = name_;
-     domain_id = domain_id_;
-   }
-    : update_domain_request)
-
-let make_domain_summary ?watchlist_details:(watchlist_details_ : watchlist_details option)
-    ?server_side_encryption_update_details:
-      (server_side_encryption_update_details_ : server_side_encryption_update_details option)
-    ?updated_at:(updated_at_ : timestamp option) ?created_at:(created_at_ : timestamp option)
-    ?server_side_encryption_configuration:
-      (server_side_encryption_configuration_ : server_side_encryption_configuration option)
-    ?domain_status:(domain_status_ : domain_status option)
-    ?description:(description_ : description option) ?name:(name_ : domain_name option)
-    ?arn:(arn_ : arn option) ?domain_id:(domain_id_ : domain_id option) () =
-  ({
-     watchlist_details = watchlist_details_;
-     server_side_encryption_update_details = server_side_encryption_update_details_;
-     updated_at = updated_at_;
-     created_at = created_at_;
-     server_side_encryption_configuration = server_side_encryption_configuration_;
-     domain_status = domain_status_;
-     description = description_;
-     name = name_;
-     arn = arn_;
-     domain_id = domain_id_;
-   }
-    : domain_summary)
-
-let make_list_domains_response ?next_token:(next_token_ : string_ option)
-    ?domain_summaries:(domain_summaries_ : domain_summaries option) () =
-  ({ next_token = next_token_; domain_summaries = domain_summaries_ } : list_domains_response)
-
-let make_list_domains_request ?next_token:(next_token_ : next_token option)
-    ?max_results:(max_results_ : max_results_for_list_domain_fe option) () =
-  ({ next_token = next_token_; max_results = max_results_ } : list_domains_request)
-
-let make_describe_domain_response ?domain:(domain_ : domain option) () =
-  ({ domain = domain_ } : describe_domain_response)
-
-let make_describe_domain_request ~domain_id:(domain_id_ : domain_id) () =
-  ({ domain_id = domain_id_ } : describe_domain_request)
-
-let make_delete_domain_request ~domain_id:(domain_id_ : domain_id) () =
-  ({ domain_id = domain_id_ } : delete_domain_request)
-
-let make_create_domain_response ?domain:(domain_ : domain option) () =
-  ({ domain = domain_ } : create_domain_response)
-
-let make_create_domain_request ?tags:(tags_ : tag_list option)
-    ?client_token:(client_token_ : client_token_string option)
-    ?description:(description_ : description option)
-    ~server_side_encryption_configuration:
-      (server_side_encryption_configuration_ : server_side_encryption_configuration)
-    ~name:(name_ : domain_name) () =
-  ({
-     tags = tags_;
-     client_token = client_token_;
-     server_side_encryption_configuration = server_side_encryption_configuration_;
-     description = description_;
-     name = name_;
-   }
-    : create_domain_request)

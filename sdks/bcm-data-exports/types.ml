@@ -451,8 +451,6 @@ type nonrec delete_export_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec data_export = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
 type nonrec create_export_response = {
   export_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) for this export."]
 }
@@ -469,3 +467,5 @@ type nonrec create_export_request = {
          configuration."]
 }
 [@@ocaml.doc ""]
+
+type nonrec data_export = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]

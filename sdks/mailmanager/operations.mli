@@ -3,12 +3,12 @@ open Types
 module Errors : sig
   type t =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
+    | `AccessDeniedException of access_denied_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ValidationException of validation_exception
     | `ThrottlingException of throttling_exception
-    | `AccessDeniedException of access_denied_exception ]
+    | `ValidationException of validation_exception
+    | `ConflictException of conflict_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
 
   val error_to_string : t -> string
 end
@@ -830,6 +830,33 @@ end
   "Creates an Add On instance for the subscription indicated in the request. The resulting Amazon \
    Resource Name (ARN) can be used in a conditional statement for a rule set or traffic policy."]
 
+module GetAddonInstance : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (get_addon_instance_request, get_addon_instance_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_addon_instance_request ->
+    (get_addon_instance_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_addon_instance_request ->
+    ( get_addon_instance_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Gets detailed information about an Add On instance."]
+
 module DeleteAddonInstance : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -859,33 +886,6 @@ module DeleteAddonInstance : sig
     result
 end
 [@@ocaml.doc "Deletes an Add On instance."]
-
-module GetAddonInstance : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (get_addon_instance_request, get_addon_instance_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_addon_instance_request ->
-    (get_addon_instance_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_addon_instance_request ->
-    ( get_addon_instance_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Gets detailed information about an Add On instance."]
 
 module ListAddonInstances : sig
   type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]
@@ -964,36 +964,6 @@ end
    additional pricing. The subscription can then be used to create an instance for use in rule \
    sets or traffic policies."]
 
-module DeleteAddonSubscription : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( delete_addon_subscription_request,
-      delete_addon_subscription_response,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_addon_subscription_request ->
-    (delete_addon_subscription_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_addon_subscription_request ->
-    ( delete_addon_subscription_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Deletes an Add On subscription."]
-
 module GetAddonSubscription : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1023,6 +993,36 @@ module GetAddonSubscription : sig
     result
 end
 [@@ocaml.doc "Gets detailed information about an Add On subscription."]
+
+module DeleteAddonSubscription : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( delete_addon_subscription_request,
+      delete_addon_subscription_response,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_addon_subscription_request ->
+    (delete_addon_subscription_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_addon_subscription_request ->
+    ( delete_addon_subscription_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Deletes an Add On subscription."]
 
 module ListAddonSubscriptions : sig
   type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]
@@ -1102,35 +1102,6 @@ module CreateAddressList : sig
 end
 [@@ocaml.doc "Creates a new address list."]
 
-module DeleteAddressList : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (delete_address_list_request, delete_address_list_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_address_list_request ->
-    (delete_address_list_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_address_list_request ->
-    ( delete_address_list_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Deletes an address list."]
-
 module GetAddressList : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1159,6 +1130,35 @@ module GetAddressList : sig
     result
 end
 [@@ocaml.doc "Fetch attributes of an address list."]
+
+module DeleteAddressList : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (delete_address_list_request, delete_address_list_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_address_list_request ->
+    (delete_address_list_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_address_list_request ->
+    ( delete_address_list_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Deletes an address list."]
 
 module ListAddressLists : sig
   type errors =
@@ -1234,6 +1234,32 @@ module CreateArchive : sig
 end
 [@@ocaml.doc "Creates a new email archive resource for storing and retaining emails."]
 
+module GetArchive : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (get_archive_request, get_archive_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_archive_request ->
+    (get_archive_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_archive_request ->
+    (get_archive_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc "Retrieves the full details and current state of a specified email archive."]
+
 module DeleteArchive : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1264,32 +1290,6 @@ end
    this state, no new emails can be added, and existing archived emails become inaccessible \
    (search, export, download). The archive and all of its contents will be permanently deleted 30 \
    days after entering the pending deletion state, regardless of the configured retention period."]
-
-module GetArchive : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation : (get_archive_request, get_archive_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_archive_request ->
-    (get_archive_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_archive_request ->
-    (get_archive_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc "Retrieves the full details and current state of a specified email archive."]
 
 module ListArchives : sig
   type errors =
@@ -1390,6 +1390,33 @@ module CreateIngressPoint : sig
 end
 [@@ocaml.doc "Provision a new ingress endpoint resource."]
 
+module GetIngressPoint : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (get_ingress_point_request, get_ingress_point_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_ingress_point_request ->
+    (get_ingress_point_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_ingress_point_request ->
+    ( get_ingress_point_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Fetch ingress endpoint resource attributes."]
+
 module DeleteIngressPoint : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1417,33 +1444,6 @@ module DeleteIngressPoint : sig
     result
 end
 [@@ocaml.doc "Delete an ingress endpoint resource."]
-
-module GetIngressPoint : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (get_ingress_point_request, get_ingress_point_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_ingress_point_request ->
-    (get_ingress_point_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_ingress_point_request ->
-    ( get_ingress_point_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Fetch ingress endpoint resource attributes."]
 
 module ListIngressPoints : sig
   type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]
@@ -1542,6 +1542,28 @@ end
   "Creates a relay resource which can be used in rules to relay incoming emails to defined relay \
    destinations."]
 
+module GetRelay : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (get_relay_request, get_relay_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t -> get_relay_request -> (get_relay_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_relay_request ->
+    (get_relay_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc "Fetch the relay resource and it's attributes."]
+
 module DeleteRelay : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1566,28 +1588,6 @@ module DeleteRelay : sig
     (delete_relay_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Deletes an existing relay resource."]
-
-module GetRelay : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation : (get_relay_request, get_relay_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t -> get_relay_request -> (get_relay_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_relay_request ->
-    (get_relay_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc "Fetch the relay resource and it's attributes."]
 
 module ListRelays : sig
   type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]
@@ -1680,6 +1680,30 @@ module CreateRuleSet : sig
 end
 [@@ocaml.doc "Provision a new rule set."]
 
+module GetRuleSet : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (get_rule_set_request, get_rule_set_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_rule_set_request ->
+    (get_rule_set_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_rule_set_request ->
+    (get_rule_set_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc "Fetch attributes of a rule set."]
+
 module DeleteRuleSet : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1706,30 +1730,6 @@ module DeleteRuleSet : sig
     result
 end
 [@@ocaml.doc "Delete a rule set."]
-
-module GetRuleSet : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation : (get_rule_set_request, get_rule_set_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_rule_set_request ->
-    (get_rule_set_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_rule_set_request ->
-    (get_rule_set_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc "Fetch attributes of a rule set."]
 
 module ListRuleSets : sig
   type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]
@@ -1830,6 +1830,33 @@ module CreateTrafficPolicy : sig
 end
 [@@ocaml.doc "Provision a new traffic policy resource."]
 
+module GetTrafficPolicy : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (get_traffic_policy_request, get_traffic_policy_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_traffic_policy_request ->
+    (get_traffic_policy_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_traffic_policy_request ->
+    ( get_traffic_policy_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Fetch attributes of a traffic policy resource."]
+
 module DeleteTrafficPolicy : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1860,33 +1887,6 @@ module DeleteTrafficPolicy : sig
     result
 end
 [@@ocaml.doc "Delete a traffic policy resource."]
-
-module GetTrafficPolicy : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (get_traffic_policy_request, get_traffic_policy_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_traffic_policy_request ->
-    (get_traffic_policy_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_traffic_policy_request ->
-    ( get_traffic_policy_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Fetch attributes of a traffic policy resource."]
 
 module ListTrafficPolicies : sig
   type errors = [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ]

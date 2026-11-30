@@ -1384,6 +1384,214 @@ type nonrec transformer_job_status =
 
 type nonrec transformer_job_id = string [@@ocaml.doc ""]
 
+type nonrec page_token = string [@@ocaml.doc ""]
+
+type nonrec list_transformers_response = {
+  next_token : page_token option;
+      [@ocaml.doc
+        "When additional results are obtained from the command, a [NextToken] parameter is \
+         returned in the output. You can then pass the [NextToken] parameter in a subsequent \
+         command to continue listing additional resources."]
+  transformers : transformer_list;
+      [@ocaml.doc
+        "Returns an array of one or more transformer objects.\n\n\
+        \ For each transformer, a {!type-transformer_summary} object is returned. The \
+         {!type-transformer_summary} contains all the details for a specific transformer."]
+}
+[@@ocaml.doc ""]
+
+type nonrec max_results = int [@@ocaml.doc ""]
+
+type nonrec list_transformers_request = {
+  max_results : max_results option;
+      [@ocaml.doc "Specifies the number of items to return for the API response."]
+  next_token : page_token option;
+      [@ocaml.doc
+        "When additional results are obtained from the command, a [NextToken] parameter is \
+         returned in the output. You can then pass the [NextToken] parameter in a subsequent \
+         command to continue listing additional resources."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_transformer_request = {
+  transformer_id : transformer_id;
+      [@ocaml.doc "Specifies the system-assigned unique identifier for the transformer."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_transformer_response = {
+  sample_documents : sample_documents option;
+      [@ocaml.doc
+        "Returns a structure that contains the Amazon S3 bucket and an array of the corresponding \
+         keys used to identify the location for your sample documents."]
+  output_conversion : output_conversion option;
+      [@ocaml.doc
+        "Returns the {!type-output_conversion} object, which contains the format options for the \
+         outbound transformation."]
+  mapping : mapping option;
+      [@ocaml.doc
+        "Returns the structure that contains the mapping template and its language (either XSLT or \
+         JSONATA)."]
+  input_conversion : input_conversion option;
+      [@ocaml.doc
+        "Returns the {!type-input_conversion} object, which contains the format options for the \
+         inbound transformation."]
+  sample_document : file_location option;
+      [@ocaml.doc
+        "Returns a sample EDI document that is used by a transformer as a guide for processing the \
+         EDI data."]
+  edi_type : edi_type option;
+      [@ocaml.doc
+        "Returns the details for the EDI standard that is being used for the transformer. \
+         Currently, only X12 is supported. X12 is a set of standards and corresponding messages \
+         that define specific business documents."]
+  mapping_template : mapping_template option;
+      [@ocaml.doc
+        "Returns the mapping template for the transformer. This template is used to map the parsed \
+         EDI file using JSONata or XSLT."]
+  file_format : file_format option;
+      [@ocaml.doc
+        "Returns that the currently supported file formats for EDI transformations are [JSON] and \
+         [XML]."]
+  modified_at : modified_date option;
+      [@ocaml.doc "Returns a timestamp for last time the transformer was modified."]
+  created_at : created_date;
+      [@ocaml.doc "Returns a timestamp for creation date and time of the transformer."]
+  status : transformer_status;
+      [@ocaml.doc
+        "Returns the state of the newly created transformer. The transformer can be either \
+         [active] or [inactive]. For the transformer to be used in a capability, its status must \
+         [active]."]
+  name : transformer_name; [@ocaml.doc "Returns the name of the transformer, used to identify it."]
+  transformer_arn : resource_arn;
+      [@ocaml.doc
+        "Returns an Amazon Resource Name (ARN) for a specific Amazon Web Services resource, such \
+         as a capability, partnership, profile, or transformer."]
+  transformer_id : transformer_id;
+      [@ocaml.doc "Returns the system-assigned unique identifier for the transformer."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_transformer_request = {
+  transformer_id : transformer_id;
+      [@ocaml.doc "Specifies the system-assigned unique identifier for the transformer."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_transformer_response = {
+  sample_documents : sample_documents option;
+      [@ocaml.doc
+        "Returns a structure that contains the Amazon S3 bucket and an array of the corresponding \
+         keys used to identify the location for your sample documents."]
+  output_conversion : output_conversion option;
+      [@ocaml.doc
+        "Returns the {!type-output_conversion} object, which contains the format options for the \
+         outbound transformation."]
+  mapping : mapping option;
+      [@ocaml.doc
+        "Returns the structure that contains the mapping template and its language (either XSLT or \
+         JSONATA)."]
+  input_conversion : input_conversion option;
+      [@ocaml.doc
+        "Returns the {!type-input_conversion} object, which contains the format options for the \
+         inbound transformation."]
+  sample_document : file_location option;
+      [@ocaml.doc
+        "Returns a sample EDI document that is used by a transformer as a guide for processing the \
+         EDI data."]
+  edi_type : edi_type option;
+      [@ocaml.doc
+        "Returns the details for the EDI standard that is being used for the transformer. \
+         Currently, only X12 is supported. X12 is a set of standards and corresponding messages \
+         that define specific business documents."]
+  mapping_template : mapping_template option;
+      [@ocaml.doc
+        "Returns the mapping template for the transformer. This template is used to map the parsed \
+         EDI file using JSONata or XSLT."]
+  file_format : file_format option;
+      [@ocaml.doc
+        "Returns that the currently supported file formats for EDI transformations are [JSON] and \
+         [XML]."]
+  created_at : created_date;
+      [@ocaml.doc "Returns a timestamp for creation date and time of the transformer."]
+  status : transformer_status;
+      [@ocaml.doc
+        "Returns the state of the newly created transformer. The transformer can be either \
+         [active] or [inactive]. For the transformer to be used in a capability, its status must \
+         [active]."]
+  name : transformer_name; [@ocaml.doc "Returns the name of the transformer, used to identify it."]
+  transformer_arn : resource_arn;
+      [@ocaml.doc
+        "Returns an Amazon Resource Name (ARN) for a specific Amazon Web Services resource, such \
+         as a capability, partnership, profile, or transformer."]
+  transformer_id : transformer_id;
+      [@ocaml.doc "Returns the system-assigned unique identifier for the transformer."]
+}
+[@@ocaml.doc ""]
+
+type nonrec tag_value = string [@@ocaml.doc ""]
+
+type nonrec tag = {
+  value : tag_value;
+      [@ocaml.doc "Contains one or more values that you assigned to the key name that you create."]
+  key : tag_key; [@ocaml.doc "Specifies the name assigned to the tag that you create."]
+}
+[@@ocaml.doc
+  "Creates a key-value pair for a specific resource. Tags are metadata that you can use to search \
+   for and group a resource for various purposes. You can apply tags to capabilities, \
+   partnerships, profiles and transformers. A tag key can take more than one value. For example, \
+   to group capabilities for accounting purposes, you might create a tag called [Group] and assign \
+   the values [Research] and [Accounting] to that group."]
+
+type nonrec tag_list = tag list [@@ocaml.doc ""]
+
+type nonrec create_transformer_request = {
+  sample_documents : sample_documents option;
+      [@ocaml.doc
+        "Specify a structure that contains the Amazon S3 bucket and an array of the corresponding \
+         keys used to identify the location for your sample documents."]
+  output_conversion : output_conversion option;
+      [@ocaml.doc
+        "A structure that contains the {!type-output_conversion} object, which contains the format \
+         options for the outbound transformation."]
+  mapping : mapping option;
+      [@ocaml.doc
+        "Specify the structure that contains the mapping template and its language (either XSLT or \
+         JSONATA)."]
+  input_conversion : input_conversion option;
+      [@ocaml.doc
+        "Specify the {!type-input_conversion} object, which contains the format options for the \
+         inbound transformation."]
+  sample_document : file_location option;
+      [@ocaml.doc
+        "Specifies a sample EDI document that is used by a transformer as a guide for processing \
+         the EDI data."]
+  edi_type : edi_type option;
+      [@ocaml.doc
+        "Specifies the details for the EDI standard that is being used for the transformer. \
+         Currently, only X12 is supported. X12 is a set of standards and corresponding messages \
+         that define specific business documents."]
+  mapping_template : mapping_template option;
+      [@ocaml.doc
+        "Specifies the mapping template for the transformer. This template is used to map the \
+         parsed EDI file using JSONata or XSLT.\n\n\
+        \  This parameter is available for backwards compatibility. Use the {{: \
+         https://docs.aws.amazon.com/b2bi/latest/APIReference/API_Mapping.html }Mapping} data type \
+         instead."]
+  file_format : file_format option;
+      [@ocaml.doc
+        "Specifies that the currently supported file formats for EDI transformations are [JSON] \
+         and [XML]."]
+  tags : tag_list option;
+      [@ocaml.doc
+        "Specifies the key-value pairs assigned to ARNs that you can use to group and search for \
+         resources by type. You can attach this metadata to resources (capabilities, partnerships, \
+         and so on) for any purpose."]
+  client_token : Smaws_Lib.Smithy_api.Types.string_ option; [@ocaml.doc "Reserved for future use."]
+  name : transformer_name; [@ocaml.doc "Specifies the name of the transformer, used to identify it."]
+}
+[@@ocaml.doc ""]
+
 type nonrec transformer = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec parsed_split_file_contents_list = Smaws_Lib.Smithy_api.Types.string_ list
@@ -1539,22 +1747,6 @@ type nonrec template_details =
 [@@ocaml.doc
   "A data structure that contains the information to use when generating a mapping template."]
 
-type nonrec tag_value = string [@@ocaml.doc ""]
-
-type nonrec tag = {
-  value : tag_value;
-      [@ocaml.doc "Contains one or more values that you assigned to the key name that you create."]
-  key : tag_key; [@ocaml.doc "Specifies the name assigned to the tag that you create."]
-}
-[@@ocaml.doc
-  "Creates a key-value pair for a specific resource. Tags are metadata that you can use to search \
-   for and group a resource for various purposes. You can apply tags to capabilities, \
-   partnerships, profiles and transformers. A tag key can take more than one value. For example, \
-   to group capabilities for accounting purposes, you might create a tag called [Group] and assign \
-   the values [Research] and [Accounting] to that group."]
-
-type nonrec tag_list = tag list [@@ocaml.doc ""]
-
 type nonrec tag_resource_request = {
   tags : tag_list;
       [@ocaml.doc
@@ -1613,6 +1805,97 @@ type nonrec profile_summary = {
 
 type nonrec profile_list = profile_summary list [@@ocaml.doc ""]
 
+type nonrec list_profiles_response = {
+  next_token : page_token option;
+      [@ocaml.doc
+        "When additional results are obtained from the command, a [NextToken] parameter is \
+         returned in the output. You can then pass the [NextToken] parameter in a subsequent \
+         command to continue listing additional resources."]
+  profiles : profile_list; [@ocaml.doc "Returns an array of {!type-profile_summary} objects."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_profiles_request = {
+  max_results : max_results option;
+      [@ocaml.doc "Specifies the maximum number of profiles to return."]
+  next_token : page_token option;
+      [@ocaml.doc
+        "When additional results are obtained from the command, a [NextToken] parameter is \
+         returned in the output. You can then pass the [NextToken] parameter in a subsequent \
+         command to continue listing additional resources."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_profile_request = {
+  profile_id : profile_id;
+      [@ocaml.doc "Specifies the unique, system-generated identifier for the profile."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_profile_response = {
+  modified_at : modified_date option;
+      [@ocaml.doc "Returns a timestamp for last time the profile was modified."]
+  created_at : created_date;
+      [@ocaml.doc "Returns a timestamp for creation date and time of the transformer."]
+  log_group_name : log_group_name option; [@ocaml.doc "Returns the name of the logging group."]
+  logging : logging option;
+      [@ocaml.doc "Returns whether or not logging is enabled for this profile."]
+  business_name : business_name;
+      [@ocaml.doc "Returns the name for the business associated with this profile."]
+  phone : phone; [@ocaml.doc "Returns the phone number associated with the profile."]
+  email : email option;
+      [@ocaml.doc "Returns the email address associated with this customer profile."]
+  name : profile_name; [@ocaml.doc "Returns the name of the profile, used to identify it."]
+  profile_arn : resource_arn;
+      [@ocaml.doc
+        "Returns an Amazon Resource Name (ARN) for a specific Amazon Web Services resource, such \
+         as a capability, partnership, profile, or transformer."]
+  profile_id : profile_id;
+      [@ocaml.doc "Returns the unique, system-generated identifier for the profile."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_profile_request = {
+  profile_id : profile_id;
+      [@ocaml.doc "Specifies the unique, system-generated identifier for the profile."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_profile_response = {
+  created_at : created_date;
+      [@ocaml.doc "Returns a timestamp representing the time the profile was created."]
+  log_group_name : log_group_name option; [@ocaml.doc "Returns the name of the logging group."]
+  logging : logging option;
+      [@ocaml.doc "Returns whether or not logging is turned on for this profile."]
+  email : email option;
+      [@ocaml.doc "Returns the email address associated with this customer profile."]
+  phone : phone; [@ocaml.doc "Returns the phone number associated with the profile."]
+  business_name : business_name;
+      [@ocaml.doc "Returns the name for the business associated with this profile."]
+  name : profile_name; [@ocaml.doc "Returns the name of the profile, used to identify it."]
+  profile_arn : resource_arn; [@ocaml.doc "Returns an Amazon Resource Name (ARN) for the profile."]
+  profile_id : profile_id;
+      [@ocaml.doc "Returns the unique, system-generated identifier for the profile."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_profile_request = {
+  tags : tag_list option;
+      [@ocaml.doc
+        "Specifies the key-value pairs assigned to ARNs that you can use to group and search for \
+         resources by type. You can attach this metadata to resources (capabilities, partnerships, \
+         and so on) for any purpose."]
+  client_token : Smaws_Lib.Smithy_api.Types.string_ option; [@ocaml.doc "Reserved for future use."]
+  logging : logging; [@ocaml.doc "Specifies whether or not logging is enabled for this profile."]
+  business_name : business_name;
+      [@ocaml.doc "Specifies the name for the business associated with this profile."]
+  phone : phone; [@ocaml.doc "Specifies the phone number associated with the profile."]
+  email : email option;
+      [@ocaml.doc "Specifies the email address associated with this customer profile."]
+  name : profile_name; [@ocaml.doc "Specifies the name of the profile."]
+}
+[@@ocaml.doc ""]
+
 type nonrec profile = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec partnership_summary = {
@@ -1642,82 +1925,6 @@ type nonrec partnership_summary = {
 
 type nonrec partnership_list = partnership_summary list [@@ocaml.doc ""]
 
-type nonrec partnership = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec page_token = string [@@ocaml.doc ""]
-
-type nonrec max_results = int [@@ocaml.doc ""]
-
-type nonrec mapping_type =
-  | XSLT [@ocaml.doc ""]
-  | JSONATA [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec list_transformers_response = {
-  next_token : page_token option;
-      [@ocaml.doc
-        "When additional results are obtained from the command, a [NextToken] parameter is \
-         returned in the output. You can then pass the [NextToken] parameter in a subsequent \
-         command to continue listing additional resources."]
-  transformers : transformer_list;
-      [@ocaml.doc
-        "Returns an array of one or more transformer objects.\n\n\
-        \ For each transformer, a {!type-transformer_summary} object is returned. The \
-         {!type-transformer_summary} contains all the details for a specific transformer."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_transformers_request = {
-  max_results : max_results option;
-      [@ocaml.doc "Specifies the number of items to return for the API response."]
-  next_token : page_token option;
-      [@ocaml.doc
-        "When additional results are obtained from the command, a [NextToken] parameter is \
-         returned in the output. You can then pass the [NextToken] parameter in a subsequent \
-         command to continue listing additional resources."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_tags_for_resource_response = {
-  tags : tag_list option;
-      [@ocaml.doc
-        "Returns the key-value pairs assigned to ARNs that you can use to group and search for \
-         resources by type. You can attach this metadata to resources (capabilities, partnerships, \
-         and so on) for any purpose."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_tags_for_resource_request = {
-  resource_ar_n : amazon_resource_name;
-      [@ocaml.doc
-        "Requests the tags associated with a particular Amazon Resource Name (ARN). An ARN is an \
-         identifier for a specific Amazon Web Services resource, such as a capability, \
-         partnership, profile, or transformer."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_profiles_response = {
-  next_token : page_token option;
-      [@ocaml.doc
-        "When additional results are obtained from the command, a [NextToken] parameter is \
-         returned in the output. You can then pass the [NextToken] parameter in a subsequent \
-         command to continue listing additional resources."]
-  profiles : profile_list; [@ocaml.doc "Returns an array of {!type-profile_summary} objects."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_profiles_request = {
-  max_results : max_results option;
-      [@ocaml.doc "Specifies the maximum number of profiles to return."]
-  next_token : page_token option;
-      [@ocaml.doc
-        "When additional results are obtained from the command, a [NextToken] parameter is \
-         returned in the output. You can then pass the [NextToken] parameter in a subsequent \
-         command to continue listing additional resources."]
-}
-[@@ocaml.doc ""]
-
 type nonrec list_partnerships_response = {
   next_token : page_token option;
       [@ocaml.doc
@@ -1740,6 +1947,122 @@ type nonrec list_partnerships_request = {
       [@ocaml.doc
         "Specifies the unique, system-generated identifier for the profile connected to this \
          partnership."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_partnership_request = {
+  partnership_id : partnership_id;
+      [@ocaml.doc "Specifies the unique, system-generated identifier for a partnership."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_partnership_response = {
+  modified_at : modified_date option;
+      [@ocaml.doc
+        "Returns a timestamp that identifies the most recent date and time that the partnership \
+         was modified."]
+  created_at : created_date;
+      [@ocaml.doc "Returns a timestamp for creation date and time of the partnership."]
+  trading_partner_id : trading_partner_id option;
+      [@ocaml.doc "Returns the unique identifier for the partner for this partnership."]
+  capability_options : capability_options option; [@ocaml.doc ""]
+  capabilities : partnership_capabilities option;
+      [@ocaml.doc "Returns one or more capabilities associated with this partnership."]
+  phone : phone option; [@ocaml.doc "Returns the phone number associated with the partnership."]
+  email : email option;
+      [@ocaml.doc "Returns the email address associated with this trading partner."]
+  name : partner_name option; [@ocaml.doc "Returns the display name of the partnership"]
+  partnership_arn : resource_arn;
+      [@ocaml.doc
+        "Returns an Amazon Resource Name (ARN) for a specific Amazon Web Services resource, such \
+         as a capability, partnership, profile, or transformer."]
+  partnership_id : partnership_id;
+      [@ocaml.doc "Returns the unique, system-generated identifier for a partnership."]
+  profile_id : profile_id;
+      [@ocaml.doc
+        "Returns the unique, system-generated identifier for the profile connected to this \
+         partnership."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_partnership_request = {
+  partnership_id : partnership_id;
+      [@ocaml.doc "Specifies the unique, system-generated identifier for a partnership."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_partnership_response = {
+  created_at : created_date;
+      [@ocaml.doc "Returns a timestamp for creation date and time of the partnership."]
+  trading_partner_id : trading_partner_id option;
+      [@ocaml.doc "Returns the unique, system-generated identifier for a trading partner."]
+  capability_options : capability_options option;
+      [@ocaml.doc
+        "Returns the structure that contains the details for the associated capabilities."]
+  capabilities : partnership_capabilities option;
+      [@ocaml.doc "Returns one or more capabilities associated with this partnership."]
+  phone : phone option; [@ocaml.doc "Returns the phone number associated with the partnership."]
+  email : email option;
+      [@ocaml.doc "Returns the email address associated with this trading partner."]
+  name : partner_name option; [@ocaml.doc "Returns a descriptive name for the partnership."]
+  partnership_arn : resource_arn;
+      [@ocaml.doc
+        "Returns an Amazon Resource Name (ARN) for a specific Amazon Web Services resource, such \
+         as a capability, partnership, profile, or transformer."]
+  partnership_id : partnership_id;
+      [@ocaml.doc "Returns the unique, system-generated identifier for a partnership."]
+  profile_id : profile_id;
+      [@ocaml.doc
+        "Returns the unique, system-generated identifier for the profile connected to this \
+         partnership."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_partnership_request = {
+  tags : tag_list option;
+      [@ocaml.doc
+        "Specifies the key-value pairs assigned to ARNs that you can use to group and search for \
+         resources by type. You can attach this metadata to resources (capabilities, partnerships, \
+         and so on) for any purpose."]
+  client_token : Smaws_Lib.Smithy_api.Types.string_ option; [@ocaml.doc "Reserved for future use."]
+  capability_options : capability_options option;
+      [@ocaml.doc
+        "Specify the structure that contains the details for the associated capabilities."]
+  capabilities : partnership_capabilities;
+      [@ocaml.doc "Specifies a list of the capabilities associated with this partnership."]
+  phone : phone option; [@ocaml.doc "Specifies the phone number associated with the partnership."]
+  email : email; [@ocaml.doc "Specifies the email address associated with this trading partner."]
+  name : partner_name; [@ocaml.doc "Specifies a descriptive name for the partnership."]
+  profile_id : profile_id;
+      [@ocaml.doc
+        "Specifies the unique, system-generated identifier for the profile connected to this \
+         partnership."]
+}
+[@@ocaml.doc ""]
+
+type nonrec partnership = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec mapping_type =
+  | XSLT [@ocaml.doc ""]
+  | JSONATA [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec list_tags_for_resource_response = {
+  tags : tag_list option;
+      [@ocaml.doc
+        "Returns the key-value pairs assigned to ARNs that you can use to group and search for \
+         resources by type. You can attach this metadata to resources (capabilities, partnerships, \
+         and so on) for any purpose."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_tags_for_resource_request = {
+  resource_ar_n : amazon_resource_name;
+      [@ocaml.doc
+        "Requests the tags associated with a particular Amazon Resource Name (ARN). An ARN is an \
+         identifier for a specific Amazon Web Services resource, such as a capability, \
+         partnership, profile, or transformer."]
 }
 [@@ocaml.doc ""]
 
@@ -1784,65 +2107,6 @@ type nonrec list_capabilities_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec get_transformer_response = {
-  sample_documents : sample_documents option;
-      [@ocaml.doc
-        "Returns a structure that contains the Amazon S3 bucket and an array of the corresponding \
-         keys used to identify the location for your sample documents."]
-  output_conversion : output_conversion option;
-      [@ocaml.doc
-        "Returns the {!type-output_conversion} object, which contains the format options for the \
-         outbound transformation."]
-  mapping : mapping option;
-      [@ocaml.doc
-        "Returns the structure that contains the mapping template and its language (either XSLT or \
-         JSONATA)."]
-  input_conversion : input_conversion option;
-      [@ocaml.doc
-        "Returns the {!type-input_conversion} object, which contains the format options for the \
-         inbound transformation."]
-  sample_document : file_location option;
-      [@ocaml.doc
-        "Returns a sample EDI document that is used by a transformer as a guide for processing the \
-         EDI data."]
-  edi_type : edi_type option;
-      [@ocaml.doc
-        "Returns the details for the EDI standard that is being used for the transformer. \
-         Currently, only X12 is supported. X12 is a set of standards and corresponding messages \
-         that define specific business documents."]
-  mapping_template : mapping_template option;
-      [@ocaml.doc
-        "Returns the mapping template for the transformer. This template is used to map the parsed \
-         EDI file using JSONata or XSLT."]
-  file_format : file_format option;
-      [@ocaml.doc
-        "Returns that the currently supported file formats for EDI transformations are [JSON] and \
-         [XML]."]
-  modified_at : modified_date option;
-      [@ocaml.doc "Returns a timestamp for last time the transformer was modified."]
-  created_at : created_date;
-      [@ocaml.doc "Returns a timestamp for creation date and time of the transformer."]
-  status : transformer_status;
-      [@ocaml.doc
-        "Returns the state of the newly created transformer. The transformer can be either \
-         [active] or [inactive]. For the transformer to be used in a capability, its status must \
-         [active]."]
-  name : transformer_name; [@ocaml.doc "Returns the name of the transformer, used to identify it."]
-  transformer_arn : resource_arn;
-      [@ocaml.doc
-        "Returns an Amazon Resource Name (ARN) for a specific Amazon Web Services resource, such \
-         as a capability, partnership, profile, or transformer."]
-  transformer_id : transformer_id;
-      [@ocaml.doc "Returns the system-assigned unique identifier for the transformer."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_transformer_request = {
-  transformer_id : transformer_id;
-      [@ocaml.doc "Specifies the system-assigned unique identifier for the transformer."]
-}
-[@@ocaml.doc ""]
-
 type nonrec get_transformer_job_response = {
   message : Smaws_Lib.Smithy_api.Types.string_ option;
       [@ocaml.doc
@@ -1865,70 +2129,6 @@ type nonrec get_transformer_job_request = {
       [@ocaml.doc "Specifies the system-assigned unique identifier for the transformer."]
   transformer_job_id : transformer_job_id;
       [@ocaml.doc "Specifies the unique, system-generated identifier for a transformer run."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_profile_response = {
-  modified_at : modified_date option;
-      [@ocaml.doc "Returns a timestamp for last time the profile was modified."]
-  created_at : created_date;
-      [@ocaml.doc "Returns a timestamp for creation date and time of the transformer."]
-  log_group_name : log_group_name option; [@ocaml.doc "Returns the name of the logging group."]
-  logging : logging option;
-      [@ocaml.doc "Returns whether or not logging is enabled for this profile."]
-  business_name : business_name;
-      [@ocaml.doc "Returns the name for the business associated with this profile."]
-  phone : phone; [@ocaml.doc "Returns the phone number associated with the profile."]
-  email : email option;
-      [@ocaml.doc "Returns the email address associated with this customer profile."]
-  name : profile_name; [@ocaml.doc "Returns the name of the profile, used to identify it."]
-  profile_arn : resource_arn;
-      [@ocaml.doc
-        "Returns an Amazon Resource Name (ARN) for a specific Amazon Web Services resource, such \
-         as a capability, partnership, profile, or transformer."]
-  profile_id : profile_id;
-      [@ocaml.doc "Returns the unique, system-generated identifier for the profile."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_profile_request = {
-  profile_id : profile_id;
-      [@ocaml.doc "Specifies the unique, system-generated identifier for the profile."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_partnership_response = {
-  modified_at : modified_date option;
-      [@ocaml.doc
-        "Returns a timestamp that identifies the most recent date and time that the partnership \
-         was modified."]
-  created_at : created_date;
-      [@ocaml.doc "Returns a timestamp for creation date and time of the partnership."]
-  trading_partner_id : trading_partner_id option;
-      [@ocaml.doc "Returns the unique identifier for the partner for this partnership."]
-  capability_options : capability_options option; [@ocaml.doc ""]
-  capabilities : partnership_capabilities option;
-      [@ocaml.doc "Returns one or more capabilities associated with this partnership."]
-  phone : phone option; [@ocaml.doc "Returns the phone number associated with the partnership."]
-  email : email option;
-      [@ocaml.doc "Returns the email address associated with this trading partner."]
-  name : partner_name option; [@ocaml.doc "Returns the display name of the partnership"]
-  partnership_arn : resource_arn;
-      [@ocaml.doc
-        "Returns an Amazon Resource Name (ARN) for a specific Amazon Web Services resource, such \
-         as a capability, partnership, profile, or transformer."]
-  partnership_id : partnership_id;
-      [@ocaml.doc "Returns the unique, system-generated identifier for a partnership."]
-  profile_id : profile_id;
-      [@ocaml.doc
-        "Returns the unique, system-generated identifier for the profile connected to this \
-         partnership."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_partnership_request = {
-  partnership_id : partnership_id;
-      [@ocaml.doc "Specifies the unique, system-generated identifier for a partnership."]
 }
 [@@ocaml.doc ""]
 
@@ -1987,125 +2187,9 @@ type nonrec generate_mapping_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec delete_transformer_request = {
-  transformer_id : transformer_id;
-      [@ocaml.doc "Specifies the system-assigned unique identifier for the transformer."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_profile_request = {
-  profile_id : profile_id;
-      [@ocaml.doc "Specifies the unique, system-generated identifier for the profile."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_partnership_request = {
-  partnership_id : partnership_id;
-      [@ocaml.doc "Specifies the unique, system-generated identifier for a partnership."]
-}
-[@@ocaml.doc ""]
-
 type nonrec delete_capability_request = {
   capability_id : capability_id;
       [@ocaml.doc "Specifies a system-assigned unique identifier for the capability."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_transformer_response = {
-  sample_documents : sample_documents option;
-      [@ocaml.doc
-        "Returns a structure that contains the Amazon S3 bucket and an array of the corresponding \
-         keys used to identify the location for your sample documents."]
-  output_conversion : output_conversion option;
-      [@ocaml.doc
-        "Returns the {!type-output_conversion} object, which contains the format options for the \
-         outbound transformation."]
-  mapping : mapping option;
-      [@ocaml.doc
-        "Returns the structure that contains the mapping template and its language (either XSLT or \
-         JSONATA)."]
-  input_conversion : input_conversion option;
-      [@ocaml.doc
-        "Returns the {!type-input_conversion} object, which contains the format options for the \
-         inbound transformation."]
-  sample_document : file_location option;
-      [@ocaml.doc
-        "Returns a sample EDI document that is used by a transformer as a guide for processing the \
-         EDI data."]
-  edi_type : edi_type option;
-      [@ocaml.doc
-        "Returns the details for the EDI standard that is being used for the transformer. \
-         Currently, only X12 is supported. X12 is a set of standards and corresponding messages \
-         that define specific business documents."]
-  mapping_template : mapping_template option;
-      [@ocaml.doc
-        "Returns the mapping template for the transformer. This template is used to map the parsed \
-         EDI file using JSONata or XSLT."]
-  file_format : file_format option;
-      [@ocaml.doc
-        "Returns that the currently supported file formats for EDI transformations are [JSON] and \
-         [XML]."]
-  created_at : created_date;
-      [@ocaml.doc "Returns a timestamp for creation date and time of the transformer."]
-  status : transformer_status;
-      [@ocaml.doc
-        "Returns the state of the newly created transformer. The transformer can be either \
-         [active] or [inactive]. For the transformer to be used in a capability, its status must \
-         [active]."]
-  name : transformer_name; [@ocaml.doc "Returns the name of the transformer, used to identify it."]
-  transformer_arn : resource_arn;
-      [@ocaml.doc
-        "Returns an Amazon Resource Name (ARN) for a specific Amazon Web Services resource, such \
-         as a capability, partnership, profile, or transformer."]
-  transformer_id : transformer_id;
-      [@ocaml.doc "Returns the system-assigned unique identifier for the transformer."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_transformer_request = {
-  sample_documents : sample_documents option;
-      [@ocaml.doc
-        "Specify a structure that contains the Amazon S3 bucket and an array of the corresponding \
-         keys used to identify the location for your sample documents."]
-  output_conversion : output_conversion option;
-      [@ocaml.doc
-        "A structure that contains the {!type-output_conversion} object, which contains the format \
-         options for the outbound transformation."]
-  mapping : mapping option;
-      [@ocaml.doc
-        "Specify the structure that contains the mapping template and its language (either XSLT or \
-         JSONATA)."]
-  input_conversion : input_conversion option;
-      [@ocaml.doc
-        "Specify the {!type-input_conversion} object, which contains the format options for the \
-         inbound transformation."]
-  sample_document : file_location option;
-      [@ocaml.doc
-        "Specifies a sample EDI document that is used by a transformer as a guide for processing \
-         the EDI data."]
-  edi_type : edi_type option;
-      [@ocaml.doc
-        "Specifies the details for the EDI standard that is being used for the transformer. \
-         Currently, only X12 is supported. X12 is a set of standards and corresponding messages \
-         that define specific business documents."]
-  mapping_template : mapping_template option;
-      [@ocaml.doc
-        "Specifies the mapping template for the transformer. This template is used to map the \
-         parsed EDI file using JSONata or XSLT.\n\n\
-        \  This parameter is available for backwards compatibility. Use the {{: \
-         https://docs.aws.amazon.com/b2bi/latest/APIReference/API_Mapping.html }Mapping} data type \
-         instead."]
-  file_format : file_format option;
-      [@ocaml.doc
-        "Specifies that the currently supported file formats for EDI transformations are [JSON] \
-         and [XML]."]
-  tags : tag_list option;
-      [@ocaml.doc
-        "Specifies the key-value pairs assigned to ARNs that you can use to group and search for \
-         resources by type. You can attach this metadata to resources (capabilities, partnerships, \
-         and so on) for any purpose."]
-  client_token : Smaws_Lib.Smithy_api.Types.string_ option; [@ocaml.doc "Reserved for future use."]
-  name : transformer_name; [@ocaml.doc "Specifies the name of the transformer, used to identify it."]
 }
 [@@ocaml.doc ""]
 
@@ -2125,90 +2209,6 @@ type nonrec create_starter_mapping_template_request = {
   output_sample_location : s3_location option;
       [@ocaml.doc
         "Specify the location of the sample EDI file that is used to generate the mapping template."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_profile_response = {
-  created_at : created_date;
-      [@ocaml.doc "Returns a timestamp representing the time the profile was created."]
-  log_group_name : log_group_name option; [@ocaml.doc "Returns the name of the logging group."]
-  logging : logging option;
-      [@ocaml.doc "Returns whether or not logging is turned on for this profile."]
-  email : email option;
-      [@ocaml.doc "Returns the email address associated with this customer profile."]
-  phone : phone; [@ocaml.doc "Returns the phone number associated with the profile."]
-  business_name : business_name;
-      [@ocaml.doc "Returns the name for the business associated with this profile."]
-  name : profile_name; [@ocaml.doc "Returns the name of the profile, used to identify it."]
-  profile_arn : resource_arn; [@ocaml.doc "Returns an Amazon Resource Name (ARN) for the profile."]
-  profile_id : profile_id;
-      [@ocaml.doc "Returns the unique, system-generated identifier for the profile."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_profile_request = {
-  tags : tag_list option;
-      [@ocaml.doc
-        "Specifies the key-value pairs assigned to ARNs that you can use to group and search for \
-         resources by type. You can attach this metadata to resources (capabilities, partnerships, \
-         and so on) for any purpose."]
-  client_token : Smaws_Lib.Smithy_api.Types.string_ option; [@ocaml.doc "Reserved for future use."]
-  logging : logging; [@ocaml.doc "Specifies whether or not logging is enabled for this profile."]
-  business_name : business_name;
-      [@ocaml.doc "Specifies the name for the business associated with this profile."]
-  phone : phone; [@ocaml.doc "Specifies the phone number associated with the profile."]
-  email : email option;
-      [@ocaml.doc "Specifies the email address associated with this customer profile."]
-  name : profile_name; [@ocaml.doc "Specifies the name of the profile."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_partnership_response = {
-  created_at : created_date;
-      [@ocaml.doc "Returns a timestamp for creation date and time of the partnership."]
-  trading_partner_id : trading_partner_id option;
-      [@ocaml.doc "Returns the unique, system-generated identifier for a trading partner."]
-  capability_options : capability_options option;
-      [@ocaml.doc
-        "Returns the structure that contains the details for the associated capabilities."]
-  capabilities : partnership_capabilities option;
-      [@ocaml.doc "Returns one or more capabilities associated with this partnership."]
-  phone : phone option; [@ocaml.doc "Returns the phone number associated with the partnership."]
-  email : email option;
-      [@ocaml.doc "Returns the email address associated with this trading partner."]
-  name : partner_name option; [@ocaml.doc "Returns a descriptive name for the partnership."]
-  partnership_arn : resource_arn;
-      [@ocaml.doc
-        "Returns an Amazon Resource Name (ARN) for a specific Amazon Web Services resource, such \
-         as a capability, partnership, profile, or transformer."]
-  partnership_id : partnership_id;
-      [@ocaml.doc "Returns the unique, system-generated identifier for a partnership."]
-  profile_id : profile_id;
-      [@ocaml.doc
-        "Returns the unique, system-generated identifier for the profile connected to this \
-         partnership."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_partnership_request = {
-  tags : tag_list option;
-      [@ocaml.doc
-        "Specifies the key-value pairs assigned to ARNs that you can use to group and search for \
-         resources by type. You can attach this metadata to resources (capabilities, partnerships, \
-         and so on) for any purpose."]
-  client_token : Smaws_Lib.Smithy_api.Types.string_ option; [@ocaml.doc "Reserved for future use."]
-  capability_options : capability_options option;
-      [@ocaml.doc
-        "Specify the structure that contains the details for the associated capabilities."]
-  capabilities : partnership_capabilities;
-      [@ocaml.doc "Specifies a list of the capabilities associated with this partnership."]
-  phone : phone option; [@ocaml.doc "Specifies the phone number associated with the partnership."]
-  email : email; [@ocaml.doc "Specifies the email address associated with this trading partner."]
-  name : partner_name; [@ocaml.doc "Specifies a descriptive name for the partnership."]
-  profile_id : profile_id;
-      [@ocaml.doc
-        "Specifies the unique, system-generated identifier for the profile connected to this \
-         partnership."]
 }
 [@@ocaml.doc ""]
 

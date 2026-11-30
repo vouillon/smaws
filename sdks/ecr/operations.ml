@@ -2338,153 +2338,143 @@ end
 module Waiters = struct
   let rec jmespath_of_describe_image_scan_findings_response
       (x : describe_image_scan_findings_response) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "nextToken",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.next_token );
-        ( "imageScanFindings",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_image_scan_findings v)
-            x.image_scan_findings );
-        ( "imageScanStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_image_scan_status v)
-            x.image_scan_status );
-        ( "imageId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_image_identifier v) x.image_id );
-        ( "repositoryName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.repository_name );
-        ( "registryId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.registry_id );
+        Smaws_Lib.Waiter.Convert.optional "nextToken"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.next_token;
+        Smaws_Lib.Waiter.Convert.optional "imageScanFindings"
+          (fun v -> jmespath_of_image_scan_findings v)
+          x.image_scan_findings;
+        Smaws_Lib.Waiter.Convert.optional "imageScanStatus"
+          (fun v -> jmespath_of_image_scan_status v)
+          x.image_scan_status;
+        Smaws_Lib.Waiter.Convert.optional "imageId"
+          (fun v -> jmespath_of_image_identifier v)
+          x.image_id;
+        Smaws_Lib.Waiter.Convert.optional "repositoryName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.repository_name;
+        Smaws_Lib.Waiter.Convert.optional "registryId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.registry_id;
       ]
 
   and jmespath_of_image_scan_findings (x : image_scan_findings) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "enhancedFindings",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_enhanced_image_scan_finding_list v)
-            x.enhanced_findings );
-        ( "findings",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_image_scan_finding_list v)
-            x.findings );
-        ( "findingSeverityCounts",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_finding_severity_counts v)
-            x.finding_severity_counts );
-        ( "vulnerabilitySourceUpdatedAt",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.vulnerability_source_updated_at );
-        ( "imageScanCompletedAt",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.image_scan_completed_at );
+        Smaws_Lib.Waiter.Convert.optional "enhancedFindings"
+          (fun v -> jmespath_of_enhanced_image_scan_finding_list v)
+          x.enhanced_findings;
+        Smaws_Lib.Waiter.Convert.optional "findings"
+          (fun v -> jmespath_of_image_scan_finding_list v)
+          x.findings;
+        Smaws_Lib.Waiter.Convert.optional "findingSeverityCounts"
+          (fun v -> jmespath_of_finding_severity_counts v)
+          x.finding_severity_counts;
+        Smaws_Lib.Waiter.Convert.optional "vulnerabilitySourceUpdatedAt"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.vulnerability_source_updated_at;
+        Smaws_Lib.Waiter.Convert.optional "imageScanCompletedAt"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.image_scan_completed_at;
       ]
 
   and jmespath_of_enhanced_image_scan_finding_list (x : enhanced_image_scan_finding_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_enhanced_image_scan_finding v) x)
 
   and jmespath_of_enhanced_image_scan_finding (x : enhanced_image_scan_finding) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "exploitAvailable",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.exploit_available );
-        ( "fixAvailable",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.fix_available
-        );
-        ( "updatedAt",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.updated_at );
-        ("type", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.type_);
-        ("title", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.title);
-        ( "status",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status );
-        ( "severity",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.severity );
-        ( "scoreDetails",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_score_details v) x.score_details
-        );
-        ("score", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Number v) x.score);
-        ( "resources",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_resource_list v) x.resources );
-        ( "remediation",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_remediation v) x.remediation );
-        ( "packageVulnerabilityDetails",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_package_vulnerability_details v)
-            x.package_vulnerability_details );
-        ( "lastObservedAt",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.last_observed_at );
-        ( "firstObservedAt",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.first_observed_at );
-        ( "findingArn",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.finding_arn );
-        ( "description",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.description );
-        ( "awsAccountId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.aws_account_id
-        );
+        Smaws_Lib.Waiter.Convert.optional "exploitAvailable"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.exploit_available;
+        Smaws_Lib.Waiter.Convert.optional "fixAvailable"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.fix_available;
+        Smaws_Lib.Waiter.Convert.optional "updatedAt"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.updated_at;
+        Smaws_Lib.Waiter.Convert.optional "type" (fun v -> Smaws_Lib.Jmespath.String v) x.type_;
+        Smaws_Lib.Waiter.Convert.optional "title" (fun v -> Smaws_Lib.Jmespath.String v) x.title;
+        Smaws_Lib.Waiter.Convert.optional "status" (fun v -> Smaws_Lib.Jmespath.String v) x.status;
+        Smaws_Lib.Waiter.Convert.optional "severity"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.severity;
+        Smaws_Lib.Waiter.Convert.optional "scoreDetails"
+          (fun v -> jmespath_of_score_details v)
+          x.score_details;
+        Smaws_Lib.Waiter.Convert.optional "score" (fun v -> Smaws_Lib.Jmespath.Number v) x.score;
+        Smaws_Lib.Waiter.Convert.optional "resources"
+          (fun v -> jmespath_of_resource_list v)
+          x.resources;
+        Smaws_Lib.Waiter.Convert.optional "remediation"
+          (fun v -> jmespath_of_remediation v)
+          x.remediation;
+        Smaws_Lib.Waiter.Convert.optional "packageVulnerabilityDetails"
+          (fun v -> jmespath_of_package_vulnerability_details v)
+          x.package_vulnerability_details;
+        Smaws_Lib.Waiter.Convert.optional "lastObservedAt"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.last_observed_at;
+        Smaws_Lib.Waiter.Convert.optional "firstObservedAt"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.first_observed_at;
+        Smaws_Lib.Waiter.Convert.optional "findingArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.finding_arn;
+        Smaws_Lib.Waiter.Convert.optional "description"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.description;
+        Smaws_Lib.Waiter.Convert.optional "awsAccountId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.aws_account_id;
       ]
 
   and jmespath_of_score_details (x : score_details) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "cvss",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_cvss_score_details v) x.cvss );
+        Smaws_Lib.Waiter.Convert.optional "cvss" (fun v -> jmespath_of_cvss_score_details v) x.cvss;
       ]
 
   and jmespath_of_cvss_score_details (x : cvss_score_details) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "version",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.version );
-        ( "scoringVector",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.scoring_vector
-        );
-        ( "scoreSource",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.score_source
-        );
-        ("score", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Number v) x.score);
-        ( "adjustments",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_cvss_score_adjustment_list v)
-            x.adjustments );
+        Smaws_Lib.Waiter.Convert.optional "version" (fun v -> Smaws_Lib.Jmespath.String v) x.version;
+        Smaws_Lib.Waiter.Convert.optional "scoringVector"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.scoring_vector;
+        Smaws_Lib.Waiter.Convert.optional "scoreSource"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.score_source;
+        Smaws_Lib.Waiter.Convert.optional "score" (fun v -> Smaws_Lib.Jmespath.Number v) x.score;
+        Smaws_Lib.Waiter.Convert.optional "adjustments"
+          (fun v -> jmespath_of_cvss_score_adjustment_list v)
+          x.adjustments;
       ]
 
   and jmespath_of_cvss_score_adjustment_list (x : cvss_score_adjustment_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_cvss_score_adjustment v) x)
 
   and jmespath_of_cvss_score_adjustment (x : cvss_score_adjustment) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "reason",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.reason );
-        ( "metric",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.metric );
+        Smaws_Lib.Waiter.Convert.optional "reason" (fun v -> Smaws_Lib.Jmespath.String v) x.reason;
+        Smaws_Lib.Waiter.Convert.optional "metric" (fun v -> Smaws_Lib.Jmespath.String v) x.metric;
       ]
 
   and jmespath_of_resource_list (x : resource_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_resource v) x)
 
   and jmespath_of_resource (x : resource) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("type", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.type_);
-        ("tags", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_tags v) x.tags);
-        ("id", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.id);
-        ( "details",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_resource_details v) x.details );
+        Smaws_Lib.Waiter.Convert.optional "type" (fun v -> Smaws_Lib.Jmespath.String v) x.type_;
+        Smaws_Lib.Waiter.Convert.optional "tags" (fun v -> jmespath_of_tags v) x.tags;
+        Smaws_Lib.Waiter.Convert.optional "id" (fun v -> Smaws_Lib.Jmespath.String v) x.id;
+        Smaws_Lib.Waiter.Convert.optional "details"
+          (fun v -> jmespath_of_resource_details v)
+          x.details;
       ]
 
   and jmespath_of_tags (x : tags) =
@@ -2495,134 +2485,120 @@ module Waiters = struct
          x)
 
   and jmespath_of_resource_details (x : resource_details) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "awsEcrContainerImage",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_aws_ecr_container_image_details v)
-            x.aws_ecr_container_image );
+        Smaws_Lib.Waiter.Convert.optional "awsEcrContainerImage"
+          (fun v -> jmespath_of_aws_ecr_container_image_details v)
+          x.aws_ecr_container_image;
       ]
 
   and jmespath_of_aws_ecr_container_image_details (x : aws_ecr_container_image_details) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "repositoryName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.repository_name );
-        ( "registry",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.registry );
-        ( "inUseCount",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
-            x.in_use_count );
-        ( "lastInUseAt",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.last_in_use_at );
-        ( "pushedAt",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.pushed_at );
-        ( "platform",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.platform );
-        ( "imageTags",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_image_tags_list v) x.image_tags
-        );
-        ( "imageHash",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.image_hash );
-        ( "author",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.author );
-        ( "architecture",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.architecture
-        );
+        Smaws_Lib.Waiter.Convert.optional "repositoryName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.repository_name;
+        Smaws_Lib.Waiter.Convert.optional "registry"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.registry;
+        Smaws_Lib.Waiter.Convert.optional "inUseCount"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
+          x.in_use_count;
+        Smaws_Lib.Waiter.Convert.optional "lastInUseAt"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.last_in_use_at;
+        Smaws_Lib.Waiter.Convert.optional "pushedAt"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.pushed_at;
+        Smaws_Lib.Waiter.Convert.optional "platform"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.platform;
+        Smaws_Lib.Waiter.Convert.optional "imageTags"
+          (fun v -> jmespath_of_image_tags_list v)
+          x.image_tags;
+        Smaws_Lib.Waiter.Convert.optional "imageHash"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.image_hash;
+        Smaws_Lib.Waiter.Convert.optional "author" (fun v -> Smaws_Lib.Jmespath.String v) x.author;
+        Smaws_Lib.Waiter.Convert.optional "architecture"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.architecture;
       ]
 
   and jmespath_of_image_tags_list (x : image_tags_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> Smaws_Lib.Jmespath.String v) x)
 
   and jmespath_of_remediation (x : remediation) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "recommendation",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_recommendation v)
-            x.recommendation );
+        Smaws_Lib.Waiter.Convert.optional "recommendation"
+          (fun v -> jmespath_of_recommendation v)
+          x.recommendation;
       ]
 
   and jmespath_of_recommendation (x : recommendation) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("text", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.text);
-        ("url", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.url);
+        Smaws_Lib.Waiter.Convert.optional "text" (fun v -> Smaws_Lib.Jmespath.String v) x.text;
+        Smaws_Lib.Waiter.Convert.optional "url" (fun v -> Smaws_Lib.Jmespath.String v) x.url;
       ]
 
   and jmespath_of_package_vulnerability_details (x : package_vulnerability_details) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "vulnerablePackages",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_vulnerable_packages_list v)
-            x.vulnerable_packages );
-        ( "vulnerabilityId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.vulnerability_id );
-        ( "vendorUpdatedAt",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.vendor_updated_at );
-        ( "vendorSeverity",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.vendor_severity );
-        ( "vendorCreatedAt",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.vendor_created_at );
-        ( "sourceUrl",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.source_url );
-        ( "source",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.source );
-        ( "relatedVulnerabilities",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_related_vulnerabilities_list v)
-            x.related_vulnerabilities );
-        ( "referenceUrls",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_reference_urls_list v)
-            x.reference_urls );
-        ("cvss", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_cvss_score_list v) x.cvss);
+        Smaws_Lib.Waiter.Convert.optional "vulnerablePackages"
+          (fun v -> jmespath_of_vulnerable_packages_list v)
+          x.vulnerable_packages;
+        Smaws_Lib.Waiter.Convert.optional "vulnerabilityId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.vulnerability_id;
+        Smaws_Lib.Waiter.Convert.optional "vendorUpdatedAt"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.vendor_updated_at;
+        Smaws_Lib.Waiter.Convert.optional "vendorSeverity"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.vendor_severity;
+        Smaws_Lib.Waiter.Convert.optional "vendorCreatedAt"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.vendor_created_at;
+        Smaws_Lib.Waiter.Convert.optional "sourceUrl"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.source_url;
+        Smaws_Lib.Waiter.Convert.optional "source" (fun v -> Smaws_Lib.Jmespath.String v) x.source;
+        Smaws_Lib.Waiter.Convert.optional "relatedVulnerabilities"
+          (fun v -> jmespath_of_related_vulnerabilities_list v)
+          x.related_vulnerabilities;
+        Smaws_Lib.Waiter.Convert.optional "referenceUrls"
+          (fun v -> jmespath_of_reference_urls_list v)
+          x.reference_urls;
+        Smaws_Lib.Waiter.Convert.optional "cvss" (fun v -> jmespath_of_cvss_score_list v) x.cvss;
       ]
 
   and jmespath_of_vulnerable_packages_list (x : vulnerable_packages_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_vulnerable_package v) x)
 
   and jmespath_of_vulnerable_package (x : vulnerable_package) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "fixedInVersion",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.fixed_in_version );
-        ( "version",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.version );
-        ( "sourceLayerHash",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.source_layer_hash );
-        ( "release",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.release );
-        ( "packageManager",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.package_manager );
-        ("name", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.name);
-        ( "filePath",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.file_path );
-        ( "epoch",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.epoch );
-        ("arch", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.arch);
+        Smaws_Lib.Waiter.Convert.optional "fixedInVersion"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.fixed_in_version;
+        Smaws_Lib.Waiter.Convert.optional "version" (fun v -> Smaws_Lib.Jmespath.String v) x.version;
+        Smaws_Lib.Waiter.Convert.optional "sourceLayerHash"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.source_layer_hash;
+        Smaws_Lib.Waiter.Convert.optional "release" (fun v -> Smaws_Lib.Jmespath.String v) x.release;
+        Smaws_Lib.Waiter.Convert.optional "packageManager"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.package_manager;
+        Smaws_Lib.Waiter.Convert.optional "name" (fun v -> Smaws_Lib.Jmespath.String v) x.name;
+        Smaws_Lib.Waiter.Convert.optional "filePath"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.file_path;
+        Smaws_Lib.Waiter.Convert.optional "epoch"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.epoch;
+        Smaws_Lib.Waiter.Convert.optional "arch" (fun v -> Smaws_Lib.Jmespath.String v) x.arch;
       ]
 
   and jmespath_of_related_vulnerabilities_list (x : related_vulnerabilities_list) =
@@ -2635,43 +2611,45 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_cvss_score v) x)
 
   and jmespath_of_cvss_score (x : cvss_score) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "version",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.version );
-        ( "source",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.source );
-        ( "scoringVector",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.scoring_vector
-        );
-        ( "baseScore",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Number v) x.base_score );
+        Smaws_Lib.Waiter.Convert.optional "version" (fun v -> Smaws_Lib.Jmespath.String v) x.version;
+        Smaws_Lib.Waiter.Convert.optional "source" (fun v -> Smaws_Lib.Jmespath.String v) x.source;
+        Smaws_Lib.Waiter.Convert.optional "scoringVector"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.scoring_vector;
+        Smaws_Lib.Waiter.Convert.optional "baseScore"
+          (fun v -> Smaws_Lib.Jmespath.Number v)
+          x.base_score;
       ]
 
   and jmespath_of_image_scan_finding_list (x : image_scan_finding_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_image_scan_finding v) x)
 
   and jmespath_of_image_scan_finding (x : image_scan_finding) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "attributes",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_attribute_list v) x.attributes );
-        ( "severity",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_finding_severity v) x.severity );
-        ("uri", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.uri);
-        ( "description",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.description );
-        ("name", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.name);
+        Smaws_Lib.Waiter.Convert.optional "attributes"
+          (fun v -> jmespath_of_attribute_list v)
+          x.attributes;
+        Smaws_Lib.Waiter.Convert.optional "severity"
+          (fun v -> jmespath_of_finding_severity v)
+          x.severity;
+        Smaws_Lib.Waiter.Convert.optional "uri" (fun v -> Smaws_Lib.Jmespath.String v) x.uri;
+        Smaws_Lib.Waiter.Convert.optional "description"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.description;
+        Smaws_Lib.Waiter.Convert.optional "name" (fun v -> Smaws_Lib.Jmespath.String v) x.name;
       ]
 
   and jmespath_of_attribute_list (x : attribute_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_attribute v) x)
 
   and jmespath_of_attribute (x : attribute) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("value", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.value);
-        ("key", Smaws_Lib.Jmespath.String x.key);
+        Smaws_Lib.Waiter.Convert.optional "value" (fun v -> Smaws_Lib.Jmespath.String v) x.value;
+        Smaws_Lib.Waiter.Convert.required "key" (Smaws_Lib.Jmespath.String x.key);
       ]
 
   and jmespath_of_finding_severity (x : finding_severity) =
@@ -2694,11 +2672,12 @@ module Waiters = struct
          x)
 
   and jmespath_of_image_scan_status (x : image_scan_status) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "description",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.description );
-        ("status", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_scan_status v) x.status);
+        Smaws_Lib.Waiter.Convert.optional "description"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.description;
+        Smaws_Lib.Waiter.Convert.optional "status" (fun v -> jmespath_of_scan_status v) x.status;
       ]
 
   and jmespath_of_scan_status (x : scan_status) =
@@ -2717,72 +2696,66 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_image_identifier (x : image_identifier) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "imageTag",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.image_tag );
-        ( "imageDigest",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.image_digest
-        );
+        Smaws_Lib.Waiter.Convert.optional "imageTag"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.image_tag;
+        Smaws_Lib.Waiter.Convert.optional "imageDigest"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.image_digest;
       ]
 
   and jmespath_of_get_lifecycle_policy_preview_response (x : get_lifecycle_policy_preview_response)
       =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "summary",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_lifecycle_policy_preview_summary v)
-            x.summary );
-        ( "previewResults",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_lifecycle_policy_preview_result_list v)
-            x.preview_results );
-        ( "nextToken",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.next_token );
-        ( "status",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_lifecycle_policy_preview_status v)
-            x.status );
-        ( "lifecyclePolicyText",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.lifecycle_policy_text );
-        ( "repositoryName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.repository_name );
-        ( "registryId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.registry_id );
+        Smaws_Lib.Waiter.Convert.optional "summary"
+          (fun v -> jmespath_of_lifecycle_policy_preview_summary v)
+          x.summary;
+        Smaws_Lib.Waiter.Convert.optional "previewResults"
+          (fun v -> jmespath_of_lifecycle_policy_preview_result_list v)
+          x.preview_results;
+        Smaws_Lib.Waiter.Convert.optional "nextToken"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.next_token;
+        Smaws_Lib.Waiter.Convert.optional "status"
+          (fun v -> jmespath_of_lifecycle_policy_preview_status v)
+          x.status;
+        Smaws_Lib.Waiter.Convert.optional "lifecyclePolicyText"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.lifecycle_policy_text;
+        Smaws_Lib.Waiter.Convert.optional "repositoryName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.repository_name;
+        Smaws_Lib.Waiter.Convert.optional "registryId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.registry_id;
       ]
 
   and jmespath_of_lifecycle_policy_preview_summary (x : lifecycle_policy_preview_summary) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "transitioningImageTotalCounts",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_transitioning_image_total_counts v)
-            x.transitioning_image_total_counts );
-        ( "expiringImageTotalCount",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.expiring_image_total_count );
+        Smaws_Lib.Waiter.Convert.optional "transitioningImageTotalCounts"
+          (fun v -> jmespath_of_transitioning_image_total_counts v)
+          x.transitioning_image_total_counts;
+        Smaws_Lib.Waiter.Convert.optional "expiringImageTotalCount"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.expiring_image_total_count;
       ]
 
   and jmespath_of_transitioning_image_total_counts (x : transitioning_image_total_counts) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_transitioning_image_total_count v) x)
 
   and jmespath_of_transitioning_image_total_count (x : transitioning_image_total_count) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "imageTotalCount",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.image_total_count );
-        ( "targetStorageClass",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_lifecycle_policy_target_storage_class v)
-            x.target_storage_class );
+        Smaws_Lib.Waiter.Convert.optional "imageTotalCount"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.image_total_count;
+        Smaws_Lib.Waiter.Convert.optional "targetStorageClass"
+          (fun v -> jmespath_of_lifecycle_policy_target_storage_class v)
+          x.target_storage_class;
       ]
 
   and jmespath_of_lifecycle_policy_target_storage_class (x : lifecycle_policy_target_storage_class)
@@ -2793,29 +2766,26 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_lifecycle_policy_preview_result v) x)
 
   and jmespath_of_lifecycle_policy_preview_result (x : lifecycle_policy_preview_result) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "storageClass",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_lifecycle_policy_storage_class v)
-            x.storage_class );
-        ( "appliedRulePriority",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.applied_rule_priority );
-        ( "action",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_lifecycle_policy_rule_action v)
-            x.action );
-        ( "imagePushedAt",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.image_pushed_at );
-        ( "imageDigest",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.image_digest
-        );
-        ( "imageTags",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_image_tag_list v) x.image_tags );
+        Smaws_Lib.Waiter.Convert.optional "storageClass"
+          (fun v -> jmespath_of_lifecycle_policy_storage_class v)
+          x.storage_class;
+        Smaws_Lib.Waiter.Convert.optional "appliedRulePriority"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.applied_rule_priority;
+        Smaws_Lib.Waiter.Convert.optional "action"
+          (fun v -> jmespath_of_lifecycle_policy_rule_action v)
+          x.action;
+        Smaws_Lib.Waiter.Convert.optional "imagePushedAt"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.image_pushed_at;
+        Smaws_Lib.Waiter.Convert.optional "imageDigest"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.image_digest;
+        Smaws_Lib.Waiter.Convert.optional "imageTags"
+          (fun v -> jmespath_of_image_tag_list v)
+          x.image_tags;
       ]
 
   and jmespath_of_lifecycle_policy_storage_class (x : lifecycle_policy_storage_class) =
@@ -2823,14 +2793,12 @@ module Waiters = struct
       (match x with STANDARD -> "STANDARD" | ARCHIVE -> "ARCHIVE" | Unknown_value v -> v)
 
   and jmespath_of_lifecycle_policy_rule_action (x : lifecycle_policy_rule_action) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "targetStorageClass",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_lifecycle_policy_target_storage_class v)
-            x.target_storage_class );
-        ( "type",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_image_action_type v) x.type_ );
+        Smaws_Lib.Waiter.Convert.optional "targetStorageClass"
+          (fun v -> jmespath_of_lifecycle_policy_target_storage_class v)
+          x.target_storage_class;
+        Smaws_Lib.Waiter.Convert.optional "type" (fun v -> jmespath_of_image_action_type v) x.type_;
       ]
 
   and jmespath_of_image_action_type (x : image_action_type) =

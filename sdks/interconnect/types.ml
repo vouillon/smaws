@@ -389,6 +389,70 @@ type nonrec interconnect_client_exception = {
 }
 [@@ocaml.doc "The request was denied due to incorrect client supplied parameters."]
 
+type nonrec get_environment_response = {
+  environment : environment; [@ocaml.doc "The requested {!type-environment} structure."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_environment_request = {
+  id : environment_id; [@ocaml.doc "The identifier of the specific {!type-environment} to describe."]
+}
+[@@ocaml.doc ""]
+
+type nonrec environment_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec delete_connection_response = {
+  connection : connection;
+      [@ocaml.doc "The {!type-connection} object that has been marked for deletion."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_connection_request = {
+  client_token : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc "Idempotency token used for the request."]
+  identifier : connection_id; [@ocaml.doc "The identifier of the {!type-connection} to be deleted."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_connection_response = {
+  connection : connection option; [@ocaml.doc "The existing {!type-connection} resource."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_connection_request = {
+  identifier : connection_id; [@ocaml.doc "The identifier of the requested {!type-connection}"]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_connection_response = {
+  connection : connection option; [@ocaml.doc "The resulting {!type-connection}."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_connection_request = {
+  client_token : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc "Idempotency token used for the request."]
+  tags : tag_map option; [@ocaml.doc "The tag to associate with the resulting {!type-connection}."]
+  remote_account : remote_account_identifier option;
+      [@ocaml.doc
+        "Account and/or principal identifying information that can be verified by the partner of \
+         this specific Environment."]
+  environment_id : environment_id;
+      [@ocaml.doc
+        "The identifier of the {!type-environment} across which this {!type-connection} should be \
+         created.\n\n\
+        \ The available {!type-environment} objects can be determined using [ListEnvironments]."]
+  attach_point : attach_point;
+      [@ocaml.doc "The Attach Point to which the connection should be associated.\""]
+  bandwidth : connection_bandwidth;
+      [@ocaml.doc "The desired bandwidth of the requested {!type-connection}"]
+  description : connection_description option;
+      [@ocaml.doc "A description to distinguish this {!type-connection}."]
+}
+[@@ocaml.doc ""]
+
+type nonrec connection_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
 type nonrec describe_connection_proposal_response = {
   location : location;
       [@ocaml.doc
@@ -432,70 +496,6 @@ type nonrec accept_connection_proposal_request = {
       [@ocaml.doc "The Attach Point to which the connection should be associated."]
 }
 [@@ocaml.doc ""]
-
-type nonrec get_environment_response = {
-  environment : environment; [@ocaml.doc "The requested {!type-environment} structure."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_environment_request = {
-  id : environment_id; [@ocaml.doc "The identifier of the specific {!type-environment} to describe."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_connection_response = {
-  connection : connection option; [@ocaml.doc "The existing {!type-connection} resource."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_connection_request = {
-  identifier : connection_id; [@ocaml.doc "The identifier of the requested {!type-connection}"]
-}
-[@@ocaml.doc ""]
-
-type nonrec environment_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec delete_connection_response = {
-  connection : connection;
-      [@ocaml.doc "The {!type-connection} object that has been marked for deletion."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_connection_request = {
-  client_token : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc "Idempotency token used for the request."]
-  identifier : connection_id; [@ocaml.doc "The identifier of the {!type-connection} to be deleted."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_connection_response = {
-  connection : connection option; [@ocaml.doc "The resulting {!type-connection}."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_connection_request = {
-  client_token : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc "Idempotency token used for the request."]
-  tags : tag_map option; [@ocaml.doc "The tag to associate with the resulting {!type-connection}."]
-  remote_account : remote_account_identifier option;
-      [@ocaml.doc
-        "Account and/or principal identifying information that can be verified by the partner of \
-         this specific Environment."]
-  environment_id : environment_id;
-      [@ocaml.doc
-        "The identifier of the {!type-environment} across which this {!type-connection} should be \
-         created.\n\n\
-        \ The available {!type-environment} objects can be determined using [ListEnvironments]."]
-  attach_point : attach_point;
-      [@ocaml.doc "The Attach Point to which the connection should be associated.\""]
-  bandwidth : connection_bandwidth;
-      [@ocaml.doc "The desired bandwidth of the requested {!type-connection}"]
-  description : connection_description option;
-      [@ocaml.doc "A description to distinguish this {!type-connection}."]
-}
-[@@ocaml.doc ""]
-
-type nonrec connection_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec access_denied_exception = {
   message : Smaws_Lib.Smithy_api.Types.string_ option; [@ocaml.doc ""]

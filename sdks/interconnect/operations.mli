@@ -218,6 +218,28 @@ end
    {!Types.type-connection} on both sides. (See [Environment$activationPageUrl] for a direct link \
    to the partner portal)."]
 
+module GetConnection : sig
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (get_connection_request, get_connection_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_connection_request ->
+    (get_connection_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_connection_request ->
+    (get_connection_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc "Describes the current state of a Connection resource as specified by the identifier."]
+
 module DeleteConnection : sig
   type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
   [@@ocaml.doc " The protocol's errors and those the operation declares "]
@@ -245,28 +267,6 @@ end
   \ This operation will also inform the remote partner of your intention to delete your \
    connection. Note, the partner may still require you to delete to fully clean up resources, but \
    the network connectivity provided by the {!Types.type-connection} will cease to exist."]
-
-module GetConnection : sig
-  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (get_connection_request, get_connection_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_connection_request ->
-    (get_connection_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_connection_request ->
-    (get_connection_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc "Describes the current state of a Connection resource as specified by the identifier."]
 
 module ListConnections : sig
   type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]

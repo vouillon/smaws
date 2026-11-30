@@ -211,7 +211,7 @@ let start_engagement_request_to_yojson (x : start_engagement_request) =
       ( "IdempotencyToken",
         Some
           (idempotency_token_to_yojson
-             (Option.value x.idempotency_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.idempotency_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("IncidentId", option_to_yojson incident_id_to_yojson x.incident_id);
       ("PublicContent", option_to_yojson public_content_to_yojson x.public_content);
       ("PublicSubject", option_to_yojson public_subject_to_yojson x.public_subject);
@@ -449,7 +449,7 @@ let create_contact_channel_request_to_yojson (x : create_contact_channel_request
       ( "IdempotencyToken",
         Some
           (idempotency_token_to_yojson
-             (Option.value x.idempotency_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.idempotency_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("DeferActivation", option_to_yojson defer_activation_to_yojson x.defer_activation);
       ("DeliveryAddress", Some (contact_channel_address_to_yojson x.delivery_address));
       ("Type", Some (channel_type_to_yojson x.type_));
@@ -463,7 +463,7 @@ let create_contact_request_to_yojson (x : create_contact_request) =
       ( "IdempotencyToken",
         Some
           (idempotency_token_to_yojson
-             (Option.value x.idempotency_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.idempotency_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Tags", option_to_yojson tags_list_to_yojson x.tags);
       ("Plan", Some (plan_to_yojson x.plan));
       ("Type", Some (contact_type_to_yojson x.type_));

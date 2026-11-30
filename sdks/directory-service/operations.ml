@@ -3254,73 +3254,66 @@ end
 
 module Waiters = struct
   let rec jmespath_of_describe_hybrid_ad_update_result (x : describe_hybrid_ad_update_result) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "NextToken",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.next_token );
-        ( "UpdateActivities",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_hybrid_update_activities v)
-            x.update_activities );
+        Smaws_Lib.Waiter.Convert.optional "NextToken"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.next_token;
+        Smaws_Lib.Waiter.Convert.optional "UpdateActivities"
+          (fun v -> jmespath_of_hybrid_update_activities v)
+          x.update_activities;
       ]
 
   and jmespath_of_hybrid_update_activities (x : hybrid_update_activities) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "HybridAdministratorAccount",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_hybrid_update_info_entries v)
-            x.hybrid_administrator_account );
-        ( "SelfManagedInstances",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_hybrid_update_info_entries v)
-            x.self_managed_instances );
+        Smaws_Lib.Waiter.Convert.optional "HybridAdministratorAccount"
+          (fun v -> jmespath_of_hybrid_update_info_entries v)
+          x.hybrid_administrator_account;
+        Smaws_Lib.Waiter.Convert.optional "SelfManagedInstances"
+          (fun v -> jmespath_of_hybrid_update_info_entries v)
+          x.self_managed_instances;
       ]
 
   and jmespath_of_hybrid_update_info_entries (x : hybrid_update_info_entries) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_hybrid_update_info_entry v) x)
 
   and jmespath_of_hybrid_update_info_entry (x : hybrid_update_info_entry) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "AssessmentId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.assessment_id
-        );
-        ( "LastUpdatedDateTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.last_updated_date_time );
-        ( "StartTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.start_time );
-        ( "PreviousValue",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_hybrid_update_value v)
-            x.previous_value );
-        ( "NewValue",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_hybrid_update_value v)
-            x.new_value );
-        ( "InitiatedBy",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.initiated_by
-        );
-        ( "StatusReason",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status_reason
-        );
-        ( "Status",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_update_status v) x.status );
+        Smaws_Lib.Waiter.Convert.optional "AssessmentId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.assessment_id;
+        Smaws_Lib.Waiter.Convert.optional "LastUpdatedDateTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.last_updated_date_time;
+        Smaws_Lib.Waiter.Convert.optional "StartTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.start_time;
+        Smaws_Lib.Waiter.Convert.optional "PreviousValue"
+          (fun v -> jmespath_of_hybrid_update_value v)
+          x.previous_value;
+        Smaws_Lib.Waiter.Convert.optional "NewValue"
+          (fun v -> jmespath_of_hybrid_update_value v)
+          x.new_value;
+        Smaws_Lib.Waiter.Convert.optional "InitiatedBy"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.initiated_by;
+        Smaws_Lib.Waiter.Convert.optional "StatusReason"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.status_reason;
+        Smaws_Lib.Waiter.Convert.optional "Status" (fun v -> jmespath_of_update_status v) x.status;
       ]
 
   and jmespath_of_hybrid_update_value (x : hybrid_update_value) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "DnsIps",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_customer_dns_ips v) x.dns_ips );
-        ( "InstanceIds",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_assessment_instance_ids v)
-            x.instance_ids );
+        Smaws_Lib.Waiter.Convert.optional "DnsIps"
+          (fun v -> jmespath_of_customer_dns_ips v)
+          x.dns_ips;
+        Smaws_Lib.Waiter.Convert.optional "InstanceIds"
+          (fun v -> jmespath_of_assessment_instance_ids v)
+          x.instance_ids;
       ]
 
   and jmespath_of_customer_dns_ips (x : customer_dns_ips) =

@@ -648,7 +648,240 @@ type nonrec public_policy_exception = {
   "The resource-based policy would grant public access to the key.\n\n\
   \ Modify the policy to restrict access to specific principals and resubmit the request."]
 
+type nonrec add_key_replication_regions_output = {
+  key : key;
+      [@ocaml.doc
+        "The updated key metadata after adding the replication regions.\n\n\
+        \ This includes the current state of the key and its replication configuration."]
+}
+[@@ocaml.doc "Output from adding replication regions to a key."]
+
+type nonrec add_key_replication_regions_input = {
+  replication_regions : regions;
+      [@ocaml.doc
+        "The list of Amazon Web Services Regions to add to the key's replication configuration.\n\n\
+        \ Each region must be a valid Amazon Web Services Region where Amazon Web Services Payment \
+         Cryptography is available. The key will be replicated to these regions, allowing \
+         cryptographic operations to be performed closer to your applications."]
+  key_identifier : key_arn_or_key_alias_type;
+      [@ocaml.doc
+        "The key identifier (ARN or alias) of the key for which to add replication regions.\n\n\
+        \ This key must exist and be in a valid state for replication operations."]
+}
+[@@ocaml.doc "Input parameters for adding replication regions to a specific key."]
+
+type nonrec key_summary = {
+  primary_region : region option; [@ocaml.doc ""]
+  multi_region_key_type : multi_region_key_type option;
+      [@ocaml.doc
+        "Indicates whether this key is a Multi-Region key and its role in the Multi-Region key \
+         hierarchy.\n\n\
+        \ Multi-Region replication keys allow the same key material to be used across multiple \
+         Amazon Web Services Regions. This field specifies whether the key is a Primary Region key \
+         (PRK) (which can be replicated to other Amazon Web Services Regions) or a Replica Region \
+         key (RRK) (which is a copy of a PRK in another Region). For more information, see {{: \
+         https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html \
+         }Multi-Region key replication}."]
+  enabled : Smaws_Lib.Smithy_api.Types.boolean_;
+      [@ocaml.doc "Specifies whether the key is enabled."]
+  exportable : Smaws_Lib.Smithy_api.Types.boolean_;
+      [@ocaml.doc
+        "Specifies whether the key is exportable. This data is immutable after the key is created."]
+  key_check_value : key_check_value;
+      [@ocaml.doc
+        "The key check value (KCV) is used to check if all parties holding a given key have the \
+         same key or to detect that a key has changed."]
+  key_attributes : key_attributes;
+      [@ocaml.doc
+        "The role of the key, the algorithm it supports, and the cryptographic operations allowed \
+         with the key. This data is immutable after the key is created."]
+  key_state : key_state;
+      [@ocaml.doc
+        "The state of an Amazon Web Services Payment Cryptography that is being created or deleted."]
+  key_arn : key_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the key."]
+}
+[@@ocaml.doc "Metadata about an Amazon Web Services Payment Cryptography key."]
+
+type nonrec key_summary_list = key_summary list [@@ocaml.doc ""]
+
 type nonrec next_token = string [@@ocaml.doc ""]
+
+type nonrec list_keys_output = {
+  next_token : next_token option;
+      [@ocaml.doc
+        "The token for the next set of results, or an empty or null value if there are no more \
+         results."]
+  keys : key_summary_list;
+      [@ocaml.doc
+        "The list of keys created within the caller's Amazon Web Services account and Amazon Web \
+         Services Region."]
+}
+[@@ocaml.doc ""]
+
+type nonrec max_results = int [@@ocaml.doc ""]
+
+type nonrec list_keys_input = {
+  max_results : max_results option;
+      [@ocaml.doc
+        "Use this parameter to specify the maximum number of items to return. When this value is \
+         present, Amazon Web Services Payment Cryptography does not return more than the specified \
+         number of items, but it might return fewer.\n\n\
+        \ This value is optional. If you include a value, it must be between 1 and 100, inclusive. \
+         If you do not include a value, it defaults to 50."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "Use this parameter in a subsequent request after you receive a response with truncated \
+         results. Set it to the value of {!type-list_keys_input.next_token} from the truncated \
+         response you just received."]
+  key_state : key_state option; [@ocaml.doc "The key state of the keys you want to list."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_key_output = {
+  key : key; [@ocaml.doc "The [KeyARN] of the key that is scheduled for deletion."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_key_input = {
+  delete_key_in_days : Smaws_Lib.Smithy_api.Types.integer option;
+      [@ocaml.doc "The waiting period for key deletion. The default value is seven days."]
+  key_identifier : key_arn_or_key_alias_type;
+      [@ocaml.doc "The [KeyARN] of the key that is scheduled for deletion."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_key_output = {
+  key : key;
+      [@ocaml.doc
+        "Contains the key metadata, including both immutable and mutable attributes for the key, \
+         but does not include actual cryptographic key material."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_key_input = {
+  key_identifier : key_arn_or_key_alias_type;
+      [@ocaml.doc "The [KeyARN] of the Amazon Web Services Payment Cryptography key."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_key_output = {
+  key : key; [@ocaml.doc "The key material that contains all the key attributes."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_key_input = {
+  replication_regions : regions option; [@ocaml.doc ""]
+  derive_key_usage : derive_key_usage option;
+      [@ocaml.doc
+        "The intended cryptographic usage of keys derived from the ECC key pair to be created.\n\n\
+        \ After creating an ECC key pair, you cannot change the intended cryptographic usage of \
+         keys derived from it using ECDH."]
+  tags : tags option;
+      [@ocaml.doc
+        "Assigns one or more tags to the Amazon Web Services Payment Cryptography key. Use this \
+         parameter to tag a key when it is created. To tag an existing Amazon Web Services Payment \
+         Cryptography key, use the {{: \
+         https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_TagResource.html \
+         }TagResource} operation.\n\n\
+        \ Each tag consists of a tag key and a tag value. Both the tag key and the tag value are \
+         required, but the tag value can be an empty (null) string. You can't have more than one \
+         tag on an Amazon Web Services Payment Cryptography key with the same tag key. \n\n\
+        \  Don't include personal, confidential or sensitive information in this field. This field \
+         may be displayed in plaintext in CloudTrail logs and other output.\n\n\
+        \   Tagging or untagging an Amazon Web Services Payment Cryptography key can allow or deny \
+         permission to the key."]
+  enabled : Smaws_Lib.Smithy_api.Types.boolean_ option;
+      [@ocaml.doc
+        "Specifies whether to enable the key. If the key is enabled, it is activated for use \
+         within the service. If the key is not enabled, then it is created but not activated. The \
+         default value is enabled."]
+  exportable : Smaws_Lib.Smithy_api.Types.boolean_;
+      [@ocaml.doc "Specifies whether the key is exportable from the service."]
+  key_check_value_algorithm : key_check_value_algorithm option;
+      [@ocaml.doc
+        "The algorithm that Amazon Web Services Payment Cryptography uses to calculate the key \
+         check value (KCV). It is used to validate the key integrity.\n\n\
+        \ For TDES keys, the KCV is computed by encrypting 8 bytes, each with value of zero, with \
+         the key to be checked and retaining the 3 highest order bytes of the encrypted result. \
+         For AES keys, the KCV is computed using a CMAC algorithm where the input data is 16 bytes \
+         of zero and retaining the 3 highest order bytes of the encrypted result. For HMAC keys, \
+         the KCV is computed using the hash selected at key creation on a zero-length message, \
+         taking the leftmost 3 bytes."]
+  key_attributes : key_attributes;
+      [@ocaml.doc
+        "The role of the key, the algorithm it supports, and the cryptographic operations allowed \
+         with the key. This data is immutable after the key is created."]
+}
+[@@ocaml.doc ""]
+
+type nonrec key_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec aliases = alias list [@@ocaml.doc ""]
+
+type nonrec list_aliases_output = {
+  next_token : next_token option;
+      [@ocaml.doc
+        "The token for the next set of results, or an empty or null value if there are no more \
+         results."]
+  aliases : aliases;
+      [@ocaml.doc "The list of aliases. Each alias describes the {!type-key_arn} contained within."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_aliases_input = {
+  max_results : max_results option;
+      [@ocaml.doc
+        "Use this parameter to specify the maximum number of items to return. When this value is \
+         present, Amazon Web Services Payment Cryptography does not return more than the specified \
+         number of items, but it might return fewer.\n\n\
+        \ This value is optional. If you include a value, it must be between 1 and 100, inclusive. \
+         If you do not include a value, it defaults to 50."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "Use this parameter in a subsequent request after you receive a response with truncated \
+         results. Set it to the value of {!type-list_aliases_input.next_token} from the truncated \
+         response you just received."]
+  key_arn : key_arn option; [@ocaml.doc "The [keyARN] for which you want to list all aliases."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_alias_output = unit [@@ocaml.doc ""]
+
+type nonrec delete_alias_input = {
+  alias_name : alias_name;
+      [@ocaml.doc
+        "A friendly name that you can use to refer Amazon Web Services Payment Cryptography key. \
+         This value must begin with [alias/] followed by a name, such as [alias/ExampleAlias]."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_alias_output = {
+  alias : alias; [@ocaml.doc "The alias of the Amazon Web Services Payment Cryptography key."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_alias_input = {
+  alias_name : alias_name;
+      [@ocaml.doc "The alias of the Amazon Web Services Payment Cryptography key."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_alias_output = { alias : alias [@ocaml.doc "The alias for the key."] }
+[@@ocaml.doc ""]
+
+type nonrec create_alias_input = {
+  key_arn : key_arn option; [@ocaml.doc "The [KeyARN] of the key to associate with the alias."]
+  alias_name : alias_name;
+      [@ocaml.doc
+        "A friendly name that you can use to refer to a key. An alias must begin with [alias/] \
+         followed by a name, for example [alias/ExampleAlias]. It can contain only alphanumeric \
+         characters, forward slashes (/), underscores (_), and dashes (-).\n\n\
+        \  Don't include personal, confidential or sensitive information in this field. This field \
+         may be displayed in plaintext in CloudTrail logs and other output."]
+}
+[@@ocaml.doc ""]
+
+type nonrec alias_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec list_tags_for_resource_output = {
   next_token : next_token option;
@@ -661,8 +894,6 @@ type nonrec list_tags_for_resource_output = {
          pair contained within that tag."]
 }
 [@@ocaml.doc ""]
-
-type nonrec max_results = int [@@ocaml.doc ""]
 
 type nonrec list_tags_for_resource_input = {
   max_results : max_results option;
@@ -1432,234 +1663,3 @@ type nonrec associate_mpa_team_input = {
          value is [IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE]."]
 }
 [@@ocaml.doc ""]
-
-type nonrec key_summary = {
-  primary_region : region option; [@ocaml.doc ""]
-  multi_region_key_type : multi_region_key_type option;
-      [@ocaml.doc
-        "Indicates whether this key is a Multi-Region key and its role in the Multi-Region key \
-         hierarchy.\n\n\
-        \ Multi-Region replication keys allow the same key material to be used across multiple \
-         Amazon Web Services Regions. This field specifies whether the key is a Primary Region key \
-         (PRK) (which can be replicated to other Amazon Web Services Regions) or a Replica Region \
-         key (RRK) (which is a copy of a PRK in another Region). For more information, see {{: \
-         https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html \
-         }Multi-Region key replication}."]
-  enabled : Smaws_Lib.Smithy_api.Types.boolean_;
-      [@ocaml.doc "Specifies whether the key is enabled."]
-  exportable : Smaws_Lib.Smithy_api.Types.boolean_;
-      [@ocaml.doc
-        "Specifies whether the key is exportable. This data is immutable after the key is created."]
-  key_check_value : key_check_value;
-      [@ocaml.doc
-        "The key check value (KCV) is used to check if all parties holding a given key have the \
-         same key or to detect that a key has changed."]
-  key_attributes : key_attributes;
-      [@ocaml.doc
-        "The role of the key, the algorithm it supports, and the cryptographic operations allowed \
-         with the key. This data is immutable after the key is created."]
-  key_state : key_state;
-      [@ocaml.doc
-        "The state of an Amazon Web Services Payment Cryptography that is being created or deleted."]
-  key_arn : key_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the key."]
-}
-[@@ocaml.doc "Metadata about an Amazon Web Services Payment Cryptography key."]
-
-type nonrec key_summary_list = key_summary list [@@ocaml.doc ""]
-
-type nonrec list_keys_output = {
-  next_token : next_token option;
-      [@ocaml.doc
-        "The token for the next set of results, or an empty or null value if there are no more \
-         results."]
-  keys : key_summary_list;
-      [@ocaml.doc
-        "The list of keys created within the caller's Amazon Web Services account and Amazon Web \
-         Services Region."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_keys_input = {
-  max_results : max_results option;
-      [@ocaml.doc
-        "Use this parameter to specify the maximum number of items to return. When this value is \
-         present, Amazon Web Services Payment Cryptography does not return more than the specified \
-         number of items, but it might return fewer.\n\n\
-        \ This value is optional. If you include a value, it must be between 1 and 100, inclusive. \
-         If you do not include a value, it defaults to 50."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "Use this parameter in a subsequent request after you receive a response with truncated \
-         results. Set it to the value of {!type-list_keys_input.next_token} from the truncated \
-         response you just received."]
-  key_state : key_state option; [@ocaml.doc "The key state of the keys you want to list."]
-}
-[@@ocaml.doc ""]
-
-type nonrec aliases = alias list [@@ocaml.doc ""]
-
-type nonrec list_aliases_output = {
-  next_token : next_token option;
-      [@ocaml.doc
-        "The token for the next set of results, or an empty or null value if there are no more \
-         results."]
-  aliases : aliases;
-      [@ocaml.doc "The list of aliases. Each alias describes the {!type-key_arn} contained within."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_aliases_input = {
-  max_results : max_results option;
-      [@ocaml.doc
-        "Use this parameter to specify the maximum number of items to return. When this value is \
-         present, Amazon Web Services Payment Cryptography does not return more than the specified \
-         number of items, but it might return fewer.\n\n\
-        \ This value is optional. If you include a value, it must be between 1 and 100, inclusive. \
-         If you do not include a value, it defaults to 50."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "Use this parameter in a subsequent request after you receive a response with truncated \
-         results. Set it to the value of {!type-list_aliases_input.next_token} from the truncated \
-         response you just received."]
-  key_arn : key_arn option; [@ocaml.doc "The [keyARN] for which you want to list all aliases."]
-}
-[@@ocaml.doc ""]
-
-type nonrec key_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec get_key_output = {
-  key : key;
-      [@ocaml.doc
-        "Contains the key metadata, including both immutable and mutable attributes for the key, \
-         but does not include actual cryptographic key material."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_key_input = {
-  key_identifier : key_arn_or_key_alias_type;
-      [@ocaml.doc "The [KeyARN] of the Amazon Web Services Payment Cryptography key."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_alias_output = {
-  alias : alias; [@ocaml.doc "The alias of the Amazon Web Services Payment Cryptography key."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_alias_input = {
-  alias_name : alias_name;
-      [@ocaml.doc "The alias of the Amazon Web Services Payment Cryptography key."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_key_output = {
-  key : key; [@ocaml.doc "The [KeyARN] of the key that is scheduled for deletion."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_key_input = {
-  delete_key_in_days : Smaws_Lib.Smithy_api.Types.integer option;
-      [@ocaml.doc "The waiting period for key deletion. The default value is seven days."]
-  key_identifier : key_arn_or_key_alias_type;
-      [@ocaml.doc "The [KeyARN] of the key that is scheduled for deletion."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_alias_output = unit [@@ocaml.doc ""]
-
-type nonrec delete_alias_input = {
-  alias_name : alias_name;
-      [@ocaml.doc
-        "A friendly name that you can use to refer Amazon Web Services Payment Cryptography key. \
-         This value must begin with [alias/] followed by a name, such as [alias/ExampleAlias]."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_key_output = {
-  key : key; [@ocaml.doc "The key material that contains all the key attributes."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_key_input = {
-  replication_regions : regions option; [@ocaml.doc ""]
-  derive_key_usage : derive_key_usage option;
-      [@ocaml.doc
-        "The intended cryptographic usage of keys derived from the ECC key pair to be created.\n\n\
-        \ After creating an ECC key pair, you cannot change the intended cryptographic usage of \
-         keys derived from it using ECDH."]
-  tags : tags option;
-      [@ocaml.doc
-        "Assigns one or more tags to the Amazon Web Services Payment Cryptography key. Use this \
-         parameter to tag a key when it is created. To tag an existing Amazon Web Services Payment \
-         Cryptography key, use the {{: \
-         https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_TagResource.html \
-         }TagResource} operation.\n\n\
-        \ Each tag consists of a tag key and a tag value. Both the tag key and the tag value are \
-         required, but the tag value can be an empty (null) string. You can't have more than one \
-         tag on an Amazon Web Services Payment Cryptography key with the same tag key. \n\n\
-        \  Don't include personal, confidential or sensitive information in this field. This field \
-         may be displayed in plaintext in CloudTrail logs and other output.\n\n\
-        \   Tagging or untagging an Amazon Web Services Payment Cryptography key can allow or deny \
-         permission to the key."]
-  enabled : Smaws_Lib.Smithy_api.Types.boolean_ option;
-      [@ocaml.doc
-        "Specifies whether to enable the key. If the key is enabled, it is activated for use \
-         within the service. If the key is not enabled, then it is created but not activated. The \
-         default value is enabled."]
-  exportable : Smaws_Lib.Smithy_api.Types.boolean_;
-      [@ocaml.doc "Specifies whether the key is exportable from the service."]
-  key_check_value_algorithm : key_check_value_algorithm option;
-      [@ocaml.doc
-        "The algorithm that Amazon Web Services Payment Cryptography uses to calculate the key \
-         check value (KCV). It is used to validate the key integrity.\n\n\
-        \ For TDES keys, the KCV is computed by encrypting 8 bytes, each with value of zero, with \
-         the key to be checked and retaining the 3 highest order bytes of the encrypted result. \
-         For AES keys, the KCV is computed using a CMAC algorithm where the input data is 16 bytes \
-         of zero and retaining the 3 highest order bytes of the encrypted result. For HMAC keys, \
-         the KCV is computed using the hash selected at key creation on a zero-length message, \
-         taking the leftmost 3 bytes."]
-  key_attributes : key_attributes;
-      [@ocaml.doc
-        "The role of the key, the algorithm it supports, and the cryptographic operations allowed \
-         with the key. This data is immutable after the key is created."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_alias_output = { alias : alias [@ocaml.doc "The alias for the key."] }
-[@@ocaml.doc ""]
-
-type nonrec create_alias_input = {
-  key_arn : key_arn option; [@ocaml.doc "The [KeyARN] of the key to associate with the alias."]
-  alias_name : alias_name;
-      [@ocaml.doc
-        "A friendly name that you can use to refer to a key. An alias must begin with [alias/] \
-         followed by a name, for example [alias/ExampleAlias]. It can contain only alphanumeric \
-         characters, forward slashes (/), underscores (_), and dashes (-).\n\n\
-        \  Don't include personal, confidential or sensitive information in this field. This field \
-         may be displayed in plaintext in CloudTrail logs and other output."]
-}
-[@@ocaml.doc ""]
-
-type nonrec alias_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec add_key_replication_regions_output = {
-  key : key;
-      [@ocaml.doc
-        "The updated key metadata after adding the replication regions.\n\n\
-        \ This includes the current state of the key and its replication configuration."]
-}
-[@@ocaml.doc "Output from adding replication regions to a key."]
-
-type nonrec add_key_replication_regions_input = {
-  replication_regions : regions;
-      [@ocaml.doc
-        "The list of Amazon Web Services Regions to add to the key's replication configuration.\n\n\
-        \ Each region must be a valid Amazon Web Services Region where Amazon Web Services Payment \
-         Cryptography is available. The key will be replicated to these regions, allowing \
-         cryptographic operations to be performed closer to your applications."]
-  key_identifier : key_arn_or_key_alias_type;
-      [@ocaml.doc
-        "The key identifier (ARN or alias) of the key for which to add replication regions.\n\n\
-        \ This key must exist and be in a valid state for replication operations."]
-}
-[@@ocaml.doc "Input parameters for adding replication regions to a specific key."]

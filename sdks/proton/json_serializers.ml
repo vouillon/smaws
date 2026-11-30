@@ -143,7 +143,7 @@ let update_service_instance_input_to_yojson (x : update_service_instance_input) 
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ( "templateMinorVersion",
         option_to_yojson template_version_part_to_yojson x.template_minor_version );
       ( "templateMajorVersion",
@@ -246,7 +246,7 @@ let update_component_input_to_yojson (x : update_component_input) =
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("templateFile", option_to_yojson template_file_contents_to_yojson x.template_file);
       ("serviceSpec", option_to_yojson spec_contents_to_yojson x.service_spec);
       ( "serviceInstanceName",
@@ -296,6 +296,31 @@ let template_version_source_input_to_yojson (x : template_version_source_input) 
   | Unknown_value _ ->
       Stdlib.invalid_arg "template_version_source_input: Unknown_value has no value to serialise"
 
+let delete_template_sync_config_input_to_yojson (x : delete_template_sync_config_input) =
+  assoc_to_yojson
+    [
+      ("templateType", Some (template_type_to_yojson x.template_type));
+      ("templateName", Some (resource_name_to_yojson x.template_name));
+    ]
+
+let get_template_sync_config_input_to_yojson (x : get_template_sync_config_input) =
+  assoc_to_yojson
+    [
+      ("templateType", Some (template_type_to_yojson x.template_type));
+      ("templateName", Some (resource_name_to_yojson x.template_name));
+    ]
+
+let create_template_sync_config_input_to_yojson (x : create_template_sync_config_input) =
+  assoc_to_yojson
+    [
+      ("subdirectory", option_to_yojson subdirectory_to_yojson x.subdirectory);
+      ("branch", Some (git_branch_name_to_yojson x.branch));
+      ("repositoryName", Some (repository_name_to_yojson x.repository_name));
+      ("repositoryProvider", Some (repository_provider_to_yojson x.repository_provider));
+      ("templateType", Some (template_type_to_yojson x.template_type));
+      ("templateName", Some (resource_name_to_yojson x.template_name));
+    ]
+
 let template_manifest_contents_to_yojson = string_to_yojson
 let tag_value_to_yojson = string_to_yojson
 
@@ -324,16 +349,140 @@ let sort_order_to_yojson (x : sort_order) =
   | DESCENDING -> `String "DESCENDING"
   | Unknown_value v -> `String v
 
-let resource_deployment_status_to_yojson (x : resource_deployment_status) =
-  match x with
-  | IN_PROGRESS -> `String "IN_PROGRESS"
-  | FAILED -> `String "FAILED"
-  | SUCCEEDED -> `String "SUCCEEDED"
-  | Unknown_value v -> `String v
+let next_token_to_yojson = string_to_yojson
+let max_page_results_to_yojson = int_to_yojson
 
-let reject_environment_account_connection_input_to_yojson
-    (x : reject_environment_account_connection_input) =
-  assoc_to_yojson [ ("id", Some (environment_account_connection_id_to_yojson x.id)) ]
+let list_service_template_versions_input_to_yojson (x : list_service_template_versions_input) =
+  assoc_to_yojson
+    [
+      ("majorVersion", option_to_yojson template_version_part_to_yojson x.major_version);
+      ("templateName", Some (resource_name_to_yojson x.template_name));
+      ("maxResults", option_to_yojson max_page_results_to_yojson x.max_results);
+      ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
+    ]
+
+let delete_service_template_version_input_to_yojson (x : delete_service_template_version_input) =
+  assoc_to_yojson
+    [
+      ("minorVersion", Some (template_version_part_to_yojson x.minor_version));
+      ("majorVersion", Some (template_version_part_to_yojson x.major_version));
+      ("templateName", Some (resource_name_to_yojson x.template_name));
+    ]
+
+let get_service_template_version_input_to_yojson (x : get_service_template_version_input) =
+  assoc_to_yojson
+    [
+      ("minorVersion", Some (template_version_part_to_yojson x.minor_version));
+      ("majorVersion", Some (template_version_part_to_yojson x.major_version));
+      ("templateName", Some (resource_name_to_yojson x.template_name));
+    ]
+
+let create_service_template_version_input_to_yojson (x : create_service_template_version_input) =
+  assoc_to_yojson
+    [
+      ( "supportedComponentSources",
+        option_to_yojson service_template_supported_component_source_input_list_to_yojson
+          x.supported_component_sources );
+      ("tags", option_to_yojson tag_list_to_yojson x.tags);
+      ( "compatibleEnvironmentTemplates",
+        Some
+          (compatible_environment_template_input_list_to_yojson x.compatible_environment_templates)
+      );
+      ("source", Some (template_version_source_input_to_yojson x.source));
+      ("majorVersion", option_to_yojson template_version_part_to_yojson x.major_version);
+      ("description", option_to_yojson description_to_yojson x.description);
+      ("templateName", Some (resource_name_to_yojson x.template_name));
+      ( "clientToken",
+        Some
+          (client_token_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+    ]
+
+let list_service_templates_input_to_yojson (x : list_service_templates_input) =
+  assoc_to_yojson
+    [
+      ("maxResults", option_to_yojson max_page_results_to_yojson x.max_results);
+      ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
+    ]
+
+let delete_service_template_input_to_yojson (x : delete_service_template_input) =
+  assoc_to_yojson [ ("name", Some (resource_name_to_yojson x.name)) ]
+
+let get_service_template_input_to_yojson (x : get_service_template_input) =
+  assoc_to_yojson [ ("name", Some (resource_name_to_yojson x.name)) ]
+
+let create_service_template_input_to_yojson (x : create_service_template_input) =
+  assoc_to_yojson
+    [
+      ("tags", option_to_yojson tag_list_to_yojson x.tags);
+      ("pipelineProvisioning", option_to_yojson provisioning_to_yojson x.pipeline_provisioning);
+      ("encryptionKey", option_to_yojson arn_to_yojson x.encryption_key);
+      ("description", option_to_yojson description_to_yojson x.description);
+      ("displayName", option_to_yojson display_name_to_yojson x.display_name);
+      ("name", Some (resource_name_to_yojson x.name));
+    ]
+
+let delete_service_sync_config_input_to_yojson (x : delete_service_sync_config_input) =
+  assoc_to_yojson [ ("serviceName", Some (resource_name_to_yojson x.service_name)) ]
+
+let get_service_sync_config_input_to_yojson (x : get_service_sync_config_input) =
+  assoc_to_yojson [ ("serviceName", Some (resource_name_to_yojson x.service_name)) ]
+
+let create_service_sync_config_input_to_yojson (x : create_service_sync_config_input) =
+  assoc_to_yojson
+    [
+      ("filePath", Some (ops_file_path_to_yojson x.file_path));
+      ("branch", Some (git_branch_name_to_yojson x.branch));
+      ("repositoryName", Some (repository_name_to_yojson x.repository_name));
+      ("repositoryProvider", Some (repository_provider_to_yojson x.repository_provider));
+      ("serviceName", Some (resource_name_to_yojson x.service_name));
+    ]
+
+let get_service_sync_blocker_summary_input_to_yojson (x : get_service_sync_blocker_summary_input) =
+  assoc_to_yojson
+    [
+      ("serviceInstanceName", option_to_yojson resource_name_to_yojson x.service_instance_name);
+      ("serviceName", Some (resource_name_to_yojson x.service_name));
+    ]
+
+let list_services_input_to_yojson (x : list_services_input) =
+  assoc_to_yojson
+    [
+      ("maxResults", option_to_yojson max_page_results_to_yojson x.max_results);
+      ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
+    ]
+
+let delete_service_input_to_yojson (x : delete_service_input) =
+  assoc_to_yojson [ ("name", Some (resource_name_to_yojson x.name)) ]
+
+let get_service_input_to_yojson (x : get_service_input) =
+  assoc_to_yojson [ ("name", Some (resource_name_to_yojson x.name)) ]
+
+let create_service_input_to_yojson (x : create_service_input) =
+  assoc_to_yojson
+    [
+      ("tags", option_to_yojson tag_list_to_yojson x.tags);
+      ("branchName", option_to_yojson git_branch_name_to_yojson x.branch_name);
+      ("repositoryId", option_to_yojson repository_id_to_yojson x.repository_id);
+      ("repositoryConnectionArn", option_to_yojson arn_to_yojson x.repository_connection_arn);
+      ("spec", Some (spec_contents_to_yojson x.spec));
+      ( "templateMinorVersion",
+        option_to_yojson template_version_part_to_yojson x.template_minor_version );
+      ("templateMajorVersion", Some (template_version_part_to_yojson x.template_major_version));
+      ("templateName", Some (resource_name_to_yojson x.template_name));
+      ("description", option_to_yojson description_to_yojson x.description);
+      ("name", Some (resource_name_to_yojson x.name));
+    ]
+
+let empty_next_token_to_yojson = string_to_yojson
+
+let list_service_pipeline_provisioned_resources_input_to_yojson
+    (x : list_service_pipeline_provisioned_resources_input) =
+  assoc_to_yojson
+    [
+      ("nextToken", option_to_yojson empty_next_token_to_yojson x.next_token);
+      ("serviceName", Some (resource_name_to_yojson x.service_name));
+    ]
 
 let output_key_to_yojson = string_to_yojson
 let output_value_string_to_yojson = string_to_yojson
@@ -347,62 +496,6 @@ let output_to_yojson (x : output) =
 
 let outputs_list_to_yojson tree = list_to_yojson output_to_yojson tree
 
-let notify_resource_deployment_status_change_input_to_yojson
-    (x : notify_resource_deployment_status_change_input) =
-  assoc_to_yojson
-    [
-      ("statusMessage", option_to_yojson status_message_to_yojson x.status_message);
-      ("deploymentId", option_to_yojson deployment_id_to_yojson x.deployment_id);
-      ("outputs", option_to_yojson outputs_list_to_yojson x.outputs);
-      ("status", option_to_yojson resource_deployment_status_to_yojson x.status);
-      ("resourceArn", Some (arn_to_yojson x.resource_arn));
-    ]
-
-let next_token_to_yojson = string_to_yojson
-let max_page_results_to_yojson = int_to_yojson
-
-let list_tags_for_resource_input_to_yojson (x : list_tags_for_resource_input) =
-  assoc_to_yojson
-    [
-      ("maxResults", option_to_yojson max_page_results_to_yojson x.max_results);
-      ( "nextToken",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
-      ("resourceArn", Some (arn_to_yojson x.resource_arn));
-    ]
-
-let list_services_input_to_yojson (x : list_services_input) =
-  assoc_to_yojson
-    [
-      ("maxResults", option_to_yojson max_page_results_to_yojson x.max_results);
-      ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
-    ]
-
-let list_service_templates_input_to_yojson (x : list_service_templates_input) =
-  assoc_to_yojson
-    [
-      ("maxResults", option_to_yojson max_page_results_to_yojson x.max_results);
-      ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
-    ]
-
-let list_service_template_versions_input_to_yojson (x : list_service_template_versions_input) =
-  assoc_to_yojson
-    [
-      ("majorVersion", option_to_yojson template_version_part_to_yojson x.major_version);
-      ("templateName", Some (resource_name_to_yojson x.template_name));
-      ("maxResults", option_to_yojson max_page_results_to_yojson x.max_results);
-      ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
-    ]
-
-let empty_next_token_to_yojson = string_to_yojson
-
-let list_service_pipeline_provisioned_resources_input_to_yojson
-    (x : list_service_pipeline_provisioned_resources_input) =
-  assoc_to_yojson
-    [
-      ("nextToken", option_to_yojson empty_next_token_to_yojson x.next_token);
-      ("serviceName", Some (resource_name_to_yojson x.service_name));
-    ]
-
 let list_service_pipeline_outputs_input_to_yojson (x : list_service_pipeline_outputs_input) =
   assoc_to_yojson
     [
@@ -410,17 +503,6 @@ let list_service_pipeline_outputs_input_to_yojson (x : list_service_pipeline_out
       ("nextToken", option_to_yojson empty_next_token_to_yojson x.next_token);
       ("serviceName", Some (resource_name_to_yojson x.service_name));
     ]
-
-let list_service_instances_sort_by_to_yojson (x : list_service_instances_sort_by) =
-  match x with
-  | NAME -> `String "name"
-  | DEPLOYMENT_STATUS -> `String "deploymentStatus"
-  | TEMPLATE_NAME -> `String "templateName"
-  | SERVICE_NAME -> `String "serviceName"
-  | ENVIRONMENT_NAME -> `String "environmentName"
-  | LAST_DEPLOYMENT_ATTEMPTED_AT -> `String "lastDeploymentAttemptedAt"
-  | CREATED_AT -> `String "createdAt"
-  | Unknown_value v -> `String v
 
 let list_service_instances_filter_by_to_yojson (x : list_service_instances_filter_by) =
   match x with
@@ -448,6 +530,17 @@ let list_service_instances_filter_to_yojson (x : list_service_instances_filter) 
 let list_service_instances_filter_list_to_yojson tree =
   list_to_yojson list_service_instances_filter_to_yojson tree
 
+let list_service_instances_sort_by_to_yojson (x : list_service_instances_sort_by) =
+  match x with
+  | NAME -> `String "name"
+  | DEPLOYMENT_STATUS -> `String "deploymentStatus"
+  | TEMPLATE_NAME -> `String "templateName"
+  | SERVICE_NAME -> `String "serviceName"
+  | ENVIRONMENT_NAME -> `String "environmentName"
+  | LAST_DEPLOYMENT_ATTEMPTED_AT -> `String "lastDeploymentAttemptedAt"
+  | CREATED_AT -> `String "createdAt"
+  | Unknown_value v -> `String v
+
 let list_service_instances_input_to_yojson (x : list_service_instances_input) =
   assoc_to_yojson
     [
@@ -457,6 +550,30 @@ let list_service_instances_input_to_yojson (x : list_service_instances_input) =
       ("maxResults", option_to_yojson max_page_results_to_yojson x.max_results);
       ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
       ("serviceName", option_to_yojson resource_name_to_yojson x.service_name);
+    ]
+
+let get_service_instance_input_to_yojson (x : get_service_instance_input) =
+  assoc_to_yojson
+    [
+      ("serviceName", Some (resource_name_to_yojson x.service_name));
+      ("name", Some (resource_name_to_yojson x.name));
+    ]
+
+let create_service_instance_input_to_yojson (x : create_service_instance_input) =
+  assoc_to_yojson
+    [
+      ( "clientToken",
+        Some
+          (client_token_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+      ("tags", option_to_yojson tag_list_to_yojson x.tags);
+      ( "templateMinorVersion",
+        option_to_yojson template_version_part_to_yojson x.template_minor_version );
+      ( "templateMajorVersion",
+        option_to_yojson template_version_part_to_yojson x.template_major_version );
+      ("spec", Some (spec_contents_to_yojson x.spec));
+      ("serviceName", Some (resource_name_to_yojson x.service_name));
+      ("name", Some (resource_name_to_yojson x.name));
     ]
 
 let list_service_instance_provisioned_resources_input_to_yojson
@@ -477,6 +594,68 @@ let list_service_instance_outputs_input_to_yojson (x : list_service_instance_out
       ("serviceInstanceName", Some (resource_name_to_yojson x.service_instance_name));
     ]
 
+let resource_deployment_status_to_yojson (x : resource_deployment_status) =
+  match x with
+  | IN_PROGRESS -> `String "IN_PROGRESS"
+  | FAILED -> `String "FAILED"
+  | SUCCEEDED -> `String "SUCCEEDED"
+  | Unknown_value v -> `String v
+
+let list_repositories_input_to_yojson (x : list_repositories_input) =
+  assoc_to_yojson
+    [
+      ("maxResults", option_to_yojson max_page_results_to_yojson x.max_results);
+      ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
+    ]
+
+let delete_repository_input_to_yojson (x : delete_repository_input) =
+  assoc_to_yojson
+    [
+      ("name", Some (repository_name_to_yojson x.name));
+      ("provider", Some (repository_provider_to_yojson x.provider));
+    ]
+
+let get_repository_input_to_yojson (x : get_repository_input) =
+  assoc_to_yojson
+    [
+      ("name", Some (repository_name_to_yojson x.name));
+      ("provider", Some (repository_provider_to_yojson x.provider));
+    ]
+
+let create_repository_input_to_yojson (x : create_repository_input) =
+  assoc_to_yojson
+    [
+      ("tags", option_to_yojson tag_list_to_yojson x.tags);
+      ("encryptionKey", option_to_yojson arn_to_yojson x.encryption_key);
+      ("connectionArn", Some (arn_to_yojson x.connection_arn));
+      ("name", Some (repository_name_to_yojson x.name));
+      ("provider", Some (repository_provider_to_yojson x.provider));
+    ]
+
+let reject_environment_account_connection_input_to_yojson
+    (x : reject_environment_account_connection_input) =
+  assoc_to_yojson [ ("id", Some (environment_account_connection_id_to_yojson x.id)) ]
+
+let notify_resource_deployment_status_change_input_to_yojson
+    (x : notify_resource_deployment_status_change_input) =
+  assoc_to_yojson
+    [
+      ("statusMessage", option_to_yojson status_message_to_yojson x.status_message);
+      ("deploymentId", option_to_yojson deployment_id_to_yojson x.deployment_id);
+      ("outputs", option_to_yojson outputs_list_to_yojson x.outputs);
+      ("status", option_to_yojson resource_deployment_status_to_yojson x.status);
+      ("resourceArn", Some (arn_to_yojson x.resource_arn));
+    ]
+
+let list_tags_for_resource_input_to_yojson (x : list_tags_for_resource_input) =
+  assoc_to_yojson
+    [
+      ("maxResults", option_to_yojson max_page_results_to_yojson x.max_results);
+      ( "nextToken",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
+      ("resourceArn", Some (arn_to_yojson x.resource_arn));
+    ]
+
 let list_repository_sync_definitions_input_to_yojson (x : list_repository_sync_definitions_input) =
   assoc_to_yojson
     [
@@ -484,13 +663,6 @@ let list_repository_sync_definitions_input_to_yojson (x : list_repository_sync_d
       ("syncType", Some (sync_type_to_yojson x.sync_type));
       ("repositoryProvider", Some (repository_provider_to_yojson x.repository_provider));
       ("repositoryName", Some (repository_name_to_yojson x.repository_name));
-    ]
-
-let list_repositories_input_to_yojson (x : list_repositories_input) =
-  assoc_to_yojson
-    [
-      ("maxResults", option_to_yojson max_page_results_to_yojson x.max_results);
-      ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
     ]
 
 let environment_template_filter_to_yojson (x : environment_template_filter) =
@@ -612,50 +784,12 @@ let get_template_sync_status_input_to_yojson (x : get_template_sync_status_input
       ("templateName", Some (resource_name_to_yojson x.template_name));
     ]
 
-let get_template_sync_config_input_to_yojson (x : get_template_sync_config_input) =
-  assoc_to_yojson
-    [
-      ("templateType", Some (template_type_to_yojson x.template_type));
-      ("templateName", Some (resource_name_to_yojson x.template_name));
-    ]
-
-let get_service_template_version_input_to_yojson (x : get_service_template_version_input) =
-  assoc_to_yojson
-    [
-      ("minorVersion", Some (template_version_part_to_yojson x.minor_version));
-      ("majorVersion", Some (template_version_part_to_yojson x.major_version));
-      ("templateName", Some (resource_name_to_yojson x.template_name));
-    ]
-
-let get_service_template_input_to_yojson (x : get_service_template_input) =
-  assoc_to_yojson [ ("name", Some (resource_name_to_yojson x.name)) ]
-
-let get_service_sync_config_input_to_yojson (x : get_service_sync_config_input) =
-  assoc_to_yojson [ ("serviceName", Some (resource_name_to_yojson x.service_name)) ]
-
-let get_service_sync_blocker_summary_input_to_yojson (x : get_service_sync_blocker_summary_input) =
-  assoc_to_yojson
-    [
-      ("serviceInstanceName", option_to_yojson resource_name_to_yojson x.service_instance_name);
-      ("serviceName", Some (resource_name_to_yojson x.service_name));
-    ]
-
 let get_service_instance_sync_status_input_to_yojson (x : get_service_instance_sync_status_input) =
   assoc_to_yojson
     [
       ("serviceInstanceName", Some (resource_name_to_yojson x.service_instance_name));
       ("serviceName", Some (resource_name_to_yojson x.service_name));
     ]
-
-let get_service_instance_input_to_yojson (x : get_service_instance_input) =
-  assoc_to_yojson
-    [
-      ("serviceName", Some (resource_name_to_yojson x.service_name));
-      ("name", Some (resource_name_to_yojson x.name));
-    ]
-
-let get_service_input_to_yojson (x : get_service_input) =
-  assoc_to_yojson [ ("name", Some (resource_name_to_yojson x.name)) ]
 
 let get_resources_summary_input_to_yojson = unit_to_yojson
 
@@ -666,13 +800,6 @@ let get_repository_sync_status_input_to_yojson (x : get_repository_sync_status_i
       ("branch", Some (git_branch_name_to_yojson x.branch));
       ("repositoryProvider", Some (repository_provider_to_yojson x.repository_provider));
       ("repositoryName", Some (repository_name_to_yojson x.repository_name));
-    ]
-
-let get_repository_input_to_yojson (x : get_repository_input) =
-  assoc_to_yojson
-    [
-      ("name", Some (repository_name_to_yojson x.name));
-      ("provider", Some (repository_provider_to_yojson x.provider));
     ]
 
 let get_environment_template_version_input_to_yojson (x : get_environment_template_version_input) =
@@ -708,37 +835,6 @@ let get_component_input_to_yojson (x : get_component_input) =
 
 let get_account_settings_input_to_yojson = unit_to_yojson
 
-let delete_template_sync_config_input_to_yojson (x : delete_template_sync_config_input) =
-  assoc_to_yojson
-    [
-      ("templateType", Some (template_type_to_yojson x.template_type));
-      ("templateName", Some (resource_name_to_yojson x.template_name));
-    ]
-
-let delete_service_template_version_input_to_yojson (x : delete_service_template_version_input) =
-  assoc_to_yojson
-    [
-      ("minorVersion", Some (template_version_part_to_yojson x.minor_version));
-      ("majorVersion", Some (template_version_part_to_yojson x.major_version));
-      ("templateName", Some (resource_name_to_yojson x.template_name));
-    ]
-
-let delete_service_template_input_to_yojson (x : delete_service_template_input) =
-  assoc_to_yojson [ ("name", Some (resource_name_to_yojson x.name)) ]
-
-let delete_service_sync_config_input_to_yojson (x : delete_service_sync_config_input) =
-  assoc_to_yojson [ ("serviceName", Some (resource_name_to_yojson x.service_name)) ]
-
-let delete_service_input_to_yojson (x : delete_service_input) =
-  assoc_to_yojson [ ("name", Some (resource_name_to_yojson x.name)) ]
-
-let delete_repository_input_to_yojson (x : delete_repository_input) =
-  assoc_to_yojson
-    [
-      ("name", Some (repository_name_to_yojson x.name));
-      ("provider", Some (repository_provider_to_yojson x.provider));
-    ]
-
 let delete_environment_template_version_input_to_yojson
     (x : delete_environment_template_version_input) =
   assoc_to_yojson
@@ -746,118 +842,6 @@ let delete_environment_template_version_input_to_yojson
       ("minorVersion", Some (template_version_part_to_yojson x.minor_version));
       ("majorVersion", Some (template_version_part_to_yojson x.major_version));
       ("templateName", Some (resource_name_to_yojson x.template_name));
-    ]
-
-let delete_environment_template_input_to_yojson (x : delete_environment_template_input) =
-  assoc_to_yojson [ ("name", Some (resource_name_to_yojson x.name)) ]
-
-let delete_environment_input_to_yojson (x : delete_environment_input) =
-  assoc_to_yojson [ ("name", Some (resource_name_to_yojson x.name)) ]
-
-let delete_environment_account_connection_input_to_yojson
-    (x : delete_environment_account_connection_input) =
-  assoc_to_yojson [ ("id", Some (environment_account_connection_id_to_yojson x.id)) ]
-
-let delete_deployment_input_to_yojson (x : delete_deployment_input) =
-  assoc_to_yojson [ ("id", Some (deployment_id_to_yojson x.id)) ]
-
-let delete_component_input_to_yojson (x : delete_component_input) =
-  assoc_to_yojson [ ("name", Some (resource_name_to_yojson x.name)) ]
-
-let create_template_sync_config_input_to_yojson (x : create_template_sync_config_input) =
-  assoc_to_yojson
-    [
-      ("subdirectory", option_to_yojson subdirectory_to_yojson x.subdirectory);
-      ("branch", Some (git_branch_name_to_yojson x.branch));
-      ("repositoryName", Some (repository_name_to_yojson x.repository_name));
-      ("repositoryProvider", Some (repository_provider_to_yojson x.repository_provider));
-      ("templateType", Some (template_type_to_yojson x.template_type));
-      ("templateName", Some (resource_name_to_yojson x.template_name));
-    ]
-
-let create_service_template_version_input_to_yojson (x : create_service_template_version_input) =
-  assoc_to_yojson
-    [
-      ( "supportedComponentSources",
-        option_to_yojson service_template_supported_component_source_input_list_to_yojson
-          x.supported_component_sources );
-      ("tags", option_to_yojson tag_list_to_yojson x.tags);
-      ( "compatibleEnvironmentTemplates",
-        Some
-          (compatible_environment_template_input_list_to_yojson x.compatible_environment_templates)
-      );
-      ("source", Some (template_version_source_input_to_yojson x.source));
-      ("majorVersion", option_to_yojson template_version_part_to_yojson x.major_version);
-      ("description", option_to_yojson description_to_yojson x.description);
-      ("templateName", Some (resource_name_to_yojson x.template_name));
-      ( "clientToken",
-        Some
-          (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-    ]
-
-let create_service_template_input_to_yojson (x : create_service_template_input) =
-  assoc_to_yojson
-    [
-      ("tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("pipelineProvisioning", option_to_yojson provisioning_to_yojson x.pipeline_provisioning);
-      ("encryptionKey", option_to_yojson arn_to_yojson x.encryption_key);
-      ("description", option_to_yojson description_to_yojson x.description);
-      ("displayName", option_to_yojson display_name_to_yojson x.display_name);
-      ("name", Some (resource_name_to_yojson x.name));
-    ]
-
-let create_service_sync_config_input_to_yojson (x : create_service_sync_config_input) =
-  assoc_to_yojson
-    [
-      ("filePath", Some (ops_file_path_to_yojson x.file_path));
-      ("branch", Some (git_branch_name_to_yojson x.branch));
-      ("repositoryName", Some (repository_name_to_yojson x.repository_name));
-      ("repositoryProvider", Some (repository_provider_to_yojson x.repository_provider));
-      ("serviceName", Some (resource_name_to_yojson x.service_name));
-    ]
-
-let create_service_instance_input_to_yojson (x : create_service_instance_input) =
-  assoc_to_yojson
-    [
-      ( "clientToken",
-        Some
-          (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-      ("tags", option_to_yojson tag_list_to_yojson x.tags);
-      ( "templateMinorVersion",
-        option_to_yojson template_version_part_to_yojson x.template_minor_version );
-      ( "templateMajorVersion",
-        option_to_yojson template_version_part_to_yojson x.template_major_version );
-      ("spec", Some (spec_contents_to_yojson x.spec));
-      ("serviceName", Some (resource_name_to_yojson x.service_name));
-      ("name", Some (resource_name_to_yojson x.name));
-    ]
-
-let create_service_input_to_yojson (x : create_service_input) =
-  assoc_to_yojson
-    [
-      ("tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("branchName", option_to_yojson git_branch_name_to_yojson x.branch_name);
-      ("repositoryId", option_to_yojson repository_id_to_yojson x.repository_id);
-      ("repositoryConnectionArn", option_to_yojson arn_to_yojson x.repository_connection_arn);
-      ("spec", Some (spec_contents_to_yojson x.spec));
-      ( "templateMinorVersion",
-        option_to_yojson template_version_part_to_yojson x.template_minor_version );
-      ("templateMajorVersion", Some (template_version_part_to_yojson x.template_major_version));
-      ("templateName", Some (resource_name_to_yojson x.template_name));
-      ("description", option_to_yojson description_to_yojson x.description);
-      ("name", Some (resource_name_to_yojson x.name));
-    ]
-
-let create_repository_input_to_yojson (x : create_repository_input) =
-  assoc_to_yojson
-    [
-      ("tags", option_to_yojson tag_list_to_yojson x.tags);
-      ("encryptionKey", option_to_yojson arn_to_yojson x.encryption_key);
-      ("connectionArn", Some (arn_to_yojson x.connection_arn));
-      ("name", Some (repository_name_to_yojson x.name));
-      ("provider", Some (repository_provider_to_yojson x.provider));
     ]
 
 let create_environment_template_version_input_to_yojson
@@ -872,8 +856,11 @@ let create_environment_template_version_input_to_yojson
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]
+
+let delete_environment_template_input_to_yojson (x : delete_environment_template_input) =
+  assoc_to_yojson [ ("name", Some (resource_name_to_yojson x.name)) ]
 
 let create_environment_template_input_to_yojson (x : create_environment_template_input) =
   assoc_to_yojson
@@ -885,6 +872,9 @@ let create_environment_template_input_to_yojson (x : create_environment_template
       ("displayName", option_to_yojson display_name_to_yojson x.display_name);
       ("name", Some (resource_name_to_yojson x.name));
     ]
+
+let delete_environment_input_to_yojson (x : delete_environment_input) =
+  assoc_to_yojson [ ("name", Some (resource_name_to_yojson x.name)) ]
 
 let create_environment_input_to_yojson (x : create_environment_input) =
   assoc_to_yojson
@@ -907,6 +897,14 @@ let create_environment_input_to_yojson (x : create_environment_input) =
       ("name", Some (resource_name_to_yojson x.name));
     ]
 
+let accept_environment_account_connection_input_to_yojson
+    (x : accept_environment_account_connection_input) =
+  assoc_to_yojson [ ("id", Some (environment_account_connection_id_to_yojson x.id)) ]
+
+let delete_environment_account_connection_input_to_yojson
+    (x : delete_environment_account_connection_input) =
+  assoc_to_yojson [ ("id", Some (environment_account_connection_id_to_yojson x.id)) ]
+
 let create_environment_account_connection_input_to_yojson
     (x : create_environment_account_connection_input) =
   assoc_to_yojson
@@ -920,8 +918,14 @@ let create_environment_account_connection_input_to_yojson
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]
+
+let delete_deployment_input_to_yojson (x : delete_deployment_input) =
+  assoc_to_yojson [ ("id", Some (deployment_id_to_yojson x.id)) ]
+
+let delete_component_input_to_yojson (x : delete_component_input) =
+  assoc_to_yojson [ ("name", Some (resource_name_to_yojson x.name)) ]
 
 let create_component_input_to_yojson (x : create_component_input) =
   assoc_to_yojson
@@ -929,7 +933,7 @@ let create_component_input_to_yojson (x : create_component_input) =
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("tags", option_to_yojson tag_list_to_yojson x.tags);
       ("serviceSpec", option_to_yojson spec_contents_to_yojson x.service_spec);
       ("manifest", Some (template_manifest_contents_to_yojson x.manifest));
@@ -958,7 +962,3 @@ let cancel_environment_deployment_input_to_yojson (x : cancel_environment_deploy
 
 let cancel_component_deployment_input_to_yojson (x : cancel_component_deployment_input) =
   assoc_to_yojson [ ("componentName", Some (resource_name_to_yojson x.component_name)) ]
-
-let accept_environment_account_connection_input_to_yojson
-    (x : accept_environment_account_connection_input) =
-  assoc_to_yojson [ ("id", Some (environment_account_connection_id_to_yojson x.id)) ]

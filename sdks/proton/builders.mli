@@ -426,6 +426,38 @@ val make_untag_resource_input :
   tag_keys:tag_key_list -> resource_arn:arn -> unit -> untag_resource_input
 
 val make_s3_object_source : key:s3_key -> bucket:s3_bucket -> unit -> s3_object_source
+
+val make_delete_template_sync_config_output :
+  ?template_sync_config:template_sync_config -> unit -> delete_template_sync_config_output
+
+val make_delete_template_sync_config_input :
+  template_type:template_type ->
+  template_name:resource_name ->
+  unit ->
+  delete_template_sync_config_input
+
+val make_get_template_sync_config_output :
+  ?template_sync_config:template_sync_config -> unit -> get_template_sync_config_output
+
+val make_get_template_sync_config_input :
+  template_type:template_type ->
+  template_name:resource_name ->
+  unit ->
+  get_template_sync_config_input
+
+val make_create_template_sync_config_output :
+  ?template_sync_config:template_sync_config -> unit -> create_template_sync_config_output
+
+val make_create_template_sync_config_input :
+  ?subdirectory:subdirectory ->
+  branch:git_branch_name ->
+  repository_name:repository_name ->
+  repository_provider:repository_provider ->
+  template_type:template_type ->
+  template_name:resource_name ->
+  unit ->
+  create_template_sync_config_input
+
 val make_tag_resource_output : unit -> unit
 val make_tag : value:tag_value -> key:tag_key -> unit -> tag
 val make_tag_resource_input : tags:tag_list -> resource_arn:arn -> unit -> tag_resource_input
@@ -444,6 +476,59 @@ val make_service_template_version_summary :
   unit ->
   service_template_version_summary
 
+val make_list_service_template_versions_output :
+  ?next_token:next_token ->
+  template_versions:service_template_version_summary_list ->
+  unit ->
+  list_service_template_versions_output
+
+val make_list_service_template_versions_input :
+  ?major_version:template_version_part ->
+  ?max_results:max_page_results ->
+  ?next_token:next_token ->
+  template_name:resource_name ->
+  unit ->
+  list_service_template_versions_input
+
+val make_delete_service_template_version_output :
+  ?service_template_version:service_template_version ->
+  unit ->
+  delete_service_template_version_output
+
+val make_delete_service_template_version_input :
+  minor_version:template_version_part ->
+  major_version:template_version_part ->
+  template_name:resource_name ->
+  unit ->
+  delete_service_template_version_input
+
+val make_get_service_template_version_output :
+  service_template_version:service_template_version -> unit -> get_service_template_version_output
+
+val make_get_service_template_version_input :
+  minor_version:template_version_part ->
+  major_version:template_version_part ->
+  template_name:resource_name ->
+  unit ->
+  get_service_template_version_input
+
+val make_create_service_template_version_output :
+  service_template_version:service_template_version ->
+  unit ->
+  create_service_template_version_output
+
+val make_create_service_template_version_input :
+  ?supported_component_sources:service_template_supported_component_source_input_list ->
+  ?tags:tag_list ->
+  ?major_version:template_version_part ->
+  ?description:description ->
+  ?client_token:client_token ->
+  compatible_environment_templates:compatible_environment_template_input_list ->
+  source:template_version_source_input ->
+  template_name:resource_name ->
+  unit ->
+  create_service_template_version_input
+
 val make_service_template_summary :
   ?pipeline_provisioning:provisioning ->
   ?recommended_version:full_template_version_number ->
@@ -456,12 +541,79 @@ val make_service_template_summary :
   unit ->
   service_template_summary
 
+val make_list_service_templates_output :
+  ?next_token:next_token ->
+  templates:service_template_summary_list ->
+  unit ->
+  list_service_templates_output
+
+val make_list_service_templates_input :
+  ?max_results:max_page_results -> ?next_token:next_token -> unit -> list_service_templates_input
+
+val make_delete_service_template_output :
+  ?service_template:service_template -> unit -> delete_service_template_output
+
+val make_delete_service_template_input : name:resource_name -> unit -> delete_service_template_input
+
+val make_get_service_template_output :
+  service_template:service_template -> unit -> get_service_template_output
+
+val make_get_service_template_input : name:resource_name -> unit -> get_service_template_input
+
+val make_create_service_template_output :
+  service_template:service_template -> unit -> create_service_template_output
+
+val make_create_service_template_input :
+  ?tags:tag_list ->
+  ?pipeline_provisioning:provisioning ->
+  ?encryption_key:arn ->
+  ?description:description ->
+  ?display_name:display_name ->
+  name:resource_name ->
+  unit ->
+  create_service_template_input
+
+val make_delete_service_sync_config_output :
+  ?service_sync_config:service_sync_config -> unit -> delete_service_sync_config_output
+
+val make_delete_service_sync_config_input :
+  service_name:resource_name -> unit -> delete_service_sync_config_input
+
+val make_get_service_sync_config_output :
+  ?service_sync_config:service_sync_config -> unit -> get_service_sync_config_output
+
+val make_get_service_sync_config_input :
+  service_name:resource_name -> unit -> get_service_sync_config_input
+
+val make_create_service_sync_config_output :
+  ?service_sync_config:service_sync_config -> unit -> create_service_sync_config_output
+
+val make_create_service_sync_config_input :
+  file_path:ops_file_path ->
+  branch:git_branch_name ->
+  repository_name:repository_name ->
+  repository_provider:repository_provider ->
+  service_name:resource_name ->
+  unit ->
+  create_service_sync_config_input
+
 val make_service_sync_blocker_summary :
   ?latest_blockers:latest_sync_blockers ->
   ?service_instance_name:Smaws_Lib.Smithy_api.Types.string_ ->
   service_name:Smaws_Lib.Smithy_api.Types.string_ ->
   unit ->
   service_sync_blocker_summary
+
+val make_get_service_sync_blocker_summary_output :
+  ?service_sync_blocker_summary:service_sync_blocker_summary ->
+  unit ->
+  get_service_sync_blocker_summary_output
+
+val make_get_service_sync_blocker_summary_input :
+  ?service_instance_name:resource_name ->
+  service_name:resource_name ->
+  unit ->
+  get_service_sync_blocker_summary_input
 
 val make_service_summary :
   ?status_message:status_message ->
@@ -475,6 +627,32 @@ val make_service_summary :
   unit ->
   service_summary
 
+val make_list_services_output :
+  ?next_token:next_token -> services:service_summary_list -> unit -> list_services_output
+
+val make_list_services_input :
+  ?max_results:max_page_results -> ?next_token:next_token -> unit -> list_services_input
+
+val make_delete_service_output : ?service:service -> unit -> delete_service_output
+val make_delete_service_input : name:resource_name -> unit -> delete_service_input
+val make_get_service_output : ?service:service -> unit -> get_service_output
+val make_get_service_input : name:resource_name -> unit -> get_service_input
+val make_create_service_output : service:service -> unit -> create_service_output
+
+val make_create_service_input :
+  ?tags:tag_list ->
+  ?branch_name:git_branch_name ->
+  ?repository_id:repository_id ->
+  ?repository_connection_arn:arn ->
+  ?template_minor_version:template_version_part ->
+  ?description:description ->
+  spec:spec_contents ->
+  template_major_version:template_version_part ->
+  template_name:resource_name ->
+  name:resource_name ->
+  unit ->
+  create_service_input
+
 val make_service_pipeline_state :
   ?spec:spec_contents ->
   template_minor_version:template_version_part ->
@@ -482,6 +660,40 @@ val make_service_pipeline_state :
   template_name:resource_name ->
   unit ->
   service_pipeline_state
+
+val make_provisioned_resource :
+  ?provisioning_engine:provisioned_resource_engine ->
+  ?identifier:provisioned_resource_identifier ->
+  ?name:provisioned_resource_name ->
+  unit ->
+  provisioned_resource
+
+val make_list_service_pipeline_provisioned_resources_output :
+  ?next_token:empty_next_token ->
+  provisioned_resources:provisioned_resource_list ->
+  unit ->
+  list_service_pipeline_provisioned_resources_output
+
+val make_list_service_pipeline_provisioned_resources_input :
+  ?next_token:empty_next_token ->
+  service_name:resource_name ->
+  unit ->
+  list_service_pipeline_provisioned_resources_input
+
+val make_output : ?value_string:output_value_string -> ?key:output_key -> unit -> output
+
+val make_list_service_pipeline_outputs_output :
+  ?next_token:empty_next_token ->
+  outputs:outputs_list ->
+  unit ->
+  list_service_pipeline_outputs_output
+
+val make_list_service_pipeline_outputs_input :
+  ?deployment_id:deployment_id ->
+  ?next_token:empty_next_token ->
+  service_name:resource_name ->
+  unit ->
+  list_service_pipeline_outputs_input
 
 val make_service_instance_summary :
   ?last_succeeded_deployment_id:deployment_id ->
@@ -511,6 +723,75 @@ val make_service_instance_state :
   spec:spec_contents ->
   unit ->
   service_instance_state
+
+val make_list_service_instances_output :
+  ?next_token:next_token ->
+  service_instances:service_instance_summary_list ->
+  unit ->
+  list_service_instances_output
+
+val make_list_service_instances_filter :
+  ?value:list_service_instances_filter_value ->
+  ?key:list_service_instances_filter_by ->
+  unit ->
+  list_service_instances_filter
+
+val make_list_service_instances_input :
+  ?sort_order:sort_order ->
+  ?sort_by:list_service_instances_sort_by ->
+  ?filters:list_service_instances_filter_list ->
+  ?max_results:max_page_results ->
+  ?next_token:next_token ->
+  ?service_name:resource_name ->
+  unit ->
+  list_service_instances_input
+
+val make_get_service_instance_output :
+  service_instance:service_instance -> unit -> get_service_instance_output
+
+val make_get_service_instance_input :
+  service_name:resource_name -> name:resource_name -> unit -> get_service_instance_input
+
+val make_create_service_instance_output :
+  service_instance:service_instance -> unit -> create_service_instance_output
+
+val make_create_service_instance_input :
+  ?client_token:client_token ->
+  ?tags:tag_list ->
+  ?template_minor_version:template_version_part ->
+  ?template_major_version:template_version_part ->
+  spec:spec_contents ->
+  service_name:resource_name ->
+  name:resource_name ->
+  unit ->
+  create_service_instance_input
+
+val make_list_service_instance_provisioned_resources_output :
+  ?next_token:empty_next_token ->
+  provisioned_resources:provisioned_resource_list ->
+  unit ->
+  list_service_instance_provisioned_resources_output
+
+val make_list_service_instance_provisioned_resources_input :
+  ?next_token:empty_next_token ->
+  service_instance_name:resource_name ->
+  service_name:resource_name ->
+  unit ->
+  list_service_instance_provisioned_resources_input
+
+val make_list_service_instance_outputs_output :
+  ?next_token:empty_next_token ->
+  outputs:outputs_list ->
+  unit ->
+  list_service_instance_outputs_output
+
+val make_list_service_instance_outputs_input :
+  ?deployment_id:deployment_id ->
+  ?next_token:empty_next_token ->
+  service_name:resource_name ->
+  service_instance_name:resource_name ->
+  unit ->
+  list_service_instance_outputs_input
 
 val make_revision :
   branch:git_branch_name ->
@@ -579,6 +860,12 @@ val make_repository_summary :
   unit ->
   repository_summary
 
+val make_list_repositories_output :
+  ?next_token:next_token -> repositories:repository_summary_list -> unit -> list_repositories_output
+
+val make_list_repositories_input :
+  ?max_results:max_page_results -> ?next_token:next_token -> unit -> list_repositories_input
+
 val make_repository :
   ?encryption_key:arn ->
   connection_arn:arn ->
@@ -588,6 +875,27 @@ val make_repository :
   unit ->
   repository
 
+val make_delete_repository_output : ?repository:repository -> unit -> delete_repository_output
+
+val make_delete_repository_input :
+  name:repository_name -> provider:repository_provider -> unit -> delete_repository_input
+
+val make_get_repository_output : repository:repository -> unit -> get_repository_output
+
+val make_get_repository_input :
+  name:repository_name -> provider:repository_provider -> unit -> get_repository_input
+
+val make_create_repository_output : repository:repository -> unit -> create_repository_output
+
+val make_create_repository_input :
+  ?tags:tag_list ->
+  ?encryption_key:arn ->
+  connection_arn:arn ->
+  name:repository_name ->
+  provider:repository_provider ->
+  unit ->
+  create_repository_input
+
 val make_reject_environment_account_connection_output :
   environment_account_connection:environment_account_connection ->
   unit ->
@@ -596,14 +904,6 @@ val make_reject_environment_account_connection_output :
 val make_reject_environment_account_connection_input :
   id:environment_account_connection_id -> unit -> reject_environment_account_connection_input
 
-val make_provisioned_resource :
-  ?provisioning_engine:provisioned_resource_engine ->
-  ?identifier:provisioned_resource_identifier ->
-  ?name:provisioned_resource_name ->
-  unit ->
-  provisioned_resource
-
-val make_output : ?value_string:output_value_string -> ?key:output_key -> unit -> output
 val make_notify_resource_deployment_status_change_output : unit -> unit
 
 val make_notify_resource_deployment_status_change_input :
@@ -628,109 +928,6 @@ val make_list_tags_for_resource_input :
   unit ->
   list_tags_for_resource_input
 
-val make_list_services_output :
-  ?next_token:next_token -> services:service_summary_list -> unit -> list_services_output
-
-val make_list_services_input :
-  ?max_results:max_page_results -> ?next_token:next_token -> unit -> list_services_input
-
-val make_list_service_templates_output :
-  ?next_token:next_token ->
-  templates:service_template_summary_list ->
-  unit ->
-  list_service_templates_output
-
-val make_list_service_templates_input :
-  ?max_results:max_page_results -> ?next_token:next_token -> unit -> list_service_templates_input
-
-val make_list_service_template_versions_output :
-  ?next_token:next_token ->
-  template_versions:service_template_version_summary_list ->
-  unit ->
-  list_service_template_versions_output
-
-val make_list_service_template_versions_input :
-  ?major_version:template_version_part ->
-  ?max_results:max_page_results ->
-  ?next_token:next_token ->
-  template_name:resource_name ->
-  unit ->
-  list_service_template_versions_input
-
-val make_list_service_pipeline_provisioned_resources_output :
-  ?next_token:empty_next_token ->
-  provisioned_resources:provisioned_resource_list ->
-  unit ->
-  list_service_pipeline_provisioned_resources_output
-
-val make_list_service_pipeline_provisioned_resources_input :
-  ?next_token:empty_next_token ->
-  service_name:resource_name ->
-  unit ->
-  list_service_pipeline_provisioned_resources_input
-
-val make_list_service_pipeline_outputs_output :
-  ?next_token:empty_next_token ->
-  outputs:outputs_list ->
-  unit ->
-  list_service_pipeline_outputs_output
-
-val make_list_service_pipeline_outputs_input :
-  ?deployment_id:deployment_id ->
-  ?next_token:empty_next_token ->
-  service_name:resource_name ->
-  unit ->
-  list_service_pipeline_outputs_input
-
-val make_list_service_instances_output :
-  ?next_token:next_token ->
-  service_instances:service_instance_summary_list ->
-  unit ->
-  list_service_instances_output
-
-val make_list_service_instances_filter :
-  ?value:list_service_instances_filter_value ->
-  ?key:list_service_instances_filter_by ->
-  unit ->
-  list_service_instances_filter
-
-val make_list_service_instances_input :
-  ?sort_order:sort_order ->
-  ?sort_by:list_service_instances_sort_by ->
-  ?filters:list_service_instances_filter_list ->
-  ?max_results:max_page_results ->
-  ?next_token:next_token ->
-  ?service_name:resource_name ->
-  unit ->
-  list_service_instances_input
-
-val make_list_service_instance_provisioned_resources_output :
-  ?next_token:empty_next_token ->
-  provisioned_resources:provisioned_resource_list ->
-  unit ->
-  list_service_instance_provisioned_resources_output
-
-val make_list_service_instance_provisioned_resources_input :
-  ?next_token:empty_next_token ->
-  service_instance_name:resource_name ->
-  service_name:resource_name ->
-  unit ->
-  list_service_instance_provisioned_resources_input
-
-val make_list_service_instance_outputs_output :
-  ?next_token:empty_next_token ->
-  outputs:outputs_list ->
-  unit ->
-  list_service_instance_outputs_output
-
-val make_list_service_instance_outputs_input :
-  ?deployment_id:deployment_id ->
-  ?next_token:empty_next_token ->
-  service_name:resource_name ->
-  service_instance_name:resource_name ->
-  unit ->
-  list_service_instance_outputs_input
-
 val make_list_repository_sync_definitions_output :
   ?next_token:empty_next_token ->
   sync_definitions:repository_sync_definition_list ->
@@ -744,12 +941,6 @@ val make_list_repository_sync_definitions_input :
   repository_name:repository_name ->
   unit ->
   list_repository_sync_definitions_input
-
-val make_list_repositories_output :
-  ?next_token:next_token -> repositories:repository_summary_list -> unit -> list_repositories_output
-
-val make_list_repositories_input :
-  ?max_results:max_page_results -> ?next_token:next_token -> unit -> list_repositories_input
 
 val make_environment_summary :
   ?last_succeeded_deployment_id:deployment_id ->
@@ -992,49 +1183,6 @@ val make_get_template_sync_status_input :
   unit ->
   get_template_sync_status_input
 
-val make_get_template_sync_config_output :
-  ?template_sync_config:template_sync_config -> unit -> get_template_sync_config_output
-
-val make_get_template_sync_config_input :
-  template_type:template_type ->
-  template_name:resource_name ->
-  unit ->
-  get_template_sync_config_input
-
-val make_get_service_template_version_output :
-  service_template_version:service_template_version -> unit -> get_service_template_version_output
-
-val make_get_service_template_version_input :
-  minor_version:template_version_part ->
-  major_version:template_version_part ->
-  template_name:resource_name ->
-  unit ->
-  get_service_template_version_input
-
-val make_get_service_template_output :
-  service_template:service_template -> unit -> get_service_template_output
-
-val make_get_service_template_input : name:resource_name -> unit -> get_service_template_input
-
-val make_get_service_sync_config_output :
-  ?service_sync_config:service_sync_config -> unit -> get_service_sync_config_output
-
-val make_get_service_sync_config_input :
-  service_name:resource_name -> unit -> get_service_sync_config_input
-
-val make_get_service_sync_blocker_summary_output :
-  ?service_sync_blocker_summary:service_sync_blocker_summary ->
-  unit ->
-  get_service_sync_blocker_summary_output
-
-val make_get_service_sync_blocker_summary_input :
-  ?service_instance_name:resource_name ->
-  service_name:resource_name ->
-  unit ->
-  get_service_sync_blocker_summary_input
-
-val make_get_service_output : ?service:service -> unit -> get_service_output
-
 val make_get_service_instance_sync_status_output :
   ?desired_state:revision ->
   ?latest_successful_sync:resource_sync_attempt ->
@@ -1047,14 +1195,6 @@ val make_get_service_instance_sync_status_input :
   service_name:resource_name ->
   unit ->
   get_service_instance_sync_status_input
-
-val make_get_service_instance_output :
-  service_instance:service_instance -> unit -> get_service_instance_output
-
-val make_get_service_instance_input :
-  service_name:resource_name -> name:resource_name -> unit -> get_service_instance_input
-
-val make_get_service_input : name:resource_name -> unit -> get_service_input
 
 val make_counts_summary :
   ?pipelines:resource_counts_summary ->
@@ -1082,11 +1222,6 @@ val make_get_repository_sync_status_input :
   repository_name:repository_name ->
   unit ->
   get_repository_sync_status_input
-
-val make_get_repository_output : repository:repository -> unit -> get_repository_output
-
-val make_get_repository_input :
-  name:repository_name -> provider:repository_provider -> unit -> get_repository_input
 
 val make_get_environment_template_version_output :
   environment_template_version:environment_template_version ->
@@ -1174,45 +1309,6 @@ val make_get_account_settings_output :
 
 val make_get_account_settings_input : unit -> unit
 
-val make_delete_template_sync_config_output :
-  ?template_sync_config:template_sync_config -> unit -> delete_template_sync_config_output
-
-val make_delete_template_sync_config_input :
-  template_type:template_type ->
-  template_name:resource_name ->
-  unit ->
-  delete_template_sync_config_input
-
-val make_delete_service_template_version_output :
-  ?service_template_version:service_template_version ->
-  unit ->
-  delete_service_template_version_output
-
-val make_delete_service_template_version_input :
-  minor_version:template_version_part ->
-  major_version:template_version_part ->
-  template_name:resource_name ->
-  unit ->
-  delete_service_template_version_input
-
-val make_delete_service_template_output :
-  ?service_template:service_template -> unit -> delete_service_template_output
-
-val make_delete_service_template_input : name:resource_name -> unit -> delete_service_template_input
-
-val make_delete_service_sync_config_output :
-  ?service_sync_config:service_sync_config -> unit -> delete_service_sync_config_output
-
-val make_delete_service_sync_config_input :
-  service_name:resource_name -> unit -> delete_service_sync_config_input
-
-val make_delete_service_output : ?service:service -> unit -> delete_service_output
-val make_delete_service_input : name:resource_name -> unit -> delete_service_input
-val make_delete_repository_output : ?repository:repository -> unit -> delete_repository_output
-
-val make_delete_repository_input :
-  name:repository_name -> provider:repository_provider -> unit -> delete_repository_input
-
 val make_delete_environment_template_version_output :
   ?environment_template_version:environment_template_version ->
   unit ->
@@ -1224,124 +1320,6 @@ val make_delete_environment_template_version_input :
   template_name:resource_name ->
   unit ->
   delete_environment_template_version_input
-
-val make_delete_environment_template_output :
-  ?environment_template:environment_template -> unit -> delete_environment_template_output
-
-val make_delete_environment_template_input :
-  name:resource_name -> unit -> delete_environment_template_input
-
-val make_delete_environment_output : ?environment:environment -> unit -> delete_environment_output
-val make_delete_environment_input : name:resource_name -> unit -> delete_environment_input
-
-val make_delete_environment_account_connection_output :
-  ?environment_account_connection:environment_account_connection ->
-  unit ->
-  delete_environment_account_connection_output
-
-val make_delete_environment_account_connection_input :
-  id:environment_account_connection_id -> unit -> delete_environment_account_connection_input
-
-val make_delete_deployment_output : ?deployment:deployment -> unit -> delete_deployment_output
-val make_delete_deployment_input : id:deployment_id -> unit -> delete_deployment_input
-val make_delete_component_output : ?component:component -> unit -> delete_component_output
-val make_delete_component_input : name:resource_name -> unit -> delete_component_input
-
-val make_create_template_sync_config_output :
-  ?template_sync_config:template_sync_config -> unit -> create_template_sync_config_output
-
-val make_create_template_sync_config_input :
-  ?subdirectory:subdirectory ->
-  branch:git_branch_name ->
-  repository_name:repository_name ->
-  repository_provider:repository_provider ->
-  template_type:template_type ->
-  template_name:resource_name ->
-  unit ->
-  create_template_sync_config_input
-
-val make_create_service_template_version_output :
-  service_template_version:service_template_version ->
-  unit ->
-  create_service_template_version_output
-
-val make_create_service_template_version_input :
-  ?supported_component_sources:service_template_supported_component_source_input_list ->
-  ?tags:tag_list ->
-  ?major_version:template_version_part ->
-  ?description:description ->
-  ?client_token:client_token ->
-  compatible_environment_templates:compatible_environment_template_input_list ->
-  source:template_version_source_input ->
-  template_name:resource_name ->
-  unit ->
-  create_service_template_version_input
-
-val make_create_service_template_output :
-  service_template:service_template -> unit -> create_service_template_output
-
-val make_create_service_template_input :
-  ?tags:tag_list ->
-  ?pipeline_provisioning:provisioning ->
-  ?encryption_key:arn ->
-  ?description:description ->
-  ?display_name:display_name ->
-  name:resource_name ->
-  unit ->
-  create_service_template_input
-
-val make_create_service_sync_config_output :
-  ?service_sync_config:service_sync_config -> unit -> create_service_sync_config_output
-
-val make_create_service_sync_config_input :
-  file_path:ops_file_path ->
-  branch:git_branch_name ->
-  repository_name:repository_name ->
-  repository_provider:repository_provider ->
-  service_name:resource_name ->
-  unit ->
-  create_service_sync_config_input
-
-val make_create_service_output : service:service -> unit -> create_service_output
-
-val make_create_service_instance_output :
-  service_instance:service_instance -> unit -> create_service_instance_output
-
-val make_create_service_instance_input :
-  ?client_token:client_token ->
-  ?tags:tag_list ->
-  ?template_minor_version:template_version_part ->
-  ?template_major_version:template_version_part ->
-  spec:spec_contents ->
-  service_name:resource_name ->
-  name:resource_name ->
-  unit ->
-  create_service_instance_input
-
-val make_create_service_input :
-  ?tags:tag_list ->
-  ?branch_name:git_branch_name ->
-  ?repository_id:repository_id ->
-  ?repository_connection_arn:arn ->
-  ?template_minor_version:template_version_part ->
-  ?description:description ->
-  spec:spec_contents ->
-  template_major_version:template_version_part ->
-  template_name:resource_name ->
-  name:resource_name ->
-  unit ->
-  create_service_input
-
-val make_create_repository_output : repository:repository -> unit -> create_repository_output
-
-val make_create_repository_input :
-  ?tags:tag_list ->
-  ?encryption_key:arn ->
-  connection_arn:arn ->
-  name:repository_name ->
-  provider:repository_provider ->
-  unit ->
-  create_repository_input
 
 val make_create_environment_template_version_output :
   environment_template_version:environment_template_version ->
@@ -1358,6 +1336,12 @@ val make_create_environment_template_version_input :
   unit ->
   create_environment_template_version_input
 
+val make_delete_environment_template_output :
+  ?environment_template:environment_template -> unit -> delete_environment_template_output
+
+val make_delete_environment_template_input :
+  name:resource_name -> unit -> delete_environment_template_input
+
 val make_create_environment_template_output :
   environment_template:environment_template -> unit -> create_environment_template_output
 
@@ -1371,6 +1355,8 @@ val make_create_environment_template_input :
   unit ->
   create_environment_template_input
 
+val make_delete_environment_output : ?environment:environment -> unit -> delete_environment_output
+val make_delete_environment_input : name:resource_name -> unit -> delete_environment_input
 val make_create_environment_output : environment:environment -> unit -> create_environment_output
 
 val make_create_environment_input :
@@ -1389,6 +1375,22 @@ val make_create_environment_input :
   unit ->
   create_environment_input
 
+val make_accept_environment_account_connection_output :
+  environment_account_connection:environment_account_connection ->
+  unit ->
+  accept_environment_account_connection_output
+
+val make_accept_environment_account_connection_input :
+  id:environment_account_connection_id -> unit -> accept_environment_account_connection_input
+
+val make_delete_environment_account_connection_output :
+  ?environment_account_connection:environment_account_connection ->
+  unit ->
+  delete_environment_account_connection_output
+
+val make_delete_environment_account_connection_input :
+  id:environment_account_connection_id -> unit -> delete_environment_account_connection_input
+
 val make_create_environment_account_connection_output :
   environment_account_connection:environment_account_connection ->
   unit ->
@@ -1405,6 +1407,10 @@ val make_create_environment_account_connection_input :
   unit ->
   create_environment_account_connection_input
 
+val make_delete_deployment_output : ?deployment:deployment -> unit -> delete_deployment_output
+val make_delete_deployment_input : id:deployment_id -> unit -> delete_deployment_input
+val make_delete_component_output : ?component:component -> unit -> delete_component_output
+val make_delete_component_input : name:resource_name -> unit -> delete_component_input
 val make_create_component_output : component:component -> unit -> create_component_output
 
 val make_create_component_input :
@@ -1447,11 +1453,3 @@ val make_cancel_component_deployment_output :
 
 val make_cancel_component_deployment_input :
   component_name:resource_name -> unit -> cancel_component_deployment_input
-
-val make_accept_environment_account_connection_output :
-  environment_account_connection:environment_account_connection ->
-  unit ->
-  accept_environment_account_connection_output
-
-val make_accept_environment_account_connection_input :
-  id:environment_account_connection_id -> unit -> accept_environment_account_connection_input

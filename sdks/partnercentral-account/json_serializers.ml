@@ -181,7 +181,7 @@ let start_verification_request_to_yojson (x : start_verification_request) =
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]
 
 let profile_task_id_to_yojson = string_to_yojson
@@ -194,7 +194,7 @@ let start_profile_update_task_request_to_yojson (x : start_profile_update_task_r
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Identifier", Some (partner_identifier_to_yojson x.identifier));
       ("Catalog", Some (catalog_to_yojson x.catalog));
     ]
@@ -276,48 +276,6 @@ let put_alliance_lead_contact_request_to_yojson (x : put_alliance_lead_contact_r
 
 let domain_name_to_yojson = string_to_yojson
 
-let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
-  assoc_to_yojson [ ("ResourceArn", Some (taggable_resource_arn_to_yojson x.resource_arn)) ]
-
-let get_verification_request_to_yojson (x : get_verification_request) =
-  assoc_to_yojson [ ("VerificationType", Some (verification_type_to_yojson x.verification_type)) ]
-
-let next_token_to_yojson = string_to_yojson
-let max_results_to_yojson = int_to_yojson
-
-let list_partners_request_to_yojson (x : list_partners_request) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("Catalog", Some (catalog_to_yojson x.catalog));
-    ]
-
-let connection_type_filter_to_yojson = string_to_yojson
-
-let list_connections_request_to_yojson (x : list_connections_request) =
-  assoc_to_yojson
-    [
-      ( "OtherParticipantIdentifiers",
-        option_to_yojson participant_identifier_list_to_yojson x.other_participant_identifiers );
-      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
-      ("ConnectionType", option_to_yojson connection_type_filter_to_yojson x.connection_type);
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("Catalog", Some (catalog_to_yojson x.catalog));
-    ]
-
-let list_connection_invitations_request_to_yojson (x : list_connection_invitations_request) =
-  assoc_to_yojson
-    [
-      ("Status", option_to_yojson invitation_status_to_yojson x.status);
-      ("ParticipantType", option_to_yojson participant_type_to_yojson x.participant_type);
-      ( "OtherParticipantIdentifiers",
-        option_to_yojson participant_identifier_list_to_yojson x.other_participant_identifiers );
-      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
-      ("ConnectionType", option_to_yojson connection_type_to_yojson x.connection_type);
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("Catalog", Some (catalog_to_yojson x.catalog));
-    ]
-
 let get_profile_visibility_request_to_yojson (x : get_profile_visibility_request) =
   assoc_to_yojson
     [
@@ -329,30 +287,6 @@ let get_profile_update_task_request_to_yojson (x : get_profile_update_task_reque
   assoc_to_yojson
     [
       ("Identifier", Some (partner_identifier_to_yojson x.identifier));
-      ("Catalog", Some (catalog_to_yojson x.catalog));
-    ]
-
-let get_partner_request_to_yojson (x : get_partner_request) =
-  assoc_to_yojson
-    [
-      ("Identifier", Some (partner_identifier_to_yojson x.identifier));
-      ("Catalog", Some (catalog_to_yojson x.catalog));
-    ]
-
-let get_connection_request_to_yojson (x : get_connection_request) =
-  assoc_to_yojson
-    [
-      ("Identifier", Some (connection_id_to_yojson x.identifier));
-      ("Catalog", Some (catalog_to_yojson x.catalog));
-    ]
-
-let get_connection_preferences_request_to_yojson (x : get_connection_preferences_request) =
-  assoc_to_yojson [ ("Catalog", Some (catalog_to_yojson x.catalog)) ]
-
-let get_connection_invitation_request_to_yojson (x : get_connection_invitation_request) =
-  assoc_to_yojson
-    [
-      ("Identifier", Some (connection_invitation_id_to_yojson x.identifier));
       ("Catalog", Some (catalog_to_yojson x.catalog));
     ]
 
@@ -371,7 +305,49 @@ let disassociate_aws_training_certification_email_domain_request_to_yojson
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+      ("Identifier", Some (partner_identifier_to_yojson x.identifier));
+      ("Catalog", Some (catalog_to_yojson x.catalog));
+    ]
+
+let cancel_profile_update_task_request_to_yojson (x : cancel_profile_update_task_request) =
+  assoc_to_yojson
+    [
+      ("TaskId", Some (profile_task_id_to_yojson x.task_id));
+      ( "ClientToken",
+        Some
+          (client_token_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+      ("Identifier", Some (partner_identifier_to_yojson x.identifier));
+      ("Catalog", Some (catalog_to_yojson x.catalog));
+    ]
+
+let associate_aws_training_certification_email_domain_request_to_yojson
+    (x : associate_aws_training_certification_email_domain_request) =
+  assoc_to_yojson
+    [
+      ("EmailVerificationCode", Some (email_verification_code_to_yojson x.email_verification_code));
+      ("Email", Some (email_to_yojson x.email));
+      ( "ClientToken",
+        Some
+          (client_token_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+      ("Identifier", Some (partner_identifier_to_yojson x.identifier));
+      ("Catalog", Some (catalog_to_yojson x.catalog));
+    ]
+
+let next_token_to_yojson = string_to_yojson
+
+let list_partners_request_to_yojson (x : list_partners_request) =
+  assoc_to_yojson
+    [
+      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
+      ("Catalog", Some (catalog_to_yojson x.catalog));
+    ]
+
+let get_partner_request_to_yojson (x : get_partner_request) =
+  assoc_to_yojson
+    [
       ("Identifier", Some (partner_identifier_to_yojson x.identifier));
       ("Catalog", Some (catalog_to_yojson x.catalog));
     ]
@@ -387,7 +363,77 @@ let create_partner_request_to_yojson (x : create_partner_request) =
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+      ("Catalog", Some (catalog_to_yojson x.catalog));
+    ]
+
+let cancel_connection_request_to_yojson (x : cancel_connection_request) =
+  assoc_to_yojson
+    [
+      ("ClientToken", Some (client_token_to_yojson x.client_token));
+      ("Reason", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.reason));
+      ("ConnectionType", Some (connection_type_to_yojson x.connection_type));
+      ("Identifier", Some (connection_id_to_yojson x.identifier));
+      ("Catalog", Some (catalog_to_yojson x.catalog));
+    ]
+
+let connection_type_filter_to_yojson = string_to_yojson
+let max_results_to_yojson = int_to_yojson
+
+let list_connections_request_to_yojson (x : list_connections_request) =
+  assoc_to_yojson
+    [
+      ( "OtherParticipantIdentifiers",
+        option_to_yojson participant_identifier_list_to_yojson x.other_participant_identifiers );
+      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
+      ("ConnectionType", option_to_yojson connection_type_filter_to_yojson x.connection_type);
+      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
+      ("Catalog", Some (catalog_to_yojson x.catalog));
+    ]
+
+let get_connection_request_to_yojson (x : get_connection_request) =
+  assoc_to_yojson
+    [
+      ("Identifier", Some (connection_id_to_yojson x.identifier));
+      ("Catalog", Some (catalog_to_yojson x.catalog));
+    ]
+
+let get_connection_preferences_request_to_yojson (x : get_connection_preferences_request) =
+  assoc_to_yojson [ ("Catalog", Some (catalog_to_yojson x.catalog)) ]
+
+let cancel_connection_invitation_request_to_yojson (x : cancel_connection_invitation_request) =
+  assoc_to_yojson
+    [
+      ("ClientToken", Some (client_token_to_yojson x.client_token));
+      ("Identifier", Some (connection_invitation_id_to_yojson x.identifier));
+      ("Catalog", Some (catalog_to_yojson x.catalog));
+    ]
+
+let accept_connection_invitation_request_to_yojson (x : accept_connection_invitation_request) =
+  assoc_to_yojson
+    [
+      ("ClientToken", Some (client_token_to_yojson x.client_token));
+      ("Identifier", Some (connection_invitation_id_to_yojson x.identifier));
+      ("Catalog", Some (catalog_to_yojson x.catalog));
+    ]
+
+let list_connection_invitations_request_to_yojson (x : list_connection_invitations_request) =
+  assoc_to_yojson
+    [
+      ("Status", option_to_yojson invitation_status_to_yojson x.status);
+      ("ParticipantType", option_to_yojson participant_type_to_yojson x.participant_type);
+      ( "OtherParticipantIdentifiers",
+        option_to_yojson participant_identifier_list_to_yojson x.other_participant_identifiers );
+      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
+      ("ConnectionType", option_to_yojson connection_type_to_yojson x.connection_type);
+      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
+      ("Catalog", Some (catalog_to_yojson x.catalog));
+    ]
+
+let get_connection_invitation_request_to_yojson (x : get_connection_invitation_request) =
+  assoc_to_yojson
+    [
+      ("Identifier", Some (connection_invitation_id_to_yojson x.identifier));
       ("Catalog", Some (catalog_to_yojson x.catalog));
     ]
 
@@ -403,54 +449,8 @@ let create_connection_invitation_request_to_yojson (x : create_connection_invita
       ("Catalog", Some (catalog_to_yojson x.catalog));
     ]
 
-let cancel_profile_update_task_request_to_yojson (x : cancel_profile_update_task_request) =
-  assoc_to_yojson
-    [
-      ("TaskId", Some (profile_task_id_to_yojson x.task_id));
-      ( "ClientToken",
-        Some
-          (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-      ("Identifier", Some (partner_identifier_to_yojson x.identifier));
-      ("Catalog", Some (catalog_to_yojson x.catalog));
-    ]
+let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
+  assoc_to_yojson [ ("ResourceArn", Some (taggable_resource_arn_to_yojson x.resource_arn)) ]
 
-let cancel_connection_request_to_yojson (x : cancel_connection_request) =
-  assoc_to_yojson
-    [
-      ("ClientToken", Some (client_token_to_yojson x.client_token));
-      ("Reason", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.reason));
-      ("ConnectionType", Some (connection_type_to_yojson x.connection_type));
-      ("Identifier", Some (connection_id_to_yojson x.identifier));
-      ("Catalog", Some (catalog_to_yojson x.catalog));
-    ]
-
-let cancel_connection_invitation_request_to_yojson (x : cancel_connection_invitation_request) =
-  assoc_to_yojson
-    [
-      ("ClientToken", Some (client_token_to_yojson x.client_token));
-      ("Identifier", Some (connection_invitation_id_to_yojson x.identifier));
-      ("Catalog", Some (catalog_to_yojson x.catalog));
-    ]
-
-let associate_aws_training_certification_email_domain_request_to_yojson
-    (x : associate_aws_training_certification_email_domain_request) =
-  assoc_to_yojson
-    [
-      ("EmailVerificationCode", Some (email_verification_code_to_yojson x.email_verification_code));
-      ("Email", Some (email_to_yojson x.email));
-      ( "ClientToken",
-        Some
-          (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-      ("Identifier", Some (partner_identifier_to_yojson x.identifier));
-      ("Catalog", Some (catalog_to_yojson x.catalog));
-    ]
-
-let accept_connection_invitation_request_to_yojson (x : accept_connection_invitation_request) =
-  assoc_to_yojson
-    [
-      ("ClientToken", Some (client_token_to_yojson x.client_token));
-      ("Identifier", Some (connection_invitation_id_to_yojson x.identifier));
-      ("Catalog", Some (catalog_to_yojson x.catalog));
-    ]
+let get_verification_request_to_yojson (x : get_verification_request) =
+  assoc_to_yojson [ ("VerificationType", Some (verification_type_to_yojson x.verification_type)) ]

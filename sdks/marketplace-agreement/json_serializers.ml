@@ -95,7 +95,7 @@ let send_agreement_payment_request_input_to_yojson (x : send_agreement_payment_r
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]
 
 let agreement_cancellation_request_id_to_yojson = string_to_yojson
@@ -133,7 +133,7 @@ let send_agreement_cancellation_request_input_to_yojson
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("reasonCode", Some (agreement_cancellation_request_reason_code_to_yojson x.reason_code));
       ("agreementId", Some (agreement_id_to_yojson x.agreement_id));
     ]
@@ -407,7 +407,7 @@ let create_agreement_request_input_to_yojson (x : create_agreement_request_input
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]
 
 let cancel_agreement_payment_request_input_to_yojson (x : cancel_agreement_payment_request_input) =

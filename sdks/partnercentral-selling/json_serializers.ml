@@ -1201,6 +1201,28 @@ let solution_sort_to_yojson (x : solution_sort) =
 let solution_identifier_to_yojson = string_to_yojson
 let aws_marketplace_solution_arn_to_yojson = string_to_yojson
 let solution_identifiers_to_yojson tree = list_to_yojson solution_identifier_to_yojson tree
+let page_size_to_yojson = int_to_yojson
+let filter_status_to_yojson tree = list_to_yojson solution_status_to_yojson tree
+
+let aws_marketplace_solution_arn_list_to_yojson tree =
+  list_to_yojson aws_marketplace_solution_arn_to_yojson tree
+
+let list_solutions_request_to_yojson (x : list_solutions_request) =
+  assoc_to_yojson
+    [
+      ( "AwsMarketplaceSolutionArn",
+        option_to_yojson aws_marketplace_solution_arn_list_to_yojson x.aws_marketplace_solution_arn
+      );
+      ("Category", option_to_yojson string_list_to_yojson x.category);
+      ("Identifier", option_to_yojson solution_identifiers_to_yojson x.identifier);
+      ("Status", option_to_yojson filter_status_to_yojson x.status);
+      ("Sort", option_to_yojson solution_sort_to_yojson x.sort);
+      ( "NextToken",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
+      ("MaxResults", option_to_yojson page_size_to_yojson x.max_results);
+      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
+    ]
+
 let sender_contact_email_to_yojson = string_to_yojson
 
 let sender_contact_to_yojson (x : sender_contact) =
@@ -1236,6 +1258,104 @@ let resource_snapshot_job_status_to_yojson (x : resource_snapshot_job_status) =
   | Unknown_value v -> `String v
 
 let resource_snapshot_job_role_identifier_to_yojson = string_to_yojson
+
+let list_resource_snapshot_jobs_request_to_yojson (x : list_resource_snapshot_jobs_request) =
+  assoc_to_yojson
+    [
+      ("Sort", option_to_yojson sort_object_to_yojson x.sort);
+      ("Status", option_to_yojson resource_snapshot_job_status_to_yojson x.status);
+      ( "EngagementIdentifier",
+        option_to_yojson engagement_identifier_to_yojson x.engagement_identifier );
+      ( "NextToken",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
+      ("MaxResults", option_to_yojson page_size_to_yojson x.max_results);
+      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
+    ]
+
+let delete_resource_snapshot_job_request_to_yojson (x : delete_resource_snapshot_job_request) =
+  assoc_to_yojson
+    [
+      ( "ResourceSnapshotJobIdentifier",
+        Some (resource_snapshot_job_identifier_to_yojson x.resource_snapshot_job_identifier) );
+      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
+    ]
+
+let get_resource_snapshot_job_request_to_yojson (x : get_resource_snapshot_job_request) =
+  assoc_to_yojson
+    [
+      ( "ResourceSnapshotJobIdentifier",
+        Some (resource_snapshot_job_identifier_to_yojson x.resource_snapshot_job_identifier) );
+      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
+    ]
+
+let create_resource_snapshot_job_request_to_yojson (x : create_resource_snapshot_job_request) =
+  assoc_to_yojson
+    [
+      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
+      ( "ResourceSnapshotTemplateIdentifier",
+        Some (resource_template_name_to_yojson x.resource_snapshot_template_identifier) );
+      ("ResourceIdentifier", Some (resource_identifier_to_yojson x.resource_identifier));
+      ("ResourceType", Some (resource_type_to_yojson x.resource_type));
+      ("EngagementIdentifier", Some (engagement_identifier_to_yojson x.engagement_identifier));
+      ("ClientToken", Some (client_token_to_yojson x.client_token));
+      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
+    ]
+
+let list_resource_snapshots_request_to_yojson (x : list_resource_snapshots_request) =
+  assoc_to_yojson
+    [
+      ("CreatedBy", option_to_yojson aws_account_to_yojson x.created_by);
+      ( "ResourceSnapshotTemplateIdentifier",
+        option_to_yojson resource_template_name_to_yojson x.resource_snapshot_template_identifier );
+      ("ResourceIdentifier", option_to_yojson resource_identifier_to_yojson x.resource_identifier);
+      ("ResourceType", option_to_yojson resource_type_to_yojson x.resource_type);
+      ("EngagementIdentifier", Some (engagement_identifier_to_yojson x.engagement_identifier));
+      ( "NextToken",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
+      ("MaxResults", option_to_yojson page_size_to_yojson x.max_results);
+      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
+    ]
+
+let list_engagement_resource_associations_request_to_yojson
+    (x : list_engagement_resource_associations_request) =
+  assoc_to_yojson
+    [
+      ("CreatedBy", option_to_yojson aws_account_to_yojson x.created_by);
+      ("ResourceIdentifier", option_to_yojson resource_identifier_to_yojson x.resource_identifier);
+      ("ResourceType", option_to_yojson resource_type_to_yojson x.resource_type);
+      ( "EngagementIdentifier",
+        option_to_yojson engagement_identifier_to_yojson x.engagement_identifier );
+      ( "NextToken",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
+      ("MaxResults", option_to_yojson page_size_to_yojson x.max_results);
+      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
+    ]
+
+let aws_account_id_or_alias_list_to_yojson tree = list_to_yojson aws_account_to_yojson tree
+
+let get_resource_snapshot_request_to_yojson (x : get_resource_snapshot_request) =
+  assoc_to_yojson
+    [
+      ("Revision", option_to_yojson resource_snapshot_revision_to_yojson x.revision);
+      ( "ResourceSnapshotTemplateIdentifier",
+        Some (resource_template_name_to_yojson x.resource_snapshot_template_identifier) );
+      ("ResourceIdentifier", Some (resource_identifier_to_yojson x.resource_identifier));
+      ("ResourceType", Some (resource_type_to_yojson x.resource_type));
+      ("EngagementIdentifier", Some (engagement_identifier_to_yojson x.engagement_identifier));
+      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
+    ]
+
+let create_resource_snapshot_request_to_yojson (x : create_resource_snapshot_request) =
+  assoc_to_yojson
+    [
+      ("ClientToken", Some (client_token_to_yojson x.client_token));
+      ( "ResourceSnapshotTemplateIdentifier",
+        Some (resource_template_name_to_yojson x.resource_snapshot_template_identifier) );
+      ("ResourceIdentifier", Some (resource_identifier_to_yojson x.resource_identifier));
+      ("ResourceType", Some (resource_type_to_yojson x.resource_type));
+      ("EngagementIdentifier", Some (engagement_identifier_to_yojson x.engagement_identifier));
+      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
+    ]
 
 let related_entity_type_to_yojson (x : related_entity_type) =
   match x with
@@ -1311,6 +1431,29 @@ let prospecting_from_engagement_task_sort_to_yojson (x : prospecting_from_engage
       ("SortOrder", Some (sort_order_to_yojson x.sort_order));
     ]
 
+let list_prospecting_from_engagement_tasks_request_to_yojson
+    (x : list_prospecting_from_engagement_tasks_request) =
+  assoc_to_yojson
+    [
+      ("Sort", option_to_yojson prospecting_from_engagement_task_sort_to_yojson x.sort);
+      ("StartBefore", option_to_yojson date_time_to_yojson x.start_before);
+      ("StartAfter", option_to_yojson date_time_to_yojson x.start_after);
+      ("TaskName", option_to_yojson task_name_list_to_yojson x.task_name);
+      ("TaskIdentifier", option_to_yojson task_identifier_list_to_yojson x.task_identifier);
+      ( "NextToken",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
+      ("MaxResults", option_to_yojson page_size_to_yojson x.max_results);
+      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
+    ]
+
+let get_prospecting_from_engagement_task_request_to_yojson
+    (x : get_prospecting_from_engagement_task_request) =
+  assoc_to_yojson
+    [
+      ("TaskIdentifier", Some (prospecting_task_identifier_to_yojson x.task_identifier));
+      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
+    ]
+
 let project_details_to_yojson (x : project_details) =
   assoc_to_yojson
     [
@@ -1374,8 +1517,6 @@ let participant_type_to_yojson (x : participant_type) =
   | SENDER -> `String "SENDER"
   | Unknown_value v -> `String v
 
-let page_size_to_yojson = int_to_yojson
-
 let opportunity_sort_name_to_yojson (x : opportunity_sort_name) =
   match x with
   | TARGET_CLOSE_DATE -> `String "TargetCloseDate"
@@ -1394,19 +1535,6 @@ let opportunity_sort_to_yojson (x : opportunity_sort) =
 
 let opportunity_identifiers_to_yojson tree = list_to_yojson opportunity_identifier_to_yojson tree
 
-let opportunity_engagement_invitation_sort_name_to_yojson
-    (x : opportunity_engagement_invitation_sort_name) =
-  match x with INVITATION_DATE -> `String "InvitationDate" | Unknown_value v -> `String v
-
-let opportunity_engagement_invitation_sort_to_yojson (x : opportunity_engagement_invitation_sort) =
-  assoc_to_yojson
-    [
-      ("SortBy", Some (opportunity_engagement_invitation_sort_name_to_yojson x.sort_by));
-      ("SortOrder", Some (sort_order_to_yojson x.sort_order));
-    ]
-
-let member_page_size_to_yojson = int_to_yojson
-
 let list_tasks_sort_name_to_yojson (x : list_tasks_sort_name) =
   match x with START_TIME -> `String "StartTime" | Unknown_value v -> `String v
 
@@ -1415,73 +1543,6 @@ let list_tasks_sort_base_to_yojson (x : list_tasks_sort_base) =
     [
       ("SortBy", Some (list_tasks_sort_name_to_yojson x.sort_by));
       ("SortOrder", Some (sort_order_to_yojson x.sort_order));
-    ]
-
-let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
-  assoc_to_yojson [ ("ResourceArn", Some (taggable_resource_arn_to_yojson x.resource_arn)) ]
-
-let filter_status_to_yojson tree = list_to_yojson solution_status_to_yojson tree
-
-let aws_marketplace_solution_arn_list_to_yojson tree =
-  list_to_yojson aws_marketplace_solution_arn_to_yojson tree
-
-let list_solutions_request_to_yojson (x : list_solutions_request) =
-  assoc_to_yojson
-    [
-      ( "AwsMarketplaceSolutionArn",
-        option_to_yojson aws_marketplace_solution_arn_list_to_yojson x.aws_marketplace_solution_arn
-      );
-      ("Category", option_to_yojson string_list_to_yojson x.category);
-      ("Identifier", option_to_yojson solution_identifiers_to_yojson x.identifier);
-      ("Status", option_to_yojson filter_status_to_yojson x.status);
-      ("Sort", option_to_yojson solution_sort_to_yojson x.sort);
-      ( "NextToken",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
-      ("MaxResults", option_to_yojson page_size_to_yojson x.max_results);
-      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
-    ]
-
-let list_resource_snapshots_request_to_yojson (x : list_resource_snapshots_request) =
-  assoc_to_yojson
-    [
-      ("CreatedBy", option_to_yojson aws_account_to_yojson x.created_by);
-      ( "ResourceSnapshotTemplateIdentifier",
-        option_to_yojson resource_template_name_to_yojson x.resource_snapshot_template_identifier );
-      ("ResourceIdentifier", option_to_yojson resource_identifier_to_yojson x.resource_identifier);
-      ("ResourceType", option_to_yojson resource_type_to_yojson x.resource_type);
-      ("EngagementIdentifier", Some (engagement_identifier_to_yojson x.engagement_identifier));
-      ( "NextToken",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
-      ("MaxResults", option_to_yojson page_size_to_yojson x.max_results);
-      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
-    ]
-
-let list_resource_snapshot_jobs_request_to_yojson (x : list_resource_snapshot_jobs_request) =
-  assoc_to_yojson
-    [
-      ("Sort", option_to_yojson sort_object_to_yojson x.sort);
-      ("Status", option_to_yojson resource_snapshot_job_status_to_yojson x.status);
-      ( "EngagementIdentifier",
-        option_to_yojson engagement_identifier_to_yojson x.engagement_identifier );
-      ( "NextToken",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
-      ("MaxResults", option_to_yojson page_size_to_yojson x.max_results);
-      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
-    ]
-
-let list_prospecting_from_engagement_tasks_request_to_yojson
-    (x : list_prospecting_from_engagement_tasks_request) =
-  assoc_to_yojson
-    [
-      ("Sort", option_to_yojson prospecting_from_engagement_task_sort_to_yojson x.sort);
-      ("StartBefore", option_to_yojson date_time_to_yojson x.start_before);
-      ("StartAfter", option_to_yojson date_time_to_yojson x.start_after);
-      ("TaskName", option_to_yojson task_name_list_to_yojson x.task_name);
-      ("TaskIdentifier", option_to_yojson task_identifier_list_to_yojson x.task_identifier);
-      ( "NextToken",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
-      ("MaxResults", option_to_yojson page_size_to_yojson x.max_results);
-      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
     ]
 
 let engagement_identifiers_to_yojson tree =
@@ -1506,6 +1567,65 @@ let list_opportunity_from_engagement_tasks_request_to_yojson
         option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
       ( "MaxResults",
         option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson x.max_results );
+    ]
+
+let opportunity_engagement_invitation_sort_name_to_yojson
+    (x : opportunity_engagement_invitation_sort_name) =
+  match x with INVITATION_DATE -> `String "InvitationDate" | Unknown_value v -> `String v
+
+let opportunity_engagement_invitation_sort_to_yojson (x : opportunity_engagement_invitation_sort) =
+  assoc_to_yojson
+    [
+      ("SortBy", Some (opportunity_engagement_invitation_sort_name_to_yojson x.sort_by));
+      ("SortOrder", Some (sort_order_to_yojson x.sort_order));
+    ]
+
+let get_aws_opportunity_summary_request_to_yojson (x : get_aws_opportunity_summary_request) =
+  assoc_to_yojson
+    [
+      ( "RelatedOpportunityIdentifier",
+        Some (opportunity_identifier_to_yojson x.related_opportunity_identifier) );
+      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
+    ]
+
+let disassociate_opportunity_request_to_yojson (x : disassociate_opportunity_request) =
+  assoc_to_yojson
+    [
+      ( "RelatedEntityIdentifier",
+        Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.related_entity_identifier)
+      );
+      ("RelatedEntityType", Some (related_entity_type_to_yojson x.related_entity_type));
+      ("OpportunityIdentifier", Some (opportunity_identifier_to_yojson x.opportunity_identifier));
+      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
+    ]
+
+let associate_opportunity_request_to_yojson (x : associate_opportunity_request) =
+  assoc_to_yojson
+    [
+      ( "RelatedEntityIdentifier",
+        Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.related_entity_identifier)
+      );
+      ("RelatedEntityType", Some (related_entity_type_to_yojson x.related_entity_type));
+      ("OpportunityIdentifier", Some (opportunity_identifier_to_yojson x.opportunity_identifier));
+      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
+    ]
+
+let assignee_contact_to_yojson (x : assignee_contact) =
+  assoc_to_yojson
+    [
+      ("BusinessTitle", Some (job_title_to_yojson x.business_title));
+      ("Phone", option_to_yojson phone_number_to_yojson x.phone);
+      ("LastName", Some (name_to_yojson x.last_name));
+      ("FirstName", Some (name_to_yojson x.first_name));
+      ("Email", Some (email_to_yojson x.email));
+    ]
+
+let assign_opportunity_request_to_yojson (x : assign_opportunity_request) =
+  assoc_to_yojson
+    [
+      ("Assignee", Some (assignee_contact_to_yojson x.assignee));
+      ("Identifier", Some (opportunity_identifier_to_yojson x.identifier));
+      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
     ]
 
 let last_modified_date_to_yojson (x : last_modified_date) =
@@ -1544,6 +1664,41 @@ let list_opportunities_request_to_yojson (x : list_opportunities_request) =
       ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
     ]
 
+let get_opportunity_request_to_yojson (x : get_opportunity_request) =
+  assoc_to_yojson
+    [
+      ("Identifier", Some (opportunity_identifier_to_yojson x.identifier));
+      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
+    ]
+
+let create_opportunity_request_to_yojson (x : create_opportunity_request) =
+  assoc_to_yojson
+    [
+      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
+      ( "OpportunityTeam",
+        option_to_yojson partner_opportunity_team_members_list_to_yojson x.opportunity_team );
+      ("Origin", option_to_yojson opportunity_origin_to_yojson x.origin);
+      ("LifeCycle", option_to_yojson life_cycle_to_yojson x.life_cycle);
+      ("ClientToken", Some (client_token_to_yojson x.client_token));
+      ("SoftwareRevenue", option_to_yojson software_revenue_to_yojson x.software_revenue);
+      ("Marketing", option_to_yojson marketing_to_yojson x.marketing);
+      ("OpportunityType", option_to_yojson opportunity_type_to_yojson x.opportunity_type);
+      ("Project", option_to_yojson project_to_yojson x.project);
+      ("Customer", option_to_yojson customer_to_yojson x.customer);
+      ( "PartnerOpportunityIdentifier",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
+          x.partner_opportunity_identifier );
+      ("NationalSecurity", option_to_yojson national_security_to_yojson x.national_security);
+      ( "PrimaryNeedsFromAws",
+        option_to_yojson primary_needs_from_aws_to_yojson x.primary_needs_from_aws );
+      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
+    ]
+
+let member_page_size_to_yojson = int_to_yojson
+
+let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
+  assoc_to_yojson [ ("ResourceArn", Some (taggable_resource_arn_to_yojson x.resource_arn)) ]
+
 let engagement_title_to_yojson = string_to_yojson
 
 let engagement_context_type_list_to_yojson tree =
@@ -1580,21 +1735,6 @@ let list_engagements_request_to_yojson (x : list_engagements_request) =
       ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
     ]
 
-let list_engagement_resource_associations_request_to_yojson
-    (x : list_engagement_resource_associations_request) =
-  assoc_to_yojson
-    [
-      ("CreatedBy", option_to_yojson aws_account_to_yojson x.created_by);
-      ("ResourceIdentifier", option_to_yojson resource_identifier_to_yojson x.resource_identifier);
-      ("ResourceType", option_to_yojson resource_type_to_yojson x.resource_type);
-      ( "EngagementIdentifier",
-        option_to_yojson engagement_identifier_to_yojson x.engagement_identifier );
-      ( "NextToken",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.next_token );
-      ("MaxResults", option_to_yojson page_size_to_yojson x.max_results);
-      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
-    ]
-
 let list_engagement_members_request_to_yojson (x : list_engagement_members_request) =
   assoc_to_yojson
     [
@@ -1623,7 +1763,6 @@ let engagement_invitations_payload_type_to_yojson tree =
   list_to_yojson engagement_invitation_payload_type_to_yojson tree
 
 let invitation_status_list_to_yojson tree = list_to_yojson invitation_status_to_yojson tree
-let aws_account_id_or_alias_list_to_yojson tree = list_to_yojson aws_account_to_yojson tree
 
 let list_engagement_invitations_request_to_yojson (x : list_engagement_invitations_request) =
   assoc_to_yojson
@@ -1707,41 +1846,6 @@ let invitation_to_yojson (x : invitation) =
 let get_selling_system_settings_request_to_yojson (x : get_selling_system_settings_request) =
   assoc_to_yojson [ ("Catalog", Some (catalog_identifier_to_yojson x.catalog)) ]
 
-let get_resource_snapshot_request_to_yojson (x : get_resource_snapshot_request) =
-  assoc_to_yojson
-    [
-      ("Revision", option_to_yojson resource_snapshot_revision_to_yojson x.revision);
-      ( "ResourceSnapshotTemplateIdentifier",
-        Some (resource_template_name_to_yojson x.resource_snapshot_template_identifier) );
-      ("ResourceIdentifier", Some (resource_identifier_to_yojson x.resource_identifier));
-      ("ResourceType", Some (resource_type_to_yojson x.resource_type));
-      ("EngagementIdentifier", Some (engagement_identifier_to_yojson x.engagement_identifier));
-      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
-    ]
-
-let get_resource_snapshot_job_request_to_yojson (x : get_resource_snapshot_job_request) =
-  assoc_to_yojson
-    [
-      ( "ResourceSnapshotJobIdentifier",
-        Some (resource_snapshot_job_identifier_to_yojson x.resource_snapshot_job_identifier) );
-      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
-    ]
-
-let get_prospecting_from_engagement_task_request_to_yojson
-    (x : get_prospecting_from_engagement_task_request) =
-  assoc_to_yojson
-    [
-      ("TaskIdentifier", Some (prospecting_task_identifier_to_yojson x.task_identifier));
-      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
-    ]
-
-let get_opportunity_request_to_yojson (x : get_opportunity_request) =
-  assoc_to_yojson
-    [
-      ("Identifier", Some (opportunity_identifier_to_yojson x.identifier));
-      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
-    ]
-
 let engagement_description_to_yojson = string_to_yojson
 
 let engagement_context_payload_to_yojson (x : engagement_context_payload) =
@@ -1778,78 +1882,19 @@ let get_engagement_invitation_request_to_yojson (x : get_engagement_invitation_r
       ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
     ]
 
-let get_aws_opportunity_summary_request_to_yojson (x : get_aws_opportunity_summary_request) =
+let accept_engagement_invitation_request_to_yojson (x : accept_engagement_invitation_request) =
   assoc_to_yojson
     [
-      ( "RelatedOpportunityIdentifier",
-        Some (opportunity_identifier_to_yojson x.related_opportunity_identifier) );
+      ("Identifier", Some (engagement_invitation_arn_or_identifier_to_yojson x.identifier));
       ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
     ]
 
-let disassociate_opportunity_request_to_yojson (x : disassociate_opportunity_request) =
+let create_engagement_invitation_request_to_yojson (x : create_engagement_invitation_request) =
   assoc_to_yojson
     [
-      ( "RelatedEntityIdentifier",
-        Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.related_entity_identifier)
-      );
-      ("RelatedEntityType", Some (related_entity_type_to_yojson x.related_entity_type));
-      ("OpportunityIdentifier", Some (opportunity_identifier_to_yojson x.opportunity_identifier));
-      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
-    ]
-
-let delete_resource_snapshot_job_request_to_yojson (x : delete_resource_snapshot_job_request) =
-  assoc_to_yojson
-    [
-      ( "ResourceSnapshotJobIdentifier",
-        Some (resource_snapshot_job_identifier_to_yojson x.resource_snapshot_job_identifier) );
-      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
-    ]
-
-let create_resource_snapshot_request_to_yojson (x : create_resource_snapshot_request) =
-  assoc_to_yojson
-    [
-      ("ClientToken", Some (client_token_to_yojson x.client_token));
-      ( "ResourceSnapshotTemplateIdentifier",
-        Some (resource_template_name_to_yojson x.resource_snapshot_template_identifier) );
-      ("ResourceIdentifier", Some (resource_identifier_to_yojson x.resource_identifier));
-      ("ResourceType", Some (resource_type_to_yojson x.resource_type));
-      ("EngagementIdentifier", Some (engagement_identifier_to_yojson x.engagement_identifier));
-      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
-    ]
-
-let create_resource_snapshot_job_request_to_yojson (x : create_resource_snapshot_job_request) =
-  assoc_to_yojson
-    [
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ( "ResourceSnapshotTemplateIdentifier",
-        Some (resource_template_name_to_yojson x.resource_snapshot_template_identifier) );
-      ("ResourceIdentifier", Some (resource_identifier_to_yojson x.resource_identifier));
-      ("ResourceType", Some (resource_type_to_yojson x.resource_type));
+      ("Invitation", Some (invitation_to_yojson x.invitation));
       ("EngagementIdentifier", Some (engagement_identifier_to_yojson x.engagement_identifier));
       ("ClientToken", Some (client_token_to_yojson x.client_token));
-      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
-    ]
-
-let create_opportunity_request_to_yojson (x : create_opportunity_request) =
-  assoc_to_yojson
-    [
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ( "OpportunityTeam",
-        option_to_yojson partner_opportunity_team_members_list_to_yojson x.opportunity_team );
-      ("Origin", option_to_yojson opportunity_origin_to_yojson x.origin);
-      ("LifeCycle", option_to_yojson life_cycle_to_yojson x.life_cycle);
-      ("ClientToken", Some (client_token_to_yojson x.client_token));
-      ("SoftwareRevenue", option_to_yojson software_revenue_to_yojson x.software_revenue);
-      ("Marketing", option_to_yojson marketing_to_yojson x.marketing);
-      ("OpportunityType", option_to_yojson opportunity_type_to_yojson x.opportunity_type);
-      ("Project", option_to_yojson project_to_yojson x.project);
-      ("Customer", option_to_yojson customer_to_yojson x.customer);
-      ( "PartnerOpportunityIdentifier",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
-          x.partner_opportunity_identifier );
-      ("NationalSecurity", option_to_yojson national_security_to_yojson x.national_security);
-      ( "PrimaryNeedsFromAws",
-        option_to_yojson primary_needs_from_aws_to_yojson x.primary_needs_from_aws );
       ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
     ]
 
@@ -1863,15 +1908,6 @@ let create_engagement_request_to_yojson (x : create_engagement_request) =
       ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
     ]
 
-let create_engagement_invitation_request_to_yojson (x : create_engagement_invitation_request) =
-  assoc_to_yojson
-    [
-      ("Invitation", Some (invitation_to_yojson x.invitation));
-      ("EngagementIdentifier", Some (engagement_identifier_to_yojson x.engagement_identifier));
-      ("ClientToken", Some (client_token_to_yojson x.client_token));
-      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
-    ]
-
 let create_engagement_context_request_to_yojson (x : create_engagement_context_request) =
   assoc_to_yojson
     [
@@ -1879,41 +1915,5 @@ let create_engagement_context_request_to_yojson (x : create_engagement_context_r
       ("Type", Some (engagement_context_type_to_yojson x.type_));
       ("ClientToken", Some (client_token_to_yojson x.client_token));
       ("EngagementIdentifier", Some (engagement_arn_or_identifier_to_yojson x.engagement_identifier));
-      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
-    ]
-
-let associate_opportunity_request_to_yojson (x : associate_opportunity_request) =
-  assoc_to_yojson
-    [
-      ( "RelatedEntityIdentifier",
-        Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.related_entity_identifier)
-      );
-      ("RelatedEntityType", Some (related_entity_type_to_yojson x.related_entity_type));
-      ("OpportunityIdentifier", Some (opportunity_identifier_to_yojson x.opportunity_identifier));
-      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
-    ]
-
-let assignee_contact_to_yojson (x : assignee_contact) =
-  assoc_to_yojson
-    [
-      ("BusinessTitle", Some (job_title_to_yojson x.business_title));
-      ("Phone", option_to_yojson phone_number_to_yojson x.phone);
-      ("LastName", Some (name_to_yojson x.last_name));
-      ("FirstName", Some (name_to_yojson x.first_name));
-      ("Email", Some (email_to_yojson x.email));
-    ]
-
-let assign_opportunity_request_to_yojson (x : assign_opportunity_request) =
-  assoc_to_yojson
-    [
-      ("Assignee", Some (assignee_contact_to_yojson x.assignee));
-      ("Identifier", Some (opportunity_identifier_to_yojson x.identifier));
-      ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
-    ]
-
-let accept_engagement_invitation_request_to_yojson (x : accept_engagement_invitation_request) =
-  assoc_to_yojson
-    [
-      ("Identifier", Some (engagement_invitation_arn_or_identifier_to_yojson x.identifier));
       ("Catalog", Some (catalog_identifier_to_yojson x.catalog));
     ]

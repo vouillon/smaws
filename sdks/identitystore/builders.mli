@@ -83,30 +83,6 @@ val make_user :
   unit ->
   user
 
-val make_update_user_response : unit -> unit
-
-val make_attribute_operation :
-  ?attribute_value:attribute_value -> attribute_path:attribute_path -> unit -> attribute_operation
-
-val make_update_user_request :
-  operations:attribute_operations ->
-  user_id:resource_id ->
-  identity_store_id:identity_store_id ->
-  unit ->
-  update_user_request
-
-val make_update_group_response : unit -> unit
-
-val make_update_group_request :
-  operations:attribute_operations ->
-  group_id:resource_id ->
-  identity_store_id:identity_store_id ->
-  unit ->
-  update_group_request
-
-val make_unique_attribute :
-  attribute_value:attribute_value -> attribute_path:attribute_path -> unit -> unique_attribute
-
 val make_list_users_response : ?next_token:next_token -> users:users -> unit -> list_users_response
 
 val make_filter :
@@ -120,6 +96,98 @@ val make_list_users_request :
   identity_store_id:identity_store_id ->
   unit ->
   list_users_request
+
+val make_delete_user_response : unit -> unit
+
+val make_delete_user_request :
+  user_id:resource_id -> identity_store_id:identity_store_id -> unit -> delete_user_request
+
+val make_update_user_response : unit -> unit
+
+val make_attribute_operation :
+  ?attribute_value:attribute_value -> attribute_path:attribute_path -> unit -> attribute_operation
+
+val make_update_user_request :
+  operations:attribute_operations ->
+  user_id:resource_id ->
+  identity_store_id:identity_store_id ->
+  unit ->
+  update_user_request
+
+val make_describe_user_response :
+  ?extensions:extensions ->
+  ?updated_by:string_type ->
+  ?updated_at:date_type ->
+  ?created_by:string_type ->
+  ?created_at:date_type ->
+  ?roles:roles ->
+  ?birthdate:sensitive_string_type ->
+  ?website:sensitive_string_type ->
+  ?photos:photos ->
+  ?user_status:user_status ->
+  ?timezone:sensitive_string_type ->
+  ?locale:sensitive_string_type ->
+  ?preferred_language:sensitive_string_type ->
+  ?title:sensitive_string_type ->
+  ?user_type:sensitive_string_type ->
+  ?phone_numbers:phone_numbers ->
+  ?addresses:addresses ->
+  ?emails:emails ->
+  ?profile_url:sensitive_string_type ->
+  ?nick_name:sensitive_string_type ->
+  ?display_name:sensitive_string_type ->
+  ?name:name ->
+  ?external_ids:external_ids ->
+  ?user_name:user_name ->
+  user_id:resource_id ->
+  identity_store_id:identity_store_id ->
+  unit ->
+  describe_user_response
+
+val make_describe_user_request :
+  ?extensions:extension_names ->
+  user_id:resource_id ->
+  identity_store_id:identity_store_id ->
+  unit ->
+  describe_user_request
+
+val make_create_user_response :
+  user_id:resource_id -> identity_store_id:identity_store_id -> unit -> create_user_response
+
+val make_create_user_request :
+  ?extensions:extensions ->
+  ?roles:roles ->
+  ?birthdate:sensitive_string_type ->
+  ?website:sensitive_string_type ->
+  ?photos:photos ->
+  ?timezone:sensitive_string_type ->
+  ?locale:sensitive_string_type ->
+  ?preferred_language:sensitive_string_type ->
+  ?title:sensitive_string_type ->
+  ?user_type:sensitive_string_type ->
+  ?phone_numbers:phone_numbers ->
+  ?addresses:addresses ->
+  ?emails:emails ->
+  ?profile_url:sensitive_string_type ->
+  ?nick_name:sensitive_string_type ->
+  ?display_name:sensitive_string_type ->
+  ?name:name ->
+  ?user_name:user_name ->
+  identity_store_id:identity_store_id ->
+  unit ->
+  create_user_request
+
+val make_update_group_response : unit -> unit
+
+val make_update_group_request :
+  operations:attribute_operations ->
+  group_id:resource_id ->
+  identity_store_id:identity_store_id ->
+  unit ->
+  update_group_request
+
+val make_unique_attribute :
+  attribute_value:attribute_value -> attribute_path:attribute_path -> unit -> unique_attribute
 
 val make_group :
   ?updated_by:string_type ->
@@ -195,6 +263,76 @@ val make_is_member_in_groups_request :
   unit ->
   is_member_in_groups_request
 
+val make_delete_group_response : unit -> unit
+
+val make_delete_group_request :
+  group_id:resource_id -> identity_store_id:identity_store_id -> unit -> delete_group_request
+
+val make_describe_group_response :
+  ?updated_by:string_type ->
+  ?created_by:string_type ->
+  ?updated_at:date_type ->
+  ?created_at:date_type ->
+  ?description:sensitive_string_type ->
+  ?external_ids:external_ids ->
+  ?display_name:group_display_name ->
+  identity_store_id:identity_store_id ->
+  group_id:resource_id ->
+  unit ->
+  describe_group_response
+
+val make_describe_group_request :
+  group_id:resource_id -> identity_store_id:identity_store_id -> unit -> describe_group_request
+
+val make_create_group_response :
+  identity_store_id:identity_store_id -> group_id:resource_id -> unit -> create_group_response
+
+val make_create_group_request :
+  ?description:sensitive_string_type ->
+  ?display_name:group_display_name ->
+  identity_store_id:identity_store_id ->
+  unit ->
+  create_group_request
+
+val make_delete_group_membership_response : unit -> unit
+
+val make_delete_group_membership_request :
+  membership_id:resource_id ->
+  identity_store_id:identity_store_id ->
+  unit ->
+  delete_group_membership_request
+
+val make_describe_group_membership_response :
+  ?updated_by:string_type ->
+  ?created_by:string_type ->
+  ?updated_at:date_type ->
+  ?created_at:date_type ->
+  member_id:member_id ->
+  group_id:resource_id ->
+  membership_id:resource_id ->
+  identity_store_id:identity_store_id ->
+  unit ->
+  describe_group_membership_response
+
+val make_describe_group_membership_request :
+  membership_id:resource_id ->
+  identity_store_id:identity_store_id ->
+  unit ->
+  describe_group_membership_request
+
+val make_create_group_membership_response :
+  identity_store_id:identity_store_id ->
+  membership_id:resource_id ->
+  unit ->
+  create_group_membership_response
+
+val make_create_group_membership_request :
+  member_id:member_id ->
+  group_id:resource_id ->
+  identity_store_id:identity_store_id ->
+  unit ->
+  create_group_membership_request
+
 val make_get_user_id_response :
   user_id:resource_id -> identity_store_id:identity_store_id -> unit -> get_user_id_response
 
@@ -225,141 +363,3 @@ val make_get_group_id_request :
   identity_store_id:identity_store_id ->
   unit ->
   get_group_id_request
-
-val make_describe_user_response :
-  ?extensions:extensions ->
-  ?updated_by:string_type ->
-  ?updated_at:date_type ->
-  ?created_by:string_type ->
-  ?created_at:date_type ->
-  ?roles:roles ->
-  ?birthdate:sensitive_string_type ->
-  ?website:sensitive_string_type ->
-  ?photos:photos ->
-  ?user_status:user_status ->
-  ?timezone:sensitive_string_type ->
-  ?locale:sensitive_string_type ->
-  ?preferred_language:sensitive_string_type ->
-  ?title:sensitive_string_type ->
-  ?user_type:sensitive_string_type ->
-  ?phone_numbers:phone_numbers ->
-  ?addresses:addresses ->
-  ?emails:emails ->
-  ?profile_url:sensitive_string_type ->
-  ?nick_name:sensitive_string_type ->
-  ?display_name:sensitive_string_type ->
-  ?name:name ->
-  ?external_ids:external_ids ->
-  ?user_name:user_name ->
-  user_id:resource_id ->
-  identity_store_id:identity_store_id ->
-  unit ->
-  describe_user_response
-
-val make_describe_user_request :
-  ?extensions:extension_names ->
-  user_id:resource_id ->
-  identity_store_id:identity_store_id ->
-  unit ->
-  describe_user_request
-
-val make_describe_group_response :
-  ?updated_by:string_type ->
-  ?created_by:string_type ->
-  ?updated_at:date_type ->
-  ?created_at:date_type ->
-  ?description:sensitive_string_type ->
-  ?external_ids:external_ids ->
-  ?display_name:group_display_name ->
-  identity_store_id:identity_store_id ->
-  group_id:resource_id ->
-  unit ->
-  describe_group_response
-
-val make_describe_group_request :
-  group_id:resource_id -> identity_store_id:identity_store_id -> unit -> describe_group_request
-
-val make_describe_group_membership_response :
-  ?updated_by:string_type ->
-  ?created_by:string_type ->
-  ?updated_at:date_type ->
-  ?created_at:date_type ->
-  member_id:member_id ->
-  group_id:resource_id ->
-  membership_id:resource_id ->
-  identity_store_id:identity_store_id ->
-  unit ->
-  describe_group_membership_response
-
-val make_describe_group_membership_request :
-  membership_id:resource_id ->
-  identity_store_id:identity_store_id ->
-  unit ->
-  describe_group_membership_request
-
-val make_delete_user_response : unit -> unit
-
-val make_delete_user_request :
-  user_id:resource_id -> identity_store_id:identity_store_id -> unit -> delete_user_request
-
-val make_delete_group_response : unit -> unit
-
-val make_delete_group_request :
-  group_id:resource_id -> identity_store_id:identity_store_id -> unit -> delete_group_request
-
-val make_delete_group_membership_response : unit -> unit
-
-val make_delete_group_membership_request :
-  membership_id:resource_id ->
-  identity_store_id:identity_store_id ->
-  unit ->
-  delete_group_membership_request
-
-val make_create_user_response :
-  user_id:resource_id -> identity_store_id:identity_store_id -> unit -> create_user_response
-
-val make_create_user_request :
-  ?extensions:extensions ->
-  ?roles:roles ->
-  ?birthdate:sensitive_string_type ->
-  ?website:sensitive_string_type ->
-  ?photos:photos ->
-  ?timezone:sensitive_string_type ->
-  ?locale:sensitive_string_type ->
-  ?preferred_language:sensitive_string_type ->
-  ?title:sensitive_string_type ->
-  ?user_type:sensitive_string_type ->
-  ?phone_numbers:phone_numbers ->
-  ?addresses:addresses ->
-  ?emails:emails ->
-  ?profile_url:sensitive_string_type ->
-  ?nick_name:sensitive_string_type ->
-  ?display_name:sensitive_string_type ->
-  ?name:name ->
-  ?user_name:user_name ->
-  identity_store_id:identity_store_id ->
-  unit ->
-  create_user_request
-
-val make_create_group_response :
-  identity_store_id:identity_store_id -> group_id:resource_id -> unit -> create_group_response
-
-val make_create_group_request :
-  ?description:sensitive_string_type ->
-  ?display_name:group_display_name ->
-  identity_store_id:identity_store_id ->
-  unit ->
-  create_group_request
-
-val make_create_group_membership_response :
-  identity_store_id:identity_store_id ->
-  membership_id:resource_id ->
-  unit ->
-  create_group_membership_response
-
-val make_create_group_membership_request :
-  member_id:member_id ->
-  group_id:resource_id ->
-  identity_store_id:identity_store_id ->
-  unit ->
-  create_group_membership_request

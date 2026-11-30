@@ -52,7 +52,7 @@ let update_connection_request_to_yojson (x : update_connection_request) =
       ( "clientToken",
         Some
           (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("bandwidth", option_to_yojson connection_bandwidth_to_yojson x.bandwidth);
       ("description", option_to_yojson connection_description_to_yojson x.description);
       ("identifier", Some (connection_id_to_yojson x.identifier));
@@ -115,6 +115,37 @@ let list_attach_points_request_to_yojson (x : list_attach_points_request) =
       ("environmentId", Some (environment_id_to_yojson x.environment_id));
     ]
 
+let get_environment_request_to_yojson (x : get_environment_request) =
+  assoc_to_yojson [ ("id", Some (environment_id_to_yojson x.id)) ]
+
+let delete_connection_request_to_yojson (x : delete_connection_request) =
+  assoc_to_yojson
+    [
+      ( "clientToken",
+        Some
+          (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+      ("identifier", Some (connection_id_to_yojson x.identifier));
+    ]
+
+let get_connection_request_to_yojson (x : get_connection_request) =
+  assoc_to_yojson [ ("identifier", Some (connection_id_to_yojson x.identifier)) ]
+
+let create_connection_request_to_yojson (x : create_connection_request) =
+  assoc_to_yojson
+    [
+      ( "clientToken",
+        Some
+          (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+      ("tags", option_to_yojson tag_map_to_yojson x.tags);
+      ("remoteAccount", option_to_yojson remote_account_identifier_to_yojson x.remote_account);
+      ("environmentId", Some (environment_id_to_yojson x.environment_id));
+      ("attachPoint", Some (attach_point_to_yojson x.attach_point));
+      ("bandwidth", Some (connection_bandwidth_to_yojson x.bandwidth));
+      ("description", option_to_yojson connection_description_to_yojson x.description);
+    ]
+
 let describe_connection_proposal_request_to_yojson (x : describe_connection_proposal_request) =
   assoc_to_yojson [ ("activationKey", Some (activation_key_to_yojson x.activation_key)) ]
 
@@ -124,40 +155,9 @@ let accept_connection_proposal_request_to_yojson (x : accept_connection_proposal
       ( "clientToken",
         Some
           (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("tags", option_to_yojson tag_map_to_yojson x.tags);
       ("description", option_to_yojson connection_description_to_yojson x.description);
       ("activationKey", Some (activation_key_to_yojson x.activation_key));
       ("attachPoint", Some (attach_point_to_yojson x.attach_point));
-    ]
-
-let get_environment_request_to_yojson (x : get_environment_request) =
-  assoc_to_yojson [ ("id", Some (environment_id_to_yojson x.id)) ]
-
-let get_connection_request_to_yojson (x : get_connection_request) =
-  assoc_to_yojson [ ("identifier", Some (connection_id_to_yojson x.identifier)) ]
-
-let delete_connection_request_to_yojson (x : delete_connection_request) =
-  assoc_to_yojson
-    [
-      ( "clientToken",
-        Some
-          (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-      ("identifier", Some (connection_id_to_yojson x.identifier));
-    ]
-
-let create_connection_request_to_yojson (x : create_connection_request) =
-  assoc_to_yojson
-    [
-      ( "clientToken",
-        Some
-          (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-      ("tags", option_to_yojson tag_map_to_yojson x.tags);
-      ("remoteAccount", option_to_yojson remote_account_identifier_to_yojson x.remote_account);
-      ("environmentId", Some (environment_id_to_yojson x.environment_id));
-      ("attachPoint", Some (attach_point_to_yojson x.attach_point));
-      ("bandwidth", Some (connection_bandwidth_to_yojson x.bandwidth));
-      ("description", option_to_yojson connection_description_to_yojson x.description);
     ]

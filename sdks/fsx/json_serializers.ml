@@ -457,7 +457,8 @@ let update_volume_request_to_yojson (x : update_volume_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
     ]
 
 let directory_password_to_yojson = string_to_yojson
@@ -512,7 +513,8 @@ let update_storage_virtual_machine_request_to_yojson (x : update_storage_virtual
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ( "ActiveDirectoryConfiguration",
         option_to_yojson update_svm_active_directory_configuration_to_yojson
           x.active_directory_configuration );
@@ -526,7 +528,8 @@ let update_snapshot_request_to_yojson (x : update_snapshot_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
     ]
 
 let update_shared_vpc_configuration_request_to_yojson (x : update_shared_vpc_configuration_request)
@@ -536,7 +539,8 @@ let update_shared_vpc_configuration_request_to_yojson (x : update_shared_vpc_con
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ( "EnableFsxRouteTableUpdatesFromParticipantAccounts",
         option_to_yojson verbose_flag_to_yojson
           x.enable_fsx_route_table_updates_from_participant_accounts );
@@ -690,7 +694,8 @@ let update_file_system_request_to_yojson (x : update_file_system_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("FileSystemId", Some (file_system_id_to_yojson x.file_system_id));
     ]
 
@@ -730,7 +735,8 @@ let update_file_cache_request_to_yojson (x : update_file_cache_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("FileCacheId", Some (file_cache_id_to_yojson x.file_cache_id));
     ]
 
@@ -775,7 +781,8 @@ let update_data_repository_association_request_to_yojson
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("AssociationId", Some (data_repository_association_id_to_yojson x.association_id));
     ]
 
@@ -830,7 +837,8 @@ let start_misconfigured_state_recovery_request_to_yojson
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
     ]
 
 let backup_id_to_yojson = string_to_yojson
@@ -975,7 +983,8 @@ let restore_volume_from_snapshot_request_to_yojson (x : restore_volume_from_snap
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
     ]
 
 let report_scope_to_yojson (x : report_scope) =
@@ -991,7 +1000,8 @@ let release_file_system_nfs_v3_locks_request_to_yojson
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("FileSystemId", Some (file_system_id_to_yojson x.file_system_id));
     ]
 
@@ -1098,7 +1108,8 @@ let disassociate_file_system_aliases_request_to_yojson
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
     ]
 
 let detach_and_delete_s3_access_point_request_to_yojson
@@ -1109,7 +1120,8 @@ let detach_and_delete_s3_access_point_request_to_yojson
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
     ]
 
 let describe_volumes_request_to_yojson (x : describe_volumes_request) =
@@ -1171,7 +1183,8 @@ let describe_file_system_aliases_request_to_yojson (x : describe_file_system_ali
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
     ]
 
 let describe_file_caches_request_to_yojson (x : describe_file_caches_request) =
@@ -1292,7 +1305,8 @@ let delete_volume_request_to_yojson (x : delete_volume_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
     ]
 
 let delete_storage_virtual_machine_request_to_yojson (x : delete_storage_virtual_machine_request) =
@@ -1303,7 +1317,8 @@ let delete_storage_virtual_machine_request_to_yojson (x : delete_storage_virtual
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
     ]
 
 let delete_snapshot_request_to_yojson (x : delete_snapshot_request) =
@@ -1313,7 +1328,8 @@ let delete_snapshot_request_to_yojson (x : delete_snapshot_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
     ]
 
 let delete_file_system_windows_configuration_to_yojson
@@ -1363,7 +1379,8 @@ let delete_file_system_request_to_yojson (x : delete_file_system_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("FileSystemId", Some (file_system_id_to_yojson x.file_system_id));
     ]
 
@@ -1373,7 +1390,8 @@ let delete_file_cache_request_to_yojson (x : delete_file_cache_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("FileCacheId", Some (file_cache_id_to_yojson x.file_cache_id));
     ]
 
@@ -1388,7 +1406,8 @@ let delete_data_repository_association_request_to_yojson
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("AssociationId", Some (data_repository_association_id_to_yojson x.association_id));
     ]
 
@@ -1398,7 +1417,8 @@ let delete_backup_request_to_yojson (x : delete_backup_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("BackupId", Some (backup_id_to_yojson x.backup_id));
     ]
 
@@ -1487,7 +1507,8 @@ let create_volume_request_to_yojson (x : create_volume_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
     ]
 
 let create_volume_from_backup_request_to_yojson (x : create_volume_from_backup_request) =
@@ -1500,7 +1521,8 @@ let create_volume_from_backup_request_to_yojson (x : create_volume_from_backup_r
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("BackupId", Some (backup_id_to_yojson x.backup_id));
     ]
 
@@ -1527,7 +1549,8 @@ let create_storage_virtual_machine_request_to_yojson (x : create_storage_virtual
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ( "ActiveDirectoryConfiguration",
         option_to_yojson create_svm_active_directory_configuration_to_yojson
           x.active_directory_configuration );
@@ -1542,7 +1565,8 @@ let create_snapshot_request_to_yojson (x : create_snapshot_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
     ]
 
 let create_file_system_windows_configuration_to_yojson
@@ -1702,7 +1726,8 @@ let create_file_system_request_to_yojson (x : create_file_system_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
     ]
 
 let create_file_system_from_backup_request_to_yojson (x : create_file_system_from_backup_request) =
@@ -1728,7 +1753,8 @@ let create_file_system_from_backup_request_to_yojson (x : create_file_system_fro
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("BackupId", Some (backup_id_to_yojson x.backup_id));
     ]
 
@@ -1768,7 +1794,8 @@ let create_file_cache_request_to_yojson (x : create_file_cache_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
     ]
 
 let create_data_repository_task_request_to_yojson (x : create_data_repository_task_request) =
@@ -1781,7 +1808,8 @@ let create_data_repository_task_request_to_yojson (x : create_data_repository_ta
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("Report", Some (completion_report_to_yojson x.report));
       ("FileSystemId", Some (file_system_id_to_yojson x.file_system_id));
       ("Paths", option_to_yojson data_repository_task_paths_to_yojson x.paths);
@@ -1796,7 +1824,8 @@ let create_data_repository_association_request_to_yojson
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("S3", option_to_yojson s3_data_repository_configuration_to_yojson x.s3);
       ("ImportedFileChunkSize", option_to_yojson megabytes_to_yojson x.imported_file_chunk_size);
       ( "BatchImportMetaDataOnCreate",
@@ -1815,7 +1844,8 @@ let create_backup_request_to_yojson (x : create_backup_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("FileSystemId", option_to_yojson file_system_id_to_yojson x.file_system_id);
     ]
 
@@ -1864,7 +1894,8 @@ let create_and_attach_s3_access_point_request_to_yojson
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
     ]
 
 let copy_snapshot_and_update_volume_request_to_yojson (x : copy_snapshot_and_update_volume_request)
@@ -1878,7 +1909,8 @@ let copy_snapshot_and_update_volume_request_to_yojson (x : copy_snapshot_and_upd
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
     ]
 
 let copy_backup_request_to_yojson (x : copy_backup_request) =
@@ -1892,7 +1924,8 @@ let copy_backup_request_to_yojson (x : copy_backup_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
     ]
 
 let cancel_data_repository_task_request_to_yojson (x : cancel_data_repository_task_request) =
@@ -1906,5 +1939,6 @@ let associate_file_system_aliases_request_to_yojson (x : associate_file_system_a
       ( "ClientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
     ]

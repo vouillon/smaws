@@ -420,13 +420,6 @@ let make_disassociate_eip_from_vlan_request ?client_token:(client_token_ : clien
    }
     : disassociate_eip_from_vlan_request)
 
-let make_delete_environment_response ?environment:(environment_ : environment option) () =
-  ({ environment = environment_ } : delete_environment_response)
-
-let make_delete_environment_request ?client_token:(client_token_ : client_token option)
-    ~environment_id:(environment_id_ : environment_id) () =
-  ({ environment_id = environment_id_; client_token = client_token_ } : delete_environment_request)
-
 let make_delete_environment_host_response ?host:(host_ : host option)
     ?environment_summary:(environment_summary_ : environment_summary option) () =
   ({ host = host_; environment_summary = environment_summary_ } : delete_environment_host_response)
@@ -463,44 +456,6 @@ let make_delete_entitlement_request ?client_token:(client_token_ : client_token 
      client_token = client_token_;
    }
     : delete_entitlement_request)
-
-let make_create_environment_response ?environment:(environment_ : environment option) () =
-  ({ environment = environment_ } : create_environment_response)
-
-let make_create_environment_request ?site_id:(site_id_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?vcf_hostnames:(vcf_hostnames_ : vcf_hostnames option)
-    ?hosts:(hosts_ : host_info_for_create_list option)
-    ?license_info:(license_info_ : license_info_list option)
-    ?connectivity_info:(connectivity_info_ : connectivity_info option)
-    ?service_access_security_groups:
-      (service_access_security_groups_ : service_access_security_groups option)
-    ?tags:(tags_ : request_tag_map option)
-    ?kms_key_id:(kms_key_id_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?environment_name:(environment_name_ : environment_name option)
-    ?client_token:(client_token_ : client_token option)
-    ~initial_vlans:(initial_vlans_ : initial_vlans)
-    ~terms_accepted:(terms_accepted_ : Smaws_Lib.Smithy_api.Types.boolean_)
-    ~vcf_version:(vcf_version_ : vcf_version)
-    ~service_access_subnet_id:(service_access_subnet_id_ : subnet_id) ~vpc_id:(vpc_id_ : vpc_id) ()
-    =
-  ({
-     site_id = site_id_;
-     vcf_hostnames = vcf_hostnames_;
-     hosts = hosts_;
-     license_info = license_info_;
-     connectivity_info = connectivity_info_;
-     initial_vlans = initial_vlans_;
-     terms_accepted = terms_accepted_;
-     vcf_version = vcf_version_;
-     service_access_subnet_id = service_access_subnet_id_;
-     vpc_id = vpc_id_;
-     service_access_security_groups = service_access_security_groups_;
-     tags = tags_;
-     kms_key_id = kms_key_id_;
-     environment_name = environment_name_;
-     client_token = client_token_;
-   }
-    : create_environment_request)
 
 let make_create_environment_host_response ?host:(host_ : host option)
     ?environment_summary:(environment_summary_ : environment_summary option) () =
@@ -563,3 +518,48 @@ let make_associate_eip_to_vlan_request ?client_token:(client_token_ : client_tok
      client_token = client_token_;
    }
     : associate_eip_to_vlan_request)
+
+let make_delete_environment_response ?environment:(environment_ : environment option) () =
+  ({ environment = environment_ } : delete_environment_response)
+
+let make_delete_environment_request ?client_token:(client_token_ : client_token option)
+    ~environment_id:(environment_id_ : environment_id) () =
+  ({ environment_id = environment_id_; client_token = client_token_ } : delete_environment_request)
+
+let make_create_environment_response ?environment:(environment_ : environment option) () =
+  ({ environment = environment_ } : create_environment_response)
+
+let make_create_environment_request ?site_id:(site_id_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?vcf_hostnames:(vcf_hostnames_ : vcf_hostnames option)
+    ?hosts:(hosts_ : host_info_for_create_list option)
+    ?license_info:(license_info_ : license_info_list option)
+    ?connectivity_info:(connectivity_info_ : connectivity_info option)
+    ?service_access_security_groups:
+      (service_access_security_groups_ : service_access_security_groups option)
+    ?tags:(tags_ : request_tag_map option)
+    ?kms_key_id:(kms_key_id_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?environment_name:(environment_name_ : environment_name option)
+    ?client_token:(client_token_ : client_token option)
+    ~initial_vlans:(initial_vlans_ : initial_vlans)
+    ~terms_accepted:(terms_accepted_ : Smaws_Lib.Smithy_api.Types.boolean_)
+    ~vcf_version:(vcf_version_ : vcf_version)
+    ~service_access_subnet_id:(service_access_subnet_id_ : subnet_id) ~vpc_id:(vpc_id_ : vpc_id) ()
+    =
+  ({
+     site_id = site_id_;
+     vcf_hostnames = vcf_hostnames_;
+     hosts = hosts_;
+     license_info = license_info_;
+     connectivity_info = connectivity_info_;
+     initial_vlans = initial_vlans_;
+     terms_accepted = terms_accepted_;
+     vcf_version = vcf_version_;
+     service_access_subnet_id = service_access_subnet_id_;
+     vpc_id = vpc_id_;
+     service_access_security_groups = service_access_security_groups_;
+     tags = tags_;
+     kms_key_id = kms_key_id_;
+     environment_name = environment_name_;
+     client_token = client_token_;
+   }
+    : create_environment_request)

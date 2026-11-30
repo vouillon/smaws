@@ -66,6 +66,125 @@ type nonrec throttling_exception = { message : string_ option [@ocaml.doc ""] }
    https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html##voiceid-api-quotas \
    } Amazon Connect Voice ID Service API throttling quotas } and try your request again."]
 
+type nonrec internal_server_exception = { message : string_ option [@ocaml.doc ""] }
+[@@ocaml.doc "The request failed due to an unknown error on the server side."]
+
+type nonrec access_denied_exception = { message : string_ option [@ocaml.doc ""] }
+[@@ocaml.doc
+  "You do not have sufficient permissions to perform this action. Check the error message and try \
+   again."]
+
+type nonrec arn = string [@@ocaml.doc ""]
+
+type nonrec domain_name = string [@@ocaml.doc ""]
+
+type nonrec description = string [@@ocaml.doc ""]
+
+type nonrec domain_status =
+  | ACTIVE [@ocaml.doc ""]
+  | PENDING [@ocaml.doc ""]
+  | SUSPENDED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec kms_key_id = string [@@ocaml.doc ""]
+
+type nonrec server_side_encryption_configuration = {
+  kms_key_id : kms_key_id;
+      [@ocaml.doc
+        "The identifier of the KMS key to use to encrypt data stored by Voice ID. Voice ID doesn't \
+         support asymmetric customer managed keys."]
+}
+[@@ocaml.doc
+  "The configuration containing information about the customer managed key used for encrypting \
+   customer data."]
+
+type nonrec server_side_encryption_update_status =
+  | IN_PROGRESS [@ocaml.doc ""]
+  | COMPLETED [@ocaml.doc ""]
+  | FAILED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec server_side_encryption_update_details = {
+  message : string_ option;
+      [@ocaml.doc
+        "Message explaining the current UpdateStatus. When the UpdateStatus is FAILED, this \
+         message explains the cause of the failure."]
+  update_status : server_side_encryption_update_status option;
+      [@ocaml.doc
+        "Status of the server-side encryption update. During an update, if there is an issue with \
+         the domain's current or old KMS key ID, such as an inaccessible or disabled key, then the \
+         status is FAILED. In order to resolve this, the key needs to be made accessible, and then \
+         an UpdateDomain call with the existing server-side encryption configuration will \
+         re-attempt this update process."]
+  old_kms_key_id : kms_key_id option;
+      [@ocaml.doc
+        "The previous KMS key ID the domain was encrypted with, before \
+         ServerSideEncryptionConfiguration was updated to a new KMS key ID."]
+}
+[@@ocaml.doc
+  "Details about the most recent server-side encryption configuration update. When the server-side \
+   encryption configuration is changed, dependency on the old KMS key is removed through an \
+   asynchronous process. When this update is complete, the domain\226\128\153s data can only be \
+   accessed using the new KMS key."]
+
+type nonrec domain_summary = {
+  watchlist_details : watchlist_details option;
+      [@ocaml.doc "Provides information about [watchlistDetails] and [DefaultWatchlistID]."]
+  server_side_encryption_update_details : server_side_encryption_update_details option;
+      [@ocaml.doc
+        "Details about the most recent server-side encryption configuration update. When the \
+         server-side encryption configuration is changed, dependency on the old KMS key is removed \
+         through an asynchronous process. When this update is complete, the domain's data can only \
+         be accessed using the new KMS key."]
+  updated_at : timestamp option; [@ocaml.doc "The timestamp of when the domain was last updated."]
+  created_at : timestamp option; [@ocaml.doc "The timestamp of when the domain was created."]
+  server_side_encryption_configuration : server_side_encryption_configuration option;
+      [@ocaml.doc
+        "The server-side encryption configuration containing the KMS key identifier you want Voice \
+         ID to use to encrypt your data."]
+  domain_status : domain_status option; [@ocaml.doc "The current status of the domain."]
+  description : description option; [@ocaml.doc "The description of the domain."]
+  name : domain_name option; [@ocaml.doc "The client-provided name for the domain."]
+  arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) for the domain."]
+  domain_id : domain_id option; [@ocaml.doc "The identifier of the domain."]
+}
+[@@ocaml.doc "Contains a summary of information about a domain."]
+
+type nonrec domain_summaries = domain_summary list [@@ocaml.doc ""]
+
+type nonrec list_domains_response = {
+  next_token : string_ option;
+      [@ocaml.doc
+        "If {!type-list_domains_response.next_token} is returned, there are more results \
+         available. The value of {!type-list_domains_response.next_token} is a unique pagination \
+         token for each page. Make the call again using the returned token to retrieve the next \
+         page. Keep all other arguments unchanged. Each pagination token expires after 24 hours."]
+  domain_summaries : domain_summaries option;
+      [@ocaml.doc "A list containing details about each domain in the Amazon Web Services account."]
+}
+[@@ocaml.doc ""]
+
+type nonrec max_results_for_list_domain_fe = int [@@ocaml.doc ""]
+
+type nonrec next_token = string [@@ocaml.doc ""]
+
+type nonrec list_domains_request = {
+  next_token : next_token option;
+      [@ocaml.doc
+        "If {!type-list_domains_request.next_token} is returned, there are more results available. \
+         The value of {!type-list_domains_request.next_token} is a unique pagination token for \
+         each page. Make the call again using the returned token to retrieve the next page. Keep \
+         all other arguments unchanged. Each pagination token expires after 24 hours."]
+  max_results : max_results_for_list_domain_fe option;
+      [@ocaml.doc
+        "The maximum number of results that are returned per call. You can use \
+         {!type-list_domains_request.next_token} to obtain more pages of results. The default is \
+         100; the maximum allowed page size is also 100."]
+}
+[@@ocaml.doc ""]
+
 type nonrec resource_type =
   | BATCH_JOB [@ocaml.doc ""]
   | COMPLIANCE_CONSENT [@ocaml.doc ""]
@@ -87,9 +206,6 @@ type nonrec resource_not_found_exception = {
 [@@ocaml.doc
   "The specified resource cannot be found. Check the \
    {!type-resource_not_found_exception.resource_type} and error message for more details."]
-
-type nonrec internal_server_exception = { message : string_ option [@ocaml.doc ""] }
-[@@ocaml.doc "The request failed due to an unknown error on the server side."]
 
 type nonrec conflict_type =
   | ANOTHER_ACTIVE_STREAM [@ocaml.doc ""]
@@ -124,43 +240,78 @@ type nonrec conflict_exception = {
   "The request failed due to a conflict. Check the {!type-conflict_exception.conflict_type} and \
    error message for more details."]
 
-type nonrec access_denied_exception = { message : string_ option [@ocaml.doc ""] }
+type nonrec delete_domain_request = {
+  domain_id : domain_id; [@ocaml.doc "The identifier of the domain you want to delete."]
+}
+[@@ocaml.doc ""]
+
+type nonrec domain = {
+  watchlist_details : watchlist_details option;
+      [@ocaml.doc
+        "The watchlist details of a domain. Contains the default watchlist ID of the domain."]
+  server_side_encryption_update_details : server_side_encryption_update_details option;
+      [@ocaml.doc
+        "Details about the most recent server-side encryption configuration update. When the \
+         server-side encryption configuration is changed, dependency on the old KMS key is removed \
+         through an asynchronous process. When this update is complete, the domain's data can only \
+         be accessed using the new KMS key."]
+  updated_at : timestamp option; [@ocaml.doc "The timestamp of when the domain was last update."]
+  created_at : timestamp option; [@ocaml.doc "The timestamp of when the domain was created."]
+  server_side_encryption_configuration : server_side_encryption_configuration option;
+      [@ocaml.doc
+        "The server-side encryption configuration containing the KMS key identifier you want Voice \
+         ID to use to encrypt your data."]
+  domain_status : domain_status option; [@ocaml.doc "The current status of the domain."]
+  description : description option; [@ocaml.doc "The description of the domain."]
+  name : domain_name option; [@ocaml.doc "The name for the domain."]
+  arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) for the domain."]
+  domain_id : domain_id option; [@ocaml.doc "The identifier of the domain."]
+}
+[@@ocaml.doc "Contains all the information about a domain."]
+
+type nonrec update_domain_response = {
+  domain : domain option; [@ocaml.doc "Details about the updated domain"]
+}
+[@@ocaml.doc ""]
+
+type nonrec update_domain_request = {
+  server_side_encryption_configuration : server_side_encryption_configuration;
+      [@ocaml.doc
+        "The configuration, containing the KMS key identifier, to be used by Voice ID for the \
+         server-side encryption of your data. Changing the domain's associated KMS key immediately \
+         triggers an asynchronous process to remove dependency on the old KMS key, such that the \
+         domain's data can only be accessed using the new KMS key. The domain's \
+         {!type-server_side_encryption_update_details} contains the details for this process."]
+  description : description option; [@ocaml.doc "A brief description about this domain."]
+  name : domain_name; [@ocaml.doc "The name of the domain."]
+  domain_id : domain_id; [@ocaml.doc "The identifier of the domain to be updated."]
+}
+[@@ocaml.doc ""]
+
+type nonrec describe_domain_response = {
+  domain : domain option; [@ocaml.doc "Information about the specified domain."]
+}
+[@@ocaml.doc ""]
+
+type nonrec describe_domain_request = {
+  domain_id : domain_id; [@ocaml.doc "The identifier of the domain that you are describing."]
+}
+[@@ocaml.doc ""]
+
+type nonrec service_quota_exceeded_exception = { message : string_ option [@ocaml.doc ""] }
 [@@ocaml.doc
-  "You do not have sufficient permissions to perform this action. Check the error message and try \
-   again."]
+  "The request exceeded the service quota. Refer to {{: \
+   https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#voiceid-quotas \
+   }Voice ID Service Quotas} and try your request again."]
 
-type nonrec update_watchlist_response = {
-  watchlist : watchlist option; [@ocaml.doc "Details about the updated watchlist."]
+type nonrec create_domain_response = {
+  domain : domain option; [@ocaml.doc "Information about the newly created domain."]
 }
 [@@ocaml.doc ""]
 
-type nonrec update_watchlist_request = {
-  description : watchlist_description option;
-      [@ocaml.doc "A brief description about this watchlist."]
-  name : watchlist_name option; [@ocaml.doc "The name of the watchlist."]
-  watchlist_id : watchlist_id; [@ocaml.doc "The identifier of the watchlist to be updated."]
-  domain_id : domain_id; [@ocaml.doc "The identifier of the domain that contains the watchlist."]
-}
-[@@ocaml.doc ""]
-
-type nonrec untag_resource_response = unit [@@ocaml.doc ""]
-
-type nonrec amazon_resource_name = string [@@ocaml.doc ""]
+type nonrec client_token_string = string [@@ocaml.doc ""]
 
 type nonrec tag_key = string [@@ocaml.doc ""]
-
-type nonrec tag_key_list = tag_key list [@@ocaml.doc ""]
-
-type nonrec untag_resource_request = {
-  tag_keys : tag_key_list;
-      [@ocaml.doc "The list of tag keys you want to remove from the specified resource."]
-  resource_arn : amazon_resource_name;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the Voice ID resource you want to remove tags from."]
-}
-[@@ocaml.doc ""]
-
-type nonrec tag_resource_response = unit [@@ocaml.doc ""]
 
 type nonrec tag_value = string [@@ocaml.doc ""]
 
@@ -180,18 +331,66 @@ type nonrec tag = {
 
 type nonrec tag_list = tag list [@@ocaml.doc ""]
 
+type nonrec create_domain_request = {
+  tags : tag_list option; [@ocaml.doc "A list of tags you want added to the domain."]
+  client_token : client_token_string option;
+      [@ocaml.doc
+        "A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
+         request. If not provided, the Amazon Web Services SDK populates this field. For more \
+         information about idempotency, see {{: \
+         https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/ }Making \
+         retries safe with idempotent APIs}."]
+  server_side_encryption_configuration : server_side_encryption_configuration;
+      [@ocaml.doc
+        "The configuration, containing the KMS key identifier, to be used by Voice ID for the \
+         server-side encryption of your data. Refer to {{: \
+         https://docs.aws.amazon.com/connect/latest/adminguide/encryption-at-rest.html#encryption-at-rest-voiceid \
+         } Amazon Connect Voice ID encryption at rest} for more details on how the KMS key is \
+         used."]
+  description : description option; [@ocaml.doc "A brief description of this domain."]
+  name : domain_name; [@ocaml.doc "The name of the domain."]
+}
+[@@ocaml.doc ""]
+
+type nonrec domain_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec update_watchlist_response = {
+  watchlist : watchlist option; [@ocaml.doc "Details about the updated watchlist."]
+}
+[@@ocaml.doc ""]
+
+type nonrec update_watchlist_request = {
+  description : watchlist_description option;
+      [@ocaml.doc "A brief description about this watchlist."]
+  name : watchlist_name option; [@ocaml.doc "The name of the watchlist."]
+  watchlist_id : watchlist_id; [@ocaml.doc "The identifier of the watchlist to be updated."]
+  domain_id : domain_id; [@ocaml.doc "The identifier of the domain that contains the watchlist."]
+}
+[@@ocaml.doc ""]
+
+type nonrec untag_resource_response = unit [@@ocaml.doc ""]
+
+type nonrec amazon_resource_name = string [@@ocaml.doc ""]
+
+type nonrec tag_key_list = tag_key list [@@ocaml.doc ""]
+
+type nonrec untag_resource_request = {
+  tag_keys : tag_key_list;
+      [@ocaml.doc "The list of tag keys you want to remove from the specified resource."]
+  resource_arn : amazon_resource_name;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the Voice ID resource you want to remove tags from."]
+}
+[@@ocaml.doc ""]
+
+type nonrec tag_resource_response = unit [@@ocaml.doc ""]
+
 type nonrec tag_resource_request = {
   tags : tag_list; [@ocaml.doc "The list of tags to assign to the specified resource."]
   resource_arn : amazon_resource_name;
       [@ocaml.doc "The Amazon Resource Name (ARN) of the Voice ID resource you want to tag."]
 }
 [@@ocaml.doc ""]
-
-type nonrec service_quota_exceeded_exception = { message : string_ option [@ocaml.doc ""] }
-[@@ocaml.doc
-  "The request exceeded the service quota. Refer to {{: \
-   https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#voiceid-quotas \
-   }Voice ID Service Quotas} and try your request again."]
 
 type nonrec job_name = string [@@ocaml.doc ""]
 
@@ -261,8 +460,6 @@ type nonrec input_data_config = {
          enrollment or registration job requests."]
 }
 [@@ocaml.doc "The configuration containing input file information for a batch job."]
-
-type nonrec kms_key_id = string [@@ocaml.doc ""]
 
 type nonrec output_data_config = {
   kms_key_id : kms_key_id option;
@@ -342,8 +539,6 @@ type nonrec start_speaker_enrollment_job_response = {
       [@ocaml.doc "Details about the started speaker enrollment job."]
 }
 [@@ocaml.doc ""]
-
-type nonrec client_token_string = string [@@ocaml.doc ""]
 
 type nonrec start_speaker_enrollment_job_request = {
   output_data_config : output_data_config;
@@ -559,8 +754,6 @@ type nonrec list_watchlists_response = {
 [@@ocaml.doc ""]
 
 type nonrec max_results_for_list = int [@@ocaml.doc ""]
-
-type nonrec next_token = string [@@ocaml.doc ""]
 
 type nonrec list_watchlists_request = {
   next_token : next_token option;
@@ -1132,198 +1325,5 @@ type nonrec associate_fraudster_request = {
   watchlist_id : watchlist_id;
       [@ocaml.doc "The identifier of the watchlist you want to associate with the fraudster."]
   domain_id : domain_id; [@ocaml.doc "The identifier of the domain that contains the fraudster."]
-}
-[@@ocaml.doc ""]
-
-type nonrec arn = string [@@ocaml.doc ""]
-
-type nonrec domain_name = string [@@ocaml.doc ""]
-
-type nonrec description = string [@@ocaml.doc ""]
-
-type nonrec domain_status =
-  | ACTIVE [@ocaml.doc ""]
-  | PENDING [@ocaml.doc ""]
-  | SUSPENDED [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec server_side_encryption_configuration = {
-  kms_key_id : kms_key_id;
-      [@ocaml.doc
-        "The identifier of the KMS key to use to encrypt data stored by Voice ID. Voice ID doesn't \
-         support asymmetric customer managed keys."]
-}
-[@@ocaml.doc
-  "The configuration containing information about the customer managed key used for encrypting \
-   customer data."]
-
-type nonrec server_side_encryption_update_status =
-  | IN_PROGRESS [@ocaml.doc ""]
-  | COMPLETED [@ocaml.doc ""]
-  | FAILED [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec server_side_encryption_update_details = {
-  message : string_ option;
-      [@ocaml.doc
-        "Message explaining the current UpdateStatus. When the UpdateStatus is FAILED, this \
-         message explains the cause of the failure."]
-  update_status : server_side_encryption_update_status option;
-      [@ocaml.doc
-        "Status of the server-side encryption update. During an update, if there is an issue with \
-         the domain's current or old KMS key ID, such as an inaccessible or disabled key, then the \
-         status is FAILED. In order to resolve this, the key needs to be made accessible, and then \
-         an UpdateDomain call with the existing server-side encryption configuration will \
-         re-attempt this update process."]
-  old_kms_key_id : kms_key_id option;
-      [@ocaml.doc
-        "The previous KMS key ID the domain was encrypted with, before \
-         ServerSideEncryptionConfiguration was updated to a new KMS key ID."]
-}
-[@@ocaml.doc
-  "Details about the most recent server-side encryption configuration update. When the server-side \
-   encryption configuration is changed, dependency on the old KMS key is removed through an \
-   asynchronous process. When this update is complete, the domain\226\128\153s data can only be \
-   accessed using the new KMS key."]
-
-type nonrec domain = {
-  watchlist_details : watchlist_details option;
-      [@ocaml.doc
-        "The watchlist details of a domain. Contains the default watchlist ID of the domain."]
-  server_side_encryption_update_details : server_side_encryption_update_details option;
-      [@ocaml.doc
-        "Details about the most recent server-side encryption configuration update. When the \
-         server-side encryption configuration is changed, dependency on the old KMS key is removed \
-         through an asynchronous process. When this update is complete, the domain's data can only \
-         be accessed using the new KMS key."]
-  updated_at : timestamp option; [@ocaml.doc "The timestamp of when the domain was last update."]
-  created_at : timestamp option; [@ocaml.doc "The timestamp of when the domain was created."]
-  server_side_encryption_configuration : server_side_encryption_configuration option;
-      [@ocaml.doc
-        "The server-side encryption configuration containing the KMS key identifier you want Voice \
-         ID to use to encrypt your data."]
-  domain_status : domain_status option; [@ocaml.doc "The current status of the domain."]
-  description : description option; [@ocaml.doc "The description of the domain."]
-  name : domain_name option; [@ocaml.doc "The name for the domain."]
-  arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) for the domain."]
-  domain_id : domain_id option; [@ocaml.doc "The identifier of the domain."]
-}
-[@@ocaml.doc "Contains all the information about a domain."]
-
-type nonrec update_domain_response = {
-  domain : domain option; [@ocaml.doc "Details about the updated domain"]
-}
-[@@ocaml.doc ""]
-
-type nonrec update_domain_request = {
-  server_side_encryption_configuration : server_side_encryption_configuration;
-      [@ocaml.doc
-        "The configuration, containing the KMS key identifier, to be used by Voice ID for the \
-         server-side encryption of your data. Changing the domain's associated KMS key immediately \
-         triggers an asynchronous process to remove dependency on the old KMS key, such that the \
-         domain's data can only be accessed using the new KMS key. The domain's \
-         {!type-server_side_encryption_update_details} contains the details for this process."]
-  description : description option; [@ocaml.doc "A brief description about this domain."]
-  name : domain_name; [@ocaml.doc "The name of the domain."]
-  domain_id : domain_id; [@ocaml.doc "The identifier of the domain to be updated."]
-}
-[@@ocaml.doc ""]
-
-type nonrec max_results_for_list_domain_fe = int [@@ocaml.doc ""]
-
-type nonrec domain_summary = {
-  watchlist_details : watchlist_details option;
-      [@ocaml.doc "Provides information about [watchlistDetails] and [DefaultWatchlistID]."]
-  server_side_encryption_update_details : server_side_encryption_update_details option;
-      [@ocaml.doc
-        "Details about the most recent server-side encryption configuration update. When the \
-         server-side encryption configuration is changed, dependency on the old KMS key is removed \
-         through an asynchronous process. When this update is complete, the domain's data can only \
-         be accessed using the new KMS key."]
-  updated_at : timestamp option; [@ocaml.doc "The timestamp of when the domain was last updated."]
-  created_at : timestamp option; [@ocaml.doc "The timestamp of when the domain was created."]
-  server_side_encryption_configuration : server_side_encryption_configuration option;
-      [@ocaml.doc
-        "The server-side encryption configuration containing the KMS key identifier you want Voice \
-         ID to use to encrypt your data."]
-  domain_status : domain_status option; [@ocaml.doc "The current status of the domain."]
-  description : description option; [@ocaml.doc "The description of the domain."]
-  name : domain_name option; [@ocaml.doc "The client-provided name for the domain."]
-  arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) for the domain."]
-  domain_id : domain_id option; [@ocaml.doc "The identifier of the domain."]
-}
-[@@ocaml.doc "Contains a summary of information about a domain."]
-
-type nonrec domain_summaries = domain_summary list [@@ocaml.doc ""]
-
-type nonrec list_domains_response = {
-  next_token : string_ option;
-      [@ocaml.doc
-        "If {!type-list_domains_response.next_token} is returned, there are more results \
-         available. The value of {!type-list_domains_response.next_token} is a unique pagination \
-         token for each page. Make the call again using the returned token to retrieve the next \
-         page. Keep all other arguments unchanged. Each pagination token expires after 24 hours."]
-  domain_summaries : domain_summaries option;
-      [@ocaml.doc "A list containing details about each domain in the Amazon Web Services account."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_domains_request = {
-  next_token : next_token option;
-      [@ocaml.doc
-        "If {!type-list_domains_request.next_token} is returned, there are more results available. \
-         The value of {!type-list_domains_request.next_token} is a unique pagination token for \
-         each page. Make the call again using the returned token to retrieve the next page. Keep \
-         all other arguments unchanged. Each pagination token expires after 24 hours."]
-  max_results : max_results_for_list_domain_fe option;
-      [@ocaml.doc
-        "The maximum number of results that are returned per call. You can use \
-         {!type-list_domains_request.next_token} to obtain more pages of results. The default is \
-         100; the maximum allowed page size is also 100."]
-}
-[@@ocaml.doc ""]
-
-type nonrec domain_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec describe_domain_response = {
-  domain : domain option; [@ocaml.doc "Information about the specified domain."]
-}
-[@@ocaml.doc ""]
-
-type nonrec describe_domain_request = {
-  domain_id : domain_id; [@ocaml.doc "The identifier of the domain that you are describing."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_domain_request = {
-  domain_id : domain_id; [@ocaml.doc "The identifier of the domain you want to delete."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_domain_response = {
-  domain : domain option; [@ocaml.doc "Information about the newly created domain."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_domain_request = {
-  tags : tag_list option; [@ocaml.doc "A list of tags you want added to the domain."]
-  client_token : client_token_string option;
-      [@ocaml.doc
-        "A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
-         request. If not provided, the Amazon Web Services SDK populates this field. For more \
-         information about idempotency, see {{: \
-         https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/ }Making \
-         retries safe with idempotent APIs}."]
-  server_side_encryption_configuration : server_side_encryption_configuration;
-      [@ocaml.doc
-        "The configuration, containing the KMS key identifier, to be used by Voice ID for the \
-         server-side encryption of your data. Refer to {{: \
-         https://docs.aws.amazon.com/connect/latest/adminguide/encryption-at-rest.html#encryption-at-rest-voiceid \
-         } Amazon Connect Voice ID encryption at rest} for more details on how the KMS key is \
-         used."]
-  description : description option; [@ocaml.doc "A brief description of this domain."]
-  name : domain_name; [@ocaml.doc "The name of the domain."]
 }
 [@@ocaml.doc ""]

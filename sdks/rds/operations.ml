@@ -7176,127 +7176,107 @@ end
 
 module Waiters = struct
   let rec jmespath_of_db_cluster_snapshot_message (x : db_cluster_snapshot_message) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "DBClusterSnapshots",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_db_cluster_snapshot_list v)
-            x.db_cluster_snapshots );
-        ( "Marker",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.marker );
+        Smaws_Lib.Waiter.Convert.optional "DBClusterSnapshots"
+          (fun v -> jmespath_of_db_cluster_snapshot_list v)
+          x.db_cluster_snapshots;
+        Smaws_Lib.Waiter.Convert.optional "Marker" (fun v -> Smaws_Lib.Jmespath.String v) x.marker;
       ]
 
   and jmespath_of_db_cluster_snapshot_list (x : db_cluster_snapshot_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_db_cluster_snapshot v) x)
 
   and jmespath_of_db_cluster_snapshot (x : db_cluster_snapshot) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "DBSystemId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.db_system_id
-        );
-        ( "DbClusterResourceId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_cluster_resource_id );
-        ( "StorageThroughput",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.storage_throughput );
-        ( "StorageType",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.storage_type
-        );
-        ("TagList", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_tag_list v) x.tag_list);
-        ( "IAMDatabaseAuthenticationEnabled",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.iam_database_authentication_enabled );
-        ( "SourceDBClusterSnapshotArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.source_db_cluster_snapshot_arn );
-        ( "DBClusterSnapshotArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_cluster_snapshot_arn );
-        ( "KmsKeyId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.kms_key_id );
-        ( "PreferredBackupWindow",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.preferred_backup_window );
-        ( "BackupRetentionPeriod",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.backup_retention_period );
-        ( "StorageEncryptionType",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_storage_encryption_type v)
-            x.storage_encryption_type );
-        ( "StorageEncrypted",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.storage_encrypted );
-        ( "PercentProgress",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.percent_progress );
-        ( "SnapshotType",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.snapshot_type
-        );
-        ( "LicenseModel",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.license_model
-        );
-        ( "EngineVersion",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.engine_version
-        );
-        ( "MasterUsername",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.master_username );
-        ( "ClusterCreateTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.cluster_create_time );
-        ("VpcId", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.vpc_id);
-        ( "Port",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.port );
-        ( "Status",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status );
-        ( "AllocatedStorage",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.allocated_storage );
-        ( "EngineMode",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.engine_mode );
-        ( "Engine",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.engine );
-        ( "SnapshotCreateTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.snapshot_create_time );
-        ( "DBClusterIdentifier",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_cluster_identifier );
-        ( "DBClusterSnapshotIdentifier",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_cluster_snapshot_identifier );
-        ( "AvailabilityZones",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_availability_zones v)
-            x.availability_zones );
+        Smaws_Lib.Waiter.Convert.optional "DBSystemId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_system_id;
+        Smaws_Lib.Waiter.Convert.optional "DbClusterResourceId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_cluster_resource_id;
+        Smaws_Lib.Waiter.Convert.optional "StorageThroughput"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.storage_throughput;
+        Smaws_Lib.Waiter.Convert.optional "StorageType"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.storage_type;
+        Smaws_Lib.Waiter.Convert.optional "TagList" (fun v -> jmespath_of_tag_list v) x.tag_list;
+        Smaws_Lib.Waiter.Convert.optional "IAMDatabaseAuthenticationEnabled"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.iam_database_authentication_enabled;
+        Smaws_Lib.Waiter.Convert.optional "SourceDBClusterSnapshotArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.source_db_cluster_snapshot_arn;
+        Smaws_Lib.Waiter.Convert.optional "DBClusterSnapshotArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_cluster_snapshot_arn;
+        Smaws_Lib.Waiter.Convert.optional "KmsKeyId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.kms_key_id;
+        Smaws_Lib.Waiter.Convert.optional "PreferredBackupWindow"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.preferred_backup_window;
+        Smaws_Lib.Waiter.Convert.optional "BackupRetentionPeriod"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.backup_retention_period;
+        Smaws_Lib.Waiter.Convert.optional "StorageEncryptionType"
+          (fun v -> jmespath_of_storage_encryption_type v)
+          x.storage_encryption_type;
+        Smaws_Lib.Waiter.Convert.optional "StorageEncrypted"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.storage_encrypted;
+        Smaws_Lib.Waiter.Convert.optional "PercentProgress"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.percent_progress;
+        Smaws_Lib.Waiter.Convert.optional "SnapshotType"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.snapshot_type;
+        Smaws_Lib.Waiter.Convert.optional "LicenseModel"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.license_model;
+        Smaws_Lib.Waiter.Convert.optional "EngineVersion"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.engine_version;
+        Smaws_Lib.Waiter.Convert.optional "MasterUsername"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.master_username;
+        Smaws_Lib.Waiter.Convert.optional "ClusterCreateTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.cluster_create_time;
+        Smaws_Lib.Waiter.Convert.optional "VpcId" (fun v -> Smaws_Lib.Jmespath.String v) x.vpc_id;
+        Smaws_Lib.Waiter.Convert.optional "Port" (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.port;
+        Smaws_Lib.Waiter.Convert.optional "Status" (fun v -> Smaws_Lib.Jmespath.String v) x.status;
+        Smaws_Lib.Waiter.Convert.optional "AllocatedStorage"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.allocated_storage;
+        Smaws_Lib.Waiter.Convert.optional "EngineMode"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.engine_mode;
+        Smaws_Lib.Waiter.Convert.optional "Engine" (fun v -> Smaws_Lib.Jmespath.String v) x.engine;
+        Smaws_Lib.Waiter.Convert.optional "SnapshotCreateTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.snapshot_create_time;
+        Smaws_Lib.Waiter.Convert.optional "DBClusterIdentifier"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_cluster_identifier;
+        Smaws_Lib.Waiter.Convert.optional "DBClusterSnapshotIdentifier"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_cluster_snapshot_identifier;
+        Smaws_Lib.Waiter.Convert.optional "AvailabilityZones"
+          (fun v -> jmespath_of_availability_zones v)
+          x.availability_zones;
       ]
 
   and jmespath_of_tag_list (x : tag_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_tag v) x)
 
   and jmespath_of_tag (x : tag) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("Value", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.value);
-        ("Key", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.key);
+        Smaws_Lib.Waiter.Convert.optional "Value" (fun v -> Smaws_Lib.Jmespath.String v) x.value;
+        Smaws_Lib.Waiter.Convert.optional "Key" (fun v -> Smaws_Lib.Jmespath.String v) x.key;
       ]
 
   and jmespath_of_storage_encryption_type (x : storage_encryption_type) =
@@ -7311,356 +7291,283 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> Smaws_Lib.Jmespath.String v) x)
 
   and jmespath_of_db_cluster_message (x : db_cluster_message) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "DBClusters",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_db_cluster_list v) x.db_clusters
-        );
-        ( "Marker",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.marker );
+        Smaws_Lib.Waiter.Convert.optional "DBClusters"
+          (fun v -> jmespath_of_db_cluster_list v)
+          x.db_clusters;
+        Smaws_Lib.Waiter.Convert.optional "Marker" (fun v -> Smaws_Lib.Jmespath.String v) x.marker;
       ]
 
   and jmespath_of_db_cluster_list (x : db_cluster_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_db_cluster v) x)
 
   and jmespath_of_db_cluster (x : db_cluster) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "InternetAccessGatewayEnabled",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.internet_access_gateway_enabled );
-        ( "VPCNetworkingEnabled",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.vpc_networking_enabled );
-        ( "EngineLifecycleSupport",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.engine_lifecycle_support );
-        ( "CertificateDetails",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_certificate_details v)
-            x.certificate_details );
-        ( "ClusterScalabilityType",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_cluster_scalability_type v)
-            x.cluster_scalability_type );
-        ( "LimitlessDatabase",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_limitless_database v)
-            x.limitless_database );
-        ( "AwsBackupRecoveryPointArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.aws_backup_recovery_point_arn );
-        ( "LocalWriteForwardingStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_local_write_forwarding_status v)
-            x.local_write_forwarding_status );
-        ( "MasterUserSecret",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_master_user_secret v)
-            x.master_user_secret );
-        ( "DBSystemId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.db_system_id
-        );
-        ( "PerformanceInsightsRetentionPeriod",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.performance_insights_retention_period );
-        ( "PerformanceInsightsKMSKeyId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.performance_insights_kms_key_id );
-        ( "PerformanceInsightsEnabled",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.performance_insights_enabled );
-        ( "DatabaseInsightsMode",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_database_insights_mode v)
-            x.database_insights_mode );
-        ( "MonitoringRoleArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.monitoring_role_arn );
-        ( "MonitoringInterval",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.monitoring_interval );
-        ( "ServerlessV2PlatformVersion",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.serverless_v2_platform_version );
-        ( "ServerlessV2ScalingConfiguration",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_serverless_v2_scaling_configuration_info v)
-            x.serverless_v2_scaling_configuration );
-        ( "AutomaticRestartTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.automatic_restart_time );
-        ( "NetworkType",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.network_type
-        );
-        ( "GlobalWriteForwardingRequested",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.global_write_forwarding_requested );
-        ( "GlobalWriteForwardingStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_write_forwarding_status v)
-            x.global_write_forwarding_status );
-        ( "GlobalClusterIdentifier",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.global_cluster_identifier );
-        ("TagList", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_tag_list v) x.tag_list);
-        ( "DomainMemberships",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_domain_membership_list v)
-            x.domain_memberships );
-        ( "CrossAccountClone",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.cross_account_clone );
-        ( "CopyTagsToSnapshot",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.copy_tags_to_snapshot );
-        ( "ActivityStreamKinesisStreamName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.activity_stream_kinesis_stream_name );
-        ( "ActivityStreamKmsKeyId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.activity_stream_kms_key_id );
-        ( "ActivityStreamStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_activity_stream_status v)
-            x.activity_stream_status );
-        ( "ActivityStreamMode",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_activity_stream_mode v)
-            x.activity_stream_mode );
-        ( "HttpEndpointEnabled",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.http_endpoint_enabled );
-        ( "DeletionProtection",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.deletion_protection );
-        ( "AutoMinorVersionUpgrade",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.auto_minor_version_upgrade );
-        ( "PubliclyAccessible",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.publicly_accessible );
-        ( "IOOptimizedNextAllowedModificationTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.io_optimized_next_allowed_modification_time );
-        ( "StorageThroughput",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.storage_throughput );
-        ( "Iops",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.iops );
-        ( "StorageType",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.storage_type
-        );
-        ( "DBClusterInstanceClass",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_cluster_instance_class );
-        ( "RdsCustomClusterConfiguration",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_rds_custom_cluster_configuration v)
-            x.rds_custom_cluster_configuration );
-        ( "ScalingConfigurationInfo",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_scaling_configuration_info v)
-            x.scaling_configuration_info );
-        ( "EngineMode",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.engine_mode );
-        ( "PendingModifiedValues",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_cluster_pending_modified_values v)
-            x.pending_modified_values );
-        ( "Capacity",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.capacity
-        );
-        ( "EnabledCloudwatchLogsExports",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_log_type_list v)
-            x.enabled_cloudwatch_logs_exports );
-        ( "BacktrackConsumedChangeRecords",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
-            x.backtrack_consumed_change_records );
-        ( "BacktrackWindow",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
-            x.backtrack_window );
-        ( "EarliestBacktrackTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.earliest_backtrack_time );
-        ( "ClusterCreateTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.cluster_create_time );
-        ( "CloneGroupId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.clone_group_id
-        );
-        ( "IAMDatabaseAuthenticationEnabled",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.iam_database_authentication_enabled );
-        ( "AssociatedRoles",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_db_cluster_roles v)
-            x.associated_roles );
-        ( "DBClusterArn",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.db_cluster_arn
-        );
-        ( "DbClusterResourceId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_cluster_resource_id );
-        ( "KmsKeyId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.kms_key_id );
-        ( "StorageEncryptionType",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_storage_encryption_type v)
-            x.storage_encryption_type );
-        ( "StorageEncrypted",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.storage_encrypted );
-        ( "HostedZoneId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.hosted_zone_id
-        );
-        ( "VpcSecurityGroups",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_vpc_security_group_membership_list v)
-            x.vpc_security_groups );
-        ( "DBClusterMembers",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_db_cluster_member_list v)
-            x.db_cluster_members );
-        ( "StatusInfos",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_db_cluster_status_info_list v)
-            x.status_infos );
-        ( "ReadReplicaIdentifiers",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_read_replica_identifier_list v)
-            x.read_replica_identifiers );
-        ( "ReplicationSourceIdentifier",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.replication_source_identifier );
-        ( "UpgradeRolloutOrder",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_upgrade_rollout_order v)
-            x.upgrade_rollout_order );
-        ( "PreferredMaintenanceWindow",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.preferred_maintenance_window );
-        ( "PreferredBackupWindow",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.preferred_backup_window );
-        ( "DBClusterOptionGroupMemberships",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_db_cluster_option_group_memberships v)
-            x.db_cluster_option_group_memberships );
-        ( "MasterUsername",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.master_username );
-        ( "Port",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.port );
-        ( "LatestRestorableTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.latest_restorable_time );
-        ( "EngineVersion",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.engine_version
-        );
-        ( "Engine",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.engine );
-        ( "MultiAZ",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.multi_a_z );
-        ( "CustomEndpoints",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_string_list v) x.custom_endpoints
-        );
-        ( "ReaderEndpoint",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.reader_endpoint );
-        ( "Endpoint",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.endpoint );
-        ( "EarliestRestorableTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.earliest_restorable_time );
-        ( "PercentProgress",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.percent_progress );
-        ( "Status",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status );
-        ( "DBSubnetGroup",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_subnet_group );
-        ( "DBClusterParameterGroup",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_cluster_parameter_group );
-        ( "DBClusterIdentifier",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_cluster_identifier );
-        ( "DatabaseName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.database_name
-        );
-        ( "CharacterSetName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.character_set_name );
-        ( "BackupRetentionPeriod",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.backup_retention_period );
-        ( "AvailabilityZones",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_availability_zones v)
-            x.availability_zones );
-        ( "AllocatedStorage",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.allocated_storage );
+        Smaws_Lib.Waiter.Convert.optional "InternetAccessGatewayEnabled"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.internet_access_gateway_enabled;
+        Smaws_Lib.Waiter.Convert.optional "VPCNetworkingEnabled"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.vpc_networking_enabled;
+        Smaws_Lib.Waiter.Convert.optional "EngineLifecycleSupport"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.engine_lifecycle_support;
+        Smaws_Lib.Waiter.Convert.optional "CertificateDetails"
+          (fun v -> jmespath_of_certificate_details v)
+          x.certificate_details;
+        Smaws_Lib.Waiter.Convert.optional "ClusterScalabilityType"
+          (fun v -> jmespath_of_cluster_scalability_type v)
+          x.cluster_scalability_type;
+        Smaws_Lib.Waiter.Convert.optional "LimitlessDatabase"
+          (fun v -> jmespath_of_limitless_database v)
+          x.limitless_database;
+        Smaws_Lib.Waiter.Convert.optional "AwsBackupRecoveryPointArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.aws_backup_recovery_point_arn;
+        Smaws_Lib.Waiter.Convert.optional "LocalWriteForwardingStatus"
+          (fun v -> jmespath_of_local_write_forwarding_status v)
+          x.local_write_forwarding_status;
+        Smaws_Lib.Waiter.Convert.optional "MasterUserSecret"
+          (fun v -> jmespath_of_master_user_secret v)
+          x.master_user_secret;
+        Smaws_Lib.Waiter.Convert.optional "DBSystemId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_system_id;
+        Smaws_Lib.Waiter.Convert.optional "PerformanceInsightsRetentionPeriod"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.performance_insights_retention_period;
+        Smaws_Lib.Waiter.Convert.optional "PerformanceInsightsKMSKeyId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.performance_insights_kms_key_id;
+        Smaws_Lib.Waiter.Convert.optional "PerformanceInsightsEnabled"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.performance_insights_enabled;
+        Smaws_Lib.Waiter.Convert.optional "DatabaseInsightsMode"
+          (fun v -> jmespath_of_database_insights_mode v)
+          x.database_insights_mode;
+        Smaws_Lib.Waiter.Convert.optional "MonitoringRoleArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.monitoring_role_arn;
+        Smaws_Lib.Waiter.Convert.optional "MonitoringInterval"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.monitoring_interval;
+        Smaws_Lib.Waiter.Convert.optional "ServerlessV2PlatformVersion"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.serverless_v2_platform_version;
+        Smaws_Lib.Waiter.Convert.optional "ServerlessV2ScalingConfiguration"
+          (fun v -> jmespath_of_serverless_v2_scaling_configuration_info v)
+          x.serverless_v2_scaling_configuration;
+        Smaws_Lib.Waiter.Convert.optional "AutomaticRestartTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.automatic_restart_time;
+        Smaws_Lib.Waiter.Convert.optional "NetworkType"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.network_type;
+        Smaws_Lib.Waiter.Convert.optional "GlobalWriteForwardingRequested"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.global_write_forwarding_requested;
+        Smaws_Lib.Waiter.Convert.optional "GlobalWriteForwardingStatus"
+          (fun v -> jmespath_of_write_forwarding_status v)
+          x.global_write_forwarding_status;
+        Smaws_Lib.Waiter.Convert.optional "GlobalClusterIdentifier"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.global_cluster_identifier;
+        Smaws_Lib.Waiter.Convert.optional "TagList" (fun v -> jmespath_of_tag_list v) x.tag_list;
+        Smaws_Lib.Waiter.Convert.optional "DomainMemberships"
+          (fun v -> jmespath_of_domain_membership_list v)
+          x.domain_memberships;
+        Smaws_Lib.Waiter.Convert.optional "CrossAccountClone"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.cross_account_clone;
+        Smaws_Lib.Waiter.Convert.optional "CopyTagsToSnapshot"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.copy_tags_to_snapshot;
+        Smaws_Lib.Waiter.Convert.optional "ActivityStreamKinesisStreamName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.activity_stream_kinesis_stream_name;
+        Smaws_Lib.Waiter.Convert.optional "ActivityStreamKmsKeyId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.activity_stream_kms_key_id;
+        Smaws_Lib.Waiter.Convert.optional "ActivityStreamStatus"
+          (fun v -> jmespath_of_activity_stream_status v)
+          x.activity_stream_status;
+        Smaws_Lib.Waiter.Convert.optional "ActivityStreamMode"
+          (fun v -> jmespath_of_activity_stream_mode v)
+          x.activity_stream_mode;
+        Smaws_Lib.Waiter.Convert.optional "HttpEndpointEnabled"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.http_endpoint_enabled;
+        Smaws_Lib.Waiter.Convert.optional "DeletionProtection"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.deletion_protection;
+        Smaws_Lib.Waiter.Convert.optional "AutoMinorVersionUpgrade"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.auto_minor_version_upgrade;
+        Smaws_Lib.Waiter.Convert.optional "PubliclyAccessible"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.publicly_accessible;
+        Smaws_Lib.Waiter.Convert.optional "IOOptimizedNextAllowedModificationTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.io_optimized_next_allowed_modification_time;
+        Smaws_Lib.Waiter.Convert.optional "StorageThroughput"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.storage_throughput;
+        Smaws_Lib.Waiter.Convert.optional "Iops" (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.iops;
+        Smaws_Lib.Waiter.Convert.optional "StorageType"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.storage_type;
+        Smaws_Lib.Waiter.Convert.optional "DBClusterInstanceClass"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_cluster_instance_class;
+        Smaws_Lib.Waiter.Convert.optional "RdsCustomClusterConfiguration"
+          (fun v -> jmespath_of_rds_custom_cluster_configuration v)
+          x.rds_custom_cluster_configuration;
+        Smaws_Lib.Waiter.Convert.optional "ScalingConfigurationInfo"
+          (fun v -> jmespath_of_scaling_configuration_info v)
+          x.scaling_configuration_info;
+        Smaws_Lib.Waiter.Convert.optional "EngineMode"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.engine_mode;
+        Smaws_Lib.Waiter.Convert.optional "PendingModifiedValues"
+          (fun v -> jmespath_of_cluster_pending_modified_values v)
+          x.pending_modified_values;
+        Smaws_Lib.Waiter.Convert.optional "Capacity"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.capacity;
+        Smaws_Lib.Waiter.Convert.optional "EnabledCloudwatchLogsExports"
+          (fun v -> jmespath_of_log_type_list v)
+          x.enabled_cloudwatch_logs_exports;
+        Smaws_Lib.Waiter.Convert.optional "BacktrackConsumedChangeRecords"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
+          x.backtrack_consumed_change_records;
+        Smaws_Lib.Waiter.Convert.optional "BacktrackWindow"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int64 v)
+          x.backtrack_window;
+        Smaws_Lib.Waiter.Convert.optional "EarliestBacktrackTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.earliest_backtrack_time;
+        Smaws_Lib.Waiter.Convert.optional "ClusterCreateTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.cluster_create_time;
+        Smaws_Lib.Waiter.Convert.optional "CloneGroupId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.clone_group_id;
+        Smaws_Lib.Waiter.Convert.optional "IAMDatabaseAuthenticationEnabled"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.iam_database_authentication_enabled;
+        Smaws_Lib.Waiter.Convert.optional "AssociatedRoles"
+          (fun v -> jmespath_of_db_cluster_roles v)
+          x.associated_roles;
+        Smaws_Lib.Waiter.Convert.optional "DBClusterArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_cluster_arn;
+        Smaws_Lib.Waiter.Convert.optional "DbClusterResourceId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_cluster_resource_id;
+        Smaws_Lib.Waiter.Convert.optional "KmsKeyId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.kms_key_id;
+        Smaws_Lib.Waiter.Convert.optional "StorageEncryptionType"
+          (fun v -> jmespath_of_storage_encryption_type v)
+          x.storage_encryption_type;
+        Smaws_Lib.Waiter.Convert.optional "StorageEncrypted"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.storage_encrypted;
+        Smaws_Lib.Waiter.Convert.optional "HostedZoneId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.hosted_zone_id;
+        Smaws_Lib.Waiter.Convert.optional "VpcSecurityGroups"
+          (fun v -> jmespath_of_vpc_security_group_membership_list v)
+          x.vpc_security_groups;
+        Smaws_Lib.Waiter.Convert.optional "DBClusterMembers"
+          (fun v -> jmespath_of_db_cluster_member_list v)
+          x.db_cluster_members;
+        Smaws_Lib.Waiter.Convert.optional "StatusInfos"
+          (fun v -> jmespath_of_db_cluster_status_info_list v)
+          x.status_infos;
+        Smaws_Lib.Waiter.Convert.optional "ReadReplicaIdentifiers"
+          (fun v -> jmespath_of_read_replica_identifier_list v)
+          x.read_replica_identifiers;
+        Smaws_Lib.Waiter.Convert.optional "ReplicationSourceIdentifier"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.replication_source_identifier;
+        Smaws_Lib.Waiter.Convert.optional "UpgradeRolloutOrder"
+          (fun v -> jmespath_of_upgrade_rollout_order v)
+          x.upgrade_rollout_order;
+        Smaws_Lib.Waiter.Convert.optional "PreferredMaintenanceWindow"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.preferred_maintenance_window;
+        Smaws_Lib.Waiter.Convert.optional "PreferredBackupWindow"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.preferred_backup_window;
+        Smaws_Lib.Waiter.Convert.optional "DBClusterOptionGroupMemberships"
+          (fun v -> jmespath_of_db_cluster_option_group_memberships v)
+          x.db_cluster_option_group_memberships;
+        Smaws_Lib.Waiter.Convert.optional "MasterUsername"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.master_username;
+        Smaws_Lib.Waiter.Convert.optional "Port" (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.port;
+        Smaws_Lib.Waiter.Convert.optional "LatestRestorableTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.latest_restorable_time;
+        Smaws_Lib.Waiter.Convert.optional "EngineVersion"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.engine_version;
+        Smaws_Lib.Waiter.Convert.optional "Engine" (fun v -> Smaws_Lib.Jmespath.String v) x.engine;
+        Smaws_Lib.Waiter.Convert.optional "MultiAZ" (fun v -> Smaws_Lib.Jmespath.Bool v) x.multi_a_z;
+        Smaws_Lib.Waiter.Convert.optional "CustomEndpoints"
+          (fun v -> jmespath_of_string_list v)
+          x.custom_endpoints;
+        Smaws_Lib.Waiter.Convert.optional "ReaderEndpoint"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.reader_endpoint;
+        Smaws_Lib.Waiter.Convert.optional "Endpoint"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.endpoint;
+        Smaws_Lib.Waiter.Convert.optional "EarliestRestorableTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.earliest_restorable_time;
+        Smaws_Lib.Waiter.Convert.optional "PercentProgress"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.percent_progress;
+        Smaws_Lib.Waiter.Convert.optional "Status" (fun v -> Smaws_Lib.Jmespath.String v) x.status;
+        Smaws_Lib.Waiter.Convert.optional "DBSubnetGroup"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_subnet_group;
+        Smaws_Lib.Waiter.Convert.optional "DBClusterParameterGroup"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_cluster_parameter_group;
+        Smaws_Lib.Waiter.Convert.optional "DBClusterIdentifier"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_cluster_identifier;
+        Smaws_Lib.Waiter.Convert.optional "DatabaseName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.database_name;
+        Smaws_Lib.Waiter.Convert.optional "CharacterSetName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.character_set_name;
+        Smaws_Lib.Waiter.Convert.optional "BackupRetentionPeriod"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.backup_retention_period;
+        Smaws_Lib.Waiter.Convert.optional "AvailabilityZones"
+          (fun v -> jmespath_of_availability_zones v)
+          x.availability_zones;
+        Smaws_Lib.Waiter.Convert.optional "AllocatedStorage"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.allocated_storage;
       ]
 
   and jmespath_of_certificate_details (x : certificate_details) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "ValidTill",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.valid_till );
-        ( "CAIdentifier",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.ca_identifier
-        );
+        Smaws_Lib.Waiter.Convert.optional "ValidTill"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.valid_till;
+        Smaws_Lib.Waiter.Convert.optional "CAIdentifier"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.ca_identifier;
       ]
 
   and jmespath_of_cluster_scalability_type (x : cluster_scalability_type) =
@@ -7668,16 +7575,14 @@ module Waiters = struct
       (match x with LIMITLESS -> "limitless" | STANDARD -> "standard" | Unknown_value v -> v)
 
   and jmespath_of_limitless_database (x : limitless_database) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "MinRequiredACU",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Number v)
-            x.min_required_ac_u );
-        ( "Status",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_limitless_database_status v)
-            x.status );
+        Smaws_Lib.Waiter.Convert.optional "MinRequiredACU"
+          (fun v -> Smaws_Lib.Jmespath.Number v)
+          x.min_required_ac_u;
+        Smaws_Lib.Waiter.Convert.optional "Status"
+          (fun v -> jmespath_of_limitless_database_status v)
+          x.status;
       ]
 
   and jmespath_of_limitless_database_status (x : limitless_database_status) =
@@ -7704,15 +7609,17 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_master_user_secret (x : master_user_secret) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "KmsKeyId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.kms_key_id );
-        ( "SecretStatus",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.secret_status
-        );
-        ( "SecretArn",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.secret_arn );
+        Smaws_Lib.Waiter.Convert.optional "KmsKeyId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.kms_key_id;
+        Smaws_Lib.Waiter.Convert.optional "SecretStatus"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.secret_status;
+        Smaws_Lib.Waiter.Convert.optional "SecretArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.secret_arn;
       ]
 
   and jmespath_of_database_insights_mode (x : database_insights_mode) =
@@ -7721,18 +7628,17 @@ module Waiters = struct
 
   and jmespath_of_serverless_v2_scaling_configuration_info
       (x : serverless_v2_scaling_configuration_info) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "SecondsUntilAutoPause",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.seconds_until_auto_pause );
-        ( "MaxCapacity",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Number v) x.max_capacity
-        );
-        ( "MinCapacity",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Number v) x.min_capacity
-        );
+        Smaws_Lib.Waiter.Convert.optional "SecondsUntilAutoPause"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.seconds_until_auto_pause;
+        Smaws_Lib.Waiter.Convert.optional "MaxCapacity"
+          (fun v -> Smaws_Lib.Jmespath.Number v)
+          x.max_capacity;
+        Smaws_Lib.Waiter.Convert.optional "MinCapacity"
+          (fun v -> Smaws_Lib.Jmespath.Number v)
+          x.min_capacity;
       ]
 
   and jmespath_of_write_forwarding_status (x : write_forwarding_status) =
@@ -7749,22 +7655,19 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_domain_membership v) x)
 
   and jmespath_of_domain_membership (x : domain_membership) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("DnsIps", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_string_list v) x.dns_ips);
-        ( "AuthSecretArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.auth_secret_arn );
-        ("OU", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.o_u);
-        ( "IAMRoleName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.iam_role_name
-        );
-        ("FQDN", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.fqd_n);
-        ( "Status",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status );
-        ( "Domain",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.domain );
+        Smaws_Lib.Waiter.Convert.optional "DnsIps" (fun v -> jmespath_of_string_list v) x.dns_ips;
+        Smaws_Lib.Waiter.Convert.optional "AuthSecretArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.auth_secret_arn;
+        Smaws_Lib.Waiter.Convert.optional "OU" (fun v -> Smaws_Lib.Jmespath.String v) x.o_u;
+        Smaws_Lib.Waiter.Convert.optional "IAMRoleName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.iam_role_name;
+        Smaws_Lib.Waiter.Convert.optional "FQDN" (fun v -> Smaws_Lib.Jmespath.String v) x.fqd_n;
+        Smaws_Lib.Waiter.Convert.optional "Status" (fun v -> Smaws_Lib.Jmespath.String v) x.status;
+        Smaws_Lib.Waiter.Convert.optional "Domain" (fun v -> Smaws_Lib.Jmespath.String v) x.domain;
       ]
 
   and jmespath_of_string_list (x : string_list) =
@@ -7784,18 +7687,17 @@ module Waiters = struct
       (match x with Async -> "async" | Sync -> "sync" | Unknown_value v -> v)
 
   and jmespath_of_rds_custom_cluster_configuration (x : rds_custom_cluster_configuration) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "ReplicaMode",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_replica_mode v) x.replica_mode );
-        ( "TransitGatewayMulticastDomainId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.transit_gateway_multicast_domain_id );
-        ( "InterconnectSubnetId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.interconnect_subnet_id );
+        Smaws_Lib.Waiter.Convert.optional "ReplicaMode"
+          (fun v -> jmespath_of_replica_mode v)
+          x.replica_mode;
+        Smaws_Lib.Waiter.Convert.optional "TransitGatewayMulticastDomainId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.transit_gateway_multicast_domain_id;
+        Smaws_Lib.Waiter.Convert.optional "InterconnectSubnetId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.interconnect_subnet_id;
       ]
 
   and jmespath_of_replica_mode (x : replica_mode) =
@@ -7806,87 +7708,73 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_scaling_configuration_info (x : scaling_configuration_info) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "SecondsBeforeTimeout",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.seconds_before_timeout );
-        ( "TimeoutAction",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.timeout_action
-        );
-        ( "SecondsUntilAutoPause",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.seconds_until_auto_pause );
-        ( "AutoPause",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.auto_pause );
-        ( "MaxCapacity",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.max_capacity );
-        ( "MinCapacity",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.min_capacity );
+        Smaws_Lib.Waiter.Convert.optional "SecondsBeforeTimeout"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.seconds_before_timeout;
+        Smaws_Lib.Waiter.Convert.optional "TimeoutAction"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.timeout_action;
+        Smaws_Lib.Waiter.Convert.optional "SecondsUntilAutoPause"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.seconds_until_auto_pause;
+        Smaws_Lib.Waiter.Convert.optional "AutoPause"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.auto_pause;
+        Smaws_Lib.Waiter.Convert.optional "MaxCapacity"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.max_capacity;
+        Smaws_Lib.Waiter.Convert.optional "MinCapacity"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.min_capacity;
       ]
 
   and jmespath_of_cluster_pending_modified_values (x : cluster_pending_modified_values) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "CertificateDetails",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_certificate_details v)
-            x.certificate_details );
-        ( "Iops",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.iops );
-        ( "RdsCustomClusterConfiguration",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_rds_custom_cluster_configuration v)
-            x.rds_custom_cluster_configuration );
-        ( "AllocatedStorage",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.allocated_storage );
-        ( "StorageType",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.storage_type
-        );
-        ( "BackupRetentionPeriod",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.backup_retention_period );
-        ( "EngineVersion",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.engine_version
-        );
-        ( "IAMDatabaseAuthenticationEnabled",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.iam_database_authentication_enabled );
-        ( "MasterUserPassword",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.master_user_password );
-        ( "DBClusterIdentifier",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_cluster_identifier );
-        ( "PendingCloudwatchLogsExports",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_pending_cloudwatch_logs_exports v)
-            x.pending_cloudwatch_logs_exports );
+        Smaws_Lib.Waiter.Convert.optional "CertificateDetails"
+          (fun v -> jmespath_of_certificate_details v)
+          x.certificate_details;
+        Smaws_Lib.Waiter.Convert.optional "Iops" (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.iops;
+        Smaws_Lib.Waiter.Convert.optional "RdsCustomClusterConfiguration"
+          (fun v -> jmespath_of_rds_custom_cluster_configuration v)
+          x.rds_custom_cluster_configuration;
+        Smaws_Lib.Waiter.Convert.optional "AllocatedStorage"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.allocated_storage;
+        Smaws_Lib.Waiter.Convert.optional "StorageType"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.storage_type;
+        Smaws_Lib.Waiter.Convert.optional "BackupRetentionPeriod"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.backup_retention_period;
+        Smaws_Lib.Waiter.Convert.optional "EngineVersion"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.engine_version;
+        Smaws_Lib.Waiter.Convert.optional "IAMDatabaseAuthenticationEnabled"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.iam_database_authentication_enabled;
+        Smaws_Lib.Waiter.Convert.optional "MasterUserPassword"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.master_user_password;
+        Smaws_Lib.Waiter.Convert.optional "DBClusterIdentifier"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_cluster_identifier;
+        Smaws_Lib.Waiter.Convert.optional "PendingCloudwatchLogsExports"
+          (fun v -> jmespath_of_pending_cloudwatch_logs_exports v)
+          x.pending_cloudwatch_logs_exports;
       ]
 
   and jmespath_of_pending_cloudwatch_logs_exports (x : pending_cloudwatch_logs_exports) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "LogTypesToDisable",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_log_type_list v)
-            x.log_types_to_disable );
-        ( "LogTypesToEnable",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_log_type_list v)
-            x.log_types_to_enable );
+        Smaws_Lib.Waiter.Convert.optional "LogTypesToDisable"
+          (fun v -> jmespath_of_log_type_list v)
+          x.log_types_to_disable;
+        Smaws_Lib.Waiter.Convert.optional "LogTypesToEnable"
+          (fun v -> jmespath_of_log_type_list v)
+          x.log_types_to_enable;
       ]
 
   and jmespath_of_log_type_list (x : log_type_list) =
@@ -7896,68 +7784,61 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_db_cluster_role v) x)
 
   and jmespath_of_db_cluster_role (x : db_cluster_role) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "FeatureName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.feature_name
-        );
-        ( "Status",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status );
-        ( "RoleArn",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.role_arn );
+        Smaws_Lib.Waiter.Convert.optional "FeatureName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.feature_name;
+        Smaws_Lib.Waiter.Convert.optional "Status" (fun v -> Smaws_Lib.Jmespath.String v) x.status;
+        Smaws_Lib.Waiter.Convert.optional "RoleArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.role_arn;
       ]
 
   and jmespath_of_vpc_security_group_membership_list (x : vpc_security_group_membership_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_vpc_security_group_membership v) x)
 
   and jmespath_of_vpc_security_group_membership (x : vpc_security_group_membership) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Status",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status );
-        ( "VpcSecurityGroupId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.vpc_security_group_id );
+        Smaws_Lib.Waiter.Convert.optional "Status" (fun v -> Smaws_Lib.Jmespath.String v) x.status;
+        Smaws_Lib.Waiter.Convert.optional "VpcSecurityGroupId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.vpc_security_group_id;
       ]
 
   and jmespath_of_db_cluster_member_list (x : db_cluster_member_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_db_cluster_member v) x)
 
   and jmespath_of_db_cluster_member (x : db_cluster_member) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "PromotionTier",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.promotion_tier );
-        ( "DBClusterParameterGroupStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_cluster_parameter_group_status );
-        ( "IsClusterWriter",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.is_cluster_writer );
-        ( "DBInstanceIdentifier",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_instance_identifier );
+        Smaws_Lib.Waiter.Convert.optional "PromotionTier"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.promotion_tier;
+        Smaws_Lib.Waiter.Convert.optional "DBClusterParameterGroupStatus"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_cluster_parameter_group_status;
+        Smaws_Lib.Waiter.Convert.optional "IsClusterWriter"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.is_cluster_writer;
+        Smaws_Lib.Waiter.Convert.optional "DBInstanceIdentifier"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_instance_identifier;
       ]
 
   and jmespath_of_db_cluster_status_info_list (x : db_cluster_status_info_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_db_cluster_status_info v) x)
 
   and jmespath_of_db_cluster_status_info (x : db_cluster_status_info) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Message",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.message );
-        ( "Status",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status );
-        ("Normal", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.normal);
-        ( "StatusType",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status_type );
+        Smaws_Lib.Waiter.Convert.optional "Message" (fun v -> Smaws_Lib.Jmespath.String v) x.message;
+        Smaws_Lib.Waiter.Convert.optional "Status" (fun v -> Smaws_Lib.Jmespath.String v) x.status;
+        Smaws_Lib.Waiter.Convert.optional "Normal" (fun v -> Smaws_Lib.Jmespath.Bool v) x.normal;
+        Smaws_Lib.Waiter.Convert.optional "StatusType"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.status_type;
       ]
 
   and jmespath_of_read_replica_identifier_list (x : read_replica_identifier_list) =
@@ -7971,368 +7852,290 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_db_cluster_option_group_status v) x)
 
   and jmespath_of_db_cluster_option_group_status (x : db_cluster_option_group_status) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Status",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status );
-        ( "DBClusterOptionGroupName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_cluster_option_group_name );
+        Smaws_Lib.Waiter.Convert.optional "Status" (fun v -> Smaws_Lib.Jmespath.String v) x.status;
+        Smaws_Lib.Waiter.Convert.optional "DBClusterOptionGroupName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_cluster_option_group_name;
       ]
 
   and jmespath_of_db_instance_message (x : db_instance_message) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "DBInstances",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_db_instance_list v)
-            x.db_instances );
-        ( "Marker",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.marker );
+        Smaws_Lib.Waiter.Convert.optional "DBInstances"
+          (fun v -> jmespath_of_db_instance_list v)
+          x.db_instances;
+        Smaws_Lib.Waiter.Convert.optional "Marker" (fun v -> Smaws_Lib.Jmespath.String v) x.marker;
       ]
 
   and jmespath_of_db_instance_list (x : db_instance_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_db_instance v) x)
 
   and jmespath_of_db_instance (x : db_instance) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "StorageVolumeStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.storage_volume_status );
-        ( "AdditionalStorageVolumes",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_additional_storage_volumes_output_list v)
-            x.additional_storage_volumes );
-        ( "EngineLifecycleSupport",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.engine_lifecycle_support );
-        ( "IsStorageConfigUpgradeAvailable",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.is_storage_config_upgrade_available );
-        ( "DedicatedLogVolume",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.dedicated_log_volume );
-        ( "MultiTenant",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.multi_tenant );
-        ( "PercentProgress",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.percent_progress );
-        ( "ReadReplicaSourceDBClusterIdentifier",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.read_replica_source_db_cluster_identifier );
-        ( "MasterUserSecret",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_master_user_secret v)
-            x.master_user_secret );
-        ( "DBSystemId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.db_system_id
-        );
-        ( "CertificateDetails",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_certificate_details v)
-            x.certificate_details );
-        ( "ActivityStreamPolicyStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_activity_stream_policy_status v)
-            x.activity_stream_policy_status );
-        ( "CustomIamInstanceProfile",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.custom_iam_instance_profile );
-        ( "AutomaticRestartTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.automatic_restart_time );
-        ( "BackupTarget",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.backup_target
-        );
-        ( "DBInstanceAutomatedBackupsReplications",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_db_instance_automated_backups_replication_list v)
-            x.db_instance_automated_backups_replications );
-        ( "AwsBackupRecoveryPointArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.aws_backup_recovery_point_arn );
-        ( "ActivityStreamEngineNativeAuditFieldsIncluded",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.activity_stream_engine_native_audit_fields_included );
-        ( "ActivityStreamMode",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_activity_stream_mode v)
-            x.activity_stream_mode );
-        ( "ActivityStreamKinesisStreamName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.activity_stream_kinesis_stream_name );
-        ( "ActivityStreamKmsKeyId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.activity_stream_kms_key_id );
-        ( "ActivityStreamStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_activity_stream_status v)
-            x.activity_stream_status );
-        ( "NetworkType",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.network_type
-        );
-        ( "CustomerOwnedIpEnabled",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.customer_owned_ip_enabled );
-        ( "ResumeFullAutomationModeTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.resume_full_automation_mode_time );
-        ( "AutomationMode",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_automation_mode v)
-            x.automation_mode );
-        ("TagList", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_tag_list v) x.tag_list);
-        ( "MaxAllocatedStorage",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.max_allocated_storage );
-        ( "ListenerEndpoint",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_endpoint v) x.listener_endpoint
-        );
-        ( "AssociatedRoles",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_db_instance_roles v)
-            x.associated_roles );
-        ( "DeletionProtection",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.deletion_protection );
-        ( "ProcessorFeatures",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_processor_feature_list v)
-            x.processor_features );
-        ( "EnabledCloudwatchLogsExports",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_log_type_list v)
-            x.enabled_cloudwatch_logs_exports );
-        ( "PerformanceInsightsRetentionPeriod",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.performance_insights_retention_period );
-        ( "PerformanceInsightsKMSKeyId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.performance_insights_kms_key_id );
-        ( "PerformanceInsightsEnabled",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.performance_insights_enabled );
-        ( "DatabaseInsightsMode",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_database_insights_mode v)
-            x.database_insights_mode );
-        ( "IAMDatabaseAuthenticationEnabled",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.iam_database_authentication_enabled );
-        ( "Timezone",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.timezone );
-        ( "DBInstanceArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_instance_arn );
-        ( "PromotionTier",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.promotion_tier );
-        ( "MonitoringRoleArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.monitoring_role_arn );
-        ( "EnhancedMonitoringResourceArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.enhanced_monitoring_resource_arn );
-        ( "MonitoringInterval",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.monitoring_interval );
-        ( "CopyTagsToSnapshot",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.copy_tags_to_snapshot );
-        ( "DomainMemberships",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_domain_membership_list v)
-            x.domain_memberships );
-        ( "CACertificateIdentifier",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.ca_certificate_identifier );
-        ( "DbiResourceId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.dbi_resource_id );
-        ( "KmsKeyId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.kms_key_id );
-        ( "StorageEncrypted",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.storage_encrypted );
-        ( "DBClusterIdentifier",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_cluster_identifier );
-        ( "DbInstancePort",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.db_instance_port );
-        ( "TdeCredentialArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.tde_credential_arn );
-        ( "StorageEncryptionType",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_storage_encryption_type v)
-            x.storage_encryption_type );
-        ( "StorageType",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.storage_type
-        );
-        ( "StatusInfos",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_db_instance_status_info_list v)
-            x.status_infos );
-        ( "PubliclyAccessible",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.publicly_accessible );
-        ( "SecondaryAvailabilityZone",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.secondary_availability_zone );
-        ( "NcharCharacterSetName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.nchar_character_set_name );
-        ( "CharacterSetName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.character_set_name );
-        ( "OptionGroupMemberships",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_option_group_membership_list v)
-            x.option_group_memberships );
-        ( "StorageThroughput",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.storage_throughput );
-        ( "Iops",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.iops );
-        ( "LicenseModel",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.license_model
-        );
-        ( "ReplicaMode",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_replica_mode v) x.replica_mode );
-        ( "ReadReplicaDBClusterIdentifiers",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_read_replica_db_cluster_identifier_list v)
-            x.read_replica_db_cluster_identifiers );
-        ( "ReadReplicaDBInstanceIdentifiers",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_read_replica_db_instance_identifier_list v)
-            x.read_replica_db_instance_identifiers );
-        ( "ReadReplicaSourceDBInstanceIdentifier",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.read_replica_source_db_instance_identifier );
-        ( "AutoMinorVersionUpgrade",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.auto_minor_version_upgrade );
-        ( "EngineVersion",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.engine_version
-        );
-        ( "MultiAZ",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.multi_a_z );
-        ( "LatestRestorableTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.latest_restorable_time );
-        ( "PendingModifiedValues",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_pending_modified_values v)
-            x.pending_modified_values );
-        ( "UpgradeRolloutOrder",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_upgrade_rollout_order v)
-            x.upgrade_rollout_order );
-        ( "PreferredMaintenanceWindow",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.preferred_maintenance_window );
-        ( "DBSubnetGroup",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_db_subnet_group v)
-            x.db_subnet_group );
-        ( "AvailabilityZone",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.availability_zone );
-        ( "DBParameterGroups",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_db_parameter_group_status_list v)
-            x.db_parameter_groups );
-        ( "VpcSecurityGroups",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_vpc_security_group_membership_list v)
-            x.vpc_security_groups );
-        ( "DBSecurityGroups",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_db_security_group_membership_list v)
-            x.db_security_groups );
-        ( "BackupRetentionPeriod",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.backup_retention_period );
-        ( "PreferredBackupWindow",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.preferred_backup_window );
-        ( "InstanceCreateTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.instance_create_time );
-        ( "AllocatedStorage",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.allocated_storage );
-        ("Endpoint", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_endpoint v) x.endpoint);
-        ( "DBName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.db_name );
-        ( "MasterUsername",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.master_username );
-        ( "DBInstanceStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_instance_status );
-        ( "Engine",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.engine );
-        ( "DBInstanceClass",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_instance_class );
-        ( "DBInstanceIdentifier",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_instance_identifier );
+        Smaws_Lib.Waiter.Convert.optional "StorageVolumeStatus"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.storage_volume_status;
+        Smaws_Lib.Waiter.Convert.optional "AdditionalStorageVolumes"
+          (fun v -> jmespath_of_additional_storage_volumes_output_list v)
+          x.additional_storage_volumes;
+        Smaws_Lib.Waiter.Convert.optional "EngineLifecycleSupport"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.engine_lifecycle_support;
+        Smaws_Lib.Waiter.Convert.optional "IsStorageConfigUpgradeAvailable"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.is_storage_config_upgrade_available;
+        Smaws_Lib.Waiter.Convert.optional "DedicatedLogVolume"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.dedicated_log_volume;
+        Smaws_Lib.Waiter.Convert.optional "MultiTenant"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.multi_tenant;
+        Smaws_Lib.Waiter.Convert.optional "PercentProgress"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.percent_progress;
+        Smaws_Lib.Waiter.Convert.optional "ReadReplicaSourceDBClusterIdentifier"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.read_replica_source_db_cluster_identifier;
+        Smaws_Lib.Waiter.Convert.optional "MasterUserSecret"
+          (fun v -> jmespath_of_master_user_secret v)
+          x.master_user_secret;
+        Smaws_Lib.Waiter.Convert.optional "DBSystemId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_system_id;
+        Smaws_Lib.Waiter.Convert.optional "CertificateDetails"
+          (fun v -> jmespath_of_certificate_details v)
+          x.certificate_details;
+        Smaws_Lib.Waiter.Convert.optional "ActivityStreamPolicyStatus"
+          (fun v -> jmespath_of_activity_stream_policy_status v)
+          x.activity_stream_policy_status;
+        Smaws_Lib.Waiter.Convert.optional "CustomIamInstanceProfile"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.custom_iam_instance_profile;
+        Smaws_Lib.Waiter.Convert.optional "AutomaticRestartTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.automatic_restart_time;
+        Smaws_Lib.Waiter.Convert.optional "BackupTarget"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.backup_target;
+        Smaws_Lib.Waiter.Convert.optional "DBInstanceAutomatedBackupsReplications"
+          (fun v -> jmespath_of_db_instance_automated_backups_replication_list v)
+          x.db_instance_automated_backups_replications;
+        Smaws_Lib.Waiter.Convert.optional "AwsBackupRecoveryPointArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.aws_backup_recovery_point_arn;
+        Smaws_Lib.Waiter.Convert.optional "ActivityStreamEngineNativeAuditFieldsIncluded"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.activity_stream_engine_native_audit_fields_included;
+        Smaws_Lib.Waiter.Convert.optional "ActivityStreamMode"
+          (fun v -> jmespath_of_activity_stream_mode v)
+          x.activity_stream_mode;
+        Smaws_Lib.Waiter.Convert.optional "ActivityStreamKinesisStreamName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.activity_stream_kinesis_stream_name;
+        Smaws_Lib.Waiter.Convert.optional "ActivityStreamKmsKeyId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.activity_stream_kms_key_id;
+        Smaws_Lib.Waiter.Convert.optional "ActivityStreamStatus"
+          (fun v -> jmespath_of_activity_stream_status v)
+          x.activity_stream_status;
+        Smaws_Lib.Waiter.Convert.optional "NetworkType"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.network_type;
+        Smaws_Lib.Waiter.Convert.optional "CustomerOwnedIpEnabled"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.customer_owned_ip_enabled;
+        Smaws_Lib.Waiter.Convert.optional "ResumeFullAutomationModeTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.resume_full_automation_mode_time;
+        Smaws_Lib.Waiter.Convert.optional "AutomationMode"
+          (fun v -> jmespath_of_automation_mode v)
+          x.automation_mode;
+        Smaws_Lib.Waiter.Convert.optional "TagList" (fun v -> jmespath_of_tag_list v) x.tag_list;
+        Smaws_Lib.Waiter.Convert.optional "MaxAllocatedStorage"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.max_allocated_storage;
+        Smaws_Lib.Waiter.Convert.optional "ListenerEndpoint"
+          (fun v -> jmespath_of_endpoint v)
+          x.listener_endpoint;
+        Smaws_Lib.Waiter.Convert.optional "AssociatedRoles"
+          (fun v -> jmespath_of_db_instance_roles v)
+          x.associated_roles;
+        Smaws_Lib.Waiter.Convert.optional "DeletionProtection"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.deletion_protection;
+        Smaws_Lib.Waiter.Convert.optional "ProcessorFeatures"
+          (fun v -> jmespath_of_processor_feature_list v)
+          x.processor_features;
+        Smaws_Lib.Waiter.Convert.optional "EnabledCloudwatchLogsExports"
+          (fun v -> jmespath_of_log_type_list v)
+          x.enabled_cloudwatch_logs_exports;
+        Smaws_Lib.Waiter.Convert.optional "PerformanceInsightsRetentionPeriod"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.performance_insights_retention_period;
+        Smaws_Lib.Waiter.Convert.optional "PerformanceInsightsKMSKeyId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.performance_insights_kms_key_id;
+        Smaws_Lib.Waiter.Convert.optional "PerformanceInsightsEnabled"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.performance_insights_enabled;
+        Smaws_Lib.Waiter.Convert.optional "DatabaseInsightsMode"
+          (fun v -> jmespath_of_database_insights_mode v)
+          x.database_insights_mode;
+        Smaws_Lib.Waiter.Convert.optional "IAMDatabaseAuthenticationEnabled"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.iam_database_authentication_enabled;
+        Smaws_Lib.Waiter.Convert.optional "Timezone"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.timezone;
+        Smaws_Lib.Waiter.Convert.optional "DBInstanceArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_instance_arn;
+        Smaws_Lib.Waiter.Convert.optional "PromotionTier"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.promotion_tier;
+        Smaws_Lib.Waiter.Convert.optional "MonitoringRoleArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.monitoring_role_arn;
+        Smaws_Lib.Waiter.Convert.optional "EnhancedMonitoringResourceArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.enhanced_monitoring_resource_arn;
+        Smaws_Lib.Waiter.Convert.optional "MonitoringInterval"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.monitoring_interval;
+        Smaws_Lib.Waiter.Convert.optional "CopyTagsToSnapshot"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.copy_tags_to_snapshot;
+        Smaws_Lib.Waiter.Convert.optional "DomainMemberships"
+          (fun v -> jmespath_of_domain_membership_list v)
+          x.domain_memberships;
+        Smaws_Lib.Waiter.Convert.optional "CACertificateIdentifier"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.ca_certificate_identifier;
+        Smaws_Lib.Waiter.Convert.optional "DbiResourceId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.dbi_resource_id;
+        Smaws_Lib.Waiter.Convert.optional "KmsKeyId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.kms_key_id;
+        Smaws_Lib.Waiter.Convert.optional "StorageEncrypted"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.storage_encrypted;
+        Smaws_Lib.Waiter.Convert.optional "DBClusterIdentifier"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_cluster_identifier;
+        Smaws_Lib.Waiter.Convert.optional "DbInstancePort"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.db_instance_port;
+        Smaws_Lib.Waiter.Convert.optional "TdeCredentialArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.tde_credential_arn;
+        Smaws_Lib.Waiter.Convert.optional "StorageEncryptionType"
+          (fun v -> jmespath_of_storage_encryption_type v)
+          x.storage_encryption_type;
+        Smaws_Lib.Waiter.Convert.optional "StorageType"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.storage_type;
+        Smaws_Lib.Waiter.Convert.optional "StatusInfos"
+          (fun v -> jmespath_of_db_instance_status_info_list v)
+          x.status_infos;
+        Smaws_Lib.Waiter.Convert.optional "PubliclyAccessible"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.publicly_accessible;
+        Smaws_Lib.Waiter.Convert.optional "SecondaryAvailabilityZone"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.secondary_availability_zone;
+        Smaws_Lib.Waiter.Convert.optional "NcharCharacterSetName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.nchar_character_set_name;
+        Smaws_Lib.Waiter.Convert.optional "CharacterSetName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.character_set_name;
+        Smaws_Lib.Waiter.Convert.optional "OptionGroupMemberships"
+          (fun v -> jmespath_of_option_group_membership_list v)
+          x.option_group_memberships;
+        Smaws_Lib.Waiter.Convert.optional "StorageThroughput"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.storage_throughput;
+        Smaws_Lib.Waiter.Convert.optional "Iops" (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.iops;
+        Smaws_Lib.Waiter.Convert.optional "LicenseModel"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.license_model;
+        Smaws_Lib.Waiter.Convert.optional "ReplicaMode"
+          (fun v -> jmespath_of_replica_mode v)
+          x.replica_mode;
+        Smaws_Lib.Waiter.Convert.optional "ReadReplicaDBClusterIdentifiers"
+          (fun v -> jmespath_of_read_replica_db_cluster_identifier_list v)
+          x.read_replica_db_cluster_identifiers;
+        Smaws_Lib.Waiter.Convert.optional "ReadReplicaDBInstanceIdentifiers"
+          (fun v -> jmespath_of_read_replica_db_instance_identifier_list v)
+          x.read_replica_db_instance_identifiers;
+        Smaws_Lib.Waiter.Convert.optional "ReadReplicaSourceDBInstanceIdentifier"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.read_replica_source_db_instance_identifier;
+        Smaws_Lib.Waiter.Convert.optional "AutoMinorVersionUpgrade"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.auto_minor_version_upgrade;
+        Smaws_Lib.Waiter.Convert.optional "EngineVersion"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.engine_version;
+        Smaws_Lib.Waiter.Convert.optional "MultiAZ" (fun v -> Smaws_Lib.Jmespath.Bool v) x.multi_a_z;
+        Smaws_Lib.Waiter.Convert.optional "LatestRestorableTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.latest_restorable_time;
+        Smaws_Lib.Waiter.Convert.optional "PendingModifiedValues"
+          (fun v -> jmespath_of_pending_modified_values v)
+          x.pending_modified_values;
+        Smaws_Lib.Waiter.Convert.optional "UpgradeRolloutOrder"
+          (fun v -> jmespath_of_upgrade_rollout_order v)
+          x.upgrade_rollout_order;
+        Smaws_Lib.Waiter.Convert.optional "PreferredMaintenanceWindow"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.preferred_maintenance_window;
+        Smaws_Lib.Waiter.Convert.optional "DBSubnetGroup"
+          (fun v -> jmespath_of_db_subnet_group v)
+          x.db_subnet_group;
+        Smaws_Lib.Waiter.Convert.optional "AvailabilityZone"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.availability_zone;
+        Smaws_Lib.Waiter.Convert.optional "DBParameterGroups"
+          (fun v -> jmespath_of_db_parameter_group_status_list v)
+          x.db_parameter_groups;
+        Smaws_Lib.Waiter.Convert.optional "VpcSecurityGroups"
+          (fun v -> jmespath_of_vpc_security_group_membership_list v)
+          x.vpc_security_groups;
+        Smaws_Lib.Waiter.Convert.optional "DBSecurityGroups"
+          (fun v -> jmespath_of_db_security_group_membership_list v)
+          x.db_security_groups;
+        Smaws_Lib.Waiter.Convert.optional "BackupRetentionPeriod"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.backup_retention_period;
+        Smaws_Lib.Waiter.Convert.optional "PreferredBackupWindow"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.preferred_backup_window;
+        Smaws_Lib.Waiter.Convert.optional "InstanceCreateTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.instance_create_time;
+        Smaws_Lib.Waiter.Convert.optional "AllocatedStorage"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.allocated_storage;
+        Smaws_Lib.Waiter.Convert.optional "Endpoint" (fun v -> jmespath_of_endpoint v) x.endpoint;
+        Smaws_Lib.Waiter.Convert.optional "DBName" (fun v -> Smaws_Lib.Jmespath.String v) x.db_name;
+        Smaws_Lib.Waiter.Convert.optional "MasterUsername"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.master_username;
+        Smaws_Lib.Waiter.Convert.optional "DBInstanceStatus"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_instance_status;
+        Smaws_Lib.Waiter.Convert.optional "Engine" (fun v -> Smaws_Lib.Jmespath.String v) x.engine;
+        Smaws_Lib.Waiter.Convert.optional "DBInstanceClass"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_instance_class;
+        Smaws_Lib.Waiter.Convert.optional "DBInstanceIdentifier"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_instance_identifier;
       ]
 
   and jmespath_of_additional_storage_volumes_output_list
@@ -8340,31 +8143,29 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_additional_storage_volume_output v) x)
 
   and jmespath_of_additional_storage_volume_output (x : additional_storage_volume_output) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "StorageType",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.storage_type
-        );
-        ( "StorageThroughput",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.storage_throughput );
-        ( "MaxAllocatedStorage",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.max_allocated_storage );
-        ( "IOPS",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.iop_s );
-        ( "AllocatedStorage",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.allocated_storage );
-        ( "StorageVolumeStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.storage_volume_status );
-        ( "VolumeName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.volume_name );
+        Smaws_Lib.Waiter.Convert.optional "StorageType"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.storage_type;
+        Smaws_Lib.Waiter.Convert.optional "StorageThroughput"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.storage_throughput;
+        Smaws_Lib.Waiter.Convert.optional "MaxAllocatedStorage"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.max_allocated_storage;
+        Smaws_Lib.Waiter.Convert.optional "IOPS"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.iop_s;
+        Smaws_Lib.Waiter.Convert.optional "AllocatedStorage"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.allocated_storage;
+        Smaws_Lib.Waiter.Convert.optional "StorageVolumeStatus"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.storage_volume_status;
+        Smaws_Lib.Waiter.Convert.optional "VolumeName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.volume_name;
       ]
 
   and jmespath_of_activity_stream_policy_status (x : activity_stream_policy_status) =
@@ -8383,12 +8184,11 @@ module Waiters = struct
 
   and jmespath_of_db_instance_automated_backups_replication
       (x : db_instance_automated_backups_replication) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "DBInstanceAutomatedBackupsArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_instance_automated_backups_arn );
+        Smaws_Lib.Waiter.Convert.optional "DBInstanceAutomatedBackupsArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_instance_automated_backups_arn;
       ]
 
   and jmespath_of_automation_mode (x : automation_mode) =
@@ -8396,69 +8196,64 @@ module Waiters = struct
       (match x with ALL_PAUSED -> "all-paused" | FULL -> "full" | Unknown_value v -> v)
 
   and jmespath_of_endpoint (x : endpoint) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "HostedZoneId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.hosted_zone_id
-        );
-        ( "Port",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.port );
-        ( "Address",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.address );
+        Smaws_Lib.Waiter.Convert.optional "HostedZoneId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.hosted_zone_id;
+        Smaws_Lib.Waiter.Convert.optional "Port" (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.port;
+        Smaws_Lib.Waiter.Convert.optional "Address" (fun v -> Smaws_Lib.Jmespath.String v) x.address;
       ]
 
   and jmespath_of_db_instance_roles (x : db_instance_roles) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_db_instance_role v) x)
 
   and jmespath_of_db_instance_role (x : db_instance_role) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Status",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status );
-        ( "FeatureName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.feature_name
-        );
-        ( "RoleArn",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.role_arn );
+        Smaws_Lib.Waiter.Convert.optional "Status" (fun v -> Smaws_Lib.Jmespath.String v) x.status;
+        Smaws_Lib.Waiter.Convert.optional "FeatureName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.feature_name;
+        Smaws_Lib.Waiter.Convert.optional "RoleArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.role_arn;
       ]
 
   and jmespath_of_processor_feature_list (x : processor_feature_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_processor_feature v) x)
 
   and jmespath_of_processor_feature (x : processor_feature) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("Value", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.value);
-        ("Name", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.name);
+        Smaws_Lib.Waiter.Convert.optional "Value" (fun v -> Smaws_Lib.Jmespath.String v) x.value;
+        Smaws_Lib.Waiter.Convert.optional "Name" (fun v -> Smaws_Lib.Jmespath.String v) x.name;
       ]
 
   and jmespath_of_db_instance_status_info_list (x : db_instance_status_info_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_db_instance_status_info v) x)
 
   and jmespath_of_db_instance_status_info (x : db_instance_status_info) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Message",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.message );
-        ( "Status",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status );
-        ("Normal", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.normal);
-        ( "StatusType",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status_type );
+        Smaws_Lib.Waiter.Convert.optional "Message" (fun v -> Smaws_Lib.Jmespath.String v) x.message;
+        Smaws_Lib.Waiter.Convert.optional "Status" (fun v -> Smaws_Lib.Jmespath.String v) x.status;
+        Smaws_Lib.Waiter.Convert.optional "Normal" (fun v -> Smaws_Lib.Jmespath.Bool v) x.normal;
+        Smaws_Lib.Waiter.Convert.optional "StatusType"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.status_type;
       ]
 
   and jmespath_of_option_group_membership_list (x : option_group_membership_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_option_group_membership v) x)
 
   and jmespath_of_option_group_membership (x : option_group_membership) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Status",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status );
-        ( "OptionGroupName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.option_group_name );
+        Smaws_Lib.Waiter.Convert.optional "Status" (fun v -> Smaws_Lib.Jmespath.String v) x.status;
+        Smaws_Lib.Waiter.Convert.optional "OptionGroupName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.option_group_name;
       ]
 
   and jmespath_of_read_replica_db_cluster_identifier_list
@@ -8470,437 +8265,364 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> Smaws_Lib.Jmespath.String v) x)
 
   and jmespath_of_pending_modified_values (x : pending_modified_values) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "AdditionalStorageVolumes",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_additional_storage_volumes_list v)
-            x.additional_storage_volumes );
-        ( "Engine",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.engine );
-        ( "DedicatedLogVolume",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.dedicated_log_volume );
-        ( "IAMDatabaseAuthenticationEnabled",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.iam_database_authentication_enabled );
-        ( "MultiTenant",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.multi_tenant );
-        ( "ResumeFullAutomationModeTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.resume_full_automation_mode_time );
-        ( "AutomationMode",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_automation_mode v)
-            x.automation_mode );
-        ( "ProcessorFeatures",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_processor_feature_list v)
-            x.processor_features );
-        ( "PendingCloudwatchLogsExports",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_pending_cloudwatch_logs_exports v)
-            x.pending_cloudwatch_logs_exports );
-        ( "DBSubnetGroupName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_subnet_group_name );
-        ( "CACertificateIdentifier",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.ca_certificate_identifier );
-        ( "StorageType",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.storage_type
-        );
-        ( "DBInstanceIdentifier",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_instance_identifier );
-        ( "StorageThroughput",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.storage_throughput );
-        ( "Iops",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.iops );
-        ( "LicenseModel",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.license_model
-        );
-        ( "EngineVersion",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.engine_version
-        );
-        ( "MultiAZ",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.multi_a_z );
-        ( "BackupRetentionPeriod",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.backup_retention_period );
-        ( "Port",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.port );
-        ( "MasterUserPassword",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.master_user_password );
-        ( "AllocatedStorage",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.allocated_storage );
-        ( "DBInstanceClass",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_instance_class );
+        Smaws_Lib.Waiter.Convert.optional "AdditionalStorageVolumes"
+          (fun v -> jmespath_of_additional_storage_volumes_list v)
+          x.additional_storage_volumes;
+        Smaws_Lib.Waiter.Convert.optional "Engine" (fun v -> Smaws_Lib.Jmespath.String v) x.engine;
+        Smaws_Lib.Waiter.Convert.optional "DedicatedLogVolume"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.dedicated_log_volume;
+        Smaws_Lib.Waiter.Convert.optional "IAMDatabaseAuthenticationEnabled"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.iam_database_authentication_enabled;
+        Smaws_Lib.Waiter.Convert.optional "MultiTenant"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.multi_tenant;
+        Smaws_Lib.Waiter.Convert.optional "ResumeFullAutomationModeTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.resume_full_automation_mode_time;
+        Smaws_Lib.Waiter.Convert.optional "AutomationMode"
+          (fun v -> jmespath_of_automation_mode v)
+          x.automation_mode;
+        Smaws_Lib.Waiter.Convert.optional "ProcessorFeatures"
+          (fun v -> jmespath_of_processor_feature_list v)
+          x.processor_features;
+        Smaws_Lib.Waiter.Convert.optional "PendingCloudwatchLogsExports"
+          (fun v -> jmespath_of_pending_cloudwatch_logs_exports v)
+          x.pending_cloudwatch_logs_exports;
+        Smaws_Lib.Waiter.Convert.optional "DBSubnetGroupName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_subnet_group_name;
+        Smaws_Lib.Waiter.Convert.optional "CACertificateIdentifier"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.ca_certificate_identifier;
+        Smaws_Lib.Waiter.Convert.optional "StorageType"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.storage_type;
+        Smaws_Lib.Waiter.Convert.optional "DBInstanceIdentifier"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_instance_identifier;
+        Smaws_Lib.Waiter.Convert.optional "StorageThroughput"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.storage_throughput;
+        Smaws_Lib.Waiter.Convert.optional "Iops" (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.iops;
+        Smaws_Lib.Waiter.Convert.optional "LicenseModel"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.license_model;
+        Smaws_Lib.Waiter.Convert.optional "EngineVersion"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.engine_version;
+        Smaws_Lib.Waiter.Convert.optional "MultiAZ" (fun v -> Smaws_Lib.Jmespath.Bool v) x.multi_a_z;
+        Smaws_Lib.Waiter.Convert.optional "BackupRetentionPeriod"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.backup_retention_period;
+        Smaws_Lib.Waiter.Convert.optional "Port" (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.port;
+        Smaws_Lib.Waiter.Convert.optional "MasterUserPassword"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.master_user_password;
+        Smaws_Lib.Waiter.Convert.optional "AllocatedStorage"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.allocated_storage;
+        Smaws_Lib.Waiter.Convert.optional "DBInstanceClass"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_instance_class;
       ]
 
   and jmespath_of_additional_storage_volumes_list (x : additional_storage_volumes_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_additional_storage_volume v) x)
 
   and jmespath_of_additional_storage_volume (x : additional_storage_volume) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "StorageType",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.storage_type
-        );
-        ( "StorageThroughput",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.storage_throughput );
-        ( "MaxAllocatedStorage",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.max_allocated_storage );
-        ( "IOPS",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.iop_s );
-        ( "AllocatedStorage",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.allocated_storage );
-        ("VolumeName", Smaws_Lib.Jmespath.String x.volume_name);
+        Smaws_Lib.Waiter.Convert.optional "StorageType"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.storage_type;
+        Smaws_Lib.Waiter.Convert.optional "StorageThroughput"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.storage_throughput;
+        Smaws_Lib.Waiter.Convert.optional "MaxAllocatedStorage"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.max_allocated_storage;
+        Smaws_Lib.Waiter.Convert.optional "IOPS"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.iop_s;
+        Smaws_Lib.Waiter.Convert.optional "AllocatedStorage"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.allocated_storage;
+        Smaws_Lib.Waiter.Convert.required "VolumeName" (Smaws_Lib.Jmespath.String x.volume_name);
       ]
 
   and jmespath_of_db_subnet_group (x : db_subnet_group) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "SupportedNetworkTypes",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_string_list v)
-            x.supported_network_types );
-        ( "DBSubnetGroupArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_subnet_group_arn );
-        ( "Subnets",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_subnet_list v) x.subnets );
-        ( "SubnetGroupStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.subnet_group_status );
-        ("VpcId", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.vpc_id);
-        ( "DBSubnetGroupDescription",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_subnet_group_description );
-        ( "DBSubnetGroupName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_subnet_group_name );
+        Smaws_Lib.Waiter.Convert.optional "SupportedNetworkTypes"
+          (fun v -> jmespath_of_string_list v)
+          x.supported_network_types;
+        Smaws_Lib.Waiter.Convert.optional "DBSubnetGroupArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_subnet_group_arn;
+        Smaws_Lib.Waiter.Convert.optional "Subnets" (fun v -> jmespath_of_subnet_list v) x.subnets;
+        Smaws_Lib.Waiter.Convert.optional "SubnetGroupStatus"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.subnet_group_status;
+        Smaws_Lib.Waiter.Convert.optional "VpcId" (fun v -> Smaws_Lib.Jmespath.String v) x.vpc_id;
+        Smaws_Lib.Waiter.Convert.optional "DBSubnetGroupDescription"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_subnet_group_description;
+        Smaws_Lib.Waiter.Convert.optional "DBSubnetGroupName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_subnet_group_name;
       ]
 
   and jmespath_of_subnet_list (x : subnet_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_subnet v) x)
 
   and jmespath_of_subnet (x : subnet) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "SubnetStatus",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.subnet_status
-        );
-        ( "SubnetOutpost",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_outpost v) x.subnet_outpost );
-        ( "SubnetAvailabilityZone",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_availability_zone v)
-            x.subnet_availability_zone );
-        ( "SubnetIdentifier",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.subnet_identifier );
+        Smaws_Lib.Waiter.Convert.optional "SubnetStatus"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.subnet_status;
+        Smaws_Lib.Waiter.Convert.optional "SubnetOutpost"
+          (fun v -> jmespath_of_outpost v)
+          x.subnet_outpost;
+        Smaws_Lib.Waiter.Convert.optional "SubnetAvailabilityZone"
+          (fun v -> jmespath_of_availability_zone v)
+          x.subnet_availability_zone;
+        Smaws_Lib.Waiter.Convert.optional "SubnetIdentifier"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.subnet_identifier;
       ]
 
   and jmespath_of_outpost (x : outpost) =
-    Smaws_Lib.Jmespath.Object
-      [ ("Arn", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.arn) ]
+    Smaws_Lib.Waiter.Convert.object_
+      [ Smaws_Lib.Waiter.Convert.optional "Arn" (fun v -> Smaws_Lib.Jmespath.String v) x.arn ]
 
   and jmespath_of_availability_zone (x : availability_zone) =
-    Smaws_Lib.Jmespath.Object
-      [ ("Name", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.name) ]
+    Smaws_Lib.Waiter.Convert.object_
+      [ Smaws_Lib.Waiter.Convert.optional "Name" (fun v -> Smaws_Lib.Jmespath.String v) x.name ]
 
   and jmespath_of_db_parameter_group_status_list (x : db_parameter_group_status_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_db_parameter_group_status v) x)
 
   and jmespath_of_db_parameter_group_status (x : db_parameter_group_status) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "ParameterApplyStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.parameter_apply_status );
-        ( "DBParameterGroupName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_parameter_group_name );
+        Smaws_Lib.Waiter.Convert.optional "ParameterApplyStatus"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.parameter_apply_status;
+        Smaws_Lib.Waiter.Convert.optional "DBParameterGroupName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_parameter_group_name;
       ]
 
   and jmespath_of_db_security_group_membership_list (x : db_security_group_membership_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_db_security_group_membership v) x)
 
   and jmespath_of_db_security_group_membership (x : db_security_group_membership) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Status",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status );
-        ( "DBSecurityGroupName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_security_group_name );
+        Smaws_Lib.Waiter.Convert.optional "Status" (fun v -> Smaws_Lib.Jmespath.String v) x.status;
+        Smaws_Lib.Waiter.Convert.optional "DBSecurityGroupName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_security_group_name;
       ]
 
   and jmespath_of_db_snapshot_message (x : db_snapshot_message) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "DBSnapshots",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_db_snapshot_list v)
-            x.db_snapshots );
-        ( "Marker",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.marker );
+        Smaws_Lib.Waiter.Convert.optional "DBSnapshots"
+          (fun v -> jmespath_of_db_snapshot_list v)
+          x.db_snapshots;
+        Smaws_Lib.Waiter.Convert.optional "Marker" (fun v -> Smaws_Lib.Jmespath.String v) x.marker;
       ]
 
   and jmespath_of_db_snapshot_list (x : db_snapshot_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_db_snapshot v) x)
 
   and jmespath_of_db_snapshot (x : db_snapshot) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "SnapshotAvailabilityZone",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.snapshot_availability_zone );
-        ( "AdditionalStorageVolumes",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_additional_storage_volumes_list v)
-            x.additional_storage_volumes );
-        ( "DedicatedLogVolume",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.dedicated_log_volume );
-        ( "MultiTenant",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.multi_tenant );
-        ( "DBSystemId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.db_system_id
-        );
-        ( "SnapshotDatabaseTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.snapshot_database_time );
-        ( "OriginalSnapshotCreateTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.original_snapshot_create_time );
-        ( "SnapshotTarget",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.snapshot_target );
-        ("TagList", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_tag_list v) x.tag_list);
-        ( "DbiResourceId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.dbi_resource_id );
-        ( "ProcessorFeatures",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_processor_feature_list v)
-            x.processor_features );
-        ( "IAMDatabaseAuthenticationEnabled",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.iam_database_authentication_enabled );
-        ( "Timezone",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.timezone );
-        ( "DBSnapshotArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_snapshot_arn );
-        ( "KmsKeyId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.kms_key_id );
-        ( "PreferredBackupWindow",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.preferred_backup_window );
-        ( "BackupRetentionPeriod",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.backup_retention_period );
-        ( "StorageEncryptionType",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_storage_encryption_type v)
-            x.storage_encryption_type );
-        ( "Encrypted",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.Bool v) x.encrypted );
-        ( "TdeCredentialArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.tde_credential_arn );
-        ( "StorageType",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.storage_type
-        );
-        ( "SourceDBSnapshotIdentifier",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.source_db_snapshot_identifier );
-        ( "SourceRegion",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.source_region
-        );
-        ( "PercentProgress",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.percent_progress );
-        ( "OptionGroupName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.option_group_name );
-        ( "StorageThroughput",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.storage_throughput );
-        ( "Iops",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.iops );
-        ( "SnapshotType",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.snapshot_type
-        );
-        ( "LicenseModel",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.license_model
-        );
-        ( "EngineVersion",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.engine_version
-        );
-        ( "MasterUsername",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.master_username );
-        ( "InstanceCreateTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.instance_create_time );
-        ("VpcId", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.vpc_id);
-        ( "AvailabilityZone",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.availability_zone );
-        ( "Port",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.port );
-        ( "Status",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status );
-        ( "AllocatedStorage",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.allocated_storage );
-        ( "Engine",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.engine );
-        ( "SnapshotCreateTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.snapshot_create_time );
-        ( "DBInstanceIdentifier",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_instance_identifier );
-        ( "DBSnapshotIdentifier",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_snapshot_identifier );
+        Smaws_Lib.Waiter.Convert.optional "SnapshotAvailabilityZone"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.snapshot_availability_zone;
+        Smaws_Lib.Waiter.Convert.optional "AdditionalStorageVolumes"
+          (fun v -> jmespath_of_additional_storage_volumes_list v)
+          x.additional_storage_volumes;
+        Smaws_Lib.Waiter.Convert.optional "DedicatedLogVolume"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.dedicated_log_volume;
+        Smaws_Lib.Waiter.Convert.optional "MultiTenant"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.multi_tenant;
+        Smaws_Lib.Waiter.Convert.optional "DBSystemId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_system_id;
+        Smaws_Lib.Waiter.Convert.optional "SnapshotDatabaseTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.snapshot_database_time;
+        Smaws_Lib.Waiter.Convert.optional "OriginalSnapshotCreateTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.original_snapshot_create_time;
+        Smaws_Lib.Waiter.Convert.optional "SnapshotTarget"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.snapshot_target;
+        Smaws_Lib.Waiter.Convert.optional "TagList" (fun v -> jmespath_of_tag_list v) x.tag_list;
+        Smaws_Lib.Waiter.Convert.optional "DbiResourceId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.dbi_resource_id;
+        Smaws_Lib.Waiter.Convert.optional "ProcessorFeatures"
+          (fun v -> jmespath_of_processor_feature_list v)
+          x.processor_features;
+        Smaws_Lib.Waiter.Convert.optional "IAMDatabaseAuthenticationEnabled"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.iam_database_authentication_enabled;
+        Smaws_Lib.Waiter.Convert.optional "Timezone"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.timezone;
+        Smaws_Lib.Waiter.Convert.optional "DBSnapshotArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_snapshot_arn;
+        Smaws_Lib.Waiter.Convert.optional "KmsKeyId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.kms_key_id;
+        Smaws_Lib.Waiter.Convert.optional "PreferredBackupWindow"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.preferred_backup_window;
+        Smaws_Lib.Waiter.Convert.optional "BackupRetentionPeriod"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.backup_retention_period;
+        Smaws_Lib.Waiter.Convert.optional "StorageEncryptionType"
+          (fun v -> jmespath_of_storage_encryption_type v)
+          x.storage_encryption_type;
+        Smaws_Lib.Waiter.Convert.optional "Encrypted"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.encrypted;
+        Smaws_Lib.Waiter.Convert.optional "TdeCredentialArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.tde_credential_arn;
+        Smaws_Lib.Waiter.Convert.optional "StorageType"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.storage_type;
+        Smaws_Lib.Waiter.Convert.optional "SourceDBSnapshotIdentifier"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.source_db_snapshot_identifier;
+        Smaws_Lib.Waiter.Convert.optional "SourceRegion"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.source_region;
+        Smaws_Lib.Waiter.Convert.optional "PercentProgress"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.percent_progress;
+        Smaws_Lib.Waiter.Convert.optional "OptionGroupName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.option_group_name;
+        Smaws_Lib.Waiter.Convert.optional "StorageThroughput"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.storage_throughput;
+        Smaws_Lib.Waiter.Convert.optional "Iops" (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.iops;
+        Smaws_Lib.Waiter.Convert.optional "SnapshotType"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.snapshot_type;
+        Smaws_Lib.Waiter.Convert.optional "LicenseModel"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.license_model;
+        Smaws_Lib.Waiter.Convert.optional "EngineVersion"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.engine_version;
+        Smaws_Lib.Waiter.Convert.optional "MasterUsername"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.master_username;
+        Smaws_Lib.Waiter.Convert.optional "InstanceCreateTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.instance_create_time;
+        Smaws_Lib.Waiter.Convert.optional "VpcId" (fun v -> Smaws_Lib.Jmespath.String v) x.vpc_id;
+        Smaws_Lib.Waiter.Convert.optional "AvailabilityZone"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.availability_zone;
+        Smaws_Lib.Waiter.Convert.optional "Port" (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.port;
+        Smaws_Lib.Waiter.Convert.optional "Status" (fun v -> Smaws_Lib.Jmespath.String v) x.status;
+        Smaws_Lib.Waiter.Convert.optional "AllocatedStorage"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.allocated_storage;
+        Smaws_Lib.Waiter.Convert.optional "Engine" (fun v -> Smaws_Lib.Jmespath.String v) x.engine;
+        Smaws_Lib.Waiter.Convert.optional "SnapshotCreateTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.snapshot_create_time;
+        Smaws_Lib.Waiter.Convert.optional "DBInstanceIdentifier"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_instance_identifier;
+        Smaws_Lib.Waiter.Convert.optional "DBSnapshotIdentifier"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_snapshot_identifier;
       ]
 
   and jmespath_of_tenant_databases_message (x : tenant_databases_message) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "TenantDatabases",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_tenant_databases_list v)
-            x.tenant_databases );
-        ( "Marker",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.marker );
+        Smaws_Lib.Waiter.Convert.optional "TenantDatabases"
+          (fun v -> jmespath_of_tenant_databases_list v)
+          x.tenant_databases;
+        Smaws_Lib.Waiter.Convert.optional "Marker" (fun v -> Smaws_Lib.Jmespath.String v) x.marker;
       ]
 
   and jmespath_of_tenant_databases_list (x : tenant_databases_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_tenant_database v) x)
 
   and jmespath_of_tenant_database (x : tenant_database) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("TagList", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_tag_list v) x.tag_list);
-        ( "MasterUserSecret",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_master_user_secret v)
-            x.master_user_secret );
-        ( "PendingModifiedValues",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_tenant_database_pending_modified_values v)
-            x.pending_modified_values );
-        ( "DeletionProtection",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.deletion_protection );
-        ( "NcharCharacterSetName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.nchar_character_set_name );
-        ( "CharacterSetName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.character_set_name );
-        ( "TenantDatabaseARN",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.tenant_database_ar_n );
-        ( "TenantDatabaseResourceId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.tenant_database_resource_id );
-        ( "DbiResourceId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.dbi_resource_id );
-        ( "MasterUsername",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.master_username );
-        ( "Status",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status );
-        ( "TenantDBName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.tenant_db_name
-        );
-        ( "DBInstanceIdentifier",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.db_instance_identifier );
-        ( "TenantDatabaseCreateTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.tenant_database_create_time );
+        Smaws_Lib.Waiter.Convert.optional "TagList" (fun v -> jmespath_of_tag_list v) x.tag_list;
+        Smaws_Lib.Waiter.Convert.optional "MasterUserSecret"
+          (fun v -> jmespath_of_master_user_secret v)
+          x.master_user_secret;
+        Smaws_Lib.Waiter.Convert.optional "PendingModifiedValues"
+          (fun v -> jmespath_of_tenant_database_pending_modified_values v)
+          x.pending_modified_values;
+        Smaws_Lib.Waiter.Convert.optional "DeletionProtection"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.deletion_protection;
+        Smaws_Lib.Waiter.Convert.optional "NcharCharacterSetName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.nchar_character_set_name;
+        Smaws_Lib.Waiter.Convert.optional "CharacterSetName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.character_set_name;
+        Smaws_Lib.Waiter.Convert.optional "TenantDatabaseARN"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.tenant_database_ar_n;
+        Smaws_Lib.Waiter.Convert.optional "TenantDatabaseResourceId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.tenant_database_resource_id;
+        Smaws_Lib.Waiter.Convert.optional "DbiResourceId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.dbi_resource_id;
+        Smaws_Lib.Waiter.Convert.optional "MasterUsername"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.master_username;
+        Smaws_Lib.Waiter.Convert.optional "Status" (fun v -> Smaws_Lib.Jmespath.String v) x.status;
+        Smaws_Lib.Waiter.Convert.optional "TenantDBName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.tenant_db_name;
+        Smaws_Lib.Waiter.Convert.optional "DBInstanceIdentifier"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.db_instance_identifier;
+        Smaws_Lib.Waiter.Convert.optional "TenantDatabaseCreateTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.tenant_database_create_time;
       ]
 
   and jmespath_of_tenant_database_pending_modified_values
       (x : tenant_database_pending_modified_values) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "TenantDBName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.tenant_db_name
-        );
-        ( "MasterUserPassword",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.master_user_password );
+        Smaws_Lib.Waiter.Convert.optional "TenantDBName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.tenant_db_name;
+        Smaws_Lib.Waiter.Convert.optional "MasterUserPassword"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.master_user_password;
       ]
 
   let db_cluster_snapshot_available =

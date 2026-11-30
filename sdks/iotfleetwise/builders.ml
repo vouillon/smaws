@@ -174,13 +174,57 @@ let make_vehicle_status ?status:(status_ : vehicle_state option)
   ({ status = status_; vehicle_name = vehicle_name_; campaign_name = campaign_name_ }
     : vehicle_status)
 
-let make_vehicle_middleware ~protocol_name:(protocol_name_ : vehicle_middleware_protocol)
-    ~name:(name_ : vehicle_middleware_name) () =
-  ({ protocol_name = protocol_name_; name = name_ } : vehicle_middleware)
-
 let make_validation_exception_field ~message:(message_ : Smaws_Lib.Smithy_api.Types.string_)
     ~name:(name_ : Smaws_Lib.Smithy_api.Types.string_) () =
   ({ message = message_; name = name_ } : validation_exception_field)
+
+let make_list_fleets_for_vehicle_response ?next_token:(next_token_ : next_token option)
+    ?fleets:(fleets_ : fleets option) () =
+  ({ next_token = next_token_; fleets = fleets_ } : list_fleets_for_vehicle_response)
+
+let make_list_fleets_for_vehicle_request ?max_results:(max_results_ : max_results option)
+    ?next_token:(next_token_ : next_token option) ~vehicle_name:(vehicle_name_ : vehicle_name) () =
+  ({ max_results = max_results_; next_token = next_token_; vehicle_name = vehicle_name_ }
+    : list_fleets_for_vehicle_request)
+
+let make_disassociate_vehicle_fleet_response () = (() : unit)
+
+let make_disassociate_vehicle_fleet_request ~fleet_id:(fleet_id_ : fleet_id)
+    ~vehicle_name:(vehicle_name_ : vehicle_name) () =
+  ({ fleet_id = fleet_id_; vehicle_name = vehicle_name_ } : disassociate_vehicle_fleet_request)
+
+let make_associate_vehicle_fleet_response () = (() : unit)
+
+let make_associate_vehicle_fleet_request ~fleet_id:(fleet_id_ : fleet_id)
+    ~vehicle_name:(vehicle_name_ : vehicle_name) () =
+  ({ fleet_id = fleet_id_; vehicle_name = vehicle_name_ } : associate_vehicle_fleet_request)
+
+let make_list_vehicles_response ?next_token:(next_token_ : next_token option)
+    ?vehicle_summaries:(vehicle_summaries_ : vehicle_summaries option) () =
+  ({ next_token = next_token_; vehicle_summaries = vehicle_summaries_ } : list_vehicles_response)
+
+let make_list_vehicles_request
+    ?list_response_scope:(list_response_scope_ : list_response_scope option)
+    ?max_results:(max_results_ : list_vehicles_max_results option)
+    ?next_token:(next_token_ : next_token option)
+    ?attribute_values:(attribute_values_ : attribute_values_list option)
+    ?attribute_names:(attribute_names_ : attribute_names_list option)
+    ?model_manifest_arn:(model_manifest_arn_ : arn option) () =
+  ({
+     list_response_scope = list_response_scope_;
+     max_results = max_results_;
+     next_token = next_token_;
+     attribute_values = attribute_values_;
+     attribute_names = attribute_names_;
+     model_manifest_arn = model_manifest_arn_;
+   }
+    : list_vehicles_request)
+
+let make_delete_vehicle_response ~arn:(arn_ : arn) ~vehicle_name:(vehicle_name_ : vehicle_name) () =
+  ({ arn = arn_; vehicle_name = vehicle_name_ } : delete_vehicle_response)
+
+let make_delete_vehicle_request ~vehicle_name:(vehicle_name_ : vehicle_name) () =
+  ({ vehicle_name = vehicle_name_ } : delete_vehicle_request)
 
 let make_update_vehicle_response ?arn:(arn_ : arn option)
     ?vehicle_name:(vehicle_name_ : vehicle_name option) () =
@@ -207,6 +251,64 @@ let make_update_vehicle_request
      vehicle_name = vehicle_name_;
    }
     : update_vehicle_request)
+
+let make_get_vehicle_response ?last_modification_time:(last_modification_time_ : timestamp option)
+    ?creation_time:(creation_time_ : timestamp option)
+    ?state_templates:(state_templates_ : state_template_associations option)
+    ?attributes:(attributes_ : attributes_map option)
+    ?decoder_manifest_arn:(decoder_manifest_arn_ : arn option)
+    ?model_manifest_arn:(model_manifest_arn_ : arn option) ?arn:(arn_ : arn option)
+    ?vehicle_name:(vehicle_name_ : vehicle_name option) () =
+  ({
+     last_modification_time = last_modification_time_;
+     creation_time = creation_time_;
+     state_templates = state_templates_;
+     attributes = attributes_;
+     decoder_manifest_arn = decoder_manifest_arn_;
+     model_manifest_arn = model_manifest_arn_;
+     arn = arn_;
+     vehicle_name = vehicle_name_;
+   }
+    : get_vehicle_response)
+
+let make_get_vehicle_request ~vehicle_name:(vehicle_name_ : vehicle_name) () =
+  ({ vehicle_name = vehicle_name_ } : get_vehicle_request)
+
+let make_create_vehicle_response ?thing_arn:(thing_arn_ : arn option) ?arn:(arn_ : arn option)
+    ?vehicle_name:(vehicle_name_ : vehicle_name option) () =
+  ({ thing_arn = thing_arn_; arn = arn_; vehicle_name = vehicle_name_ } : create_vehicle_response)
+
+let make_create_vehicle_request
+    ?state_templates:(state_templates_ : state_template_associations option)
+    ?tags:(tags_ : tag_list option)
+    ?association_behavior:(association_behavior_ : vehicle_association_behavior option)
+    ?attributes:(attributes_ : attributes_map option)
+    ~decoder_manifest_arn:(decoder_manifest_arn_ : arn)
+    ~model_manifest_arn:(model_manifest_arn_ : arn) ~vehicle_name:(vehicle_name_ : vehicle_name) ()
+    =
+  ({
+     state_templates = state_templates_;
+     tags = tags_;
+     association_behavior = association_behavior_;
+     attributes = attributes_;
+     decoder_manifest_arn = decoder_manifest_arn_;
+     model_manifest_arn = model_manifest_arn_;
+     vehicle_name = vehicle_name_;
+   }
+    : create_vehicle_request)
+
+let make_vehicle_middleware ~protocol_name:(protocol_name_ : vehicle_middleware_protocol)
+    ~name:(name_ : vehicle_middleware_name) () =
+  ({ protocol_name = protocol_name_; name = name_ } : vehicle_middleware)
+
+let make_list_vehicles_in_fleet_response ?next_token:(next_token_ : next_token option)
+    ?vehicles:(vehicles_ : vehicles option) () =
+  ({ next_token = next_token_; vehicles = vehicles_ } : list_vehicles_in_fleet_response)
+
+let make_list_vehicles_in_fleet_request ?max_results:(max_results_ : max_results option)
+    ?next_token:(next_token_ : next_token option) ~fleet_id:(fleet_id_ : fleet_id) () =
+  ({ max_results = max_results_; next_token = next_token_; fleet_id = fleet_id_ }
+    : list_vehicles_in_fleet_request)
 
 let make_update_state_template_response ?id:(id_ : resource_unique_id option)
     ?arn:(arn_ : arn option) ?name:(name_ : resource_name option) () =
@@ -646,6 +748,79 @@ let make_state_template_summary ?id:(id_ : resource_unique_id option)
    }
     : state_template_summary)
 
+let make_list_state_templates_response ?next_token:(next_token_ : next_token option)
+    ?summaries:(summaries_ : state_template_summaries option) () =
+  ({ next_token = next_token_; summaries = summaries_ } : list_state_templates_response)
+
+let make_list_state_templates_request
+    ?list_response_scope:(list_response_scope_ : list_response_scope option)
+    ?max_results:(max_results_ : max_results option) ?next_token:(next_token_ : next_token option)
+    () =
+  ({
+     list_response_scope = list_response_scope_;
+     max_results = max_results_;
+     next_token = next_token_;
+   }
+    : list_state_templates_request)
+
+let make_delete_state_template_response ?id:(id_ : resource_unique_id option)
+    ?arn:(arn_ : arn option) ?name:(name_ : resource_name option) () =
+  ({ id = id_; arn = arn_; name = name_ } : delete_state_template_response)
+
+let make_delete_state_template_request ~identifier:(identifier_ : resource_identifier) () =
+  ({ identifier = identifier_ } : delete_state_template_request)
+
+let make_get_state_template_response ?id:(id_ : resource_unique_id option)
+    ?last_modification_time:(last_modification_time_ : timestamp option)
+    ?creation_time:(creation_time_ : timestamp option)
+    ?metadata_extra_dimensions:
+      (metadata_extra_dimensions_ : state_template_metadata_extra_dimension_node_path_list option)
+    ?data_extra_dimensions:
+      (data_extra_dimensions_ : state_template_data_extra_dimension_node_path_list option)
+    ?state_template_properties:(state_template_properties_ : state_template_properties option)
+    ?signal_catalog_arn:(signal_catalog_arn_ : arn option)
+    ?description:(description_ : description option) ?arn:(arn_ : arn option)
+    ?name:(name_ : resource_name option) () =
+  ({
+     id = id_;
+     last_modification_time = last_modification_time_;
+     creation_time = creation_time_;
+     metadata_extra_dimensions = metadata_extra_dimensions_;
+     data_extra_dimensions = data_extra_dimensions_;
+     state_template_properties = state_template_properties_;
+     signal_catalog_arn = signal_catalog_arn_;
+     description = description_;
+     arn = arn_;
+     name = name_;
+   }
+    : get_state_template_response)
+
+let make_get_state_template_request ~identifier:(identifier_ : resource_identifier) () =
+  ({ identifier = identifier_ } : get_state_template_request)
+
+let make_create_state_template_response ?id:(id_ : resource_unique_id option)
+    ?arn:(arn_ : arn option) ?name:(name_ : resource_name option) () =
+  ({ id = id_; arn = arn_; name = name_ } : create_state_template_response)
+
+let make_create_state_template_request ?tags:(tags_ : tag_list option)
+    ?metadata_extra_dimensions:
+      (metadata_extra_dimensions_ : state_template_metadata_extra_dimension_node_path_list option)
+    ?data_extra_dimensions:
+      (data_extra_dimensions_ : state_template_data_extra_dimension_node_path_list option)
+    ?description:(description_ : description option)
+    ~state_template_properties:(state_template_properties_ : state_template_properties)
+    ~signal_catalog_arn:(signal_catalog_arn_ : arn) ~name:(name_ : resource_name) () =
+  ({
+     tags = tags_;
+     metadata_extra_dimensions = metadata_extra_dimensions_;
+     data_extra_dimensions = data_extra_dimensions_;
+     state_template_properties = state_template_properties_;
+     signal_catalog_arn = signal_catalog_arn_;
+     description = description_;
+     name = name_;
+   }
+    : create_state_template_request)
+
 let make_signal_information ?data_partition_id:(data_partition_id_ : data_partition_id option)
     ?minimum_sampling_interval_ms:(minimum_sampling_interval_ms_ : uint32 option)
     ?max_sample_count:(max_sample_count_ : max_sample_count option)
@@ -675,6 +850,89 @@ let make_signal_fetch_information
      fully_qualified_name = fully_qualified_name_;
    }
     : signal_fetch_information)
+
+let make_list_signal_catalog_nodes_response ?next_token:(next_token_ : next_token option)
+    ?nodes:(nodes_ : nodes option) () =
+  ({ next_token = next_token_; nodes = nodes_ } : list_signal_catalog_nodes_response)
+
+let make_list_signal_catalog_nodes_request
+    ?signal_node_type:(signal_node_type_ : signal_node_type option)
+    ?max_results:(max_results_ : max_results option) ?next_token:(next_token_ : next_token option)
+    ~name:(name_ : resource_name) () =
+  ({
+     signal_node_type = signal_node_type_;
+     max_results = max_results_;
+     next_token = next_token_;
+     name = name_;
+   }
+    : list_signal_catalog_nodes_request)
+
+let make_import_signal_catalog_response ~arn:(arn_ : arn) ~name:(name_ : resource_name) () =
+  ({ arn = arn_; name = name_ } : import_signal_catalog_response)
+
+let make_import_signal_catalog_request ?tags:(tags_ : tag_list option)
+    ?vss:(vss_ : formatted_vss option) ?description:(description_ : description option)
+    ~name:(name_ : resource_name) () =
+  ({ tags = tags_; vss = vss_; description = description_; name = name_ }
+    : import_signal_catalog_request)
+
+let make_list_signal_catalogs_response ?next_token:(next_token_ : next_token option)
+    ?summaries:(summaries_ : signal_catalog_summaries option) () =
+  ({ next_token = next_token_; summaries = summaries_ } : list_signal_catalogs_response)
+
+let make_list_signal_catalogs_request ?max_results:(max_results_ : max_results option)
+    ?next_token:(next_token_ : next_token option) () =
+  ({ max_results = max_results_; next_token = next_token_ } : list_signal_catalogs_request)
+
+let make_delete_signal_catalog_response ~arn:(arn_ : arn) ~name:(name_ : resource_name) () =
+  ({ arn = arn_; name = name_ } : delete_signal_catalog_response)
+
+let make_delete_signal_catalog_request ~name:(name_ : resource_name) () =
+  ({ name = name_ } : delete_signal_catalog_request)
+
+let make_node_counts ?total_properties:(total_properties_ : number option)
+    ?total_structs:(total_structs_ : number option)
+    ?total_actuators:(total_actuators_ : number option)
+    ?total_attributes:(total_attributes_ : number option)
+    ?total_sensors:(total_sensors_ : number option)
+    ?total_branches:(total_branches_ : number option) ?total_nodes:(total_nodes_ : number option) ()
+    =
+  ({
+     total_properties = total_properties_;
+     total_structs = total_structs_;
+     total_actuators = total_actuators_;
+     total_attributes = total_attributes_;
+     total_sensors = total_sensors_;
+     total_branches = total_branches_;
+     total_nodes = total_nodes_;
+   }
+    : node_counts)
+
+let make_get_signal_catalog_response ?node_counts:(node_counts_ : node_counts option)
+    ?description:(description_ : description option)
+    ~last_modification_time:(last_modification_time_ : timestamp)
+    ~creation_time:(creation_time_ : timestamp) ~arn:(arn_ : arn) ~name:(name_ : resource_name) () =
+  ({
+     last_modification_time = last_modification_time_;
+     creation_time = creation_time_;
+     node_counts = node_counts_;
+     description = description_;
+     arn = arn_;
+     name = name_;
+   }
+    : get_signal_catalog_response)
+
+let make_get_signal_catalog_request ~name:(name_ : resource_name) () =
+  ({ name = name_ } : get_signal_catalog_request)
+
+let make_create_signal_catalog_response ~arn:(arn_ : arn) ~name:(name_ : resource_name) () =
+  ({ arn = arn_; name = name_ } : create_signal_catalog_response)
+
+let make_create_signal_catalog_request ?tags:(tags_ : tag_list option)
+    ?nodes:(nodes_ : nodes option) ?description:(description_ : description option)
+    ~name:(name_ : resource_name) () =
+  ({ tags = tags_; nodes = nodes_; description = description_; name = name_ }
+    : create_signal_catalog_request)
 
 let make_s3_config ?prefix:(prefix_ : prefix option)
     ?storage_compression_format:(storage_compression_format_ : storage_compression_format option)
@@ -737,24 +995,6 @@ let make_put_encryption_configuration_request
   ({ encryption_type = encryption_type_; kms_key_id = kms_key_id_ }
     : put_encryption_configuration_request)
 
-let make_node_counts ?total_properties:(total_properties_ : number option)
-    ?total_structs:(total_structs_ : number option)
-    ?total_actuators:(total_actuators_ : number option)
-    ?total_attributes:(total_attributes_ : number option)
-    ?total_sensors:(total_sensors_ : number option)
-    ?total_branches:(total_branches_ : number option) ?total_nodes:(total_nodes_ : number option) ()
-    =
-  ({
-     total_properties = total_properties_;
-     total_structs = total_structs_;
-     total_actuators = total_actuators_;
-     total_attributes = total_attributes_;
-     total_sensors = total_sensors_;
-     total_branches = total_branches_;
-     total_nodes = total_nodes_;
-   }
-    : node_counts)
-
 let make_can_dbc_definition ?signals_map:(signals_map_ : model_signals_map option)
     ~can_dbc_files:(can_dbc_files_ : network_files_list)
     ~network_interface:(network_interface_ : interface_id) () =
@@ -770,80 +1010,14 @@ let make_mqtt_topic_config ~execution_role_arn:(execution_role_arn_ : iam_role_a
   ({ execution_role_arn = execution_role_arn_; mqtt_topic_arn = mqtt_topic_arn_ }
     : mqtt_topic_config)
 
-let make_list_vehicles_response ?next_token:(next_token_ : next_token option)
-    ?vehicle_summaries:(vehicle_summaries_ : vehicle_summaries option) () =
-  ({ next_token = next_token_; vehicle_summaries = vehicle_summaries_ } : list_vehicles_response)
-
-let make_list_vehicles_request
-    ?list_response_scope:(list_response_scope_ : list_response_scope option)
-    ?max_results:(max_results_ : list_vehicles_max_results option)
-    ?next_token:(next_token_ : next_token option)
-    ?attribute_values:(attribute_values_ : attribute_values_list option)
-    ?attribute_names:(attribute_names_ : attribute_names_list option)
-    ?model_manifest_arn:(model_manifest_arn_ : arn option) () =
-  ({
-     list_response_scope = list_response_scope_;
-     max_results = max_results_;
-     next_token = next_token_;
-     attribute_values = attribute_values_;
-     attribute_names = attribute_names_;
-     model_manifest_arn = model_manifest_arn_;
-   }
-    : list_vehicles_request)
-
-let make_list_vehicles_in_fleet_response ?next_token:(next_token_ : next_token option)
-    ?vehicles:(vehicles_ : vehicles option) () =
-  ({ next_token = next_token_; vehicles = vehicles_ } : list_vehicles_in_fleet_response)
-
-let make_list_vehicles_in_fleet_request ?max_results:(max_results_ : max_results option)
-    ?next_token:(next_token_ : next_token option) ~fleet_id:(fleet_id_ : fleet_id) () =
-  ({ max_results = max_results_; next_token = next_token_; fleet_id = fleet_id_ }
-    : list_vehicles_in_fleet_request)
-
-let make_list_tags_for_resource_response ?tags:(tags_ : tag_list option) () =
-  ({ tags = tags_ } : list_tags_for_resource_response)
-
-let make_list_tags_for_resource_request ~resource_ar_n:(resource_ar_n_ : amazon_resource_name) () =
-  ({ resource_ar_n = resource_ar_n_ } : list_tags_for_resource_request)
-
-let make_list_state_templates_response ?next_token:(next_token_ : next_token option)
-    ?summaries:(summaries_ : state_template_summaries option) () =
-  ({ next_token = next_token_; summaries = summaries_ } : list_state_templates_response)
-
-let make_list_state_templates_request
-    ?list_response_scope:(list_response_scope_ : list_response_scope option)
-    ?max_results:(max_results_ : max_results option) ?next_token:(next_token_ : next_token option)
-    () =
-  ({
-     list_response_scope = list_response_scope_;
-     max_results = max_results_;
-     next_token = next_token_;
-   }
-    : list_state_templates_request)
-
-let make_list_signal_catalogs_response ?next_token:(next_token_ : next_token option)
-    ?summaries:(summaries_ : signal_catalog_summaries option) () =
-  ({ next_token = next_token_; summaries = summaries_ } : list_signal_catalogs_response)
-
-let make_list_signal_catalogs_request ?max_results:(max_results_ : max_results option)
-    ?next_token:(next_token_ : next_token option) () =
-  ({ max_results = max_results_; next_token = next_token_ } : list_signal_catalogs_request)
-
-let make_list_signal_catalog_nodes_response ?next_token:(next_token_ : next_token option)
+let make_list_model_manifest_nodes_response ?next_token:(next_token_ : next_token option)
     ?nodes:(nodes_ : nodes option) () =
-  ({ next_token = next_token_; nodes = nodes_ } : list_signal_catalog_nodes_response)
+  ({ next_token = next_token_; nodes = nodes_ } : list_model_manifest_nodes_response)
 
-let make_list_signal_catalog_nodes_request
-    ?signal_node_type:(signal_node_type_ : signal_node_type option)
-    ?max_results:(max_results_ : max_results option) ?next_token:(next_token_ : next_token option)
-    ~name:(name_ : resource_name) () =
-  ({
-     signal_node_type = signal_node_type_;
-     max_results = max_results_;
-     next_token = next_token_;
-     name = name_;
-   }
-    : list_signal_catalog_nodes_request)
+let make_list_model_manifest_nodes_request ?max_results:(max_results_ : max_results option)
+    ?next_token:(next_token_ : next_token option) ~name:(name_ : resource_name) () =
+  ({ max_results = max_results_; next_token = next_token_; name = name_ }
+    : list_model_manifest_nodes_request)
 
 let make_list_model_manifests_response ?next_token:(next_token_ : next_token option)
     ?summaries:(summaries_ : model_manifest_summaries option) () =
@@ -861,14 +1035,51 @@ let make_list_model_manifests_request
    }
     : list_model_manifests_request)
 
-let make_list_model_manifest_nodes_response ?next_token:(next_token_ : next_token option)
-    ?nodes:(nodes_ : nodes option) () =
-  ({ next_token = next_token_; nodes = nodes_ } : list_model_manifest_nodes_response)
+let make_delete_model_manifest_response ~arn:(arn_ : arn) ~name:(name_ : resource_name) () =
+  ({ arn = arn_; name = name_ } : delete_model_manifest_response)
 
-let make_list_model_manifest_nodes_request ?max_results:(max_results_ : max_results option)
-    ?next_token:(next_token_ : next_token option) ~name:(name_ : resource_name) () =
-  ({ max_results = max_results_; next_token = next_token_; name = name_ }
-    : list_model_manifest_nodes_request)
+let make_delete_model_manifest_request ~name:(name_ : resource_name) () =
+  ({ name = name_ } : delete_model_manifest_request)
+
+let make_get_model_manifest_response ?status:(status_ : manifest_status option)
+    ?signal_catalog_arn:(signal_catalog_arn_ : arn option)
+    ?description:(description_ : description option)
+    ~last_modification_time:(last_modification_time_ : timestamp)
+    ~creation_time:(creation_time_ : timestamp) ~arn:(arn_ : arn) ~name:(name_ : resource_name) () =
+  ({
+     last_modification_time = last_modification_time_;
+     creation_time = creation_time_;
+     status = status_;
+     signal_catalog_arn = signal_catalog_arn_;
+     description = description_;
+     arn = arn_;
+     name = name_;
+   }
+    : get_model_manifest_response)
+
+let make_get_model_manifest_request ~name:(name_ : resource_name) () =
+  ({ name = name_ } : get_model_manifest_request)
+
+let make_create_model_manifest_response ~arn:(arn_ : arn) ~name:(name_ : resource_name) () =
+  ({ arn = arn_; name = name_ } : create_model_manifest_response)
+
+let make_create_model_manifest_request ?tags:(tags_ : tag_list option)
+    ?description:(description_ : description option) ~signal_catalog_arn:(signal_catalog_arn_ : arn)
+    ~nodes:(nodes_ : list_of_strings) ~name:(name_ : resource_name) () =
+  ({
+     tags = tags_;
+     signal_catalog_arn = signal_catalog_arn_;
+     nodes = nodes_;
+     description = description_;
+     name = name_;
+   }
+    : create_model_manifest_request)
+
+let make_list_tags_for_resource_response ?tags:(tags_ : tag_list option) () =
+  ({ tags = tags_ } : list_tags_for_resource_response)
+
+let make_list_tags_for_resource_request ~resource_ar_n:(resource_ar_n_ : amazon_resource_name) () =
+  ({ resource_ar_n = resource_ar_n_ } : list_tags_for_resource_request)
 
 let make_list_fleets_response ?next_token:(next_token_ : next_token option)
     ?fleet_summaries:(fleet_summaries_ : fleet_summaries option) () =
@@ -884,15 +1095,6 @@ let make_list_fleets_request
      next_token = next_token_;
    }
     : list_fleets_request)
-
-let make_list_fleets_for_vehicle_response ?next_token:(next_token_ : next_token option)
-    ?fleets:(fleets_ : fleets option) () =
-  ({ next_token = next_token_; fleets = fleets_ } : list_fleets_for_vehicle_response)
-
-let make_list_fleets_for_vehicle_request ?max_results:(max_results_ : max_results option)
-    ?next_token:(next_token_ : next_token option) ~vehicle_name:(vehicle_name_ : vehicle_name) () =
-  ({ max_results = max_results_; next_token = next_token_; vehicle_name = vehicle_name_ }
-    : list_fleets_for_vehicle_request)
 
 let make_list_decoder_manifests_response ?next_token:(next_token_ : next_token option)
     ?summaries:(summaries_ : decoder_manifest_summaries option) () =
@@ -948,187 +1150,11 @@ let make_list_campaigns_request
    }
     : list_campaigns_request)
 
-let make_get_vehicle_status_response ?next_token:(next_token_ : next_token option)
-    ?campaigns:(campaigns_ : vehicle_status_list option) () =
-  ({ next_token = next_token_; campaigns = campaigns_ } : get_vehicle_status_response)
+let make_delete_fleet_response ?arn:(arn_ : arn option) ?id:(id_ : fleet_id option) () =
+  ({ arn = arn_; id = id_ } : delete_fleet_response)
 
-let make_get_vehicle_status_request ?max_results:(max_results_ : max_results option)
-    ?next_token:(next_token_ : next_token option) ~vehicle_name:(vehicle_name_ : vehicle_name) () =
-  ({ vehicle_name = vehicle_name_; max_results = max_results_; next_token = next_token_ }
-    : get_vehicle_status_request)
-
-let make_iam_registration_response ?error_message:(error_message_ : error_message option)
-    ~registration_status:(registration_status_ : registration_status) ~role_arn:(role_arn_ : arn) ()
-    =
-  ({
-     error_message = error_message_;
-     registration_status = registration_status_;
-     role_arn = role_arn_;
-   }
-    : iam_registration_response)
-
-let make_get_register_account_status_response
-    ?timestream_registration_response:
-      (timestream_registration_response_ : timestream_registration_response option)
-    ~last_modification_time:(last_modification_time_ : timestamp)
-    ~creation_time:(creation_time_ : timestamp)
-    ~iam_registration_response:(iam_registration_response_ : iam_registration_response)
-    ~account_status:(account_status_ : registration_status)
-    ~customer_account_id:(customer_account_id_ : customer_account_id) () =
-  ({
-     last_modification_time = last_modification_time_;
-     creation_time = creation_time_;
-     iam_registration_response = iam_registration_response_;
-     timestream_registration_response = timestream_registration_response_;
-     account_status = account_status_;
-     customer_account_id = customer_account_id_;
-   }
-    : get_register_account_status_response)
-
-let make_get_register_account_status_request () = (() : unit)
-
-let make_get_logging_options_response
-    ~cloud_watch_log_delivery:(cloud_watch_log_delivery_ : cloud_watch_log_delivery_options) () =
-  ({ cloud_watch_log_delivery = cloud_watch_log_delivery_ } : get_logging_options_response)
-
-let make_get_logging_options_request () = (() : unit)
-
-let make_get_encryption_configuration_response
-    ?last_modification_time:(last_modification_time_ : timestamp option)
-    ?creation_time:(creation_time_ : timestamp option)
-    ?error_message:(error_message_ : error_message option)
-    ?kms_key_id:(kms_key_id_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ~encryption_type:(encryption_type_ : encryption_type)
-    ~encryption_status:(encryption_status_ : encryption_status) () =
-  ({
-     last_modification_time = last_modification_time_;
-     creation_time = creation_time_;
-     error_message = error_message_;
-     encryption_type = encryption_type_;
-     encryption_status = encryption_status_;
-     kms_key_id = kms_key_id_;
-   }
-    : get_encryption_configuration_response)
-
-let make_get_encryption_configuration_request () = (() : unit)
-
-let make_batch_update_vehicle_response ?errors:(errors_ : update_vehicle_errors option)
-    ?vehicles:(vehicles_ : update_vehicle_response_items option) () =
-  ({ errors = errors_; vehicles = vehicles_ } : batch_update_vehicle_response)
-
-let make_batch_update_vehicle_request ~vehicles:(vehicles_ : update_vehicle_request_items) () =
-  ({ vehicles = vehicles_ } : batch_update_vehicle_request)
-
-let make_batch_create_vehicle_response ?errors:(errors_ : create_vehicle_errors option)
-    ?vehicles:(vehicles_ : create_vehicle_responses option) () =
-  ({ errors = errors_; vehicles = vehicles_ } : batch_create_vehicle_response)
-
-let make_batch_create_vehicle_request ~vehicles:(vehicles_ : create_vehicle_request_items) () =
-  ({ vehicles = vehicles_ } : batch_create_vehicle_request)
-
-let make_import_signal_catalog_response ~arn:(arn_ : arn) ~name:(name_ : resource_name) () =
-  ({ arn = arn_; name = name_ } : import_signal_catalog_response)
-
-let make_import_signal_catalog_request ?tags:(tags_ : tag_list option)
-    ?vss:(vss_ : formatted_vss option) ?description:(description_ : description option)
-    ~name:(name_ : resource_name) () =
-  ({ tags = tags_; vss = vss_; description = description_; name = name_ }
-    : import_signal_catalog_request)
-
-let make_import_decoder_manifest_response ~arn:(arn_ : arn) ~name:(name_ : resource_name) () =
-  ({ arn = arn_; name = name_ } : import_decoder_manifest_response)
-
-let make_import_decoder_manifest_request
-    ~network_file_definitions:(network_file_definitions_ : network_file_definitions)
-    ~name:(name_ : resource_name) () =
-  ({ network_file_definitions = network_file_definitions_; name = name_ }
-    : import_decoder_manifest_request)
-
-let make_get_vehicle_response ?last_modification_time:(last_modification_time_ : timestamp option)
-    ?creation_time:(creation_time_ : timestamp option)
-    ?state_templates:(state_templates_ : state_template_associations option)
-    ?attributes:(attributes_ : attributes_map option)
-    ?decoder_manifest_arn:(decoder_manifest_arn_ : arn option)
-    ?model_manifest_arn:(model_manifest_arn_ : arn option) ?arn:(arn_ : arn option)
-    ?vehicle_name:(vehicle_name_ : vehicle_name option) () =
-  ({
-     last_modification_time = last_modification_time_;
-     creation_time = creation_time_;
-     state_templates = state_templates_;
-     attributes = attributes_;
-     decoder_manifest_arn = decoder_manifest_arn_;
-     model_manifest_arn = model_manifest_arn_;
-     arn = arn_;
-     vehicle_name = vehicle_name_;
-   }
-    : get_vehicle_response)
-
-let make_get_vehicle_request ~vehicle_name:(vehicle_name_ : vehicle_name) () =
-  ({ vehicle_name = vehicle_name_ } : get_vehicle_request)
-
-let make_get_state_template_response ?id:(id_ : resource_unique_id option)
-    ?last_modification_time:(last_modification_time_ : timestamp option)
-    ?creation_time:(creation_time_ : timestamp option)
-    ?metadata_extra_dimensions:
-      (metadata_extra_dimensions_ : state_template_metadata_extra_dimension_node_path_list option)
-    ?data_extra_dimensions:
-      (data_extra_dimensions_ : state_template_data_extra_dimension_node_path_list option)
-    ?state_template_properties:(state_template_properties_ : state_template_properties option)
-    ?signal_catalog_arn:(signal_catalog_arn_ : arn option)
-    ?description:(description_ : description option) ?arn:(arn_ : arn option)
-    ?name:(name_ : resource_name option) () =
-  ({
-     id = id_;
-     last_modification_time = last_modification_time_;
-     creation_time = creation_time_;
-     metadata_extra_dimensions = metadata_extra_dimensions_;
-     data_extra_dimensions = data_extra_dimensions_;
-     state_template_properties = state_template_properties_;
-     signal_catalog_arn = signal_catalog_arn_;
-     description = description_;
-     arn = arn_;
-     name = name_;
-   }
-    : get_state_template_response)
-
-let make_get_state_template_request ~identifier:(identifier_ : resource_identifier) () =
-  ({ identifier = identifier_ } : get_state_template_request)
-
-let make_get_signal_catalog_response ?node_counts:(node_counts_ : node_counts option)
-    ?description:(description_ : description option)
-    ~last_modification_time:(last_modification_time_ : timestamp)
-    ~creation_time:(creation_time_ : timestamp) ~arn:(arn_ : arn) ~name:(name_ : resource_name) () =
-  ({
-     last_modification_time = last_modification_time_;
-     creation_time = creation_time_;
-     node_counts = node_counts_;
-     description = description_;
-     arn = arn_;
-     name = name_;
-   }
-    : get_signal_catalog_response)
-
-let make_get_signal_catalog_request ~name:(name_ : resource_name) () =
-  ({ name = name_ } : get_signal_catalog_request)
-
-let make_get_model_manifest_response ?status:(status_ : manifest_status option)
-    ?signal_catalog_arn:(signal_catalog_arn_ : arn option)
-    ?description:(description_ : description option)
-    ~last_modification_time:(last_modification_time_ : timestamp)
-    ~creation_time:(creation_time_ : timestamp) ~arn:(arn_ : arn) ~name:(name_ : resource_name) () =
-  ({
-     last_modification_time = last_modification_time_;
-     creation_time = creation_time_;
-     status = status_;
-     signal_catalog_arn = signal_catalog_arn_;
-     description = description_;
-     arn = arn_;
-     name = name_;
-   }
-    : get_model_manifest_response)
-
-let make_get_model_manifest_request ~name:(name_ : resource_name) () =
-  ({ name = name_ } : get_model_manifest_request)
+let make_delete_fleet_request ~fleet_id:(fleet_id_ : fleet_id) () =
+  ({ fleet_id = fleet_id_ } : delete_fleet_request)
 
 let make_get_fleet_response ?description:(description_ : description option)
     ~last_modification_time:(last_modification_time_ : timestamp)
@@ -1146,6 +1172,35 @@ let make_get_fleet_response ?description:(description_ : description option)
 
 let make_get_fleet_request ~fleet_id:(fleet_id_ : fleet_id) () =
   ({ fleet_id = fleet_id_ } : get_fleet_request)
+
+let make_create_fleet_response ~arn:(arn_ : arn) ~id:(id_ : fleet_id) () =
+  ({ arn = arn_; id = id_ } : create_fleet_response)
+
+let make_create_fleet_request ?tags:(tags_ : tag_list option)
+    ?description:(description_ : description option) ~signal_catalog_arn:(signal_catalog_arn_ : arn)
+    ~fleet_id:(fleet_id_ : fleet_id) () =
+  ({
+     tags = tags_;
+     signal_catalog_arn = signal_catalog_arn_;
+     description = description_;
+     fleet_id = fleet_id_;
+   }
+    : create_fleet_request)
+
+let make_import_decoder_manifest_response ~arn:(arn_ : arn) ~name:(name_ : resource_name) () =
+  ({ arn = arn_; name = name_ } : import_decoder_manifest_response)
+
+let make_import_decoder_manifest_request
+    ~network_file_definitions:(network_file_definitions_ : network_file_definitions)
+    ~name:(name_ : resource_name) () =
+  ({ network_file_definitions = network_file_definitions_; name = name_ }
+    : import_decoder_manifest_request)
+
+let make_delete_decoder_manifest_response ~arn:(arn_ : arn) ~name:(name_ : resource_name) () =
+  ({ arn = arn_; name = name_ } : delete_decoder_manifest_response)
+
+let make_delete_decoder_manifest_request ~name:(name_ : resource_name) () =
+  ({ name = name_ } : delete_decoder_manifest_request)
 
 let make_get_decoder_manifest_response ?message:(message_ : message option)
     ?status:(status_ : manifest_status option)
@@ -1167,6 +1222,34 @@ let make_get_decoder_manifest_response ?message:(message_ : message option)
 
 let make_get_decoder_manifest_request ~name:(name_ : resource_name) () =
   ({ name = name_ } : get_decoder_manifest_request)
+
+let make_create_decoder_manifest_response ~arn:(arn_ : arn) ~name:(name_ : resource_name) () =
+  ({ arn = arn_; name = name_ } : create_decoder_manifest_response)
+
+let make_create_decoder_manifest_request ?tags:(tags_ : tag_list option)
+    ?default_for_unmapped_signals:
+      (default_for_unmapped_signals_ : default_for_unmapped_signals_type option)
+    ?network_interfaces:(network_interfaces_ : network_interfaces option)
+    ?signal_decoders:(signal_decoders_ : signal_decoders option)
+    ?description:(description_ : description option) ~model_manifest_arn:(model_manifest_arn_ : arn)
+    ~name:(name_ : resource_name) () =
+  ({
+     tags = tags_;
+     default_for_unmapped_signals = default_for_unmapped_signals_;
+     network_interfaces = network_interfaces_;
+     signal_decoders = signal_decoders_;
+     model_manifest_arn = model_manifest_arn_;
+     description = description_;
+     name = name_;
+   }
+    : create_decoder_manifest_request)
+
+let make_delete_campaign_response ?arn:(arn_ : campaign_arn option)
+    ?name:(name_ : campaign_name option) () =
+  ({ arn = arn_; name = name_ } : delete_campaign_response)
+
+let make_delete_campaign_request ~name:(name_ : campaign_name) () =
+  ({ name = name_ } : delete_campaign_request)
 
 let make_condition_based_collection_scheme
     ?condition_language_version:(condition_language_version_ : language_version option)
@@ -1250,161 +1333,6 @@ let make_get_campaign_response
 let make_get_campaign_request ~name:(name_ : campaign_name) () =
   ({ name = name_ } : get_campaign_request)
 
-let make_disassociate_vehicle_fleet_response () = (() : unit)
-
-let make_disassociate_vehicle_fleet_request ~fleet_id:(fleet_id_ : fleet_id)
-    ~vehicle_name:(vehicle_name_ : vehicle_name) () =
-  ({ fleet_id = fleet_id_; vehicle_name = vehicle_name_ } : disassociate_vehicle_fleet_request)
-
-let make_delete_vehicle_response ~arn:(arn_ : arn) ~vehicle_name:(vehicle_name_ : vehicle_name) () =
-  ({ arn = arn_; vehicle_name = vehicle_name_ } : delete_vehicle_response)
-
-let make_delete_vehicle_request ~vehicle_name:(vehicle_name_ : vehicle_name) () =
-  ({ vehicle_name = vehicle_name_ } : delete_vehicle_request)
-
-let make_delete_state_template_response ?id:(id_ : resource_unique_id option)
-    ?arn:(arn_ : arn option) ?name:(name_ : resource_name option) () =
-  ({ id = id_; arn = arn_; name = name_ } : delete_state_template_response)
-
-let make_delete_state_template_request ~identifier:(identifier_ : resource_identifier) () =
-  ({ identifier = identifier_ } : delete_state_template_request)
-
-let make_delete_signal_catalog_response ~arn:(arn_ : arn) ~name:(name_ : resource_name) () =
-  ({ arn = arn_; name = name_ } : delete_signal_catalog_response)
-
-let make_delete_signal_catalog_request ~name:(name_ : resource_name) () =
-  ({ name = name_ } : delete_signal_catalog_request)
-
-let make_delete_model_manifest_response ~arn:(arn_ : arn) ~name:(name_ : resource_name) () =
-  ({ arn = arn_; name = name_ } : delete_model_manifest_response)
-
-let make_delete_model_manifest_request ~name:(name_ : resource_name) () =
-  ({ name = name_ } : delete_model_manifest_request)
-
-let make_delete_fleet_response ?arn:(arn_ : arn option) ?id:(id_ : fleet_id option) () =
-  ({ arn = arn_; id = id_ } : delete_fleet_response)
-
-let make_delete_fleet_request ~fleet_id:(fleet_id_ : fleet_id) () =
-  ({ fleet_id = fleet_id_ } : delete_fleet_request)
-
-let make_delete_decoder_manifest_response ~arn:(arn_ : arn) ~name:(name_ : resource_name) () =
-  ({ arn = arn_; name = name_ } : delete_decoder_manifest_response)
-
-let make_delete_decoder_manifest_request ~name:(name_ : resource_name) () =
-  ({ name = name_ } : delete_decoder_manifest_request)
-
-let make_delete_campaign_response ?arn:(arn_ : campaign_arn option)
-    ?name:(name_ : campaign_name option) () =
-  ({ arn = arn_; name = name_ } : delete_campaign_response)
-
-let make_delete_campaign_request ~name:(name_ : campaign_name) () =
-  ({ name = name_ } : delete_campaign_request)
-
-let make_create_vehicle_response ?thing_arn:(thing_arn_ : arn option) ?arn:(arn_ : arn option)
-    ?vehicle_name:(vehicle_name_ : vehicle_name option) () =
-  ({ thing_arn = thing_arn_; arn = arn_; vehicle_name = vehicle_name_ } : create_vehicle_response)
-
-let make_create_vehicle_request
-    ?state_templates:(state_templates_ : state_template_associations option)
-    ?tags:(tags_ : tag_list option)
-    ?association_behavior:(association_behavior_ : vehicle_association_behavior option)
-    ?attributes:(attributes_ : attributes_map option)
-    ~decoder_manifest_arn:(decoder_manifest_arn_ : arn)
-    ~model_manifest_arn:(model_manifest_arn_ : arn) ~vehicle_name:(vehicle_name_ : vehicle_name) ()
-    =
-  ({
-     state_templates = state_templates_;
-     tags = tags_;
-     association_behavior = association_behavior_;
-     attributes = attributes_;
-     decoder_manifest_arn = decoder_manifest_arn_;
-     model_manifest_arn = model_manifest_arn_;
-     vehicle_name = vehicle_name_;
-   }
-    : create_vehicle_request)
-
-let make_create_state_template_response ?id:(id_ : resource_unique_id option)
-    ?arn:(arn_ : arn option) ?name:(name_ : resource_name option) () =
-  ({ id = id_; arn = arn_; name = name_ } : create_state_template_response)
-
-let make_create_state_template_request ?tags:(tags_ : tag_list option)
-    ?metadata_extra_dimensions:
-      (metadata_extra_dimensions_ : state_template_metadata_extra_dimension_node_path_list option)
-    ?data_extra_dimensions:
-      (data_extra_dimensions_ : state_template_data_extra_dimension_node_path_list option)
-    ?description:(description_ : description option)
-    ~state_template_properties:(state_template_properties_ : state_template_properties)
-    ~signal_catalog_arn:(signal_catalog_arn_ : arn) ~name:(name_ : resource_name) () =
-  ({
-     tags = tags_;
-     metadata_extra_dimensions = metadata_extra_dimensions_;
-     data_extra_dimensions = data_extra_dimensions_;
-     state_template_properties = state_template_properties_;
-     signal_catalog_arn = signal_catalog_arn_;
-     description = description_;
-     name = name_;
-   }
-    : create_state_template_request)
-
-let make_create_signal_catalog_response ~arn:(arn_ : arn) ~name:(name_ : resource_name) () =
-  ({ arn = arn_; name = name_ } : create_signal_catalog_response)
-
-let make_create_signal_catalog_request ?tags:(tags_ : tag_list option)
-    ?nodes:(nodes_ : nodes option) ?description:(description_ : description option)
-    ~name:(name_ : resource_name) () =
-  ({ tags = tags_; nodes = nodes_; description = description_; name = name_ }
-    : create_signal_catalog_request)
-
-let make_create_model_manifest_response ~arn:(arn_ : arn) ~name:(name_ : resource_name) () =
-  ({ arn = arn_; name = name_ } : create_model_manifest_response)
-
-let make_create_model_manifest_request ?tags:(tags_ : tag_list option)
-    ?description:(description_ : description option) ~signal_catalog_arn:(signal_catalog_arn_ : arn)
-    ~nodes:(nodes_ : list_of_strings) ~name:(name_ : resource_name) () =
-  ({
-     tags = tags_;
-     signal_catalog_arn = signal_catalog_arn_;
-     nodes = nodes_;
-     description = description_;
-     name = name_;
-   }
-    : create_model_manifest_request)
-
-let make_create_fleet_response ~arn:(arn_ : arn) ~id:(id_ : fleet_id) () =
-  ({ arn = arn_; id = id_ } : create_fleet_response)
-
-let make_create_fleet_request ?tags:(tags_ : tag_list option)
-    ?description:(description_ : description option) ~signal_catalog_arn:(signal_catalog_arn_ : arn)
-    ~fleet_id:(fleet_id_ : fleet_id) () =
-  ({
-     tags = tags_;
-     signal_catalog_arn = signal_catalog_arn_;
-     description = description_;
-     fleet_id = fleet_id_;
-   }
-    : create_fleet_request)
-
-let make_create_decoder_manifest_response ~arn:(arn_ : arn) ~name:(name_ : resource_name) () =
-  ({ arn = arn_; name = name_ } : create_decoder_manifest_response)
-
-let make_create_decoder_manifest_request ?tags:(tags_ : tag_list option)
-    ?default_for_unmapped_signals:
-      (default_for_unmapped_signals_ : default_for_unmapped_signals_type option)
-    ?network_interfaces:(network_interfaces_ : network_interfaces option)
-    ?signal_decoders:(signal_decoders_ : signal_decoders option)
-    ?description:(description_ : description option) ~model_manifest_arn:(model_manifest_arn_ : arn)
-    ~name:(name_ : resource_name) () =
-  ({
-     tags = tags_;
-     default_for_unmapped_signals = default_for_unmapped_signals_;
-     network_interfaces = network_interfaces_;
-     signal_decoders = signal_decoders_;
-     model_manifest_arn = model_manifest_arn_;
-     description = description_;
-     name = name_;
-   }
-    : create_decoder_manifest_request)
-
 let make_create_campaign_response ?arn:(arn_ : campaign_arn option)
     ?name:(name_ : campaign_name option) () =
   ({ arn = arn_; name = name_ } : create_campaign_response)
@@ -1446,8 +1374,80 @@ let make_create_campaign_request
    }
     : create_campaign_request)
 
-let make_associate_vehicle_fleet_response () = (() : unit)
+let make_get_vehicle_status_response ?next_token:(next_token_ : next_token option)
+    ?campaigns:(campaigns_ : vehicle_status_list option) () =
+  ({ next_token = next_token_; campaigns = campaigns_ } : get_vehicle_status_response)
 
-let make_associate_vehicle_fleet_request ~fleet_id:(fleet_id_ : fleet_id)
-    ~vehicle_name:(vehicle_name_ : vehicle_name) () =
-  ({ fleet_id = fleet_id_; vehicle_name = vehicle_name_ } : associate_vehicle_fleet_request)
+let make_get_vehicle_status_request ?max_results:(max_results_ : max_results option)
+    ?next_token:(next_token_ : next_token option) ~vehicle_name:(vehicle_name_ : vehicle_name) () =
+  ({ vehicle_name = vehicle_name_; max_results = max_results_; next_token = next_token_ }
+    : get_vehicle_status_request)
+
+let make_iam_registration_response ?error_message:(error_message_ : error_message option)
+    ~registration_status:(registration_status_ : registration_status) ~role_arn:(role_arn_ : arn) ()
+    =
+  ({
+     error_message = error_message_;
+     registration_status = registration_status_;
+     role_arn = role_arn_;
+   }
+    : iam_registration_response)
+
+let make_get_register_account_status_response
+    ?timestream_registration_response:
+      (timestream_registration_response_ : timestream_registration_response option)
+    ~last_modification_time:(last_modification_time_ : timestamp)
+    ~creation_time:(creation_time_ : timestamp)
+    ~iam_registration_response:(iam_registration_response_ : iam_registration_response)
+    ~account_status:(account_status_ : registration_status)
+    ~customer_account_id:(customer_account_id_ : customer_account_id) () =
+  ({
+     last_modification_time = last_modification_time_;
+     creation_time = creation_time_;
+     iam_registration_response = iam_registration_response_;
+     timestream_registration_response = timestream_registration_response_;
+     account_status = account_status_;
+     customer_account_id = customer_account_id_;
+   }
+    : get_register_account_status_response)
+
+let make_get_register_account_status_request () = (() : unit)
+
+let make_get_logging_options_response
+    ~cloud_watch_log_delivery:(cloud_watch_log_delivery_ : cloud_watch_log_delivery_options) () =
+  ({ cloud_watch_log_delivery = cloud_watch_log_delivery_ } : get_logging_options_response)
+
+let make_get_logging_options_request () = (() : unit)
+
+let make_get_encryption_configuration_response
+    ?last_modification_time:(last_modification_time_ : timestamp option)
+    ?creation_time:(creation_time_ : timestamp option)
+    ?error_message:(error_message_ : error_message option)
+    ?kms_key_id:(kms_key_id_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ~encryption_type:(encryption_type_ : encryption_type)
+    ~encryption_status:(encryption_status_ : encryption_status) () =
+  ({
+     last_modification_time = last_modification_time_;
+     creation_time = creation_time_;
+     error_message = error_message_;
+     encryption_type = encryption_type_;
+     encryption_status = encryption_status_;
+     kms_key_id = kms_key_id_;
+   }
+    : get_encryption_configuration_response)
+
+let make_get_encryption_configuration_request () = (() : unit)
+
+let make_batch_update_vehicle_response ?errors:(errors_ : update_vehicle_errors option)
+    ?vehicles:(vehicles_ : update_vehicle_response_items option) () =
+  ({ errors = errors_; vehicles = vehicles_ } : batch_update_vehicle_response)
+
+let make_batch_update_vehicle_request ~vehicles:(vehicles_ : update_vehicle_request_items) () =
+  ({ vehicles = vehicles_ } : batch_update_vehicle_request)
+
+let make_batch_create_vehicle_response ?errors:(errors_ : create_vehicle_errors option)
+    ?vehicles:(vehicles_ : create_vehicle_responses option) () =
+  ({ errors = errors_; vehicles = vehicles_ } : batch_create_vehicle_response)
+
+let make_batch_create_vehicle_request ~vehicles:(vehicles_ : create_vehicle_request_items) () =
+  ({ vehicles = vehicles_ } : batch_create_vehicle_request)

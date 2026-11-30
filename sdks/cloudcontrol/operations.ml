@@ -471,91 +471,82 @@ end
 
 module Waiters = struct
   let rec jmespath_of_get_resource_request_status_output (x : get_resource_request_status_output) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "HooksProgressEvent",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_hooks_progress_event v)
-            x.hooks_progress_event );
-        ( "ProgressEvent",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_progress_event v)
-            x.progress_event );
+        Smaws_Lib.Waiter.Convert.optional "HooksProgressEvent"
+          (fun v -> jmespath_of_hooks_progress_event v)
+          x.hooks_progress_event;
+        Smaws_Lib.Waiter.Convert.optional "ProgressEvent"
+          (fun v -> jmespath_of_progress_event v)
+          x.progress_event;
       ]
 
   and jmespath_of_hooks_progress_event (x : hooks_progress_event) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_hook_progress_event v) x)
 
   and jmespath_of_hook_progress_event (x : hook_progress_event) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "FailureMode",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.failure_mode
-        );
-        ( "HookStatusMessage",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.hook_status_message );
-        ( "HookEventTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.hook_event_time );
-        ( "HookStatus",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.hook_status );
-        ( "InvocationPoint",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.invocation_point );
-        ( "HookTypeArn",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.hook_type_arn
-        );
-        ( "HookTypeVersionId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.hook_type_version_id );
-        ( "HookTypeName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.hook_type_name
-        );
+        Smaws_Lib.Waiter.Convert.optional "FailureMode"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.failure_mode;
+        Smaws_Lib.Waiter.Convert.optional "HookStatusMessage"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.hook_status_message;
+        Smaws_Lib.Waiter.Convert.optional "HookEventTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.hook_event_time;
+        Smaws_Lib.Waiter.Convert.optional "HookStatus"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.hook_status;
+        Smaws_Lib.Waiter.Convert.optional "InvocationPoint"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.invocation_point;
+        Smaws_Lib.Waiter.Convert.optional "HookTypeArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.hook_type_arn;
+        Smaws_Lib.Waiter.Convert.optional "HookTypeVersionId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.hook_type_version_id;
+        Smaws_Lib.Waiter.Convert.optional "HookTypeName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.hook_type_name;
       ]
 
   and jmespath_of_progress_event (x : progress_event) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "RetryAfter",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.retry_after );
-        ( "ErrorCode",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_handler_error_code v)
-            x.error_code );
-        ( "StatusMessage",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status_message
-        );
-        ( "ResourceModel",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.resource_model
-        );
-        ( "EventTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.event_time );
-        ( "OperationStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_operation_status v)
-            x.operation_status );
-        ( "Operation",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_operation v) x.operation );
-        ( "HooksRequestToken",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.hooks_request_token );
-        ( "RequestToken",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.request_token
-        );
-        ( "Identifier",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.identifier );
-        ( "TypeName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.type_name );
+        Smaws_Lib.Waiter.Convert.optional "RetryAfter"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.retry_after;
+        Smaws_Lib.Waiter.Convert.optional "ErrorCode"
+          (fun v -> jmespath_of_handler_error_code v)
+          x.error_code;
+        Smaws_Lib.Waiter.Convert.optional "StatusMessage"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.status_message;
+        Smaws_Lib.Waiter.Convert.optional "ResourceModel"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.resource_model;
+        Smaws_Lib.Waiter.Convert.optional "EventTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.event_time;
+        Smaws_Lib.Waiter.Convert.optional "OperationStatus"
+          (fun v -> jmespath_of_operation_status v)
+          x.operation_status;
+        Smaws_Lib.Waiter.Convert.optional "Operation" (fun v -> jmespath_of_operation v) x.operation;
+        Smaws_Lib.Waiter.Convert.optional "HooksRequestToken"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.hooks_request_token;
+        Smaws_Lib.Waiter.Convert.optional "RequestToken"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.request_token;
+        Smaws_Lib.Waiter.Convert.optional "Identifier"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.identifier;
+        Smaws_Lib.Waiter.Convert.optional "TypeName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.type_name;
       ]
 
   and jmespath_of_handler_error_code (x : handler_error_code) =

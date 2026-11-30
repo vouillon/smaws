@@ -4,299 +4,35 @@ open Service_metadata
 module Errors = struct
   type t =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
     | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ValidationException of validation_exception ]
+    | `ValidationException of validation_exception
+    | `ConflictException of conflict_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
 
   let error_to_string = function
-    | `ConflictException _ -> "com.amazonaws.identitystore#ConflictException"
     | `ResourceNotFoundException _ -> "com.amazonaws.identitystore#ResourceNotFoundException"
+    | `ValidationException _ -> "com.amazonaws.identitystore#ValidationException"
+    | `ConflictException _ -> "com.amazonaws.identitystore#ConflictException"
     | `ServiceQuotaExceededException _ ->
         "com.amazonaws.identitystore#ServiceQuotaExceededException"
-    | `ValidationException _ -> "com.amazonaws.identitystore#ValidationException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
     let handler handler tree path = function
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
       | _, "ResourceNotFoundException" ->
           `ResourceNotFoundException
             (Json_deserializers.resource_not_found_exception_of_yojson tree path)
+      | _, "ValidationException" ->
+          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
+      | _, "ConflictException" ->
+          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
       | _, "ServiceQuotaExceededException" ->
           `ServiceQuotaExceededException
             (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
-end
-
-module CreateGroup = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-  let error_deserializer tree path = Errors.error_deserializer tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_group_request) -> [])
-      ~input_serializer:(fun (request : create_group_request) ->
-        Json_serializers.create_group_request_to_yojson request)
-      ~shape_name:"AWSIdentityStore.CreateGroup" ~service
-      ~output_deserializer:Json_deserializers.create_group_response_of_yojson ~error_deserializer
-
-  let request context (request : create_group_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_group_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateGroupMembership = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-  let error_deserializer tree path = Errors.error_deserializer tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_group_membership_request) -> [])
-      ~input_serializer:(fun (request : create_group_membership_request) ->
-        Json_serializers.create_group_membership_request_to_yojson request)
-      ~shape_name:"AWSIdentityStore.CreateGroupMembership" ~service
-      ~output_deserializer:Json_deserializers.create_group_membership_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : create_group_membership_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_group_membership_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateUser = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-  let error_deserializer tree path = Errors.error_deserializer tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_user_request) -> [])
-      ~input_serializer:(fun (request : create_user_request) ->
-        Json_serializers.create_user_request_to_yojson request)
-      ~shape_name:"AWSIdentityStore.CreateUser" ~service
-      ~output_deserializer:Json_deserializers.create_user_response_of_yojson ~error_deserializer
-
-  let request context (request : create_user_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_user_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteGroup = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_group_request) -> [])
-      ~input_serializer:(fun (request : delete_group_request) ->
-        Json_serializers.delete_group_request_to_yojson request)
-      ~shape_name:"AWSIdentityStore.DeleteGroup" ~service
-      ~output_deserializer:Json_deserializers.delete_group_response_of_yojson ~error_deserializer
-
-  let request context (request : delete_group_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_group_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteGroupMembership = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_group_membership_request) -> [])
-      ~input_serializer:(fun (request : delete_group_membership_request) ->
-        Json_serializers.delete_group_membership_request_to_yojson request)
-      ~shape_name:"AWSIdentityStore.DeleteGroupMembership" ~service
-      ~output_deserializer:Json_deserializers.delete_group_membership_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_group_membership_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_group_membership_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteUser = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_user_request) -> [])
-      ~input_serializer:(fun (request : delete_user_request) ->
-        Json_serializers.delete_user_request_to_yojson request)
-      ~shape_name:"AWSIdentityStore.DeleteUser" ~service
-      ~output_deserializer:Json_deserializers.delete_user_response_of_yojson ~error_deserializer
-
-  let request context (request : delete_user_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_user_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DescribeGroup = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_group_request) -> [])
-      ~input_serializer:(fun (request : describe_group_request) ->
-        Json_serializers.describe_group_request_to_yojson request)
-      ~shape_name:"AWSIdentityStore.DescribeGroup" ~service
-      ~output_deserializer:Json_deserializers.describe_group_response_of_yojson ~error_deserializer
-
-  let request context (request : describe_group_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : describe_group_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DescribeGroupMembership = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_group_membership_request) -> [])
-      ~input_serializer:(fun (request : describe_group_membership_request) ->
-        Json_serializers.describe_group_membership_request_to_yojson request)
-      ~shape_name:"AWSIdentityStore.DescribeGroupMembership" ~service
-      ~output_deserializer:Json_deserializers.describe_group_membership_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : describe_group_membership_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : describe_group_membership_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DescribeUser = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_user_request) -> [])
-      ~input_serializer:(fun (request : describe_user_request) ->
-        Json_serializers.describe_user_request_to_yojson request)
-      ~shape_name:"AWSIdentityStore.DescribeUser" ~service
-      ~output_deserializer:Json_deserializers.describe_user_response_of_yojson ~error_deserializer
-
-  let request context (request : describe_user_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : describe_user_request) =
-    Smaws_Lib.Direct.call context operation request
 end
 
 module GetGroupId = struct
@@ -387,6 +123,183 @@ module GetUserId = struct
     Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_user_id_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateGroupMembership = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_group_membership_request) -> [])
+      ~input_serializer:(fun (request : create_group_membership_request) ->
+        Json_serializers.create_group_membership_request_to_yojson request)
+      ~shape_name:"AWSIdentityStore.CreateGroupMembership" ~service
+      ~output_deserializer:Json_deserializers.create_group_membership_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : create_group_membership_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_group_membership_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DescribeGroupMembership = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_group_membership_request) -> [])
+      ~input_serializer:(fun (request : describe_group_membership_request) ->
+        Json_serializers.describe_group_membership_request_to_yojson request)
+      ~shape_name:"AWSIdentityStore.DescribeGroupMembership" ~service
+      ~output_deserializer:Json_deserializers.describe_group_membership_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : describe_group_membership_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : describe_group_membership_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteGroupMembership = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_group_membership_request) -> [])
+      ~input_serializer:(fun (request : delete_group_membership_request) ->
+        Json_serializers.delete_group_membership_request_to_yojson request)
+      ~shape_name:"AWSIdentityStore.DeleteGroupMembership" ~service
+      ~output_deserializer:Json_deserializers.delete_group_membership_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_group_membership_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_group_membership_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateGroup = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_group_request) -> [])
+      ~input_serializer:(fun (request : create_group_request) ->
+        Json_serializers.create_group_request_to_yojson request)
+      ~shape_name:"AWSIdentityStore.CreateGroup" ~service
+      ~output_deserializer:Json_deserializers.create_group_response_of_yojson ~error_deserializer
+
+  let request context (request : create_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_group_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DescribeGroup = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_group_request) -> [])
+      ~input_serializer:(fun (request : describe_group_request) ->
+        Json_serializers.describe_group_request_to_yojson request)
+      ~shape_name:"AWSIdentityStore.DescribeGroup" ~service
+      ~output_deserializer:Json_deserializers.describe_group_response_of_yojson ~error_deserializer
+
+  let request context (request : describe_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : describe_group_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteGroup = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_group_request) -> [])
+      ~input_serializer:(fun (request : delete_group_request) ->
+        Json_serializers.delete_group_request_to_yojson request)
+      ~shape_name:"AWSIdentityStore.DeleteGroup" ~service
+      ~output_deserializer:Json_deserializers.delete_group_response_of_yojson ~error_deserializer
+
+  let request context (request : delete_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_group_request) =
     Smaws_Lib.Direct.call context operation request
 end
 
@@ -568,6 +481,145 @@ module ListGroups = struct
     match Some output.groups with Some items -> items | None -> []
 end
 
+module UpdateGroup = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_group_request) -> [])
+      ~input_serializer:(fun (request : update_group_request) ->
+        Json_serializers.update_group_request_to_yojson request)
+      ~shape_name:"AWSIdentityStore.UpdateGroup" ~service
+      ~output_deserializer:Json_deserializers.update_group_response_of_yojson ~error_deserializer
+
+  let request context (request : update_group_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : update_group_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateUser = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_user_request) -> [])
+      ~input_serializer:(fun (request : create_user_request) ->
+        Json_serializers.create_user_request_to_yojson request)
+      ~shape_name:"AWSIdentityStore.CreateUser" ~service
+      ~output_deserializer:Json_deserializers.create_user_response_of_yojson ~error_deserializer
+
+  let request context (request : create_user_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_user_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DescribeUser = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_user_request) -> [])
+      ~input_serializer:(fun (request : describe_user_request) ->
+        Json_serializers.describe_user_request_to_yojson request)
+      ~shape_name:"AWSIdentityStore.DescribeUser" ~service
+      ~output_deserializer:Json_deserializers.describe_user_response_of_yojson ~error_deserializer
+
+  let request context (request : describe_user_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : describe_user_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module UpdateUser = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_user_request) -> [])
+      ~input_serializer:(fun (request : update_user_request) ->
+        Json_serializers.update_user_request_to_yojson request)
+      ~shape_name:"AWSIdentityStore.UpdateUser" ~service
+      ~output_deserializer:Json_deserializers.update_user_response_of_yojson ~error_deserializer
+
+  let request context (request : update_user_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : update_user_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteUser = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_user_request) -> [])
+      ~input_serializer:(fun (request : delete_user_request) ->
+        Json_serializers.delete_user_request_to_yojson request)
+      ~shape_name:"AWSIdentityStore.DeleteUser" ~service
+      ~output_deserializer:Json_deserializers.delete_user_response_of_yojson ~error_deserializer
+
+  let request context (request : delete_user_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_user_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
 module ListUsers = struct
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -613,56 +665,4 @@ module ListUsers = struct
 
   let items (output : list_users_response) =
     match Some output.users with Some items -> items | None -> []
-end
-
-module UpdateGroup = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-  let error_deserializer tree path = Errors.error_deserializer tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_group_request) -> [])
-      ~input_serializer:(fun (request : update_group_request) ->
-        Json_serializers.update_group_request_to_yojson request)
-      ~shape_name:"AWSIdentityStore.UpdateGroup" ~service
-      ~output_deserializer:Json_deserializers.update_group_response_of_yojson ~error_deserializer
-
-  let request context (request : update_group_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : update_group_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module UpdateUser = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-  let error_deserializer tree path = Errors.error_deserializer tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_user_request) -> [])
-      ~input_serializer:(fun (request : update_user_request) ->
-        Json_serializers.update_user_request_to_yojson request)
-      ~shape_name:"AWSIdentityStore.UpdateUser" ~service
-      ~output_deserializer:Json_deserializers.update_user_response_of_yojson ~error_deserializer
-
-  let request context (request : update_user_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : update_user_request) =
-    Smaws_Lib.Direct.call context operation request
 end

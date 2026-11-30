@@ -154,6 +154,134 @@ let make_scope_details ?authorized_targets:(authorized_targets_ : scope_targets 
     ~scope:(scope_ : scope) () =
   ({ authorized_targets = authorized_targets_; scope = scope_ } : scope_details)
 
+let make_authorization_code_grant ?redirect_uris:(redirect_uris_ : redirect_uris option) () =
+  ({ redirect_uris = redirect_uris_ } : authorization_code_grant)
+
+let make_authorized_token_issuer
+    ?authorized_audiences:(authorized_audiences_ : token_issuer_audiences option)
+    ?trusted_token_issuer_arn:(trusted_token_issuer_arn_ : trusted_token_issuer_arn option) () =
+  ({
+     authorized_audiences = authorized_audiences_;
+     trusted_token_issuer_arn = trusted_token_issuer_arn_;
+   }
+    : authorized_token_issuer)
+
+let make_jwt_bearer_grant
+    ?authorized_token_issuers:(authorized_token_issuers_ : authorized_token_issuers option) () =
+  ({ authorized_token_issuers = authorized_token_issuers_ } : jwt_bearer_grant)
+
+let make_refresh_token_grant () = (() : unit)
+
+let make_grant_item ~grant:(grant_ : grant) ~grant_type:(grant_type_ : grant_type) () =
+  ({ grant = grant_; grant_type = grant_type_ } : grant_item)
+
+let make_list_application_grants_response ?next_token:(next_token_ : token option)
+    ~grants:(grants_ : grants) () =
+  ({ next_token = next_token_; grants = grants_ } : list_application_grants_response)
+
+let make_list_application_grants_request ?next_token:(next_token_ : token option)
+    ~application_arn:(application_arn_ : application_arn) () =
+  ({ next_token = next_token_; application_arn = application_arn_ }
+    : list_application_grants_request)
+
+let make_delete_application_grant_request ~grant_type:(grant_type_ : grant_type)
+    ~application_arn:(application_arn_ : application_arn) () =
+  ({ grant_type = grant_type_; application_arn = application_arn_ }
+    : delete_application_grant_request)
+
+let make_get_application_grant_response ~grant:(grant_ : grant) () =
+  ({ grant = grant_ } : get_application_grant_response)
+
+let make_get_application_grant_request ~grant_type:(grant_type_ : grant_type)
+    ~application_arn:(application_arn_ : application_arn) () =
+  ({ grant_type = grant_type_; application_arn = application_arn_ } : get_application_grant_request)
+
+let make_put_application_grant_request ~grant:(grant_ : grant)
+    ~grant_type:(grant_type_ : grant_type) ~application_arn:(application_arn_ : application_arn) ()
+    =
+  ({ grant = grant_; grant_type = grant_type_; application_arn = application_arn_ }
+    : put_application_grant_request)
+
+let make_iam_authentication_method ~actor_policy:(actor_policy_ : actor_policy_document) () =
+  ({ actor_policy = actor_policy_ } : iam_authentication_method)
+
+let make_authentication_method_item
+    ?authentication_method:(authentication_method_ : authentication_method option)
+    ?authentication_method_type:(authentication_method_type_ : authentication_method_type option) ()
+    =
+  ({
+     authentication_method = authentication_method_;
+     authentication_method_type = authentication_method_type_;
+   }
+    : authentication_method_item)
+
+let make_list_application_authentication_methods_response ?next_token:(next_token_ : token option)
+    ?authentication_methods:(authentication_methods_ : authentication_methods option) () =
+  ({ next_token = next_token_; authentication_methods = authentication_methods_ }
+    : list_application_authentication_methods_response)
+
+let make_list_application_authentication_methods_request ?next_token:(next_token_ : token option)
+    ~application_arn:(application_arn_ : application_arn) () =
+  ({ next_token = next_token_; application_arn = application_arn_ }
+    : list_application_authentication_methods_request)
+
+let make_delete_application_authentication_method_request
+    ~authentication_method_type:(authentication_method_type_ : authentication_method_type)
+    ~application_arn:(application_arn_ : application_arn) () =
+  ({ authentication_method_type = authentication_method_type_; application_arn = application_arn_ }
+    : delete_application_authentication_method_request)
+
+let make_get_application_authentication_method_response
+    ?authentication_method:(authentication_method_ : authentication_method option) () =
+  ({ authentication_method = authentication_method_ }
+    : get_application_authentication_method_response)
+
+let make_get_application_authentication_method_request
+    ~authentication_method_type:(authentication_method_type_ : authentication_method_type)
+    ~application_arn:(application_arn_ : application_arn) () =
+  ({ authentication_method_type = authentication_method_type_; application_arn = application_arn_ }
+    : get_application_authentication_method_request)
+
+let make_put_application_authentication_method_request
+    ~authentication_method:(authentication_method_ : authentication_method)
+    ~authentication_method_type:(authentication_method_type_ : authentication_method_type)
+    ~application_arn:(application_arn_ : application_arn) () =
+  ({
+     authentication_method = authentication_method_;
+     authentication_method_type = authentication_method_type_;
+     application_arn = application_arn_;
+   }
+    : put_application_authentication_method_request)
+
+let make_list_application_access_scopes_response ?next_token:(next_token_ : token option)
+    ~scopes:(scopes_ : scopes) () =
+  ({ next_token = next_token_; scopes = scopes_ } : list_application_access_scopes_response)
+
+let make_list_application_access_scopes_request ?next_token:(next_token_ : token option)
+    ?max_results:(max_results_ : max_results option)
+    ~application_arn:(application_arn_ : application_arn) () =
+  ({ next_token = next_token_; max_results = max_results_; application_arn = application_arn_ }
+    : list_application_access_scopes_request)
+
+let make_delete_application_access_scope_request ~scope:(scope_ : scope)
+    ~application_arn:(application_arn_ : application_arn) () =
+  ({ scope = scope_; application_arn = application_arn_ } : delete_application_access_scope_request)
+
+let make_get_application_access_scope_response
+    ?authorized_targets:(authorized_targets_ : scope_targets option) ~scope:(scope_ : scope) () =
+  ({ authorized_targets = authorized_targets_; scope = scope_ }
+    : get_application_access_scope_response)
+
+let make_get_application_access_scope_request ~scope:(scope_ : scope)
+    ~application_arn:(application_arn_ : application_arn) () =
+  ({ scope = scope_; application_arn = application_arn_ } : get_application_access_scope_request)
+
+let make_put_application_access_scope_request
+    ?authorized_targets:(authorized_targets_ : scope_targets option)
+    ~application_arn:(application_arn_ : application_arn) ~scope:(scope_ : scope) () =
+  ({ application_arn = application_arn_; authorized_targets = authorized_targets_; scope = scope_ }
+    : put_application_access_scope_request)
+
 let make_remove_region_response ?status:(status_ : region_status option) () =
   ({ status = status_ } : remove_region_response)
 
@@ -1248,131 +1376,3 @@ let make_add_region_response ?status:(status_ : region_status option) () =
 let make_add_region_request ~region_name:(region_name_ : region_name)
     ~instance_arn:(instance_arn_ : instance_arn) () =
   ({ region_name = region_name_; instance_arn = instance_arn_ } : add_region_request)
-
-let make_refresh_token_grant () = (() : unit)
-
-let make_authorization_code_grant ?redirect_uris:(redirect_uris_ : redirect_uris option) () =
-  ({ redirect_uris = redirect_uris_ } : authorization_code_grant)
-
-let make_authorized_token_issuer
-    ?authorized_audiences:(authorized_audiences_ : token_issuer_audiences option)
-    ?trusted_token_issuer_arn:(trusted_token_issuer_arn_ : trusted_token_issuer_arn option) () =
-  ({
-     authorized_audiences = authorized_audiences_;
-     trusted_token_issuer_arn = trusted_token_issuer_arn_;
-   }
-    : authorized_token_issuer)
-
-let make_jwt_bearer_grant
-    ?authorized_token_issuers:(authorized_token_issuers_ : authorized_token_issuers option) () =
-  ({ authorized_token_issuers = authorized_token_issuers_ } : jwt_bearer_grant)
-
-let make_put_application_grant_request ~grant:(grant_ : grant)
-    ~grant_type:(grant_type_ : grant_type) ~application_arn:(application_arn_ : application_arn) ()
-    =
-  ({ grant = grant_; grant_type = grant_type_; application_arn = application_arn_ }
-    : put_application_grant_request)
-
-let make_iam_authentication_method ~actor_policy:(actor_policy_ : actor_policy_document) () =
-  ({ actor_policy = actor_policy_ } : iam_authentication_method)
-
-let make_put_application_authentication_method_request
-    ~authentication_method:(authentication_method_ : authentication_method)
-    ~authentication_method_type:(authentication_method_type_ : authentication_method_type)
-    ~application_arn:(application_arn_ : application_arn) () =
-  ({
-     authentication_method = authentication_method_;
-     authentication_method_type = authentication_method_type_;
-     application_arn = application_arn_;
-   }
-    : put_application_authentication_method_request)
-
-let make_put_application_access_scope_request
-    ?authorized_targets:(authorized_targets_ : scope_targets option)
-    ~application_arn:(application_arn_ : application_arn) ~scope:(scope_ : scope) () =
-  ({ application_arn = application_arn_; authorized_targets = authorized_targets_; scope = scope_ }
-    : put_application_access_scope_request)
-
-let make_grant_item ~grant:(grant_ : grant) ~grant_type:(grant_type_ : grant_type) () =
-  ({ grant = grant_; grant_type = grant_type_ } : grant_item)
-
-let make_list_application_grants_response ?next_token:(next_token_ : token option)
-    ~grants:(grants_ : grants) () =
-  ({ next_token = next_token_; grants = grants_ } : list_application_grants_response)
-
-let make_list_application_grants_request ?next_token:(next_token_ : token option)
-    ~application_arn:(application_arn_ : application_arn) () =
-  ({ next_token = next_token_; application_arn = application_arn_ }
-    : list_application_grants_request)
-
-let make_authentication_method_item
-    ?authentication_method:(authentication_method_ : authentication_method option)
-    ?authentication_method_type:(authentication_method_type_ : authentication_method_type option) ()
-    =
-  ({
-     authentication_method = authentication_method_;
-     authentication_method_type = authentication_method_type_;
-   }
-    : authentication_method_item)
-
-let make_list_application_authentication_methods_response ?next_token:(next_token_ : token option)
-    ?authentication_methods:(authentication_methods_ : authentication_methods option) () =
-  ({ next_token = next_token_; authentication_methods = authentication_methods_ }
-    : list_application_authentication_methods_response)
-
-let make_list_application_authentication_methods_request ?next_token:(next_token_ : token option)
-    ~application_arn:(application_arn_ : application_arn) () =
-  ({ next_token = next_token_; application_arn = application_arn_ }
-    : list_application_authentication_methods_request)
-
-let make_list_application_access_scopes_response ?next_token:(next_token_ : token option)
-    ~scopes:(scopes_ : scopes) () =
-  ({ next_token = next_token_; scopes = scopes_ } : list_application_access_scopes_response)
-
-let make_list_application_access_scopes_request ?next_token:(next_token_ : token option)
-    ?max_results:(max_results_ : max_results option)
-    ~application_arn:(application_arn_ : application_arn) () =
-  ({ next_token = next_token_; max_results = max_results_; application_arn = application_arn_ }
-    : list_application_access_scopes_request)
-
-let make_get_application_grant_response ~grant:(grant_ : grant) () =
-  ({ grant = grant_ } : get_application_grant_response)
-
-let make_get_application_grant_request ~grant_type:(grant_type_ : grant_type)
-    ~application_arn:(application_arn_ : application_arn) () =
-  ({ grant_type = grant_type_; application_arn = application_arn_ } : get_application_grant_request)
-
-let make_get_application_authentication_method_response
-    ?authentication_method:(authentication_method_ : authentication_method option) () =
-  ({ authentication_method = authentication_method_ }
-    : get_application_authentication_method_response)
-
-let make_get_application_authentication_method_request
-    ~authentication_method_type:(authentication_method_type_ : authentication_method_type)
-    ~application_arn:(application_arn_ : application_arn) () =
-  ({ authentication_method_type = authentication_method_type_; application_arn = application_arn_ }
-    : get_application_authentication_method_request)
-
-let make_get_application_access_scope_response
-    ?authorized_targets:(authorized_targets_ : scope_targets option) ~scope:(scope_ : scope) () =
-  ({ authorized_targets = authorized_targets_; scope = scope_ }
-    : get_application_access_scope_response)
-
-let make_get_application_access_scope_request ~scope:(scope_ : scope)
-    ~application_arn:(application_arn_ : application_arn) () =
-  ({ scope = scope_; application_arn = application_arn_ } : get_application_access_scope_request)
-
-let make_delete_application_grant_request ~grant_type:(grant_type_ : grant_type)
-    ~application_arn:(application_arn_ : application_arn) () =
-  ({ grant_type = grant_type_; application_arn = application_arn_ }
-    : delete_application_grant_request)
-
-let make_delete_application_authentication_method_request
-    ~authentication_method_type:(authentication_method_type_ : authentication_method_type)
-    ~application_arn:(application_arn_ : application_arn) () =
-  ({ authentication_method_type = authentication_method_type_; application_arn = application_arn_ }
-    : delete_application_authentication_method_request)
-
-let make_delete_application_access_scope_request ~scope:(scope_ : scope)
-    ~application_arn:(application_arn_ : application_arn) () =
-  ({ scope = scope_; application_arn = application_arn_ } : delete_application_access_scope_request)

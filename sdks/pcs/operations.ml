@@ -116,37 +116,6 @@ module CreateComputeNodeGroup = struct
     Smaws_Lib.Direct.call context operation request
 end
 
-module CreateQueue = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-  let error_deserializer tree path = Errors.error_deserializer tree path
-
-  let operation =
-    Smaws_Lib.Operation.with_retryable_errors
-      [ ("InternalServerException", false); ("ThrottlingException", false) ]
-      (Smaws_Lib.Protocols.AwsJson.operation
-         ~endpoint_params:(fun (_ : create_queue_request) -> [])
-         ~input_serializer:(fun (request : create_queue_request) ->
-           Json_serializers.create_queue_request_to_yojson request)
-         ~shape_name:"AWSParallelComputingService.CreateQueue" ~service
-         ~output_deserializer:Json_deserializers.create_queue_response_of_yojson ~error_deserializer)
-
-  let request context (request : create_queue_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_queue_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
 module DeleteCluster = struct
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -221,42 +190,6 @@ module DeleteComputeNodeGroup = struct
     Smaws_Lib.Direct.call context operation request
 end
 
-module DeleteQueue = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Operation.with_retryable_errors
-      [ ("InternalServerException", false); ("ThrottlingException", false) ]
-      (Smaws_Lib.Protocols.AwsJson.operation
-         ~endpoint_params:(fun (_ : delete_queue_request) -> [])
-         ~input_serializer:(fun (request : delete_queue_request) ->
-           Json_serializers.delete_queue_request_to_yojson request)
-         ~shape_name:"AWSParallelComputingService.DeleteQueue" ~service
-         ~output_deserializer:Json_deserializers.delete_queue_response_of_yojson ~error_deserializer)
-
-  let request context (request : delete_queue_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_queue_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
 module GetCluster = struct
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -327,42 +260,6 @@ module GetComputeNodeGroup = struct
     Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_compute_node_group_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetQueue = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Operation.with_retryable_errors
-      [ ("InternalServerException", false); ("ThrottlingException", false) ]
-      (Smaws_Lib.Protocols.AwsJson.operation
-         ~endpoint_params:(fun (_ : get_queue_request) -> [])
-         ~input_serializer:(fun (request : get_queue_request) ->
-           Json_serializers.get_queue_request_to_yojson request)
-         ~shape_name:"AWSParallelComputingService.GetQueue" ~service
-         ~output_deserializer:Json_deserializers.get_queue_response_of_yojson ~error_deserializer)
-
-  let request context (request : get_queue_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_queue_request) =
     Smaws_Lib.Direct.call context operation request
 end
 
@@ -477,6 +374,139 @@ module ListComputeNodeGroups = struct
     match Some output.compute_node_groups with Some items -> items | None -> []
 end
 
+module ListTagsForResource = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"AWSParallelComputingService.ListTagsForResource" ~service
+      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateQueue = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
+
+  let operation =
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_queue_request) -> [])
+         ~input_serializer:(fun (request : create_queue_request) ->
+           Json_serializers.create_queue_request_to_yojson request)
+         ~shape_name:"AWSParallelComputingService.CreateQueue" ~service
+         ~output_deserializer:Json_deserializers.create_queue_response_of_yojson ~error_deserializer)
+
+  let request context (request : create_queue_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_queue_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteQueue = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : delete_queue_request) -> [])
+         ~input_serializer:(fun (request : delete_queue_request) ->
+           Json_serializers.delete_queue_request_to_yojson request)
+         ~shape_name:"AWSParallelComputingService.DeleteQueue" ~service
+         ~output_deserializer:Json_deserializers.delete_queue_response_of_yojson ~error_deserializer)
+
+  let request context (request : delete_queue_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_queue_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetQueue = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_queue_request) -> [])
+         ~input_serializer:(fun (request : get_queue_request) ->
+           Json_serializers.get_queue_request_to_yojson request)
+         ~shape_name:"AWSParallelComputingService.GetQueue" ~service
+         ~output_deserializer:Json_deserializers.get_queue_response_of_yojson ~error_deserializer)
+
+  let request context (request : get_queue_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_queue_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
 module ListQueues = struct
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -528,36 +558,6 @@ module ListQueues = struct
 
   let items (output : list_queues_response) =
     match Some output.queues with Some items -> items | None -> []
-end
-
-module ListTagsForResource = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
-      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
-        Json_serializers.list_tags_for_resource_request_to_yojson request)
-      ~shape_name:"AWSParallelComputingService.ListTagsForResource" ~service
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : list_tags_for_resource_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_tags_for_resource_request) =
-    Smaws_Lib.Direct.call context operation request
 end
 
 module RegisterComputeNodeGroupInstance = struct

@@ -1088,9 +1088,15 @@ type nonrec report_output =
       [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
 [@@ocaml.doc "The output location or cause of a failure in report generation."]
 
-type nonrec region_switch_plan = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+type nonrec list_tags_for_resource_response = {
+  resource_tags : tags option; [@ocaml.doc "The tags for a resource."]
+}
+[@@ocaml.doc ""]
 
-type nonrec plan_warnings = resource_warning list [@@ocaml.doc ""]
+type nonrec list_tags_for_resource_request = {
+  arn : plan_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the resource."]
+}
+[@@ocaml.doc ""]
 
 type nonrec abbreviated_plan = {
   recovery_time_objective_minutes : Smaws_Lib.Smithy_api.Types.integer option;
@@ -1123,17 +1129,89 @@ type nonrec plan_list = abbreviated_plan list [@@ocaml.doc ""]
 
 type nonrec next_token = string [@@ocaml.doc ""]
 
+type nonrec list_plans_response = {
+  next_token : next_token option;
+      [@ocaml.doc
+        "Specifies that you want to receive the next page of results. Valid only if you received a \
+         {!type-list_plans_response.next_token} response in the previous request. If you did, it \
+         indicates that more output is available. Set this parameter to the value provided by the \
+         previous call's {!type-list_plans_response.next_token} response to request the next page \
+         of results."]
+  plans : plan_list option; [@ocaml.doc "The plans that were requested."]
+}
+[@@ocaml.doc ""]
+
 type nonrec max_results = int [@@ocaml.doc ""]
 
-type nonrec list_tags_for_resource_response = {
-  resource_tags : tags option; [@ocaml.doc "The tags for a resource."]
+type nonrec list_plans_request = {
+  next_token : next_token option;
+      [@ocaml.doc
+        "Specifies that you want to receive the next page of results. Valid only if you received a \
+         {!type-list_plans_request.next_token} response in the previous request. If you did, it \
+         indicates that more output is available. Set this parameter to the value provided by the \
+         previous call's {!type-list_plans_request.next_token} response to request the next page \
+         of results."]
+  max_results : max_results option;
+      [@ocaml.doc "The number of objects that you want to return with this call."]
 }
 [@@ocaml.doc ""]
 
-type nonrec list_tags_for_resource_request = {
-  arn : plan_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the resource."]
+type nonrec delete_plan_response = unit [@@ocaml.doc ""]
+
+type nonrec delete_plan_request = {
+  arn : plan_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the plan."]
 }
 [@@ocaml.doc ""]
+
+type nonrec get_plan_response = {
+  plan : plan option; [@ocaml.doc "The detailed information about the requested Region switch plan."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_plan_request = {
+  arn : plan_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the plan."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_plan_response = {
+  plan : plan option; [@ocaml.doc "The details of the created Region switch plan."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_plan_request = {
+  tags : tags option; [@ocaml.doc "The tags to apply to the Region switch plan."]
+  primary_region : region option;
+      [@ocaml.doc
+        "The primary Amazon Web Services Region for the application. This is the Region where the \
+         application normally runs before any Region switch occurs."]
+  recovery_approach : recovery_approach;
+      [@ocaml.doc
+        "The recovery approach for a Region switch plan, which can be active/active (activeActive) \
+         or active/passive (activePassive)."]
+  regions : region_list;
+      [@ocaml.doc
+        "An array that specifies the Amazon Web Services Regions for a Region switch plan. Specify \
+         two Regions."]
+  name : plan_name; [@ocaml.doc "The name of a Region switch plan."]
+  report_configuration : report_configuration option; [@ocaml.doc ""]
+  triggers : trigger_list option; [@ocaml.doc "The triggers associated with a Region switch plan."]
+  associated_alarms : associated_alarm_map option;
+      [@ocaml.doc "The alarms associated with a Region switch plan."]
+  recovery_time_objective_minutes : Smaws_Lib.Smithy_api.Types.integer option;
+      [@ocaml.doc
+        "Optionally, you can specify an recovery time objective for a Region switch plan, in \
+         minutes."]
+  execution_role : iam_role_arn;
+      [@ocaml.doc "An execution role is a way to categorize a Region switch plan."]
+  workflows : workflow_list; [@ocaml.doc "An array of workflows included in a Region switch plan."]
+  description : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc "The description of a Region switch plan."]
+}
+[@@ocaml.doc ""]
+
+type nonrec region_switch_plan = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec plan_warnings = resource_warning list [@@ocaml.doc ""]
 
 type nonrec list_route53_health_checks_response = {
   next_token : next_token option;
@@ -1191,31 +1269,6 @@ type nonrec list_route53_health_checks_in_region_request = {
   hosted_zone_id : route53_hosted_zone_id option;
       [@ocaml.doc "The hosted zone ID for the health checks."]
   arn : plan_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the Arc Region Switch Plan."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_plans_response = {
-  next_token : next_token option;
-      [@ocaml.doc
-        "Specifies that you want to receive the next page of results. Valid only if you received a \
-         {!type-list_plans_response.next_token} response in the previous request. If you did, it \
-         indicates that more output is available. Set this parameter to the value provided by the \
-         previous call's {!type-list_plans_response.next_token} response to request the next page \
-         of results."]
-  plans : plan_list option; [@ocaml.doc "The plans that were requested."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_plans_request = {
-  next_token : next_token option;
-      [@ocaml.doc
-        "Specifies that you want to receive the next page of results. Valid only if you received a \
-         {!type-list_plans_request.next_token} response in the previous request. If you did, it \
-         indicates that more output is available. Set this parameter to the value provided by the \
-         previous call's {!type-list_plans_request.next_token} response to request the next page \
-         of results."]
-  max_results : max_results option;
-      [@ocaml.doc "The number of objects that you want to return with this call."]
 }
 [@@ocaml.doc ""]
 
@@ -1416,16 +1469,6 @@ type nonrec list_plan_execution_events_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec get_plan_response = {
-  plan : plan option; [@ocaml.doc "The detailed information about the requested Region switch plan."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_plan_request = {
-  arn : plan_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the plan."]
-}
-[@@ocaml.doc ""]
-
 type nonrec get_plan_in_region_response = {
   plan : plan option; [@ocaml.doc "The details of the Region switch plan."]
 }
@@ -1555,49 +1598,6 @@ type nonrec get_plan_evaluation_status_request = {
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the Region switch plan to retrieve evaluation status \
          for."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_plan_response = unit [@@ocaml.doc ""]
-
-type nonrec delete_plan_request = {
-  arn : plan_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the plan."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_plan_response = {
-  plan : plan option; [@ocaml.doc "The details of the created Region switch plan."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_plan_request = {
-  tags : tags option; [@ocaml.doc "The tags to apply to the Region switch plan."]
-  primary_region : region option;
-      [@ocaml.doc
-        "The primary Amazon Web Services Region for the application. This is the Region where the \
-         application normally runs before any Region switch occurs."]
-  recovery_approach : recovery_approach;
-      [@ocaml.doc
-        "The recovery approach for a Region switch plan, which can be active/active (activeActive) \
-         or active/passive (activePassive)."]
-  regions : region_list;
-      [@ocaml.doc
-        "An array that specifies the Amazon Web Services Regions for a Region switch plan. Specify \
-         two Regions."]
-  name : plan_name; [@ocaml.doc "The name of a Region switch plan."]
-  report_configuration : report_configuration option; [@ocaml.doc ""]
-  triggers : trigger_list option; [@ocaml.doc "The triggers associated with a Region switch plan."]
-  associated_alarms : associated_alarm_map option;
-      [@ocaml.doc "The alarms associated with a Region switch plan."]
-  recovery_time_objective_minutes : Smaws_Lib.Smithy_api.Types.integer option;
-      [@ocaml.doc
-        "Optionally, you can specify an recovery time objective for a Region switch plan, in \
-         minutes."]
-  execution_role : iam_role_arn;
-      [@ocaml.doc "An execution role is a way to categorize a Region switch plan."]
-  workflows : workflow_list; [@ocaml.doc "An array of workflows included in a Region switch plan."]
-  description : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc "The description of a Region switch plan."]
 }
 [@@ocaml.doc ""]
 

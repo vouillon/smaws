@@ -4,13 +4,13 @@ module Errors : sig
   type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
     | `InternalServerException of internal_server_exception
     | `OperationTimeoutException of operation_timeout_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception
-    | `ResourceNotFoundException of resource_not_found_exception ]
+    | `ConflictException of conflict_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
 
   val error_to_string : t -> string
 end
@@ -242,6 +242,75 @@ end
    Airflow Serverless automatically creates the first version of the workflow and sets up the \
    necessary execution environment with multi-tenant isolation and security controls."]
 
+module GetWorkflow : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `OperationTimeoutException of operation_timeout_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (get_workflow_request, get_workflow_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_workflow_request ->
+    (get_workflow_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_workflow_request ->
+    (get_workflow_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc
+  "Retrieves detailed information about a workflow, including its configuration, status, and \
+   metadata."]
+
+module UpdateWorkflow : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `OperationTimeoutException of operation_timeout_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (update_workflow_request, update_workflow_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    update_workflow_request ->
+    (update_workflow_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    update_workflow_request ->
+    ( update_workflow_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Updates an existing workflow with new configuration settings. This operation allows you to \
+   modify the workflow definition, role, and other settings. When you update a workflow, Amazon \
+   Managed Workflows for Apache Airflow Serverless automatically creates a new version with the \
+   updated configuration and disables scheduling on all previous versions to ensure only one \
+   version is actively scheduled at a time. The update operation maintains workflow history while \
+   providing a clean transition to the new configuration."]
+
 module DeleteWorkflow : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -278,36 +347,6 @@ end
    removing scheduled triggers, and cleaning up execution history. The deletion process respects \
    the multi-tenant isolation boundaries and ensures that no residual data or configurations \
    remain that could affect other customers or workflows."]
-
-module GetWorkflow : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation : (get_workflow_request, get_workflow_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_workflow_request ->
-    (get_workflow_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_workflow_request ->
-    (get_workflow_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc
-  "Retrieves detailed information about a workflow, including its configuration, status, and \
-   metadata."]
 
 module ListWorkflows : sig
   type errors =
@@ -360,7 +399,9 @@ end
    have permissions to access, supporting both individual and team-based workflow management \
    scenarios."]
 
-module UpdateWorkflow : sig
+[@@@ocaml.text "{2:resource-workflowrun WorkflowRun}"]
+
+module StartWorkflowRun : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
@@ -376,30 +417,28 @@ module UpdateWorkflow : sig
   val error_to_string : errors -> string
 
   val operation :
-    (update_workflow_request, update_workflow_response, [> errors ]) Smaws_Lib.Operation.t
+    (start_workflow_run_request, start_workflow_run_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
-    update_workflow_request ->
-    (update_workflow_response, [> errors ]) result
+    start_workflow_run_request ->
+    (start_workflow_run_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
-    update_workflow_request ->
-    ( update_workflow_response Smaws_Lib.Response.t,
+    start_workflow_run_request ->
+    ( start_workflow_run_response Smaws_Lib.Response.t,
       [> errors ] * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
-  "Updates an existing workflow with new configuration settings. This operation allows you to \
-   modify the workflow definition, role, and other settings. When you update a workflow, Amazon \
-   Managed Workflows for Apache Airflow Serverless automatically creates a new version with the \
-   updated configuration and disables scheduling on all previous versions to ensure only one \
-   version is actively scheduled at a time. The update operation maintains workflow history while \
-   providing a clean transition to the new configuration."]
-
-[@@@ocaml.text "{2:resource-workflowrun WorkflowRun}"]
+  "Starts a new execution of a workflow. This operation creates a workflow run that executes the \
+   tasks that are defined in the workflow. Amazon Managed Workflows for Apache Airflow Serverless \
+   schedules the workflow execution across its managed Airflow environment, automatically scaling \
+   ECS worker tasks based on the workload. The service handles task isolation, dependency \
+   resolution, and provides comprehensive monitoring and logging throughout the execution \
+   lifecycle."]
 
 module GetWorkflowRun : sig
   type errors =
@@ -433,6 +472,43 @@ end
 [@@ocaml.doc
   "Retrieves detailed information about a specific workflow run, including its status, execution \
    details, and task instances."]
+
+module StopWorkflowRun : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `OperationTimeoutException of operation_timeout_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (stop_workflow_run_request, stop_workflow_run_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    stop_workflow_run_request ->
+    (stop_workflow_run_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    stop_workflow_run_request ->
+    ( stop_workflow_run_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Stops a running workflow execution. This operation terminates all running tasks and prevents \
+   new tasks from starting. Amazon Managed Workflows for Apache Airflow Serverless gracefully \
+   shuts down the workflow execution by stopping task scheduling and terminating active ECS worker \
+   containers. The operation transitions the workflow run to a [STOPPING] state and then to \
+   [STOPPED] once all cleanup is complete. In-flight tasks may complete or be terminated depending \
+   on their current execution state."]
 
 module ListWorkflowRuns : sig
   type errors =
@@ -480,82 +556,6 @@ module ListWorkflowRuns : sig
 end
 [@@ocaml.doc
   "Lists all runs for a specified workflow, with optional pagination and filtering support."]
-
-module StartWorkflowRun : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (start_workflow_run_request, start_workflow_run_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    start_workflow_run_request ->
-    (start_workflow_run_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    start_workflow_run_request ->
-    ( start_workflow_run_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Starts a new execution of a workflow. This operation creates a workflow run that executes the \
-   tasks that are defined in the workflow. Amazon Managed Workflows for Apache Airflow Serverless \
-   schedules the workflow execution across its managed Airflow environment, automatically scaling \
-   ECS worker tasks based on the workload. The service handles task isolation, dependency \
-   resolution, and provides comprehensive monitoring and logging throughout the execution \
-   lifecycle."]
-
-module StopWorkflowRun : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `OperationTimeoutException of operation_timeout_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (stop_workflow_run_request, stop_workflow_run_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    stop_workflow_run_request ->
-    (stop_workflow_run_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    stop_workflow_run_request ->
-    ( stop_workflow_run_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Stops a running workflow execution. This operation terminates all running tasks and prevents \
-   new tasks from starting. Amazon Managed Workflows for Apache Airflow Serverless gracefully \
-   shuts down the workflow execution by stopping task scheduling and terminating active ECS worker \
-   containers. The operation transitions the workflow run to a [STOPPING] state and then to \
-   [STOPPED] once all cleanup is complete. In-flight tasks may complete or be terminated depending \
-   on their current execution state."]
 
 [@@@ocaml.text "{2:resource-workflowversion WorkflowVersion}"]
 

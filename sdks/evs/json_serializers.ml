@@ -68,7 +68,7 @@ let update_environment_connector_request_to_yojson (x : update_environment_conne
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]
 
 let arn_to_yojson = string_to_yojson
@@ -238,17 +238,7 @@ let disassociate_eip_from_vlan_request_to_yojson (x : disassociate_eip_from_vlan
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-    ]
-
-let delete_environment_request_to_yojson (x : delete_environment_request) =
-  assoc_to_yojson
-    [
-      ("environmentId", Some (environment_id_to_yojson x.environment_id));
-      ( "clientToken",
-        Some
-          (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]
 
 let delete_environment_host_request_to_yojson (x : delete_environment_host_request) =
@@ -259,7 +249,7 @@ let delete_environment_host_request_to_yojson (x : delete_environment_host_reque
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]
 
 let delete_environment_connector_request_to_yojson (x : delete_environment_connector_request) =
@@ -270,7 +260,7 @@ let delete_environment_connector_request_to_yojson (x : delete_environment_conne
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]
 
 let delete_entitlement_request_to_yojson (x : delete_entitlement_request) =
@@ -283,7 +273,67 @@ let delete_entitlement_request_to_yojson (x : delete_entitlement_request) =
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+    ]
+
+let create_environment_host_request_to_yojson (x : create_environment_host_request) =
+  assoc_to_yojson
+    [
+      ("esxVersion", option_to_yojson esx_version_to_yojson x.esx_version);
+      ("host", Some (host_info_for_create_to_yojson x.host));
+      ("environmentId", Some (environment_id_to_yojson x.environment_id));
+      ( "clientToken",
+        Some
+          (client_token_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+    ]
+
+let create_environment_connector_request_to_yojson (x : create_environment_connector_request) =
+  assoc_to_yojson
+    [
+      ("secretIdentifier", Some (secret_identifier_to_yojson x.secret_identifier));
+      ("applianceFqdn", Some (appliance_fqdn_to_yojson x.appliance_fqdn));
+      ("type", Some (connector_type_to_yojson x.type_));
+      ("environmentId", Some (environment_id_to_yojson x.environment_id));
+      ( "clientToken",
+        Some
+          (client_token_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+    ]
+
+let create_entitlement_request_to_yojson (x : create_entitlement_request) =
+  assoc_to_yojson
+    [
+      ("vmIds", Some (vm_id_list_to_yojson x.vm_ids));
+      ("entitlementType", Some (entitlement_type_to_yojson x.entitlement_type));
+      ("connectorId", Some (connector_id_to_yojson x.connector_id));
+      ("environmentId", Some (environment_id_to_yojson x.environment_id));
+      ( "clientToken",
+        Some
+          (client_token_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+    ]
+
+let associate_eip_to_vlan_request_to_yojson (x : associate_eip_to_vlan_request) =
+  assoc_to_yojson
+    [
+      ("allocationId", Some (allocation_id_to_yojson x.allocation_id));
+      ("vlanName", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.vlan_name));
+      ("environmentId", Some (environment_id_to_yojson x.environment_id));
+      ( "clientToken",
+        Some
+          (client_token_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+    ]
+
+let delete_environment_request_to_yojson (x : delete_environment_request) =
+  assoc_to_yojson
+    [
+      ("environmentId", Some (environment_id_to_yojson x.environment_id));
+      ( "clientToken",
+        Some
+          (client_token_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]
 
 let create_environment_request_to_yojson (x : create_environment_request) =
@@ -310,55 +360,5 @@ let create_environment_request_to_yojson (x : create_environment_request) =
       ( "clientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-    ]
-
-let create_environment_host_request_to_yojson (x : create_environment_host_request) =
-  assoc_to_yojson
-    [
-      ("esxVersion", option_to_yojson esx_version_to_yojson x.esx_version);
-      ("host", Some (host_info_for_create_to_yojson x.host));
-      ("environmentId", Some (environment_id_to_yojson x.environment_id));
-      ( "clientToken",
-        Some
-          (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-    ]
-
-let create_environment_connector_request_to_yojson (x : create_environment_connector_request) =
-  assoc_to_yojson
-    [
-      ("secretIdentifier", Some (secret_identifier_to_yojson x.secret_identifier));
-      ("applianceFqdn", Some (appliance_fqdn_to_yojson x.appliance_fqdn));
-      ("type", Some (connector_type_to_yojson x.type_));
-      ("environmentId", Some (environment_id_to_yojson x.environment_id));
-      ( "clientToken",
-        Some
-          (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-    ]
-
-let create_entitlement_request_to_yojson (x : create_entitlement_request) =
-  assoc_to_yojson
-    [
-      ("vmIds", Some (vm_id_list_to_yojson x.vm_ids));
-      ("entitlementType", Some (entitlement_type_to_yojson x.entitlement_type));
-      ("connectorId", Some (connector_id_to_yojson x.connector_id));
-      ("environmentId", Some (environment_id_to_yojson x.environment_id));
-      ( "clientToken",
-        Some
-          (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-    ]
-
-let associate_eip_to_vlan_request_to_yojson (x : associate_eip_to_vlan_request) =
-  assoc_to_yojson
-    [
-      ("allocationId", Some (allocation_id_to_yojson x.allocation_id));
-      ("vlanName", Some (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.vlan_name));
-      ("environmentId", Some (environment_id_to_yojson x.environment_id));
-      ( "clientToken",
-        Some
-          (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]

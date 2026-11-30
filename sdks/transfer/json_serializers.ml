@@ -114,7 +114,43 @@ let workflow_step_to_yojson (x : workflow_step) =
     ]
 
 let workflow_steps_to_yojson tree = list_to_yojson workflow_step_to_yojson tree
+let next_token_to_yojson = string_to_yojson
 let workflow_id_to_yojson = string_to_yojson
+let workflow_description_to_yojson = string_to_yojson
+let arn_to_yojson = string_to_yojson
+let max_results_to_yojson = int_to_yojson
+
+let list_workflows_request_to_yojson (x : list_workflows_request) =
+  assoc_to_yojson
+    [
+      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
+      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
+    ]
+
+let delete_workflow_request_to_yojson (x : delete_workflow_request) =
+  assoc_to_yojson [ ("WorkflowId", Some (workflow_id_to_yojson x.workflow_id)) ]
+
+let tag_key_to_yojson = string_to_yojson
+let tag_value_to_yojson = string_to_yojson
+
+let tag_to_yojson (x : tag) =
+  assoc_to_yojson
+    [ ("Value", Some (tag_value_to_yojson x.value)); ("Key", Some (tag_key_to_yojson x.key)) ]
+
+let tags_to_yojson tree = list_to_yojson tag_to_yojson tree
+
+let describe_workflow_request_to_yojson (x : describe_workflow_request) =
+  assoc_to_yojson [ ("WorkflowId", Some (workflow_id_to_yojson x.workflow_id)) ]
+
+let create_workflow_request_to_yojson (x : create_workflow_request) =
+  assoc_to_yojson
+    [
+      ("Tags", option_to_yojson tags_to_yojson x.tags);
+      ("OnExceptionSteps", option_to_yojson workflow_steps_to_yojson x.on_exception_steps);
+      ("Steps", Some (workflow_steps_to_yojson x.steps));
+      ("Description", option_to_yojson workflow_description_to_yojson x.description);
+    ]
+
 let role_to_yojson = string_to_yojson
 
 let workflow_detail_to_yojson (x : workflow_detail) =
@@ -136,8 +172,6 @@ let workflow_details_to_yojson (x : workflow_details) =
         option_to_yojson on_partial_upload_workflow_details_to_yojson x.on_partial_upload );
       ("OnUpload", option_to_yojson on_upload_workflow_details_to_yojson x.on_upload);
     ]
-
-let workflow_description_to_yojson = string_to_yojson
 
 let web_app_vpc_endpoint_ip_address_type_to_yojson (x : web_app_vpc_endpoint_ip_address_type) =
   match x with
@@ -169,54 +203,18 @@ let web_app_units_to_yojson (x : web_app_units) =
   | Unknown_value _ -> Stdlib.invalid_arg "web_app_units: Unknown_value has no value to serialise"
 
 let web_app_title_to_yojson = string_to_yojson
-let web_app_logo_file_to_yojson = blob_to_yojson
-let identity_center_instance_arn_to_yojson = string_to_yojson
-
-let identity_center_config_to_yojson (x : identity_center_config) =
-  assoc_to_yojson
-    [
-      ("Role", option_to_yojson role_to_yojson x.role);
-      ("InstanceArn", option_to_yojson identity_center_instance_arn_to_yojson x.instance_arn);
-    ]
-
-let web_app_identity_provider_details_to_yojson (x : web_app_identity_provider_details) =
-  match x with
-  | IdentityCenterConfig arg ->
-      assoc_to_yojson [ ("IdentityCenterConfig", Some (identity_center_config_to_yojson arg)) ]
-  | Unknown_value _ ->
-      Stdlib.invalid_arg
-        "web_app_identity_provider_details: Unknown_value has no value to serialise"
-
 let web_app_id_to_yojson = string_to_yojson
-let web_app_favicon_file_to_yojson = blob_to_yojson
-
-let web_app_endpoint_policy_to_yojson (x : web_app_endpoint_policy) =
-  match x with
-  | STANDARD -> `String "STANDARD"
-  | FIPS -> `String "FIPS"
-  | Unknown_value v -> `String v
-
-let web_app_endpoint_details_to_yojson (x : web_app_endpoint_details) =
-  match x with
-  | Vpc arg -> assoc_to_yojson [ ("Vpc", Some (web_app_vpc_config_to_yojson arg)) ]
-  | Unknown_value _ ->
-      Stdlib.invalid_arg "web_app_endpoint_details: Unknown_value has no value to serialise"
-
 let web_app_access_endpoint_to_yojson = string_to_yojson
-let vpc_lattice_resource_configuration_arn_to_yojson = string_to_yojson
-let vpc_endpoint_id_to_yojson = string_to_yojson
-let user_password_to_yojson = string_to_yojson
-let user_name_to_yojson = string_to_yojson
-let server_id_to_yojson = string_to_yojson
-let url_to_yojson = string_to_yojson
 
-let update_web_app_vpc_config_to_yojson (x : update_web_app_vpc_config) =
+let list_web_apps_request_to_yojson (x : list_web_apps_request) =
   assoc_to_yojson
     [
-      ( "IpAddressType",
-        option_to_yojson web_app_vpc_endpoint_ip_address_type_to_yojson x.ip_address_type );
-      ("SubnetIds", option_to_yojson subnet_ids_to_yojson x.subnet_ids);
+      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
+      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
     ]
+
+let delete_web_app_request_to_yojson (x : delete_web_app_request) =
+  assoc_to_yojson [ ("WebAppId", Some (web_app_id_to_yojson x.web_app_id)) ]
 
 let update_web_app_identity_center_config_to_yojson (x : update_web_app_identity_center_config) =
   assoc_to_yojson [ ("Role", option_to_yojson role_to_yojson x.role) ]
@@ -230,6 +228,14 @@ let update_web_app_identity_provider_details_to_yojson
   | Unknown_value _ ->
       Stdlib.invalid_arg
         "update_web_app_identity_provider_details: Unknown_value has no value to serialise"
+
+let update_web_app_vpc_config_to_yojson (x : update_web_app_vpc_config) =
+  assoc_to_yojson
+    [
+      ( "IpAddressType",
+        option_to_yojson web_app_vpc_endpoint_ip_address_type_to_yojson x.ip_address_type );
+      ("SubnetIds", option_to_yojson subnet_ids_to_yojson x.subnet_ids);
+    ]
 
 let update_web_app_endpoint_details_to_yojson (x : update_web_app_endpoint_details) =
   match x with
@@ -250,6 +256,59 @@ let update_web_app_request_to_yojson (x : update_web_app_request) =
       ("WebAppId", Some (web_app_id_to_yojson x.web_app_id));
     ]
 
+let identity_center_instance_arn_to_yojson = string_to_yojson
+
+let web_app_endpoint_policy_to_yojson (x : web_app_endpoint_policy) =
+  match x with
+  | STANDARD -> `String "STANDARD"
+  | FIPS -> `String "FIPS"
+  | Unknown_value v -> `String v
+
+let vpc_endpoint_id_to_yojson = string_to_yojson
+
+let describe_web_app_request_to_yojson (x : describe_web_app_request) =
+  assoc_to_yojson [ ("WebAppId", Some (web_app_id_to_yojson x.web_app_id)) ]
+
+let identity_center_config_to_yojson (x : identity_center_config) =
+  assoc_to_yojson
+    [
+      ("Role", option_to_yojson role_to_yojson x.role);
+      ("InstanceArn", option_to_yojson identity_center_instance_arn_to_yojson x.instance_arn);
+    ]
+
+let web_app_identity_provider_details_to_yojson (x : web_app_identity_provider_details) =
+  match x with
+  | IdentityCenterConfig arg ->
+      assoc_to_yojson [ ("IdentityCenterConfig", Some (identity_center_config_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg
+        "web_app_identity_provider_details: Unknown_value has no value to serialise"
+
+let web_app_endpoint_details_to_yojson (x : web_app_endpoint_details) =
+  match x with
+  | Vpc arg -> assoc_to_yojson [ ("Vpc", Some (web_app_vpc_config_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "web_app_endpoint_details: Unknown_value has no value to serialise"
+
+let create_web_app_request_to_yojson (x : create_web_app_request) =
+  assoc_to_yojson
+    [
+      ("EndpointDetails", option_to_yojson web_app_endpoint_details_to_yojson x.endpoint_details);
+      ( "WebAppEndpointPolicy",
+        option_to_yojson web_app_endpoint_policy_to_yojson x.web_app_endpoint_policy );
+      ("Tags", option_to_yojson tags_to_yojson x.tags);
+      ("WebAppUnits", option_to_yojson web_app_units_to_yojson x.web_app_units);
+      ("AccessEndpoint", option_to_yojson web_app_access_endpoint_to_yojson x.access_endpoint);
+      ( "IdentityProviderDetails",
+        Some (web_app_identity_provider_details_to_yojson x.identity_provider_details) );
+    ]
+
+let web_app_logo_file_to_yojson = blob_to_yojson
+let web_app_favicon_file_to_yojson = blob_to_yojson
+
+let delete_web_app_customization_request_to_yojson (x : delete_web_app_customization_request) =
+  assoc_to_yojson [ ("WebAppId", Some (web_app_id_to_yojson x.web_app_id)) ]
+
 let update_web_app_customization_request_to_yojson (x : update_web_app_customization_request) =
   assoc_to_yojson
     [
@@ -259,6 +318,11 @@ let update_web_app_customization_request_to_yojson (x : update_web_app_customiza
       ("WebAppId", Some (web_app_id_to_yojson x.web_app_id));
     ]
 
+let describe_web_app_customization_request_to_yojson (x : describe_web_app_customization_request) =
+  assoc_to_yojson [ ("WebAppId", Some (web_app_id_to_yojson x.web_app_id)) ]
+
+let vpc_lattice_resource_configuration_arn_to_yojson = string_to_yojson
+let server_id_to_yojson = string_to_yojson
 let home_directory_to_yojson = string_to_yojson
 
 let home_directory_type_to_yojson (x : home_directory_type) =
@@ -266,6 +330,23 @@ let home_directory_type_to_yojson (x : home_directory_type) =
   | LOGICAL -> `String "LOGICAL"
   | PATH -> `String "PATH"
   | Unknown_value v -> `String v
+
+let user_name_to_yojson = string_to_yojson
+
+let list_users_request_to_yojson (x : list_users_request) =
+  assoc_to_yojson
+    [
+      ("ServerId", Some (server_id_to_yojson x.server_id));
+      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
+      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
+    ]
+
+let delete_user_request_to_yojson (x : delete_user_request) =
+  assoc_to_yojson
+    [
+      ("UserName", Some (user_name_to_yojson x.user_name));
+      ("ServerId", Some (server_id_to_yojson x.server_id));
+    ]
 
 let map_entry_to_yojson = string_to_yojson
 let map_target_to_yojson = string_to_yojson
@@ -311,6 +392,34 @@ let update_user_request_to_yojson (x : update_user_request) =
       ("HomeDirectory", option_to_yojson home_directory_to_yojson x.home_directory);
     ]
 
+let ssh_public_key_body_to_yojson = string_to_yojson
+let ssh_public_key_id_to_yojson = string_to_yojson
+
+let describe_user_request_to_yojson (x : describe_user_request) =
+  assoc_to_yojson
+    [
+      ("UserName", Some (user_name_to_yojson x.user_name));
+      ("ServerId", Some (server_id_to_yojson x.server_id));
+    ]
+
+let create_user_request_to_yojson (x : create_user_request) =
+  assoc_to_yojson
+    [
+      ("UserName", Some (user_name_to_yojson x.user_name));
+      ("Tags", option_to_yojson tags_to_yojson x.tags);
+      ("SshPublicKeyBody", option_to_yojson ssh_public_key_body_to_yojson x.ssh_public_key_body);
+      ("ServerId", Some (server_id_to_yojson x.server_id));
+      ("Role", Some (role_to_yojson x.role));
+      ("PosixProfile", option_to_yojson posix_profile_to_yojson x.posix_profile);
+      ("Policy", option_to_yojson policy_to_yojson x.policy);
+      ( "HomeDirectoryMappings",
+        option_to_yojson home_directory_mappings_to_yojson x.home_directory_mappings );
+      ("HomeDirectoryType", option_to_yojson home_directory_type_to_yojson x.home_directory_type);
+      ("HomeDirectory", option_to_yojson home_directory_to_yojson x.home_directory);
+    ]
+
+let user_password_to_yojson = string_to_yojson
+let url_to_yojson = string_to_yojson
 let certificate_to_yojson = string_to_yojson
 let passive_ip_to_yojson = string_to_yojson
 
@@ -400,7 +509,6 @@ let protocol_to_yojson (x : protocol) =
 
 let protocols_to_yojson tree = list_to_yojson protocol_to_yojson tree
 let security_policy_name_to_yojson = string_to_yojson
-let arn_to_yojson = string_to_yojson
 let structured_log_destinations_to_yojson tree = list_to_yojson arn_to_yojson tree
 
 let directory_listing_optimization_to_yojson (x : directory_listing_optimization) =
@@ -698,12 +806,208 @@ let update_access_request_to_yojson (x : update_access_request) =
       ("HomeDirectory", option_to_yojson home_directory_to_yojson x.home_directory);
     ]
 
-let tag_key_to_yojson = string_to_yojson
 let tag_keys_to_yojson tree = list_to_yojson tag_key_to_yojson tree
 
 let untag_resource_request_to_yojson (x : untag_resource_request) =
   assoc_to_yojson
     [ ("TagKeys", Some (tag_keys_to_yojson x.tag_keys)); ("Arn", Some (arn_to_yojson x.arn)) ]
+
+let domain_to_yojson (x : domain) =
+  match x with EFS -> `String "EFS" | S3 -> `String "S3" | Unknown_value v -> `String v
+
+let list_servers_request_to_yojson (x : list_servers_request) =
+  assoc_to_yojson
+    [
+      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
+      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
+    ]
+
+let delete_server_request_to_yojson (x : delete_server_request) =
+  assoc_to_yojson [ ("ServerId", Some (server_id_to_yojson x.server_id)) ]
+
+let describe_server_request_to_yojson (x : describe_server_request) =
+  assoc_to_yojson [ ("ServerId", Some (server_id_to_yojson x.server_id)) ]
+
+let create_server_request_to_yojson (x : create_server_request) =
+  assoc_to_yojson
+    [
+      ("IpAddressType", option_to_yojson ip_address_type_to_yojson x.ip_address_type);
+      ("S3StorageOptions", option_to_yojson s3_storage_options_to_yojson x.s3_storage_options);
+      ( "StructuredLogDestinations",
+        option_to_yojson structured_log_destinations_to_yojson x.structured_log_destinations );
+      ("WorkflowDetails", option_to_yojson workflow_details_to_yojson x.workflow_details);
+      ("Tags", option_to_yojson tags_to_yojson x.tags);
+      ("SecurityPolicyName", option_to_yojson security_policy_name_to_yojson x.security_policy_name);
+      ("ProtocolDetails", option_to_yojson protocol_details_to_yojson x.protocol_details);
+      ("Protocols", option_to_yojson protocols_to_yojson x.protocols);
+      ( "PreAuthenticationLoginBanner",
+        option_to_yojson pre_authentication_login_banner_to_yojson x.pre_authentication_login_banner
+      );
+      ( "PostAuthenticationLoginBanner",
+        option_to_yojson post_authentication_login_banner_to_yojson
+          x.post_authentication_login_banner );
+      ("LoggingRole", option_to_yojson nullable_role_to_yojson x.logging_role);
+      ( "IdentityProviderType",
+        option_to_yojson identity_provider_type_to_yojson x.identity_provider_type );
+      ( "IdentityProviderDetails",
+        option_to_yojson identity_provider_details_to_yojson x.identity_provider_details );
+      ("HostKey", option_to_yojson host_key_to_yojson x.host_key);
+      ("EndpointType", option_to_yojson endpoint_type_to_yojson x.endpoint_type);
+      ("EndpointDetails", option_to_yojson endpoint_details_to_yojson x.endpoint_details);
+      ("Domain", option_to_yojson domain_to_yojson x.domain);
+      ("Certificate", option_to_yojson certificate_to_yojson x.certificate);
+    ]
+
+let as2_id_to_yojson = string_to_yojson
+
+let profile_type_to_yojson (x : profile_type) =
+  match x with
+  | PARTNER -> `String "PARTNER"
+  | LOCAL -> `String "LOCAL"
+  | Unknown_value v -> `String v
+
+let list_profiles_request_to_yojson (x : list_profiles_request) =
+  assoc_to_yojson
+    [
+      ("ProfileType", option_to_yojson profile_type_to_yojson x.profile_type);
+      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
+      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
+    ]
+
+let delete_profile_request_to_yojson (x : delete_profile_request) =
+  assoc_to_yojson [ ("ProfileId", Some (profile_id_to_yojson x.profile_id)) ]
+
+let describe_profile_request_to_yojson (x : describe_profile_request) =
+  assoc_to_yojson [ ("ProfileId", Some (profile_id_to_yojson x.profile_id)) ]
+
+let create_profile_request_to_yojson (x : create_profile_request) =
+  assoc_to_yojson
+    [
+      ("Tags", option_to_yojson tags_to_yojson x.tags);
+      ("CertificateIds", option_to_yojson certificate_ids_to_yojson x.certificate_ids);
+      ("ProfileType", Some (profile_type_to_yojson x.profile_type));
+      ("As2Id", Some (as2_id_to_yojson x.as2_id));
+    ]
+
+let list_connectors_request_to_yojson (x : list_connectors_request) =
+  assoc_to_yojson
+    [
+      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
+      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
+    ]
+
+let delete_connector_request_to_yojson (x : delete_connector_request) =
+  assoc_to_yojson [ ("ConnectorId", Some (connector_id_to_yojson x.connector_id)) ]
+
+let describe_connector_request_to_yojson (x : describe_connector_request) =
+  assoc_to_yojson [ ("ConnectorId", Some (connector_id_to_yojson x.connector_id)) ]
+
+let connector_vpc_lattice_egress_config_to_yojson (x : connector_vpc_lattice_egress_config) =
+  assoc_to_yojson
+    [
+      ("PortNumber", option_to_yojson sftp_port_to_yojson x.port_number);
+      ( "ResourceConfigurationArn",
+        Some (vpc_lattice_resource_configuration_arn_to_yojson x.resource_configuration_arn) );
+    ]
+
+let connector_egress_config_to_yojson (x : connector_egress_config) =
+  match x with
+  | VpcLattice arg ->
+      assoc_to_yojson [ ("VpcLattice", Some (connector_vpc_lattice_egress_config_to_yojson arg)) ]
+  | Unknown_value _ ->
+      Stdlib.invalid_arg "connector_egress_config: Unknown_value has no value to serialise"
+
+let create_connector_request_to_yojson (x : create_connector_request) =
+  assoc_to_yojson
+    [
+      ("IpAddressType", option_to_yojson connectors_ip_address_type_to_yojson x.ip_address_type);
+      ("EgressConfig", option_to_yojson connector_egress_config_to_yojson x.egress_config);
+      ( "SecurityPolicyName",
+        option_to_yojson connector_security_policy_name_to_yojson x.security_policy_name );
+      ("SftpConfig", option_to_yojson sftp_connector_config_to_yojson x.sftp_config);
+      ("Tags", option_to_yojson tags_to_yojson x.tags);
+      ("LoggingRole", option_to_yojson role_to_yojson x.logging_role);
+      ("AccessRole", Some (role_to_yojson x.access_role));
+      ("As2Config", option_to_yojson as2_connector_config_to_yojson x.as2_config);
+      ("Url", option_to_yojson url_to_yojson x.url);
+    ]
+
+let certificate_usage_type_to_yojson (x : certificate_usage_type) =
+  match x with
+  | TLS -> `String "TLS"
+  | ENCRYPTION -> `String "ENCRYPTION"
+  | SIGNING -> `String "SIGNING"
+  | Unknown_value v -> `String v
+
+let list_certificates_request_to_yojson (x : list_certificates_request) =
+  assoc_to_yojson
+    [
+      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
+      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
+    ]
+
+let delete_certificate_request_to_yojson (x : delete_certificate_request) =
+  assoc_to_yojson [ ("CertificateId", Some (certificate_id_to_yojson x.certificate_id)) ]
+
+let certificate_body_type_to_yojson = string_to_yojson
+let certificate_chain_type_to_yojson = string_to_yojson
+
+let describe_certificate_request_to_yojson (x : describe_certificate_request) =
+  assoc_to_yojson [ ("CertificateId", Some (certificate_id_to_yojson x.certificate_id)) ]
+
+let private_key_type_to_yojson = string_to_yojson
+
+let import_certificate_request_to_yojson (x : import_certificate_request) =
+  assoc_to_yojson
+    [
+      ("Tags", option_to_yojson tags_to_yojson x.tags);
+      ("Description", option_to_yojson description_to_yojson x.description);
+      ("InactiveDate", option_to_yojson cert_date_to_yojson x.inactive_date);
+      ("ActiveDate", option_to_yojson cert_date_to_yojson x.active_date);
+      ("PrivateKey", option_to_yojson private_key_type_to_yojson x.private_key);
+      ("CertificateChain", option_to_yojson certificate_chain_type_to_yojson x.certificate_chain);
+      ("Certificate", Some (certificate_body_type_to_yojson x.certificate));
+      ("Usage", Some (certificate_usage_type_to_yojson x.usage));
+    ]
+
+let list_agreements_request_to_yojson (x : list_agreements_request) =
+  assoc_to_yojson
+    [
+      ("ServerId", Some (server_id_to_yojson x.server_id));
+      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
+      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
+    ]
+
+let delete_agreement_request_to_yojson (x : delete_agreement_request) =
+  assoc_to_yojson
+    [
+      ("ServerId", Some (server_id_to_yojson x.server_id));
+      ("AgreementId", Some (agreement_id_to_yojson x.agreement_id));
+    ]
+
+let describe_agreement_request_to_yojson (x : describe_agreement_request) =
+  assoc_to_yojson
+    [
+      ("ServerId", Some (server_id_to_yojson x.server_id));
+      ("AgreementId", Some (agreement_id_to_yojson x.agreement_id));
+    ]
+
+let create_agreement_request_to_yojson (x : create_agreement_request) =
+  assoc_to_yojson
+    [
+      ("CustomDirectories", option_to_yojson custom_directories_type_to_yojson x.custom_directories);
+      ( "EnforceMessageSigning",
+        option_to_yojson enforce_message_signing_type_to_yojson x.enforce_message_signing );
+      ("PreserveFilename", option_to_yojson preserve_filename_type_to_yojson x.preserve_filename);
+      ("Tags", option_to_yojson tags_to_yojson x.tags);
+      ("Status", option_to_yojson agreement_status_type_to_yojson x.status);
+      ("AccessRole", Some (role_to_yojson x.access_role));
+      ("BaseDirectory", option_to_yojson home_directory_to_yojson x.base_directory);
+      ("PartnerProfileId", Some (profile_id_to_yojson x.partner_profile_id));
+      ("LocalProfileId", Some (profile_id_to_yojson x.local_profile_id));
+      ("ServerId", Some (server_id_to_yojson x.server_id));
+      ("Description", option_to_yojson description_to_yojson x.description);
+    ]
 
 let source_ip_to_yojson = string_to_yojson
 
@@ -719,14 +1023,6 @@ let test_identity_provider_request_to_yojson (x : test_identity_provider_request
 
 let test_connection_request_to_yojson (x : test_connection_request) =
   assoc_to_yojson [ ("ConnectorId", Some (connector_id_to_yojson x.connector_id)) ]
-
-let tag_value_to_yojson = string_to_yojson
-
-let tag_to_yojson (x : tag) =
-  assoc_to_yojson
-    [ ("Value", Some (tag_value_to_yojson x.value)); ("Key", Some (tag_key_to_yojson x.key)) ]
-
-let tags_to_yojson tree = list_to_yojson tag_to_yojson tree
 
 let tag_resource_request_to_yojson (x : tag_resource_request) =
   assoc_to_yojson [ ("Tags", Some (tags_to_yojson x.tags)); ("Arn", Some (arn_to_yojson x.arn)) ]
@@ -808,9 +1104,6 @@ let send_workflow_step_state_request_to_yojson (x : send_workflow_step_state_req
       ("WorkflowId", Some (workflow_id_to_yojson x.workflow_id));
     ]
 
-let next_token_to_yojson = string_to_yojson
-let max_results_to_yojson = int_to_yojson
-
 let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
   assoc_to_yojson
     [
@@ -858,9 +1151,6 @@ let list_accesses_request_to_yojson (x : list_accesses_request) =
       ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
       ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
     ]
-
-let ssh_public_key_id_to_yojson = string_to_yojson
-let ssh_public_key_body_to_yojson = string_to_yojson
 
 let import_ssh_public_key_request_to_yojson (x : import_ssh_public_key_request) =
   assoc_to_yojson
@@ -938,293 +1228,4 @@ let create_access_request_to_yojson (x : create_access_request) =
         option_to_yojson home_directory_mappings_to_yojson x.home_directory_mappings );
       ("HomeDirectoryType", option_to_yojson home_directory_type_to_yojson x.home_directory_type);
       ("HomeDirectory", option_to_yojson home_directory_to_yojson x.home_directory);
-    ]
-
-let profile_type_to_yojson (x : profile_type) =
-  match x with
-  | PARTNER -> `String "PARTNER"
-  | LOCAL -> `String "LOCAL"
-  | Unknown_value v -> `String v
-
-let private_key_type_to_yojson = string_to_yojson
-
-let domain_to_yojson (x : domain) =
-  match x with EFS -> `String "EFS" | S3 -> `String "S3" | Unknown_value v -> `String v
-
-let as2_id_to_yojson = string_to_yojson
-
-let certificate_usage_type_to_yojson (x : certificate_usage_type) =
-  match x with
-  | TLS -> `String "TLS"
-  | ENCRYPTION -> `String "ENCRYPTION"
-  | SIGNING -> `String "SIGNING"
-  | Unknown_value v -> `String v
-
-let list_workflows_request_to_yojson (x : list_workflows_request) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
-    ]
-
-let list_web_apps_request_to_yojson (x : list_web_apps_request) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
-    ]
-
-let list_users_request_to_yojson (x : list_users_request) =
-  assoc_to_yojson
-    [
-      ("ServerId", Some (server_id_to_yojson x.server_id));
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
-    ]
-
-let list_servers_request_to_yojson (x : list_servers_request) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
-    ]
-
-let list_profiles_request_to_yojson (x : list_profiles_request) =
-  assoc_to_yojson
-    [
-      ("ProfileType", option_to_yojson profile_type_to_yojson x.profile_type);
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
-    ]
-
-let list_connectors_request_to_yojson (x : list_connectors_request) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
-    ]
-
-let list_certificates_request_to_yojson (x : list_certificates_request) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
-    ]
-
-let list_agreements_request_to_yojson (x : list_agreements_request) =
-  assoc_to_yojson
-    [
-      ("ServerId", Some (server_id_to_yojson x.server_id));
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("MaxResults", option_to_yojson max_results_to_yojson x.max_results);
-    ]
-
-let certificate_body_type_to_yojson = string_to_yojson
-let certificate_chain_type_to_yojson = string_to_yojson
-
-let import_certificate_request_to_yojson (x : import_certificate_request) =
-  assoc_to_yojson
-    [
-      ("Tags", option_to_yojson tags_to_yojson x.tags);
-      ("Description", option_to_yojson description_to_yojson x.description);
-      ("InactiveDate", option_to_yojson cert_date_to_yojson x.inactive_date);
-      ("ActiveDate", option_to_yojson cert_date_to_yojson x.active_date);
-      ("PrivateKey", option_to_yojson private_key_type_to_yojson x.private_key);
-      ("CertificateChain", option_to_yojson certificate_chain_type_to_yojson x.certificate_chain);
-      ("Certificate", Some (certificate_body_type_to_yojson x.certificate));
-      ("Usage", Some (certificate_usage_type_to_yojson x.usage));
-    ]
-
-let describe_workflow_request_to_yojson (x : describe_workflow_request) =
-  assoc_to_yojson [ ("WorkflowId", Some (workflow_id_to_yojson x.workflow_id)) ]
-
-let describe_web_app_request_to_yojson (x : describe_web_app_request) =
-  assoc_to_yojson [ ("WebAppId", Some (web_app_id_to_yojson x.web_app_id)) ]
-
-let describe_web_app_customization_request_to_yojson (x : describe_web_app_customization_request) =
-  assoc_to_yojson [ ("WebAppId", Some (web_app_id_to_yojson x.web_app_id)) ]
-
-let describe_user_request_to_yojson (x : describe_user_request) =
-  assoc_to_yojson
-    [
-      ("UserName", Some (user_name_to_yojson x.user_name));
-      ("ServerId", Some (server_id_to_yojson x.server_id));
-    ]
-
-let describe_server_request_to_yojson (x : describe_server_request) =
-  assoc_to_yojson [ ("ServerId", Some (server_id_to_yojson x.server_id)) ]
-
-let describe_profile_request_to_yojson (x : describe_profile_request) =
-  assoc_to_yojson [ ("ProfileId", Some (profile_id_to_yojson x.profile_id)) ]
-
-let describe_connector_request_to_yojson (x : describe_connector_request) =
-  assoc_to_yojson [ ("ConnectorId", Some (connector_id_to_yojson x.connector_id)) ]
-
-let describe_certificate_request_to_yojson (x : describe_certificate_request) =
-  assoc_to_yojson [ ("CertificateId", Some (certificate_id_to_yojson x.certificate_id)) ]
-
-let describe_agreement_request_to_yojson (x : describe_agreement_request) =
-  assoc_to_yojson
-    [
-      ("ServerId", Some (server_id_to_yojson x.server_id));
-      ("AgreementId", Some (agreement_id_to_yojson x.agreement_id));
-    ]
-
-let delete_workflow_request_to_yojson (x : delete_workflow_request) =
-  assoc_to_yojson [ ("WorkflowId", Some (workflow_id_to_yojson x.workflow_id)) ]
-
-let delete_web_app_request_to_yojson (x : delete_web_app_request) =
-  assoc_to_yojson [ ("WebAppId", Some (web_app_id_to_yojson x.web_app_id)) ]
-
-let delete_web_app_customization_request_to_yojson (x : delete_web_app_customization_request) =
-  assoc_to_yojson [ ("WebAppId", Some (web_app_id_to_yojson x.web_app_id)) ]
-
-let delete_user_request_to_yojson (x : delete_user_request) =
-  assoc_to_yojson
-    [
-      ("UserName", Some (user_name_to_yojson x.user_name));
-      ("ServerId", Some (server_id_to_yojson x.server_id));
-    ]
-
-let delete_server_request_to_yojson (x : delete_server_request) =
-  assoc_to_yojson [ ("ServerId", Some (server_id_to_yojson x.server_id)) ]
-
-let delete_profile_request_to_yojson (x : delete_profile_request) =
-  assoc_to_yojson [ ("ProfileId", Some (profile_id_to_yojson x.profile_id)) ]
-
-let delete_connector_request_to_yojson (x : delete_connector_request) =
-  assoc_to_yojson [ ("ConnectorId", Some (connector_id_to_yojson x.connector_id)) ]
-
-let delete_certificate_request_to_yojson (x : delete_certificate_request) =
-  assoc_to_yojson [ ("CertificateId", Some (certificate_id_to_yojson x.certificate_id)) ]
-
-let delete_agreement_request_to_yojson (x : delete_agreement_request) =
-  assoc_to_yojson
-    [
-      ("ServerId", Some (server_id_to_yojson x.server_id));
-      ("AgreementId", Some (agreement_id_to_yojson x.agreement_id));
-    ]
-
-let create_workflow_request_to_yojson (x : create_workflow_request) =
-  assoc_to_yojson
-    [
-      ("Tags", option_to_yojson tags_to_yojson x.tags);
-      ("OnExceptionSteps", option_to_yojson workflow_steps_to_yojson x.on_exception_steps);
-      ("Steps", Some (workflow_steps_to_yojson x.steps));
-      ("Description", option_to_yojson workflow_description_to_yojson x.description);
-    ]
-
-let create_web_app_request_to_yojson (x : create_web_app_request) =
-  assoc_to_yojson
-    [
-      ("EndpointDetails", option_to_yojson web_app_endpoint_details_to_yojson x.endpoint_details);
-      ( "WebAppEndpointPolicy",
-        option_to_yojson web_app_endpoint_policy_to_yojson x.web_app_endpoint_policy );
-      ("Tags", option_to_yojson tags_to_yojson x.tags);
-      ("WebAppUnits", option_to_yojson web_app_units_to_yojson x.web_app_units);
-      ("AccessEndpoint", option_to_yojson web_app_access_endpoint_to_yojson x.access_endpoint);
-      ( "IdentityProviderDetails",
-        Some (web_app_identity_provider_details_to_yojson x.identity_provider_details) );
-    ]
-
-let create_user_request_to_yojson (x : create_user_request) =
-  assoc_to_yojson
-    [
-      ("UserName", Some (user_name_to_yojson x.user_name));
-      ("Tags", option_to_yojson tags_to_yojson x.tags);
-      ("SshPublicKeyBody", option_to_yojson ssh_public_key_body_to_yojson x.ssh_public_key_body);
-      ("ServerId", Some (server_id_to_yojson x.server_id));
-      ("Role", Some (role_to_yojson x.role));
-      ("PosixProfile", option_to_yojson posix_profile_to_yojson x.posix_profile);
-      ("Policy", option_to_yojson policy_to_yojson x.policy);
-      ( "HomeDirectoryMappings",
-        option_to_yojson home_directory_mappings_to_yojson x.home_directory_mappings );
-      ("HomeDirectoryType", option_to_yojson home_directory_type_to_yojson x.home_directory_type);
-      ("HomeDirectory", option_to_yojson home_directory_to_yojson x.home_directory);
-    ]
-
-let create_server_request_to_yojson (x : create_server_request) =
-  assoc_to_yojson
-    [
-      ("IpAddressType", option_to_yojson ip_address_type_to_yojson x.ip_address_type);
-      ("S3StorageOptions", option_to_yojson s3_storage_options_to_yojson x.s3_storage_options);
-      ( "StructuredLogDestinations",
-        option_to_yojson structured_log_destinations_to_yojson x.structured_log_destinations );
-      ("WorkflowDetails", option_to_yojson workflow_details_to_yojson x.workflow_details);
-      ("Tags", option_to_yojson tags_to_yojson x.tags);
-      ("SecurityPolicyName", option_to_yojson security_policy_name_to_yojson x.security_policy_name);
-      ("ProtocolDetails", option_to_yojson protocol_details_to_yojson x.protocol_details);
-      ("Protocols", option_to_yojson protocols_to_yojson x.protocols);
-      ( "PreAuthenticationLoginBanner",
-        option_to_yojson pre_authentication_login_banner_to_yojson x.pre_authentication_login_banner
-      );
-      ( "PostAuthenticationLoginBanner",
-        option_to_yojson post_authentication_login_banner_to_yojson
-          x.post_authentication_login_banner );
-      ("LoggingRole", option_to_yojson nullable_role_to_yojson x.logging_role);
-      ( "IdentityProviderType",
-        option_to_yojson identity_provider_type_to_yojson x.identity_provider_type );
-      ( "IdentityProviderDetails",
-        option_to_yojson identity_provider_details_to_yojson x.identity_provider_details );
-      ("HostKey", option_to_yojson host_key_to_yojson x.host_key);
-      ("EndpointType", option_to_yojson endpoint_type_to_yojson x.endpoint_type);
-      ("EndpointDetails", option_to_yojson endpoint_details_to_yojson x.endpoint_details);
-      ("Domain", option_to_yojson domain_to_yojson x.domain);
-      ("Certificate", option_to_yojson certificate_to_yojson x.certificate);
-    ]
-
-let create_profile_request_to_yojson (x : create_profile_request) =
-  assoc_to_yojson
-    [
-      ("Tags", option_to_yojson tags_to_yojson x.tags);
-      ("CertificateIds", option_to_yojson certificate_ids_to_yojson x.certificate_ids);
-      ("ProfileType", Some (profile_type_to_yojson x.profile_type));
-      ("As2Id", Some (as2_id_to_yojson x.as2_id));
-    ]
-
-let connector_vpc_lattice_egress_config_to_yojson (x : connector_vpc_lattice_egress_config) =
-  assoc_to_yojson
-    [
-      ("PortNumber", option_to_yojson sftp_port_to_yojson x.port_number);
-      ( "ResourceConfigurationArn",
-        Some (vpc_lattice_resource_configuration_arn_to_yojson x.resource_configuration_arn) );
-    ]
-
-let connector_egress_config_to_yojson (x : connector_egress_config) =
-  match x with
-  | VpcLattice arg ->
-      assoc_to_yojson [ ("VpcLattice", Some (connector_vpc_lattice_egress_config_to_yojson arg)) ]
-  | Unknown_value _ ->
-      Stdlib.invalid_arg "connector_egress_config: Unknown_value has no value to serialise"
-
-let create_connector_request_to_yojson (x : create_connector_request) =
-  assoc_to_yojson
-    [
-      ("IpAddressType", option_to_yojson connectors_ip_address_type_to_yojson x.ip_address_type);
-      ("EgressConfig", option_to_yojson connector_egress_config_to_yojson x.egress_config);
-      ( "SecurityPolicyName",
-        option_to_yojson connector_security_policy_name_to_yojson x.security_policy_name );
-      ("SftpConfig", option_to_yojson sftp_connector_config_to_yojson x.sftp_config);
-      ("Tags", option_to_yojson tags_to_yojson x.tags);
-      ("LoggingRole", option_to_yojson role_to_yojson x.logging_role);
-      ("AccessRole", Some (role_to_yojson x.access_role));
-      ("As2Config", option_to_yojson as2_connector_config_to_yojson x.as2_config);
-      ("Url", option_to_yojson url_to_yojson x.url);
-    ]
-
-let create_agreement_request_to_yojson (x : create_agreement_request) =
-  assoc_to_yojson
-    [
-      ("CustomDirectories", option_to_yojson custom_directories_type_to_yojson x.custom_directories);
-      ( "EnforceMessageSigning",
-        option_to_yojson enforce_message_signing_type_to_yojson x.enforce_message_signing );
-      ("PreserveFilename", option_to_yojson preserve_filename_type_to_yojson x.preserve_filename);
-      ("Tags", option_to_yojson tags_to_yojson x.tags);
-      ("Status", option_to_yojson agreement_status_type_to_yojson x.status);
-      ("AccessRole", Some (role_to_yojson x.access_role));
-      ("BaseDirectory", option_to_yojson home_directory_to_yojson x.base_directory);
-      ("PartnerProfileId", Some (profile_id_to_yojson x.partner_profile_id));
-      ("LocalProfileId", Some (profile_id_to_yojson x.local_profile_id));
-      ("ServerId", Some (server_id_to_yojson x.server_id));
-      ("Description", option_to_yojson description_to_yojson x.description);
     ]

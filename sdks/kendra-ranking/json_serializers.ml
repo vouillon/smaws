@@ -108,7 +108,7 @@ let create_rescore_execution_plan_request_to_yojson (x : create_rescore_executio
       ( "ClientToken",
         Some
           (client_token_name_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Tags", option_to_yojson tag_list_to_yojson x.tags);
       ("CapacityUnits", option_to_yojson capacity_units_configuration_to_yojson x.capacity_units);
       ("Description", option_to_yojson description_to_yojson x.description);

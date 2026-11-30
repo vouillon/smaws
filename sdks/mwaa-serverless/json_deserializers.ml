@@ -61,6 +61,99 @@ let workflow_version_summary_of_yojson tree path =
 let workflow_version_summaries_of_yojson tree path =
   list_of_yojson workflow_version_summary_of_yojson tree path
 
+let error_message_of_yojson = string_of_yojson
+
+let validation_exception_reason_of_yojson (tree : t) path =
+  ((match tree with
+    | `String "other" -> OTHER
+    | `String "fieldValidationFailed" -> FIELD_VALIDATION_FAILED
+    | `String "cannotParse" -> CANNOT_PARSE
+    | `String "unknownOperation" -> UNKNOWN_OPERATION
+    | `String value -> Unknown_value value
+    | _ -> raise (deserialize_wrong_type_error path "ValidationExceptionReason")
+     : validation_exception_reason)
+    : validation_exception_reason)
+
+let validation_exception_field_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     message = value_for_key_or ~default:"" error_message_of_yojson "Message" _list path;
+     name =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Name"
+         _list path;
+   }
+    : validation_exception_field)
+
+let validation_exception_fields_of_yojson tree path =
+  list_of_yojson validation_exception_field_of_yojson tree path
+
+let validation_exception_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     field_list =
+       option_of_yojson (value_for_key validation_exception_fields_of_yojson "FieldList") _list path;
+     reason =
+       value_for_key_or
+         ~default:(Unknown_value "" : validation_exception_reason)
+         validation_exception_reason_of_yojson "Reason" _list path;
+     message = value_for_key_or ~default:"" error_message_of_yojson "Message" _list path;
+   }
+    : validation_exception)
+
+let throttling_exception_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     retry_after_seconds =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "RetryAfterSeconds")
+         _list path;
+     quota_code =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "QuotaCode" _list path;
+     service_code =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ServiceCode" _list path;
+     message = value_for_key_or ~default:"" error_message_of_yojson "Message" _list path;
+   }
+    : throttling_exception)
+
+let operation_timeout_exception_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ message = option_of_yojson (value_for_key error_message_of_yojson "Message") _list path }
+    : operation_timeout_exception)
+
+let internal_server_exception_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     retry_after_seconds =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "RetryAfterSeconds")
+         _list path;
+     message = value_for_key_or ~default:"" error_message_of_yojson "Message" _list path;
+   }
+    : internal_server_exception)
+
+let access_denied_exception_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ message = value_for_key_or ~default:"" error_message_of_yojson "Message" _list path }
+    : access_denied_exception)
+
+let list_workflow_versions_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "NextToken")
+         _list path;
+     workflow_versions =
+       option_of_yojson
+         (value_for_key workflow_version_summaries_of_yojson "WorkflowVersions")
+         _list path;
+   }
+    : list_workflow_versions_response)
+
 let name_string_of_yojson = string_of_yojson
 let description_string_of_yojson = string_of_yojson
 
@@ -146,6 +239,46 @@ let workflow_run_summary_of_yojson tree path =
 let workflow_run_summaries_of_yojson tree path =
   list_of_yojson workflow_run_summary_of_yojson tree path
 
+let list_workflow_runs_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "NextToken")
+         _list path;
+     workflow_runs =
+       option_of_yojson (value_for_key workflow_run_summaries_of_yojson "WorkflowRuns") _list path;
+   }
+    : list_workflow_runs_response)
+
+let resource_not_found_exception_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     resource_type =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ResourceType" _list path;
+     resource_id =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ResourceId" _list path;
+     message = value_for_key_or ~default:"" error_message_of_yojson "Message" _list path;
+   }
+    : resource_not_found_exception)
+
+let stop_workflow_run_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     status = option_of_yojson (value_for_key workflow_run_status_of_yojson "Status") _list path;
+     run_id = option_of_yojson (value_for_key id_string_of_yojson "RunId") _list path;
+     workflow_version =
+       option_of_yojson (value_for_key version_id_of_yojson "WorkflowVersion") _list path;
+     workflow_arn = option_of_yojson (value_for_key workflow_arn_of_yojson "WorkflowArn") _list path;
+   }
+    : stop_workflow_run_response)
+
+let object_map_of_yojson tree path =
+  map_of_yojson Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+    Smaws_Lib.Smithy_api.Json_deserializers.document_of_yojson tree path
+
 let task_instance_ids_of_yojson tree path = list_of_yojson id_string_of_yojson tree path
 
 let workflow_run_detail_of_yojson tree path =
@@ -175,47 +308,84 @@ let workflow_run_detail_of_yojson tree path =
    }
     : workflow_run_detail)
 
+let get_workflow_run_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     run_detail =
+       option_of_yojson (value_for_key workflow_run_detail_of_yojson "RunDetail") _list path;
+     override_parameters =
+       option_of_yojson (value_for_key object_map_of_yojson "OverrideParameters") _list path;
+     run_type = option_of_yojson (value_for_key run_type_of_yojson "RunType") _list path;
+     run_id = option_of_yojson (value_for_key id_string_of_yojson "RunId") _list path;
+     workflow_version =
+       option_of_yojson (value_for_key version_id_of_yojson "WorkflowVersion") _list path;
+     workflow_arn = option_of_yojson (value_for_key workflow_arn_of_yojson "WorkflowArn") _list path;
+   }
+    : get_workflow_run_response)
+
+let service_quota_exceeded_exception_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     quota_code =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "QuotaCode" _list path;
+     service_code =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ServiceCode" _list path;
+     resource_type =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ResourceType" _list path;
+     resource_id =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ResourceId" _list path;
+     message = value_for_key_or ~default:"" error_message_of_yojson "Message" _list path;
+   }
+    : service_quota_exceeded_exception)
+
+let conflict_exception_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     resource_type =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ResourceType" _list path;
+     resource_id =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ResourceId" _list path;
+     message = value_for_key_or ~default:"" error_message_of_yojson "Message" _list path;
+   }
+    : conflict_exception)
+
+let start_workflow_run_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     started_at = option_of_yojson (value_for_key timestamp_value_of_yojson "StartedAt") _list path;
+     status = option_of_yojson (value_for_key workflow_run_status_of_yojson "Status") _list path;
+     run_id = option_of_yojson (value_for_key id_string_of_yojson "RunId") _list path;
+   }
+    : start_workflow_run_response)
+
+let list_workflows_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "NextToken")
+         _list path;
+     workflows = value_for_key_or ~default:[] workflow_summaries_of_yojson "Workflows" _list path;
+   }
+    : list_workflows_response)
+
+let delete_workflow_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     workflow_version =
+       option_of_yojson (value_for_key workflow_version_of_yojson "WorkflowVersion") _list path;
+     workflow_arn = value_for_key_or ~default:"" workflow_arn_of_yojson "WorkflowArn" _list path;
+   }
+    : delete_workflow_response)
+
 let warning_messages_of_yojson tree path =
   list_of_yojson Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson tree path
-
-let validation_exception_reason_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "other" -> OTHER
-    | `String "fieldValidationFailed" -> FIELD_VALIDATION_FAILED
-    | `String "cannotParse" -> CANNOT_PARSE
-    | `String "unknownOperation" -> UNKNOWN_OPERATION
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ValidationExceptionReason")
-     : validation_exception_reason)
-    : validation_exception_reason)
-
-let error_message_of_yojson = string_of_yojson
-
-let validation_exception_field_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     message = value_for_key_or ~default:"" error_message_of_yojson "Message" _list path;
-     name =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Name"
-         _list path;
-   }
-    : validation_exception_field)
-
-let validation_exception_fields_of_yojson tree path =
-  list_of_yojson validation_exception_field_of_yojson tree path
-
-let validation_exception_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     field_list =
-       option_of_yojson (value_for_key validation_exception_fields_of_yojson "FieldList") _list path;
-     reason =
-       value_for_key_or
-         ~default:(Unknown_value "" : validation_exception_reason)
-         validation_exception_reason_of_yojson "Reason" _list path;
-     message = value_for_key_or ~default:"" error_message_of_yojson "Message" _list path;
-   }
-    : validation_exception)
 
 let update_workflow_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -264,241 +434,6 @@ let network_configuration_of_yojson tree path =
        option_of_yojson (value_for_key security_group_ids_of_yojson "SecurityGroupIds") _list path;
    }
     : network_configuration)
-
-let throttling_exception_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     retry_after_seconds =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
-            "RetryAfterSeconds")
-         _list path;
-     quota_code =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "QuotaCode" _list path;
-     service_code =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "ServiceCode" _list path;
-     message = value_for_key_or ~default:"" error_message_of_yojson "Message" _list path;
-   }
-    : throttling_exception)
-
-let service_quota_exceeded_exception_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     quota_code =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "QuotaCode" _list path;
-     service_code =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "ServiceCode" _list path;
-     resource_type =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "ResourceType" _list path;
-     resource_id =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "ResourceId" _list path;
-     message = value_for_key_or ~default:"" error_message_of_yojson "Message" _list path;
-   }
-    : service_quota_exceeded_exception)
-
-let resource_not_found_exception_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_type =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "ResourceType" _list path;
-     resource_id =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "ResourceId" _list path;
-     message = value_for_key_or ~default:"" error_message_of_yojson "Message" _list path;
-   }
-    : resource_not_found_exception)
-
-let operation_timeout_exception_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ message = option_of_yojson (value_for_key error_message_of_yojson "Message") _list path }
-    : operation_timeout_exception)
-
-let internal_server_exception_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     retry_after_seconds =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
-            "RetryAfterSeconds")
-         _list path;
-     message = value_for_key_or ~default:"" error_message_of_yojson "Message" _list path;
-   }
-    : internal_server_exception)
-
-let conflict_exception_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_type =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "ResourceType" _list path;
-     resource_id =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "ResourceId" _list path;
-     message = value_for_key_or ~default:"" error_message_of_yojson "Message" _list path;
-   }
-    : conflict_exception)
-
-let access_denied_exception_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ message = value_for_key_or ~default:"" error_message_of_yojson "Message" _list path }
-    : access_denied_exception)
-
-let untag_resource_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let tag_key_of_yojson = string_of_yojson
-
-let task_instance_status_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "TIMEOUT" -> TIMEOUT
-    | `String "CANCELLED" -> CANCELLED
-    | `String "NONE" -> NONE
-    | `String "DEFERRED" -> DEFERRED
-    | `String "RESTARTING" -> RESTARTING
-    | `String "REMOVED" -> REMOVED
-    | `String "UPSTREAM_FAILED" -> UPSTREAM_FAILED
-    | `String "UP_FOR_RETRY" -> UP_FOR_RETRY
-    | `String "UP_FOR_RESCHEDULE" -> UP_FOR_RESCHEDULE
-    | `String "SUCCESS" -> SUCCESS
-    | `String "RUNNING" -> RUNNING
-    | `String "SCHEDULED" -> SCHEDULED
-    | `String "FAILED" -> FAILED
-    | `String "QUEUED" -> QUEUED
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "TaskInstanceStatus")
-     : task_instance_status)
-    : task_instance_status)
-
-let task_instance_summary_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     operator_name =
-       option_of_yojson (value_for_key generic_string_of_yojson "OperatorName") _list path;
-     duration_in_seconds =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
-            "DurationInSeconds")
-         _list path;
-     status = option_of_yojson (value_for_key task_instance_status_of_yojson "Status") _list path;
-     task_instance_id =
-       option_of_yojson (value_for_key id_string_of_yojson "TaskInstanceId") _list path;
-     run_id = option_of_yojson (value_for_key id_string_of_yojson "RunId") _list path;
-     workflow_version =
-       option_of_yojson (value_for_key version_id_of_yojson "WorkflowVersion") _list path;
-     workflow_arn = option_of_yojson (value_for_key workflow_arn_of_yojson "WorkflowArn") _list path;
-   }
-    : task_instance_summary)
-
-let task_instance_summaries_of_yojson tree path =
-  list_of_yojson task_instance_summary_of_yojson tree path
-
-let tag_value_of_yojson = string_of_yojson
-let tags_of_yojson tree path = map_of_yojson tag_key_of_yojson tag_value_of_yojson tree path
-
-let tag_resource_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let stop_workflow_run_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     status = option_of_yojson (value_for_key workflow_run_status_of_yojson "Status") _list path;
-     run_id = option_of_yojson (value_for_key id_string_of_yojson "RunId") _list path;
-     workflow_version =
-       option_of_yojson (value_for_key version_id_of_yojson "WorkflowVersion") _list path;
-     workflow_arn = option_of_yojson (value_for_key workflow_arn_of_yojson "WorkflowArn") _list path;
-   }
-    : stop_workflow_run_response)
-
-let start_workflow_run_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     started_at = option_of_yojson (value_for_key timestamp_value_of_yojson "StartedAt") _list path;
-     status = option_of_yojson (value_for_key workflow_run_status_of_yojson "Status") _list path;
-     run_id = option_of_yojson (value_for_key id_string_of_yojson "RunId") _list path;
-   }
-    : start_workflow_run_response)
-
-let object_map_of_yojson tree path =
-  map_of_yojson Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-    Smaws_Lib.Smithy_api.Json_deserializers.document_of_yojson tree path
-
-let list_workflows_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "NextToken")
-         _list path;
-     workflows = value_for_key_or ~default:[] workflow_summaries_of_yojson "Workflows" _list path;
-   }
-    : list_workflows_response)
-
-let list_workflow_versions_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "NextToken")
-         _list path;
-     workflow_versions =
-       option_of_yojson
-         (value_for_key workflow_version_summaries_of_yojson "WorkflowVersions")
-         _list path;
-   }
-    : list_workflow_versions_response)
-
-let list_workflow_runs_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "NextToken")
-         _list path;
-     workflow_runs =
-       option_of_yojson (value_for_key workflow_run_summaries_of_yojson "WorkflowRuns") _list path;
-   }
-    : list_workflow_runs_response)
-
-let list_task_instances_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "NextToken")
-         _list path;
-     task_instances =
-       option_of_yojson (value_for_key task_instance_summaries_of_yojson "TaskInstances") _list path;
-   }
-    : list_task_instances_response)
-
-let list_tags_for_resource_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path }
-    : list_tags_for_resource_response)
-
-let get_workflow_run_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     run_detail =
-       option_of_yojson (value_for_key workflow_run_detail_of_yojson "RunDetail") _list path;
-     override_parameters =
-       option_of_yojson (value_for_key object_map_of_yojson "OverrideParameters") _list path;
-     run_type = option_of_yojson (value_for_key run_type_of_yojson "RunType") _list path;
-     run_id = option_of_yojson (value_for_key id_string_of_yojson "RunId") _list path;
-     workflow_version =
-       option_of_yojson (value_for_key version_id_of_yojson "WorkflowVersion") _list path;
-     workflow_arn = option_of_yojson (value_for_key workflow_arn_of_yojson "WorkflowArn") _list path;
-   }
-    : get_workflow_run_response)
 
 let encryption_type_of_yojson (tree : t) path =
   ((match tree with
@@ -567,6 +502,89 @@ let get_workflow_response_of_yojson tree path =
    }
     : get_workflow_response)
 
+let create_workflow_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     warnings = option_of_yojson (value_for_key warning_messages_of_yojson "Warnings") _list path;
+     is_latest_version =
+       option_of_yojson (value_for_key is_latest_version_of_yojson "IsLatestVersion") _list path;
+     workflow_version =
+       option_of_yojson (value_for_key workflow_version_of_yojson "WorkflowVersion") _list path;
+     workflow_status =
+       option_of_yojson (value_for_key workflow_status_of_yojson "WorkflowStatus") _list path;
+     revision_id =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RevisionId")
+         _list path;
+     created_at = option_of_yojson (value_for_key timestamp_value_of_yojson "CreatedAt") _list path;
+     workflow_arn = value_for_key_or ~default:"" workflow_arn_of_yojson "WorkflowArn" _list path;
+   }
+    : create_workflow_response)
+
+let tag_value_of_yojson = string_of_yojson
+let tag_key_of_yojson = string_of_yojson
+let tags_of_yojson tree path = map_of_yojson tag_key_of_yojson tag_value_of_yojson tree path
+
+let untag_resource_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let task_instance_status_of_yojson (tree : t) path =
+  ((match tree with
+    | `String "TIMEOUT" -> TIMEOUT
+    | `String "CANCELLED" -> CANCELLED
+    | `String "NONE" -> NONE
+    | `String "DEFERRED" -> DEFERRED
+    | `String "RESTARTING" -> RESTARTING
+    | `String "REMOVED" -> REMOVED
+    | `String "UPSTREAM_FAILED" -> UPSTREAM_FAILED
+    | `String "UP_FOR_RETRY" -> UP_FOR_RETRY
+    | `String "UP_FOR_RESCHEDULE" -> UP_FOR_RESCHEDULE
+    | `String "SUCCESS" -> SUCCESS
+    | `String "RUNNING" -> RUNNING
+    | `String "SCHEDULED" -> SCHEDULED
+    | `String "FAILED" -> FAILED
+    | `String "QUEUED" -> QUEUED
+    | `String value -> Unknown_value value
+    | _ -> raise (deserialize_wrong_type_error path "TaskInstanceStatus")
+     : task_instance_status)
+    : task_instance_status)
+
+let task_instance_summary_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     operator_name =
+       option_of_yojson (value_for_key generic_string_of_yojson "OperatorName") _list path;
+     duration_in_seconds =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "DurationInSeconds")
+         _list path;
+     status = option_of_yojson (value_for_key task_instance_status_of_yojson "Status") _list path;
+     task_instance_id =
+       option_of_yojson (value_for_key id_string_of_yojson "TaskInstanceId") _list path;
+     run_id = option_of_yojson (value_for_key id_string_of_yojson "RunId") _list path;
+     workflow_version =
+       option_of_yojson (value_for_key version_id_of_yojson "WorkflowVersion") _list path;
+     workflow_arn = option_of_yojson (value_for_key workflow_arn_of_yojson "WorkflowArn") _list path;
+   }
+    : task_instance_summary)
+
+let task_instance_summaries_of_yojson tree path =
+  list_of_yojson task_instance_summary_of_yojson tree path
+
+let list_task_instances_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "NextToken")
+         _list path;
+     task_instances =
+       option_of_yojson (value_for_key task_instance_summaries_of_yojson "TaskInstances") _list path;
+   }
+    : list_task_instances_response)
+
 let generic_map_of_yojson tree path =
   map_of_yojson generic_string_of_yojson generic_string_of_yojson tree path
 
@@ -602,30 +620,11 @@ let get_task_instance_response_of_yojson tree path =
    }
     : get_task_instance_response)
 
-let delete_workflow_response_of_yojson tree path =
+let tag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     workflow_version =
-       option_of_yojson (value_for_key workflow_version_of_yojson "WorkflowVersion") _list path;
-     workflow_arn = value_for_key_or ~default:"" workflow_arn_of_yojson "WorkflowArn" _list path;
-   }
-    : delete_workflow_response)
+  (() : unit)
 
-let create_workflow_response_of_yojson tree path =
+let list_tags_for_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     warnings = option_of_yojson (value_for_key warning_messages_of_yojson "Warnings") _list path;
-     is_latest_version =
-       option_of_yojson (value_for_key is_latest_version_of_yojson "IsLatestVersion") _list path;
-     workflow_version =
-       option_of_yojson (value_for_key workflow_version_of_yojson "WorkflowVersion") _list path;
-     workflow_status =
-       option_of_yojson (value_for_key workflow_status_of_yojson "WorkflowStatus") _list path;
-     revision_id =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RevisionId")
-         _list path;
-     created_at = option_of_yojson (value_for_key timestamp_value_of_yojson "CreatedAt") _list path;
-     workflow_arn = value_for_key_or ~default:"" workflow_arn_of_yojson "WorkflowArn" _list path;
-   }
-    : create_workflow_response)
+  ({ tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path }
+    : list_tags_for_resource_response)

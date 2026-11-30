@@ -326,12 +326,6 @@ val make_disassociate_eip_from_vlan_request :
   unit ->
   disassociate_eip_from_vlan_request
 
-val make_delete_environment_response :
-  ?environment:environment -> unit -> delete_environment_response
-
-val make_delete_environment_request :
-  ?client_token:client_token -> environment_id:environment_id -> unit -> delete_environment_request
-
 val make_delete_environment_host_response :
   ?host:host -> ?environment_summary:environment_summary -> unit -> delete_environment_host_response
 
@@ -366,28 +360,6 @@ val make_delete_entitlement_request :
   environment_id:environment_id ->
   unit ->
   delete_entitlement_request
-
-val make_create_environment_response :
-  ?environment:environment -> unit -> create_environment_response
-
-val make_create_environment_request :
-  ?site_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?vcf_hostnames:vcf_hostnames ->
-  ?hosts:host_info_for_create_list ->
-  ?license_info:license_info_list ->
-  ?connectivity_info:connectivity_info ->
-  ?service_access_security_groups:service_access_security_groups ->
-  ?tags:request_tag_map ->
-  ?kms_key_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?environment_name:environment_name ->
-  ?client_token:client_token ->
-  initial_vlans:initial_vlans ->
-  terms_accepted:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  vcf_version:vcf_version ->
-  service_access_subnet_id:subnet_id ->
-  vpc_id:vpc_id ->
-  unit ->
-  create_environment_request
 
 val make_create_environment_host_response :
   ?host:host -> ?environment_summary:environment_summary -> unit -> create_environment_host_response
@@ -433,3 +405,31 @@ val make_associate_eip_to_vlan_request :
   environment_id:environment_id ->
   unit ->
   associate_eip_to_vlan_request
+
+val make_delete_environment_response :
+  ?environment:environment -> unit -> delete_environment_response
+
+val make_delete_environment_request :
+  ?client_token:client_token -> environment_id:environment_id -> unit -> delete_environment_request
+
+val make_create_environment_response :
+  ?environment:environment -> unit -> create_environment_response
+
+val make_create_environment_request :
+  ?site_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?vcf_hostnames:vcf_hostnames ->
+  ?hosts:host_info_for_create_list ->
+  ?license_info:license_info_list ->
+  ?connectivity_info:connectivity_info ->
+  ?service_access_security_groups:service_access_security_groups ->
+  ?tags:request_tag_map ->
+  ?kms_key_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?environment_name:environment_name ->
+  ?client_token:client_token ->
+  initial_vlans:initial_vlans ->
+  terms_accepted:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  vcf_version:vcf_version ->
+  service_access_subnet_id:subnet_id ->
+  vpc_id:vpc_id ->
+  unit ->
+  create_environment_request

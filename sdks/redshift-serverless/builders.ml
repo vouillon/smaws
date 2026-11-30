@@ -96,28 +96,22 @@ let make_workgroup
    }
     : workgroup)
 
-let make_vpc_security_group_membership ?status:(status_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?vpc_security_group_id:(vpc_security_group_id_ : vpc_security_group_id option) () =
-  ({ status = status_; vpc_security_group_id = vpc_security_group_id_ }
-    : vpc_security_group_membership)
+let make_list_workgroups_response
+    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ~workgroups:(workgroups_ : workgroup_list) () =
+  ({ workgroups = workgroups_; next_token = next_token_ } : list_workgroups_response)
 
-let make_usage_limit ?breach_action:(breach_action_ : usage_limit_breach_action option)
-    ?period:(period_ : usage_limit_period option)
-    ?amount:(amount_ : Smaws_Lib.Smithy_api.Types.long option)
-    ?usage_type:(usage_type_ : usage_limit_usage_type option)
-    ?resource_arn:(resource_arn_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?usage_limit_arn:(usage_limit_arn_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?usage_limit_id:(usage_limit_id_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
-  ({
-     breach_action = breach_action_;
-     period = period_;
-     amount = amount_;
-     usage_type = usage_type_;
-     resource_arn = resource_arn_;
-     usage_limit_arn = usage_limit_arn_;
-     usage_limit_id = usage_limit_id_;
-   }
-    : usage_limit)
+let make_list_workgroups_request ?owner_account:(owner_account_ : owner_account option)
+    ?max_results:(max_results_ : Smaws_Lib.Smithy_api.Types.integer option)
+    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
+  ({ owner_account = owner_account_; max_results = max_results_; next_token = next_token_ }
+    : list_workgroups_request)
+
+let make_delete_workgroup_response ~workgroup:(workgroup_ : workgroup) () =
+  ({ workgroup = workgroup_ } : delete_workgroup_response)
+
+let make_delete_workgroup_request ~workgroup_name:(workgroup_name_ : workgroup_name) () =
+  ({ workgroup_name = workgroup_name_ } : delete_workgroup_request)
 
 let make_update_workgroup_response ~workgroup:(workgroup_ : workgroup) () =
   ({ workgroup = workgroup_ } : update_workgroup_response)
@@ -154,6 +148,76 @@ let make_update_workgroup_request
    }
     : update_workgroup_request)
 
+let make_get_workgroup_response ~workgroup:(workgroup_ : workgroup) () =
+  ({ workgroup = workgroup_ } : get_workgroup_response)
+
+let make_get_workgroup_request ~workgroup_name:(workgroup_name_ : workgroup_name) () =
+  ({ workgroup_name = workgroup_name_ } : get_workgroup_request)
+
+let make_create_workgroup_response ?workgroup:(workgroup_ : workgroup option) () =
+  ({ workgroup = workgroup_ } : create_workgroup_response)
+
+let make_tag ~value:(value_ : tag_value) ~key:(key_ : tag_key) () =
+  ({ value = value_; key = key_ } : tag)
+
+let make_create_workgroup_request
+    ?extra_compute_for_automatic_optimization:
+      (extra_compute_for_automatic_optimization_ : Smaws_Lib.Smithy_api.Types.boolean_ option)
+    ?track_name:(track_name_ : track_name option)
+    ?ip_address_type:(ip_address_type_ : ip_address_type option)
+    ?price_performance_target:(price_performance_target_ : performance_target option)
+    ?max_capacity:(max_capacity_ : Smaws_Lib.Smithy_api.Types.integer option)
+    ?port:(port_ : Smaws_Lib.Smithy_api.Types.integer option) ?tags:(tags_ : tag_list option)
+    ?publicly_accessible:(publicly_accessible_ : Smaws_Lib.Smithy_api.Types.boolean_ option)
+    ?subnet_ids:(subnet_ids_ : subnet_id_list option)
+    ?security_group_ids:(security_group_ids_ : security_group_id_list option)
+    ?config_parameters:(config_parameters_ : config_parameter_list option)
+    ?enhanced_vpc_routing:(enhanced_vpc_routing_ : Smaws_Lib.Smithy_api.Types.boolean_ option)
+    ?base_capacity:(base_capacity_ : Smaws_Lib.Smithy_api.Types.integer option)
+    ~namespace_name:(namespace_name_ : namespace_name)
+    ~workgroup_name:(workgroup_name_ : workgroup_name) () =
+  ({
+     extra_compute_for_automatic_optimization = extra_compute_for_automatic_optimization_;
+     track_name = track_name_;
+     ip_address_type = ip_address_type_;
+     price_performance_target = price_performance_target_;
+     max_capacity = max_capacity_;
+     port = port_;
+     tags = tags_;
+     publicly_accessible = publicly_accessible_;
+     subnet_ids = subnet_ids_;
+     security_group_ids = security_group_ids_;
+     config_parameters = config_parameters_;
+     enhanced_vpc_routing = enhanced_vpc_routing_;
+     base_capacity = base_capacity_;
+     namespace_name = namespace_name_;
+     workgroup_name = workgroup_name_;
+   }
+    : create_workgroup_request)
+
+let make_vpc_security_group_membership ?status:(status_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?vpc_security_group_id:(vpc_security_group_id_ : vpc_security_group_id option) () =
+  ({ status = status_; vpc_security_group_id = vpc_security_group_id_ }
+    : vpc_security_group_membership)
+
+let make_usage_limit ?breach_action:(breach_action_ : usage_limit_breach_action option)
+    ?period:(period_ : usage_limit_period option)
+    ?amount:(amount_ : Smaws_Lib.Smithy_api.Types.long option)
+    ?usage_type:(usage_type_ : usage_limit_usage_type option)
+    ?resource_arn:(resource_arn_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?usage_limit_arn:(usage_limit_arn_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?usage_limit_id:(usage_limit_id_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
+  ({
+     breach_action = breach_action_;
+     period = period_;
+     amount = amount_;
+     usage_type = usage_type_;
+     resource_arn = resource_arn_;
+     usage_limit_arn = usage_limit_arn_;
+     usage_limit_id = usage_limit_id_;
+   }
+    : usage_limit)
+
 let make_update_usage_limit_response ?usage_limit:(usage_limit_ : usage_limit option) () =
   ({ usage_limit = usage_limit_ } : update_usage_limit_response)
 
@@ -163,6 +227,55 @@ let make_update_usage_limit_request
     ~usage_limit_id:(usage_limit_id_ : Smaws_Lib.Smithy_api.Types.string_) () =
   ({ breach_action = breach_action_; amount = amount_; usage_limit_id = usage_limit_id_ }
     : update_usage_limit_request)
+
+let make_list_usage_limits_response ?next_token:(next_token_ : pagination_token option)
+    ?usage_limits:(usage_limits_ : usage_limits option) () =
+  ({ next_token = next_token_; usage_limits = usage_limits_ } : list_usage_limits_response)
+
+let make_list_usage_limits_request
+    ?max_results:(max_results_ : Smaws_Lib.Smithy_api.Types.integer option)
+    ?next_token:(next_token_ : pagination_token option)
+    ?usage_type:(usage_type_ : usage_limit_usage_type option)
+    ?resource_arn:(resource_arn_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
+  ({
+     max_results = max_results_;
+     next_token = next_token_;
+     usage_type = usage_type_;
+     resource_arn = resource_arn_;
+   }
+    : list_usage_limits_request)
+
+let make_get_usage_limit_response ?usage_limit:(usage_limit_ : usage_limit option) () =
+  ({ usage_limit = usage_limit_ } : get_usage_limit_response)
+
+let make_get_usage_limit_request
+    ~usage_limit_id:(usage_limit_id_ : Smaws_Lib.Smithy_api.Types.string_) () =
+  ({ usage_limit_id = usage_limit_id_ } : get_usage_limit_request)
+
+let make_delete_usage_limit_response ?usage_limit:(usage_limit_ : usage_limit option) () =
+  ({ usage_limit = usage_limit_ } : delete_usage_limit_response)
+
+let make_delete_usage_limit_request
+    ~usage_limit_id:(usage_limit_id_ : Smaws_Lib.Smithy_api.Types.string_) () =
+  ({ usage_limit_id = usage_limit_id_ } : delete_usage_limit_request)
+
+let make_create_usage_limit_response ?usage_limit:(usage_limit_ : usage_limit option) () =
+  ({ usage_limit = usage_limit_ } : create_usage_limit_response)
+
+let make_create_usage_limit_request
+    ?breach_action:(breach_action_ : usage_limit_breach_action option)
+    ?period:(period_ : usage_limit_period option)
+    ~amount:(amount_ : Smaws_Lib.Smithy_api.Types.long)
+    ~usage_type:(usage_type_ : usage_limit_usage_type)
+    ~resource_arn:(resource_arn_ : Smaws_Lib.Smithy_api.Types.string_) () =
+  ({
+     breach_action = breach_action_;
+     period = period_;
+     amount = amount_;
+     usage_type = usage_type_;
+     resource_arn = resource_arn_;
+   }
+    : create_usage_limit_request)
 
 let make_update_target
     ?workgroup_version:(workgroup_version_ : Smaws_Lib.Smithy_api.Types.string_ option)
@@ -270,9 +383,6 @@ let make_update_snapshot_copy_configuration_request
      snapshot_copy_configuration_id = snapshot_copy_configuration_id_;
    }
     : update_snapshot_copy_configuration_request)
-
-let make_tag ~value:(value_ : tag_value) ~key:(key_ : tag_key) () =
-  ({ value = value_; key = key_ } : tag)
 
 let make_create_snapshot_schedule_action_parameters ?tags:(tags_ : tag_list option)
     ?retention_period:(retention_period_ : Smaws_Lib.Smithy_api.Types.integer option)
@@ -552,12 +662,6 @@ let make_table_restore_status
    }
     : table_restore_status)
 
-let make_scheduled_action_association
-    ?scheduled_action_name:(scheduled_action_name_ : scheduled_action_name option)
-    ?namespace_name:(namespace_name_ : namespace_name option) () =
-  ({ scheduled_action_name = scheduled_action_name_; namespace_name = namespace_name_ }
-    : scheduled_action_association)
-
 let make_restore_table_from_snapshot_response
     ?table_restore_status:(table_restore_status_ : table_restore_status option) () =
   ({ table_restore_status = table_restore_status_ } : restore_table_from_snapshot_response)
@@ -588,6 +692,216 @@ let make_restore_table_from_snapshot_request
    }
     : restore_table_from_snapshot_request)
 
+let make_restore_from_snapshot_response ?namespace:(namespace_ : namespace option)
+    ?owner_account:(owner_account_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?snapshot_name:(snapshot_name_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
+  ({ namespace = namespace_; owner_account = owner_account_; snapshot_name = snapshot_name_ }
+    : restore_from_snapshot_response)
+
+let make_restore_from_snapshot_request
+    ?admin_password_secret_kms_key_id:(admin_password_secret_kms_key_id_ : kms_key_id option)
+    ?manage_admin_password:(manage_admin_password_ : Smaws_Lib.Smithy_api.Types.boolean_ option)
+    ?owner_account:(owner_account_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?snapshot_arn:(snapshot_arn_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?snapshot_name:(snapshot_name_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ~workgroup_name:(workgroup_name_ : workgroup_name)
+    ~namespace_name:(namespace_name_ : namespace_name) () =
+  ({
+     admin_password_secret_kms_key_id = admin_password_secret_kms_key_id_;
+     manage_admin_password = manage_admin_password_;
+     owner_account = owner_account_;
+     snapshot_arn = snapshot_arn_;
+     snapshot_name = snapshot_name_;
+     workgroup_name = workgroup_name_;
+     namespace_name = namespace_name_;
+   }
+    : restore_from_snapshot_request)
+
+let make_list_table_restore_status_response
+    ?table_restore_statuses:(table_restore_statuses_ : table_restore_status_list option)
+    ?next_token:(next_token_ : pagination_token option) () =
+  ({ table_restore_statuses = table_restore_statuses_; next_token = next_token_ }
+    : list_table_restore_status_response)
+
+let make_list_table_restore_status_request
+    ?workgroup_name:(workgroup_name_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?namespace_name:(namespace_name_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?max_results:(max_results_ : Smaws_Lib.Smithy_api.Types.integer option)
+    ?next_token:(next_token_ : pagination_token option) () =
+  ({
+     workgroup_name = workgroup_name_;
+     namespace_name = namespace_name_;
+     max_results = max_results_;
+     next_token = next_token_;
+   }
+    : list_table_restore_status_request)
+
+let make_list_snapshots_response ?snapshots:(snapshots_ : snapshot_list option)
+    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
+  ({ snapshots = snapshots_; next_token = next_token_ } : list_snapshots_response)
+
+let make_list_snapshots_request ?end_time:(end_time_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?start_time:(start_time_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?owner_account:(owner_account_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?namespace_arn:(namespace_arn_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?namespace_name:(namespace_name_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?max_results:(max_results_ : Smaws_Lib.Smithy_api.Types.integer option)
+    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
+  ({
+     end_time = end_time_;
+     start_time = start_time_;
+     owner_account = owner_account_;
+     namespace_arn = namespace_arn_;
+     namespace_name = namespace_name_;
+     max_results = max_results_;
+     next_token = next_token_;
+   }
+    : list_snapshots_request)
+
+let make_list_snapshot_copy_configurations_response
+    ?next_token:(next_token_ : pagination_token option)
+    ~snapshot_copy_configurations:(snapshot_copy_configurations_ : snapshot_copy_configurations) ()
+    =
+  ({ snapshot_copy_configurations = snapshot_copy_configurations_; next_token = next_token_ }
+    : list_snapshot_copy_configurations_response)
+
+let make_list_snapshot_copy_configurations_request
+    ?max_results:(max_results_ : Smaws_Lib.Smithy_api.Types.integer option)
+    ?next_token:(next_token_ : pagination_token option)
+    ?namespace_name:(namespace_name_ : namespace_name option) () =
+  ({ max_results = max_results_; next_token = next_token_; namespace_name = namespace_name_ }
+    : list_snapshot_copy_configurations_request)
+
+let make_get_table_restore_status_response
+    ?table_restore_status:(table_restore_status_ : table_restore_status option) () =
+  ({ table_restore_status = table_restore_status_ } : get_table_restore_status_response)
+
+let make_get_table_restore_status_request
+    ~table_restore_request_id:(table_restore_request_id_ : Smaws_Lib.Smithy_api.Types.string_) () =
+  ({ table_restore_request_id = table_restore_request_id_ } : get_table_restore_status_request)
+
+let make_get_snapshot_response ?snapshot:(snapshot_ : snapshot option) () =
+  ({ snapshot = snapshot_ } : get_snapshot_response)
+
+let make_get_snapshot_request
+    ?snapshot_arn:(snapshot_arn_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?owner_account:(owner_account_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?snapshot_name:(snapshot_name_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
+  ({ snapshot_arn = snapshot_arn_; owner_account = owner_account_; snapshot_name = snapshot_name_ }
+    : get_snapshot_request)
+
+let make_delete_snapshot_copy_configuration_response
+    ~snapshot_copy_configuration:(snapshot_copy_configuration_ : snapshot_copy_configuration) () =
+  ({ snapshot_copy_configuration = snapshot_copy_configuration_ }
+    : delete_snapshot_copy_configuration_response)
+
+let make_delete_snapshot_copy_configuration_request
+    ~snapshot_copy_configuration_id:
+      (snapshot_copy_configuration_id_ : Smaws_Lib.Smithy_api.Types.string_) () =
+  ({ snapshot_copy_configuration_id = snapshot_copy_configuration_id_ }
+    : delete_snapshot_copy_configuration_request)
+
+let make_delete_snapshot_response ?snapshot:(snapshot_ : snapshot option) () =
+  ({ snapshot = snapshot_ } : delete_snapshot_response)
+
+let make_delete_snapshot_request
+    ~snapshot_name:(snapshot_name_ : Smaws_Lib.Smithy_api.Types.string_) () =
+  ({ snapshot_name = snapshot_name_ } : delete_snapshot_request)
+
+let make_create_snapshot_copy_configuration_response
+    ~snapshot_copy_configuration:(snapshot_copy_configuration_ : snapshot_copy_configuration) () =
+  ({ snapshot_copy_configuration = snapshot_copy_configuration_ }
+    : create_snapshot_copy_configuration_response)
+
+let make_create_snapshot_copy_configuration_request
+    ?destination_kms_key_id:(destination_kms_key_id_ : kms_key_id option)
+    ?snapshot_retention_period:
+      (snapshot_retention_period_ : Smaws_Lib.Smithy_api.Types.integer option)
+    ~destination_region:(destination_region_ : Smaws_Lib.Smithy_api.Types.string_)
+    ~namespace_name:(namespace_name_ : namespace_name) () =
+  ({
+     destination_kms_key_id = destination_kms_key_id_;
+     snapshot_retention_period = snapshot_retention_period_;
+     destination_region = destination_region_;
+     namespace_name = namespace_name_;
+   }
+    : create_snapshot_copy_configuration_request)
+
+let make_create_snapshot_response ?snapshot:(snapshot_ : snapshot option) () =
+  ({ snapshot = snapshot_ } : create_snapshot_response)
+
+let make_create_snapshot_request ?tags:(tags_ : tag_list option)
+    ?retention_period:(retention_period_ : Smaws_Lib.Smithy_api.Types.integer option)
+    ~snapshot_name:(snapshot_name_ : Smaws_Lib.Smithy_api.Types.string_)
+    ~namespace_name:(namespace_name_ : Smaws_Lib.Smithy_api.Types.string_) () =
+  ({
+     tags = tags_;
+     retention_period = retention_period_;
+     snapshot_name = snapshot_name_;
+     namespace_name = namespace_name_;
+   }
+    : create_snapshot_request)
+
+let make_scheduled_action_association
+    ?scheduled_action_name:(scheduled_action_name_ : scheduled_action_name option)
+    ?namespace_name:(namespace_name_ : namespace_name option) () =
+  ({ scheduled_action_name = scheduled_action_name_; namespace_name = namespace_name_ }
+    : scheduled_action_association)
+
+let make_list_scheduled_actions_response
+    ?scheduled_actions:(scheduled_actions_ : scheduled_actions_list option)
+    ?next_token:(next_token_ : pagination_token option) () =
+  ({ scheduled_actions = scheduled_actions_; next_token = next_token_ }
+    : list_scheduled_actions_response)
+
+let make_list_scheduled_actions_request ?namespace_name:(namespace_name_ : namespace_name option)
+    ?max_results:(max_results_ : Smaws_Lib.Smithy_api.Types.integer option)
+    ?next_token:(next_token_ : pagination_token option) () =
+  ({ namespace_name = namespace_name_; max_results = max_results_; next_token = next_token_ }
+    : list_scheduled_actions_request)
+
+let make_get_scheduled_action_response
+    ?scheduled_action:(scheduled_action_ : scheduled_action_response option) () =
+  ({ scheduled_action = scheduled_action_ } : get_scheduled_action_response)
+
+let make_get_scheduled_action_request
+    ~scheduled_action_name:(scheduled_action_name_ : scheduled_action_name) () =
+  ({ scheduled_action_name = scheduled_action_name_ } : get_scheduled_action_request)
+
+let make_delete_scheduled_action_response
+    ?scheduled_action:(scheduled_action_ : scheduled_action_response option) () =
+  ({ scheduled_action = scheduled_action_ } : delete_scheduled_action_response)
+
+let make_delete_scheduled_action_request
+    ~scheduled_action_name:(scheduled_action_name_ : scheduled_action_name) () =
+  ({ scheduled_action_name = scheduled_action_name_ } : delete_scheduled_action_request)
+
+let make_create_scheduled_action_response
+    ?scheduled_action:(scheduled_action_ : scheduled_action_response option) () =
+  ({ scheduled_action = scheduled_action_ } : create_scheduled_action_response)
+
+let make_create_scheduled_action_request
+    ?end_time:(end_time_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?start_time:(start_time_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?scheduled_action_description:
+      (scheduled_action_description_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?enabled:(enabled_ : Smaws_Lib.Smithy_api.Types.boolean_ option)
+    ~namespace_name:(namespace_name_ : namespace_name) ~role_arn:(role_arn_ : iam_role_arn)
+    ~schedule:(schedule_ : schedule) ~target_action:(target_action_ : target_action)
+    ~scheduled_action_name:(scheduled_action_name_ : scheduled_action_name) () =
+  ({
+     end_time = end_time_;
+     start_time = start_time_;
+     scheduled_action_description = scheduled_action_description_;
+     enabled = enabled_;
+     namespace_name = namespace_name_;
+     role_arn = role_arn_;
+     schedule = schedule_;
+     target_action = target_action_;
+     scheduled_action_name = scheduled_action_name_;
+   }
+    : create_scheduled_action_request)
+
 let make_restore_table_from_recovery_point_response
     ?table_restore_status:(table_restore_status_ : table_restore_status option) () =
   ({ table_restore_status = table_restore_status_ } : restore_table_from_recovery_point_response)
@@ -617,31 +931,6 @@ let make_restore_table_from_recovery_point_request
      namespace_name = namespace_name_;
    }
     : restore_table_from_recovery_point_request)
-
-let make_restore_from_snapshot_response ?namespace:(namespace_ : namespace option)
-    ?owner_account:(owner_account_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?snapshot_name:(snapshot_name_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
-  ({ namespace = namespace_; owner_account = owner_account_; snapshot_name = snapshot_name_ }
-    : restore_from_snapshot_response)
-
-let make_restore_from_snapshot_request
-    ?admin_password_secret_kms_key_id:(admin_password_secret_kms_key_id_ : kms_key_id option)
-    ?manage_admin_password:(manage_admin_password_ : Smaws_Lib.Smithy_api.Types.boolean_ option)
-    ?owner_account:(owner_account_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?snapshot_arn:(snapshot_arn_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?snapshot_name:(snapshot_name_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ~workgroup_name:(workgroup_name_ : workgroup_name)
-    ~namespace_name:(namespace_name_ : namespace_name) () =
-  ({
-     admin_password_secret_kms_key_id = admin_password_secret_kms_key_id_;
-     manage_admin_password = manage_admin_password_;
-     owner_account = owner_account_;
-     snapshot_arn = snapshot_arn_;
-     snapshot_name = snapshot_name_;
-     workgroup_name = workgroup_name_;
-     namespace_name = namespace_name_;
-   }
-    : restore_from_snapshot_request)
 
 let make_restore_from_recovery_point_response ?namespace:(namespace_ : namespace option)
     ?recovery_point_id:(recovery_point_id_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
@@ -693,6 +982,250 @@ let make_reservation ?status:(status_ : status option)
      reservation_id = reservation_id_;
    }
     : reservation)
+
+let make_list_reservations_response ?next_token:(next_token_ : pagination_token option)
+    ~reservations_list:(reservations_list_ : reservations_list) () =
+  ({ next_token = next_token_; reservations_list = reservations_list_ }
+    : list_reservations_response)
+
+let make_list_reservations_request
+    ?max_results:(max_results_ : Smaws_Lib.Smithy_api.Types.integer option)
+    ?next_token:(next_token_ : pagination_token option) () =
+  ({ max_results = max_results_; next_token = next_token_ } : list_reservations_request)
+
+let make_list_reservation_offerings_response ?next_token:(next_token_ : pagination_token option)
+    ~reservation_offerings_list:(reservation_offerings_list_ : reservation_offerings_list) () =
+  ({ next_token = next_token_; reservation_offerings_list = reservation_offerings_list_ }
+    : list_reservation_offerings_response)
+
+let make_list_reservation_offerings_request
+    ?max_results:(max_results_ : Smaws_Lib.Smithy_api.Types.integer option)
+    ?next_token:(next_token_ : pagination_token option) () =
+  ({ max_results = max_results_; next_token = next_token_ } : list_reservation_offerings_request)
+
+let make_get_reservation_offering_response
+    ~reservation_offering:(reservation_offering_ : reservation_offering) () =
+  ({ reservation_offering = reservation_offering_ } : get_reservation_offering_response)
+
+let make_get_reservation_offering_request ~offering_id:(offering_id_ : offering_id) () =
+  ({ offering_id = offering_id_ } : get_reservation_offering_request)
+
+let make_get_reservation_response ~reservation:(reservation_ : reservation) () =
+  ({ reservation = reservation_ } : get_reservation_response)
+
+let make_get_reservation_request ~reservation_id:(reservation_id_ : reservation_id) () =
+  ({ reservation_id = reservation_id_ } : get_reservation_request)
+
+let make_create_reservation_response ?reservation:(reservation_ : reservation option) () =
+  ({ reservation = reservation_ } : create_reservation_response)
+
+let make_create_reservation_request
+    ?client_token:(client_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ~offering_id:(offering_id_ : offering_id) ~capacity:(capacity_ : capacity) () =
+  ({ client_token = client_token_; offering_id = offering_id_; capacity = capacity_ }
+    : create_reservation_request)
+
+let make_recovery_point ?namespace_arn:(namespace_arn_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?workgroup_name:(workgroup_name_ : workgroup_name option)
+    ?namespace_name:(namespace_name_ : namespace_name option)
+    ?total_size_in_mega_bytes:(total_size_in_mega_bytes_ : Smaws_Lib.Smithy_api.Types.double option)
+    ?recovery_point_create_time:
+      (recovery_point_create_time_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?recovery_point_id:(recovery_point_id_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
+  ({
+     namespace_arn = namespace_arn_;
+     workgroup_name = workgroup_name_;
+     namespace_name = namespace_name_;
+     total_size_in_mega_bytes = total_size_in_mega_bytes_;
+     recovery_point_create_time = recovery_point_create_time_;
+     recovery_point_id = recovery_point_id_;
+   }
+    : recovery_point)
+
+let make_list_recovery_points_response
+    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?recovery_points:(recovery_points_ : recovery_point_list option) () =
+  ({ next_token = next_token_; recovery_points = recovery_points_ } : list_recovery_points_response)
+
+let make_list_recovery_points_request
+    ?namespace_arn:(namespace_arn_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?namespace_name:(namespace_name_ : namespace_name option)
+    ?end_time:(end_time_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?start_time:(start_time_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?max_results:(max_results_ : Smaws_Lib.Smithy_api.Types.integer option)
+    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
+  ({
+     namespace_arn = namespace_arn_;
+     namespace_name = namespace_name_;
+     end_time = end_time_;
+     start_time = start_time_;
+     max_results = max_results_;
+     next_token = next_token_;
+   }
+    : list_recovery_points_request)
+
+let make_get_recovery_point_response ?recovery_point:(recovery_point_ : recovery_point option) () =
+  ({ recovery_point = recovery_point_ } : get_recovery_point_response)
+
+let make_get_recovery_point_request
+    ~recovery_point_id:(recovery_point_id_ : Smaws_Lib.Smithy_api.Types.string_) () =
+  ({ recovery_point_id = recovery_point_id_ } : get_recovery_point_request)
+
+let make_convert_recovery_point_to_snapshot_response ?snapshot:(snapshot_ : snapshot option) () =
+  ({ snapshot = snapshot_ } : convert_recovery_point_to_snapshot_response)
+
+let make_convert_recovery_point_to_snapshot_request ?tags:(tags_ : tag_list option)
+    ?retention_period:(retention_period_ : Smaws_Lib.Smithy_api.Types.integer option)
+    ~snapshot_name:(snapshot_name_ : Smaws_Lib.Smithy_api.Types.string_)
+    ~recovery_point_id:(recovery_point_id_ : Smaws_Lib.Smithy_api.Types.string_) () =
+  ({
+     tags = tags_;
+     retention_period = retention_period_;
+     snapshot_name = snapshot_name_;
+     recovery_point_id = recovery_point_id_;
+   }
+    : convert_recovery_point_to_snapshot_request)
+
+let make_list_namespaces_response
+    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ~namespaces:(namespaces_ : namespace_list) () =
+  ({ namespaces = namespaces_; next_token = next_token_ } : list_namespaces_response)
+
+let make_list_namespaces_request
+    ?max_results:(max_results_ : Smaws_Lib.Smithy_api.Types.integer option)
+    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
+  ({ max_results = max_results_; next_token = next_token_ } : list_namespaces_request)
+
+let make_delete_namespace_response ~namespace:(namespace_ : namespace) () =
+  ({ namespace = namespace_ } : delete_namespace_response)
+
+let make_delete_namespace_request
+    ?final_snapshot_retention_period:
+      (final_snapshot_retention_period_ : Smaws_Lib.Smithy_api.Types.integer option)
+    ?final_snapshot_name:(final_snapshot_name_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ~namespace_name:(namespace_name_ : namespace_name) () =
+  ({
+     final_snapshot_retention_period = final_snapshot_retention_period_;
+     final_snapshot_name = final_snapshot_name_;
+     namespace_name = namespace_name_;
+   }
+    : delete_namespace_request)
+
+let make_get_namespace_response ~namespace:(namespace_ : namespace) () =
+  ({ namespace = namespace_ } : get_namespace_response)
+
+let make_get_namespace_request ~namespace_name:(namespace_name_ : namespace_name) () =
+  ({ namespace_name = namespace_name_ } : get_namespace_request)
+
+let make_create_namespace_response ?namespace:(namespace_ : namespace option) () =
+  ({ namespace = namespace_ } : create_namespace_response)
+
+let make_create_namespace_request
+    ?redshift_idc_application_arn:
+      (redshift_idc_application_arn_ : redshift_idc_application_arn option)
+    ?admin_password_secret_kms_key_id:(admin_password_secret_kms_key_id_ : kms_key_id option)
+    ?manage_admin_password:(manage_admin_password_ : Smaws_Lib.Smithy_api.Types.boolean_ option)
+    ?tags:(tags_ : tag_list option) ?log_exports:(log_exports_ : log_export_list option)
+    ?iam_roles:(iam_roles_ : iam_role_arn_list option)
+    ?default_iam_role_arn:(default_iam_role_arn_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?kms_key_id:(kms_key_id_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?db_name:(db_name_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?admin_user_password:(admin_user_password_ : db_password option)
+    ?admin_username:(admin_username_ : db_user option)
+    ~namespace_name:(namespace_name_ : namespace_name) () =
+  ({
+     redshift_idc_application_arn = redshift_idc_application_arn_;
+     admin_password_secret_kms_key_id = admin_password_secret_kms_key_id_;
+     manage_admin_password = manage_admin_password_;
+     tags = tags_;
+     log_exports = log_exports_;
+     iam_roles = iam_roles_;
+     default_iam_role_arn = default_iam_role_arn_;
+     kms_key_id = kms_key_id_;
+     db_name = db_name_;
+     admin_user_password = admin_user_password_;
+     admin_username = admin_username_;
+     namespace_name = namespace_name_;
+   }
+    : create_namespace_request)
+
+let make_managed_workgroup_list_item
+    ?creation_date:(creation_date_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?status:(status_ : managed_workgroup_status option)
+    ?source_arn:(source_arn_ : source_arn option)
+    ?managed_workgroup_id:(managed_workgroup_id_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?managed_workgroup_name:(managed_workgroup_name_ : managed_workgroup_name option) () =
+  ({
+     creation_date = creation_date_;
+     status = status_;
+     source_arn = source_arn_;
+     managed_workgroup_id = managed_workgroup_id_;
+     managed_workgroup_name = managed_workgroup_name_;
+   }
+    : managed_workgroup_list_item)
+
+let make_list_managed_workgroups_response
+    ?managed_workgroups:(managed_workgroups_ : managed_workgroups option)
+    ?next_token:(next_token_ : pagination_token option) () =
+  ({ managed_workgroups = managed_workgroups_; next_token = next_token_ }
+    : list_managed_workgroups_response)
+
+let make_list_managed_workgroups_request
+    ?max_results:(max_results_ : Smaws_Lib.Smithy_api.Types.integer option)
+    ?next_token:(next_token_ : pagination_token option)
+    ?source_arn:(source_arn_ : source_arn option) () =
+  ({ max_results = max_results_; next_token = next_token_; source_arn = source_arn_ }
+    : list_managed_workgroups_request)
+
+let make_list_endpoint_access_response
+    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ~endpoints:(endpoints_ : endpoint_access_list) () =
+  ({ endpoints = endpoints_; next_token = next_token_ } : list_endpoint_access_response)
+
+let make_list_endpoint_access_request ?owner_account:(owner_account_ : owner_account option)
+    ?vpc_id:(vpc_id_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?workgroup_name:(workgroup_name_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?max_results:(max_results_ : Smaws_Lib.Smithy_api.Types.integer option)
+    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
+  ({
+     owner_account = owner_account_;
+     vpc_id = vpc_id_;
+     workgroup_name = workgroup_name_;
+     max_results = max_results_;
+     next_token = next_token_;
+   }
+    : list_endpoint_access_request)
+
+let make_get_endpoint_access_response ?endpoint:(endpoint_ : endpoint_access option) () =
+  ({ endpoint = endpoint_ } : get_endpoint_access_response)
+
+let make_get_endpoint_access_request
+    ~endpoint_name:(endpoint_name_ : Smaws_Lib.Smithy_api.Types.string_) () =
+  ({ endpoint_name = endpoint_name_ } : get_endpoint_access_request)
+
+let make_delete_endpoint_access_response ?endpoint:(endpoint_ : endpoint_access option) () =
+  ({ endpoint = endpoint_ } : delete_endpoint_access_response)
+
+let make_delete_endpoint_access_request
+    ~endpoint_name:(endpoint_name_ : Smaws_Lib.Smithy_api.Types.string_) () =
+  ({ endpoint_name = endpoint_name_ } : delete_endpoint_access_request)
+
+let make_create_endpoint_access_response ?endpoint:(endpoint_ : endpoint_access option) () =
+  ({ endpoint = endpoint_ } : create_endpoint_access_response)
+
+let make_create_endpoint_access_request ?owner_account:(owner_account_ : owner_account option)
+    ?vpc_security_group_ids:(vpc_security_group_ids_ : vpc_security_group_id_list option)
+    ~workgroup_name:(workgroup_name_ : Smaws_Lib.Smithy_api.Types.string_)
+    ~subnet_ids:(subnet_ids_ : subnet_id_list)
+    ~endpoint_name:(endpoint_name_ : Smaws_Lib.Smithy_api.Types.string_) () =
+  ({
+     owner_account = owner_account_;
+     vpc_security_group_ids = vpc_security_group_ids_;
+     workgroup_name = workgroup_name_;
+     subnet_ids = subnet_ids_;
+     endpoint_name = endpoint_name_;
+   }
+    : create_endpoint_access_request)
 
 let make_put_resource_policy_response ?resource_policy:(resource_policy_ : resource_policy option)
     () =
@@ -858,536 +1391,3 @@ let make_create_custom_domain_association_request
      workgroup_name = workgroup_name_;
    }
     : create_custom_domain_association_request)
-
-let make_recovery_point ?namespace_arn:(namespace_arn_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?workgroup_name:(workgroup_name_ : workgroup_name option)
-    ?namespace_name:(namespace_name_ : namespace_name option)
-    ?total_size_in_mega_bytes:(total_size_in_mega_bytes_ : Smaws_Lib.Smithy_api.Types.double option)
-    ?recovery_point_create_time:
-      (recovery_point_create_time_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?recovery_point_id:(recovery_point_id_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
-  ({
-     namespace_arn = namespace_arn_;
-     workgroup_name = workgroup_name_;
-     namespace_name = namespace_name_;
-     total_size_in_mega_bytes = total_size_in_mega_bytes_;
-     recovery_point_create_time = recovery_point_create_time_;
-     recovery_point_id = recovery_point_id_;
-   }
-    : recovery_point)
-
-let make_managed_workgroup_list_item
-    ?creation_date:(creation_date_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?status:(status_ : managed_workgroup_status option)
-    ?source_arn:(source_arn_ : source_arn option)
-    ?managed_workgroup_id:(managed_workgroup_id_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?managed_workgroup_name:(managed_workgroup_name_ : managed_workgroup_name option) () =
-  ({
-     creation_date = creation_date_;
-     status = status_;
-     source_arn = source_arn_;
-     managed_workgroup_id = managed_workgroup_id_;
-     managed_workgroup_name = managed_workgroup_name_;
-   }
-    : managed_workgroup_list_item)
-
-let make_list_workgroups_response
-    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ~workgroups:(workgroups_ : workgroup_list) () =
-  ({ workgroups = workgroups_; next_token = next_token_ } : list_workgroups_response)
-
-let make_list_workgroups_request ?owner_account:(owner_account_ : owner_account option)
-    ?max_results:(max_results_ : Smaws_Lib.Smithy_api.Types.integer option)
-    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
-  ({ owner_account = owner_account_; max_results = max_results_; next_token = next_token_ }
-    : list_workgroups_request)
-
-let make_list_usage_limits_response ?next_token:(next_token_ : pagination_token option)
-    ?usage_limits:(usage_limits_ : usage_limits option) () =
-  ({ next_token = next_token_; usage_limits = usage_limits_ } : list_usage_limits_response)
-
-let make_list_usage_limits_request
-    ?max_results:(max_results_ : Smaws_Lib.Smithy_api.Types.integer option)
-    ?next_token:(next_token_ : pagination_token option)
-    ?usage_type:(usage_type_ : usage_limit_usage_type option)
-    ?resource_arn:(resource_arn_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
-  ({
-     max_results = max_results_;
-     next_token = next_token_;
-     usage_type = usage_type_;
-     resource_arn = resource_arn_;
-   }
-    : list_usage_limits_request)
-
-let make_list_table_restore_status_response
-    ?table_restore_statuses:(table_restore_statuses_ : table_restore_status_list option)
-    ?next_token:(next_token_ : pagination_token option) () =
-  ({ table_restore_statuses = table_restore_statuses_; next_token = next_token_ }
-    : list_table_restore_status_response)
-
-let make_list_table_restore_status_request
-    ?workgroup_name:(workgroup_name_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?namespace_name:(namespace_name_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?max_results:(max_results_ : Smaws_Lib.Smithy_api.Types.integer option)
-    ?next_token:(next_token_ : pagination_token option) () =
-  ({
-     workgroup_name = workgroup_name_;
-     namespace_name = namespace_name_;
-     max_results = max_results_;
-     next_token = next_token_;
-   }
-    : list_table_restore_status_request)
-
-let make_list_snapshots_response ?snapshots:(snapshots_ : snapshot_list option)
-    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
-  ({ snapshots = snapshots_; next_token = next_token_ } : list_snapshots_response)
-
-let make_list_snapshots_request ?end_time:(end_time_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?start_time:(start_time_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?owner_account:(owner_account_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?namespace_arn:(namespace_arn_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?namespace_name:(namespace_name_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?max_results:(max_results_ : Smaws_Lib.Smithy_api.Types.integer option)
-    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
-  ({
-     end_time = end_time_;
-     start_time = start_time_;
-     owner_account = owner_account_;
-     namespace_arn = namespace_arn_;
-     namespace_name = namespace_name_;
-     max_results = max_results_;
-     next_token = next_token_;
-   }
-    : list_snapshots_request)
-
-let make_list_snapshot_copy_configurations_response
-    ?next_token:(next_token_ : pagination_token option)
-    ~snapshot_copy_configurations:(snapshot_copy_configurations_ : snapshot_copy_configurations) ()
-    =
-  ({ snapshot_copy_configurations = snapshot_copy_configurations_; next_token = next_token_ }
-    : list_snapshot_copy_configurations_response)
-
-let make_list_snapshot_copy_configurations_request
-    ?max_results:(max_results_ : Smaws_Lib.Smithy_api.Types.integer option)
-    ?next_token:(next_token_ : pagination_token option)
-    ?namespace_name:(namespace_name_ : namespace_name option) () =
-  ({ max_results = max_results_; next_token = next_token_; namespace_name = namespace_name_ }
-    : list_snapshot_copy_configurations_request)
-
-let make_list_scheduled_actions_response
-    ?scheduled_actions:(scheduled_actions_ : scheduled_actions_list option)
-    ?next_token:(next_token_ : pagination_token option) () =
-  ({ scheduled_actions = scheduled_actions_; next_token = next_token_ }
-    : list_scheduled_actions_response)
-
-let make_list_scheduled_actions_request ?namespace_name:(namespace_name_ : namespace_name option)
-    ?max_results:(max_results_ : Smaws_Lib.Smithy_api.Types.integer option)
-    ?next_token:(next_token_ : pagination_token option) () =
-  ({ namespace_name = namespace_name_; max_results = max_results_; next_token = next_token_ }
-    : list_scheduled_actions_request)
-
-let make_list_reservations_response ?next_token:(next_token_ : pagination_token option)
-    ~reservations_list:(reservations_list_ : reservations_list) () =
-  ({ next_token = next_token_; reservations_list = reservations_list_ }
-    : list_reservations_response)
-
-let make_list_reservations_request
-    ?max_results:(max_results_ : Smaws_Lib.Smithy_api.Types.integer option)
-    ?next_token:(next_token_ : pagination_token option) () =
-  ({ max_results = max_results_; next_token = next_token_ } : list_reservations_request)
-
-let make_list_reservation_offerings_response ?next_token:(next_token_ : pagination_token option)
-    ~reservation_offerings_list:(reservation_offerings_list_ : reservation_offerings_list) () =
-  ({ next_token = next_token_; reservation_offerings_list = reservation_offerings_list_ }
-    : list_reservation_offerings_response)
-
-let make_list_reservation_offerings_request
-    ?max_results:(max_results_ : Smaws_Lib.Smithy_api.Types.integer option)
-    ?next_token:(next_token_ : pagination_token option) () =
-  ({ max_results = max_results_; next_token = next_token_ } : list_reservation_offerings_request)
-
-let make_list_recovery_points_response
-    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?recovery_points:(recovery_points_ : recovery_point_list option) () =
-  ({ next_token = next_token_; recovery_points = recovery_points_ } : list_recovery_points_response)
-
-let make_list_recovery_points_request
-    ?namespace_arn:(namespace_arn_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?namespace_name:(namespace_name_ : namespace_name option)
-    ?end_time:(end_time_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?start_time:(start_time_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?max_results:(max_results_ : Smaws_Lib.Smithy_api.Types.integer option)
-    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
-  ({
-     namespace_arn = namespace_arn_;
-     namespace_name = namespace_name_;
-     end_time = end_time_;
-     start_time = start_time_;
-     max_results = max_results_;
-     next_token = next_token_;
-   }
-    : list_recovery_points_request)
-
-let make_list_namespaces_response
-    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ~namespaces:(namespaces_ : namespace_list) () =
-  ({ namespaces = namespaces_; next_token = next_token_ } : list_namespaces_response)
-
-let make_list_namespaces_request
-    ?max_results:(max_results_ : Smaws_Lib.Smithy_api.Types.integer option)
-    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
-  ({ max_results = max_results_; next_token = next_token_ } : list_namespaces_request)
-
-let make_list_managed_workgroups_response
-    ?managed_workgroups:(managed_workgroups_ : managed_workgroups option)
-    ?next_token:(next_token_ : pagination_token option) () =
-  ({ managed_workgroups = managed_workgroups_; next_token = next_token_ }
-    : list_managed_workgroups_response)
-
-let make_list_managed_workgroups_request
-    ?max_results:(max_results_ : Smaws_Lib.Smithy_api.Types.integer option)
-    ?next_token:(next_token_ : pagination_token option)
-    ?source_arn:(source_arn_ : source_arn option) () =
-  ({ max_results = max_results_; next_token = next_token_; source_arn = source_arn_ }
-    : list_managed_workgroups_request)
-
-let make_list_endpoint_access_response
-    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ~endpoints:(endpoints_ : endpoint_access_list) () =
-  ({ endpoints = endpoints_; next_token = next_token_ } : list_endpoint_access_response)
-
-let make_list_endpoint_access_request ?owner_account:(owner_account_ : owner_account option)
-    ?vpc_id:(vpc_id_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?workgroup_name:(workgroup_name_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?max_results:(max_results_ : Smaws_Lib.Smithy_api.Types.integer option)
-    ?next_token:(next_token_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
-  ({
-     owner_account = owner_account_;
-     vpc_id = vpc_id_;
-     workgroup_name = workgroup_name_;
-     max_results = max_results_;
-     next_token = next_token_;
-   }
-    : list_endpoint_access_request)
-
-let make_get_workgroup_response ~workgroup:(workgroup_ : workgroup) () =
-  ({ workgroup = workgroup_ } : get_workgroup_response)
-
-let make_get_workgroup_request ~workgroup_name:(workgroup_name_ : workgroup_name) () =
-  ({ workgroup_name = workgroup_name_ } : get_workgroup_request)
-
-let make_get_usage_limit_response ?usage_limit:(usage_limit_ : usage_limit option) () =
-  ({ usage_limit = usage_limit_ } : get_usage_limit_response)
-
-let make_get_usage_limit_request
-    ~usage_limit_id:(usage_limit_id_ : Smaws_Lib.Smithy_api.Types.string_) () =
-  ({ usage_limit_id = usage_limit_id_ } : get_usage_limit_request)
-
-let make_get_table_restore_status_response
-    ?table_restore_status:(table_restore_status_ : table_restore_status option) () =
-  ({ table_restore_status = table_restore_status_ } : get_table_restore_status_response)
-
-let make_get_table_restore_status_request
-    ~table_restore_request_id:(table_restore_request_id_ : Smaws_Lib.Smithy_api.Types.string_) () =
-  ({ table_restore_request_id = table_restore_request_id_ } : get_table_restore_status_request)
-
-let make_get_snapshot_response ?snapshot:(snapshot_ : snapshot option) () =
-  ({ snapshot = snapshot_ } : get_snapshot_response)
-
-let make_get_snapshot_request
-    ?snapshot_arn:(snapshot_arn_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?owner_account:(owner_account_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?snapshot_name:(snapshot_name_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
-  ({ snapshot_arn = snapshot_arn_; owner_account = owner_account_; snapshot_name = snapshot_name_ }
-    : get_snapshot_request)
-
-let make_get_scheduled_action_response
-    ?scheduled_action:(scheduled_action_ : scheduled_action_response option) () =
-  ({ scheduled_action = scheduled_action_ } : get_scheduled_action_response)
-
-let make_get_scheduled_action_request
-    ~scheduled_action_name:(scheduled_action_name_ : scheduled_action_name) () =
-  ({ scheduled_action_name = scheduled_action_name_ } : get_scheduled_action_request)
-
-let make_get_reservation_response ~reservation:(reservation_ : reservation) () =
-  ({ reservation = reservation_ } : get_reservation_response)
-
-let make_get_reservation_request ~reservation_id:(reservation_id_ : reservation_id) () =
-  ({ reservation_id = reservation_id_ } : get_reservation_request)
-
-let make_get_reservation_offering_response
-    ~reservation_offering:(reservation_offering_ : reservation_offering) () =
-  ({ reservation_offering = reservation_offering_ } : get_reservation_offering_response)
-
-let make_get_reservation_offering_request ~offering_id:(offering_id_ : offering_id) () =
-  ({ offering_id = offering_id_ } : get_reservation_offering_request)
-
-let make_get_recovery_point_response ?recovery_point:(recovery_point_ : recovery_point option) () =
-  ({ recovery_point = recovery_point_ } : get_recovery_point_response)
-
-let make_get_recovery_point_request
-    ~recovery_point_id:(recovery_point_id_ : Smaws_Lib.Smithy_api.Types.string_) () =
-  ({ recovery_point_id = recovery_point_id_ } : get_recovery_point_request)
-
-let make_get_namespace_response ~namespace:(namespace_ : namespace) () =
-  ({ namespace = namespace_ } : get_namespace_response)
-
-let make_get_namespace_request ~namespace_name:(namespace_name_ : namespace_name) () =
-  ({ namespace_name = namespace_name_ } : get_namespace_request)
-
-let make_get_endpoint_access_response ?endpoint:(endpoint_ : endpoint_access option) () =
-  ({ endpoint = endpoint_ } : get_endpoint_access_response)
-
-let make_get_endpoint_access_request
-    ~endpoint_name:(endpoint_name_ : Smaws_Lib.Smithy_api.Types.string_) () =
-  ({ endpoint_name = endpoint_name_ } : get_endpoint_access_request)
-
-let make_delete_workgroup_response ~workgroup:(workgroup_ : workgroup) () =
-  ({ workgroup = workgroup_ } : delete_workgroup_response)
-
-let make_delete_workgroup_request ~workgroup_name:(workgroup_name_ : workgroup_name) () =
-  ({ workgroup_name = workgroup_name_ } : delete_workgroup_request)
-
-let make_delete_usage_limit_response ?usage_limit:(usage_limit_ : usage_limit option) () =
-  ({ usage_limit = usage_limit_ } : delete_usage_limit_response)
-
-let make_delete_usage_limit_request
-    ~usage_limit_id:(usage_limit_id_ : Smaws_Lib.Smithy_api.Types.string_) () =
-  ({ usage_limit_id = usage_limit_id_ } : delete_usage_limit_request)
-
-let make_delete_snapshot_response ?snapshot:(snapshot_ : snapshot option) () =
-  ({ snapshot = snapshot_ } : delete_snapshot_response)
-
-let make_delete_snapshot_request
-    ~snapshot_name:(snapshot_name_ : Smaws_Lib.Smithy_api.Types.string_) () =
-  ({ snapshot_name = snapshot_name_ } : delete_snapshot_request)
-
-let make_delete_snapshot_copy_configuration_response
-    ~snapshot_copy_configuration:(snapshot_copy_configuration_ : snapshot_copy_configuration) () =
-  ({ snapshot_copy_configuration = snapshot_copy_configuration_ }
-    : delete_snapshot_copy_configuration_response)
-
-let make_delete_snapshot_copy_configuration_request
-    ~snapshot_copy_configuration_id:
-      (snapshot_copy_configuration_id_ : Smaws_Lib.Smithy_api.Types.string_) () =
-  ({ snapshot_copy_configuration_id = snapshot_copy_configuration_id_ }
-    : delete_snapshot_copy_configuration_request)
-
-let make_delete_scheduled_action_response
-    ?scheduled_action:(scheduled_action_ : scheduled_action_response option) () =
-  ({ scheduled_action = scheduled_action_ } : delete_scheduled_action_response)
-
-let make_delete_scheduled_action_request
-    ~scheduled_action_name:(scheduled_action_name_ : scheduled_action_name) () =
-  ({ scheduled_action_name = scheduled_action_name_ } : delete_scheduled_action_request)
-
-let make_delete_namespace_response ~namespace:(namespace_ : namespace) () =
-  ({ namespace = namespace_ } : delete_namespace_response)
-
-let make_delete_namespace_request
-    ?final_snapshot_retention_period:
-      (final_snapshot_retention_period_ : Smaws_Lib.Smithy_api.Types.integer option)
-    ?final_snapshot_name:(final_snapshot_name_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ~namespace_name:(namespace_name_ : namespace_name) () =
-  ({
-     final_snapshot_retention_period = final_snapshot_retention_period_;
-     final_snapshot_name = final_snapshot_name_;
-     namespace_name = namespace_name_;
-   }
-    : delete_namespace_request)
-
-let make_delete_endpoint_access_response ?endpoint:(endpoint_ : endpoint_access option) () =
-  ({ endpoint = endpoint_ } : delete_endpoint_access_response)
-
-let make_delete_endpoint_access_request
-    ~endpoint_name:(endpoint_name_ : Smaws_Lib.Smithy_api.Types.string_) () =
-  ({ endpoint_name = endpoint_name_ } : delete_endpoint_access_request)
-
-let make_create_workgroup_response ?workgroup:(workgroup_ : workgroup option) () =
-  ({ workgroup = workgroup_ } : create_workgroup_response)
-
-let make_create_workgroup_request
-    ?extra_compute_for_automatic_optimization:
-      (extra_compute_for_automatic_optimization_ : Smaws_Lib.Smithy_api.Types.boolean_ option)
-    ?track_name:(track_name_ : track_name option)
-    ?ip_address_type:(ip_address_type_ : ip_address_type option)
-    ?price_performance_target:(price_performance_target_ : performance_target option)
-    ?max_capacity:(max_capacity_ : Smaws_Lib.Smithy_api.Types.integer option)
-    ?port:(port_ : Smaws_Lib.Smithy_api.Types.integer option) ?tags:(tags_ : tag_list option)
-    ?publicly_accessible:(publicly_accessible_ : Smaws_Lib.Smithy_api.Types.boolean_ option)
-    ?subnet_ids:(subnet_ids_ : subnet_id_list option)
-    ?security_group_ids:(security_group_ids_ : security_group_id_list option)
-    ?config_parameters:(config_parameters_ : config_parameter_list option)
-    ?enhanced_vpc_routing:(enhanced_vpc_routing_ : Smaws_Lib.Smithy_api.Types.boolean_ option)
-    ?base_capacity:(base_capacity_ : Smaws_Lib.Smithy_api.Types.integer option)
-    ~namespace_name:(namespace_name_ : namespace_name)
-    ~workgroup_name:(workgroup_name_ : workgroup_name) () =
-  ({
-     extra_compute_for_automatic_optimization = extra_compute_for_automatic_optimization_;
-     track_name = track_name_;
-     ip_address_type = ip_address_type_;
-     price_performance_target = price_performance_target_;
-     max_capacity = max_capacity_;
-     port = port_;
-     tags = tags_;
-     publicly_accessible = publicly_accessible_;
-     subnet_ids = subnet_ids_;
-     security_group_ids = security_group_ids_;
-     config_parameters = config_parameters_;
-     enhanced_vpc_routing = enhanced_vpc_routing_;
-     base_capacity = base_capacity_;
-     namespace_name = namespace_name_;
-     workgroup_name = workgroup_name_;
-   }
-    : create_workgroup_request)
-
-let make_create_usage_limit_response ?usage_limit:(usage_limit_ : usage_limit option) () =
-  ({ usage_limit = usage_limit_ } : create_usage_limit_response)
-
-let make_create_usage_limit_request
-    ?breach_action:(breach_action_ : usage_limit_breach_action option)
-    ?period:(period_ : usage_limit_period option)
-    ~amount:(amount_ : Smaws_Lib.Smithy_api.Types.long)
-    ~usage_type:(usage_type_ : usage_limit_usage_type)
-    ~resource_arn:(resource_arn_ : Smaws_Lib.Smithy_api.Types.string_) () =
-  ({
-     breach_action = breach_action_;
-     period = period_;
-     amount = amount_;
-     usage_type = usage_type_;
-     resource_arn = resource_arn_;
-   }
-    : create_usage_limit_request)
-
-let make_create_snapshot_response ?snapshot:(snapshot_ : snapshot option) () =
-  ({ snapshot = snapshot_ } : create_snapshot_response)
-
-let make_create_snapshot_request ?tags:(tags_ : tag_list option)
-    ?retention_period:(retention_period_ : Smaws_Lib.Smithy_api.Types.integer option)
-    ~snapshot_name:(snapshot_name_ : Smaws_Lib.Smithy_api.Types.string_)
-    ~namespace_name:(namespace_name_ : Smaws_Lib.Smithy_api.Types.string_) () =
-  ({
-     tags = tags_;
-     retention_period = retention_period_;
-     snapshot_name = snapshot_name_;
-     namespace_name = namespace_name_;
-   }
-    : create_snapshot_request)
-
-let make_create_snapshot_copy_configuration_response
-    ~snapshot_copy_configuration:(snapshot_copy_configuration_ : snapshot_copy_configuration) () =
-  ({ snapshot_copy_configuration = snapshot_copy_configuration_ }
-    : create_snapshot_copy_configuration_response)
-
-let make_create_snapshot_copy_configuration_request
-    ?destination_kms_key_id:(destination_kms_key_id_ : kms_key_id option)
-    ?snapshot_retention_period:
-      (snapshot_retention_period_ : Smaws_Lib.Smithy_api.Types.integer option)
-    ~destination_region:(destination_region_ : Smaws_Lib.Smithy_api.Types.string_)
-    ~namespace_name:(namespace_name_ : namespace_name) () =
-  ({
-     destination_kms_key_id = destination_kms_key_id_;
-     snapshot_retention_period = snapshot_retention_period_;
-     destination_region = destination_region_;
-     namespace_name = namespace_name_;
-   }
-    : create_snapshot_copy_configuration_request)
-
-let make_create_scheduled_action_response
-    ?scheduled_action:(scheduled_action_ : scheduled_action_response option) () =
-  ({ scheduled_action = scheduled_action_ } : create_scheduled_action_response)
-
-let make_create_scheduled_action_request
-    ?end_time:(end_time_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?start_time:(start_time_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?scheduled_action_description:
-      (scheduled_action_description_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?enabled:(enabled_ : Smaws_Lib.Smithy_api.Types.boolean_ option)
-    ~namespace_name:(namespace_name_ : namespace_name) ~role_arn:(role_arn_ : iam_role_arn)
-    ~schedule:(schedule_ : schedule) ~target_action:(target_action_ : target_action)
-    ~scheduled_action_name:(scheduled_action_name_ : scheduled_action_name) () =
-  ({
-     end_time = end_time_;
-     start_time = start_time_;
-     scheduled_action_description = scheduled_action_description_;
-     enabled = enabled_;
-     namespace_name = namespace_name_;
-     role_arn = role_arn_;
-     schedule = schedule_;
-     target_action = target_action_;
-     scheduled_action_name = scheduled_action_name_;
-   }
-    : create_scheduled_action_request)
-
-let make_create_reservation_response ?reservation:(reservation_ : reservation option) () =
-  ({ reservation = reservation_ } : create_reservation_response)
-
-let make_create_reservation_request
-    ?client_token:(client_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ~offering_id:(offering_id_ : offering_id) ~capacity:(capacity_ : capacity) () =
-  ({ client_token = client_token_; offering_id = offering_id_; capacity = capacity_ }
-    : create_reservation_request)
-
-let make_create_namespace_response ?namespace:(namespace_ : namespace option) () =
-  ({ namespace = namespace_ } : create_namespace_response)
-
-let make_create_namespace_request
-    ?redshift_idc_application_arn:
-      (redshift_idc_application_arn_ : redshift_idc_application_arn option)
-    ?admin_password_secret_kms_key_id:(admin_password_secret_kms_key_id_ : kms_key_id option)
-    ?manage_admin_password:(manage_admin_password_ : Smaws_Lib.Smithy_api.Types.boolean_ option)
-    ?tags:(tags_ : tag_list option) ?log_exports:(log_exports_ : log_export_list option)
-    ?iam_roles:(iam_roles_ : iam_role_arn_list option)
-    ?default_iam_role_arn:(default_iam_role_arn_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?kms_key_id:(kms_key_id_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?db_name:(db_name_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?admin_user_password:(admin_user_password_ : db_password option)
-    ?admin_username:(admin_username_ : db_user option)
-    ~namespace_name:(namespace_name_ : namespace_name) () =
-  ({
-     redshift_idc_application_arn = redshift_idc_application_arn_;
-     admin_password_secret_kms_key_id = admin_password_secret_kms_key_id_;
-     manage_admin_password = manage_admin_password_;
-     tags = tags_;
-     log_exports = log_exports_;
-     iam_roles = iam_roles_;
-     default_iam_role_arn = default_iam_role_arn_;
-     kms_key_id = kms_key_id_;
-     db_name = db_name_;
-     admin_user_password = admin_user_password_;
-     admin_username = admin_username_;
-     namespace_name = namespace_name_;
-   }
-    : create_namespace_request)
-
-let make_create_endpoint_access_response ?endpoint:(endpoint_ : endpoint_access option) () =
-  ({ endpoint = endpoint_ } : create_endpoint_access_response)
-
-let make_create_endpoint_access_request ?owner_account:(owner_account_ : owner_account option)
-    ?vpc_security_group_ids:(vpc_security_group_ids_ : vpc_security_group_id_list option)
-    ~workgroup_name:(workgroup_name_ : Smaws_Lib.Smithy_api.Types.string_)
-    ~subnet_ids:(subnet_ids_ : subnet_id_list)
-    ~endpoint_name:(endpoint_name_ : Smaws_Lib.Smithy_api.Types.string_) () =
-  ({
-     owner_account = owner_account_;
-     vpc_security_group_ids = vpc_security_group_ids_;
-     workgroup_name = workgroup_name_;
-     subnet_ids = subnet_ids_;
-     endpoint_name = endpoint_name_;
-   }
-    : create_endpoint_access_request)
-
-let make_convert_recovery_point_to_snapshot_response ?snapshot:(snapshot_ : snapshot option) () =
-  ({ snapshot = snapshot_ } : convert_recovery_point_to_snapshot_response)
-
-let make_convert_recovery_point_to_snapshot_request ?tags:(tags_ : tag_list option)
-    ?retention_period:(retention_period_ : Smaws_Lib.Smithy_api.Types.integer option)
-    ~snapshot_name:(snapshot_name_ : Smaws_Lib.Smithy_api.Types.string_)
-    ~recovery_point_id:(recovery_point_id_ : Smaws_Lib.Smithy_api.Types.string_) () =
-  ({
-     tags = tags_;
-     retention_period = retention_period_;
-     snapshot_name = snapshot_name_;
-     recovery_point_id = recovery_point_id_;
-   }
-    : convert_recovery_point_to_snapshot_request)

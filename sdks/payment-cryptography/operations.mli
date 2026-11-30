@@ -8,9 +8,9 @@ module Errors : sig
     | `InternalServerException of internal_server_exception
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception
-    | `ServiceUnavailableException of service_unavailable_exception
     | `PublicPolicyException of public_policy_exception ]
 
   val error_to_string : t -> string
@@ -1196,6 +1196,46 @@ end
    https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html \
    }UpdateAlias}}}"]
 
+module GetAlias : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (get_alias_input, get_alias_output, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t -> get_alias_input -> (get_alias_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_alias_input ->
+    (get_alias_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc
+  "Gets the Amazon Web Services Payment Cryptography key associated with the alias.\n\n\
+  \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
+   accounts.\n\n\
+  \  {b Related operations:} \n\n\
+  \ \n\
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html \
+   }CreateAlias}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html \
+   }DeleteAlias}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html \
+   }ListAliases}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html \
+   }UpdateAlias}}}"]
+
 module DeleteAlias : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1243,46 +1283,6 @@ end
    }CreateAlias}} {- {{: \
    https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetAlias.html \
    }GetAlias}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html \
-   }ListAliases}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html \
-   }UpdateAlias}}}"]
-
-module GetAlias : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation : (get_alias_input, get_alias_output, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t -> get_alias_input -> (get_alias_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_alias_input ->
-    (get_alias_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc
-  "Gets the Amazon Web Services Payment Cryptography key associated with the alias.\n\n\
-  \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
-   accounts.\n\n\
-  \  {b Related operations:} \n\n\
-  \ \n\
-   {ul {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html \
-   }CreateAlias}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html \
-   }DeleteAlias}} {- {{: \
    https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html \
    }ListAliases}} {- {{: \
    https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html \
@@ -1402,66 +1402,6 @@ end
 
 [@@@ocaml.text "{2:resource-key Key}"]
 
-module AddKeyReplicationRegions : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( add_key_replication_regions_input,
-      add_key_replication_regions_output,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    add_key_replication_regions_input ->
-    (add_key_replication_regions_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    add_key_replication_regions_input ->
-    ( add_key_replication_regions_output Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Adds replication Amazon Web Services Regions to an existing Amazon Web Services Payment \
-   Cryptography key, enabling the key to be used for cryptographic operations in additional Amazon \
-   Web Services Regions.\n\n\
-  \  {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html \
-   }Multi-Region key replication} allow you to use the same key material across multiple Amazon \
-   Web Services Regions, providing lower latency for applications distributed across regions. When \
-   you add Replication Regions, Amazon Web Services Payment Cryptography securely replicates the \
-   key material to the specified Amazon Web Services Regions.\n\n\
-  \ The key must be in an active state to add Replication Regions. You can add multiple regions in \
-   a single operation, and the key will be available for use in those regions once replication is \
-   complete.\n\n\
-  \  {b Cross-account use:} This operation supports cross-account use when the key has a \
-   resource-based policy that grants access. For more information, see {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
-   }Resource-based policies}.\n\n\
-  \  {b Related operations:} \n\n\
-  \ \n\
-   {ul {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_RemoveKeyReplicationRegions.html \
-   }RemoveKeyReplicationRegions}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_EnableDefaultKeyReplicationRegions.html \
-   }EnableDefaultKeyReplicationRegions}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetDefaultKeyReplicationRegions.html \
-   }GetDefaultKeyReplicationRegions}}}"]
-
 module CreateKey : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1531,6 +1471,49 @@ end
    {- {{: https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListKeys.html \
    }ListKeys}}}"]
 
+module GetKey : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (get_key_input, get_key_output, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t -> get_key_input -> (get_key_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_key_input ->
+    (get_key_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc
+  "Gets the key metadata for an Amazon Web Services Payment Cryptography key, including the \
+   immutable and mutable attributes specified when the key was created. Returns key metadata \
+   including attributes, state, and timestamps, but does not return the actual cryptographic key \
+   material.\n\n\
+  \  {b Cross-account use:} This operation supports cross-account use when the key has a \
+   resource-based policy that grants access. For more information, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
+   }Resource-based policies}.\n\n\
+  \  {b Related operations:} \n\n\
+  \ \n\
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html \
+   }CreateKey}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html \
+   }DeleteKey}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListKeys.html \
+   }ListKeys}}}"]
+
 module DeleteKey : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1586,49 +1569,6 @@ end
    }StartKeyUsage}} {- {{: \
    https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StopKeyUsage.html \
    }StopKeyUsage}}}"]
-
-module GetKey : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation : (get_key_input, get_key_output, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t -> get_key_input -> (get_key_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_key_input ->
-    (get_key_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc
-  "Gets the key metadata for an Amazon Web Services Payment Cryptography key, including the \
-   immutable and mutable attributes specified when the key was created. Returns key metadata \
-   including attributes, state, and timestamps, but does not return the actual cryptographic key \
-   material.\n\n\
-  \  {b Cross-account use:} This operation supports cross-account use when the key has a \
-   resource-based policy that grants access. For more information, see {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
-   }Resource-based policies}.\n\n\
-  \  {b Related operations:} \n\n\
-  \ \n\
-   {ul {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html \
-   }CreateKey}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html \
-   }DeleteKey}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListKeys.html \
-   }ListKeys}}}"]
 
 module ListKeys : sig
   type errors =
@@ -1687,6 +1627,66 @@ end
    https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html \
    }DeleteKey}} {- {{: \
    https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetKey.html }GetKey}}}"]
+
+module AddKeyReplicationRegions : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( add_key_replication_regions_input,
+      add_key_replication_regions_output,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    add_key_replication_regions_input ->
+    (add_key_replication_regions_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    add_key_replication_regions_input ->
+    ( add_key_replication_regions_output Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Adds replication Amazon Web Services Regions to an existing Amazon Web Services Payment \
+   Cryptography key, enabling the key to be used for cryptographic operations in additional Amazon \
+   Web Services Regions.\n\n\
+  \  {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html \
+   }Multi-Region key replication} allow you to use the same key material across multiple Amazon \
+   Web Services Regions, providing lower latency for applications distributed across regions. When \
+   you add Replication Regions, Amazon Web Services Payment Cryptography securely replicates the \
+   key material to the specified Amazon Web Services Regions.\n\n\
+  \ The key must be in an active state to add Replication Regions. You can add multiple regions in \
+   a single operation, and the key will be available for use in those regions once replication is \
+   complete.\n\n\
+  \  {b Cross-account use:} This operation supports cross-account use when the key has a \
+   resource-based policy that grants access. For more information, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
+   }Resource-based policies}.\n\n\
+  \  {b Related operations:} \n\n\
+  \ \n\
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_RemoveKeyReplicationRegions.html \
+   }RemoveKeyReplicationRegions}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_EnableDefaultKeyReplicationRegions.html \
+   }EnableDefaultKeyReplicationRegions}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetDefaultKeyReplicationRegions.html \
+   }GetDefaultKeyReplicationRegions}}}"]
 
 module RemoveKeyReplicationRegions : sig
   type errors =

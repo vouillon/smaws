@@ -9,9 +9,9 @@ module Errors : sig
     | `ResourceNotFoundException of resource_not_found_exception
     | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception
+    | `InvalidNextTokenException of invalid_next_token_exception
     | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InvalidNextTokenException of invalid_next_token_exception ]
+    | `ConflictException of conflict_exception ]
 
   val error_to_string : t -> string
 end
@@ -1189,37 +1189,6 @@ end
    {!Types.type-create_agreement_request.custom_directories}, but not both. Specifying both causes \
    the command to fail."]
 
-module DeleteAgreement : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (delete_agreement_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_agreement_request ->
-    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_agreement_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Delete the agreement that's specified in the provided \
-   {!Types.type-delete_agreement_request.agreement_id}."]
-
 module DescribeAgreement : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1250,6 +1219,37 @@ end
 [@@ocaml.doc
   "Describes the agreement that's identified by the \
    {!Types.type-describe_agreement_request.agreement_id}."]
+
+module DeleteAgreement : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (delete_agreement_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_agreement_request ->
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_agreement_request ->
+    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Delete the agreement that's specified in the provided \
+   {!Types.type-delete_agreement_request.agreement_id}."]
 
 module ListAgreements : sig
   type errors =
@@ -1346,75 +1346,6 @@ end
 
 [@@@ocaml.text "{2:resource-certificate Certificate}"]
 
-module DeleteCertificate : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( delete_certificate_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_certificate_request ->
-    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_certificate_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Deletes the certificate that's specified in the \
-   {!Types.type-delete_certificate_request.certificate_id} parameter."]
-
-module DescribeCertificate : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (describe_certificate_request, describe_certificate_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    describe_certificate_request ->
-    (describe_certificate_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    describe_certificate_request ->
-    ( describe_certificate_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Describes the certificate that's identified by the \
-   {!Types.type-describe_certificate_request.certificate_id}.\n\n\
-  \  Transfer Family automatically publishes a Amazon CloudWatch metric called [DaysUntilExpiry] \
-   for imported certificates. This metric tracks the number of days until the certificate expires \
-   based on the [InactiveDate]. The metric is available in the [AWS/Transfer] namespace and \
-   includes the {!Types.type-describe_certificate_request.certificate_id} as a dimension."]
-
 module ImportCertificate : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1463,6 +1394,75 @@ end
    {!Types.type-import_certificate_response.certificate_id} (always present), \
    {!Types.type-import_certificate_request.description} (if provided during certificate import)} \
    {- {b Statistics:} Minimum, Maximum, Average} {- {b Frequency:} Published daily}}"]
+
+module DescribeCertificate : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (describe_certificate_request, describe_certificate_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    describe_certificate_request ->
+    (describe_certificate_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    describe_certificate_request ->
+    ( describe_certificate_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Describes the certificate that's identified by the \
+   {!Types.type-describe_certificate_request.certificate_id}.\n\n\
+  \  Transfer Family automatically publishes a Amazon CloudWatch metric called [DaysUntilExpiry] \
+   for imported certificates. This metric tracks the number of days until the certificate expires \
+   based on the [InactiveDate]. The metric is available in the [AWS/Transfer] namespace and \
+   includes the {!Types.type-describe_certificate_request.certificate_id} as a dimension."]
+
+module DeleteCertificate : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( delete_certificate_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_certificate_request ->
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_certificate_request ->
+    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Deletes the certificate that's specified in the \
+   {!Types.type-delete_certificate_request.certificate_id} parameter."]
 
 module ListCertificates : sig
   type errors =
@@ -1589,6 +1589,35 @@ end
    ({!Types.type-create_connector_request.as2_config}) or SFTP \
    ({!Types.type-create_connector_request.sftp_config})."]
 
+module DescribeConnector : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (describe_connector_request, describe_connector_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    describe_connector_request ->
+    (describe_connector_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    describe_connector_request ->
+    ( describe_connector_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Describes the connector that's identified by the [ConnectorId.]"]
+
 module DeleteConnector : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1619,35 +1648,6 @@ end
 [@@ocaml.doc
   "Deletes the connector that's specified in the provided \
    {!Types.type-delete_connector_request.connector_id}."]
-
-module DescribeConnector : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (describe_connector_request, describe_connector_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    describe_connector_request ->
-    (describe_connector_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    describe_connector_request ->
-    ( describe_connector_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Describes the connector that's identified by the [ConnectorId.]"]
 
 module ListConnectors : sig
   type errors =
@@ -1759,37 +1759,6 @@ module CreateProfile : sig
 end
 [@@ocaml.doc "Creates the local or partner profile to use for AS2 transfers."]
 
-module DeleteProfile : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (delete_profile_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_profile_request ->
-    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_profile_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Deletes the profile that's specified in the {!Types.type-delete_profile_request.profile_id} \
-   parameter."]
-
 module DescribeProfile : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1820,6 +1789,37 @@ end
 [@@ocaml.doc
   "Returns the details of the profile that's specified by the \
    {!Types.type-describe_profile_request.profile_id}."]
+
+module DeleteProfile : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (delete_profile_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_profile_request ->
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_profile_request ->
+    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Deletes the profile that's specified in the {!Types.type-delete_profile_request.profile_id} \
+   parameter."]
 
 module ListProfiles : sig
   type errors =
@@ -1935,38 +1935,6 @@ end
    {!Types.type-create_server_response.server_id} property that is assigned to the newly created \
    server."]
 
-module DeleteServer : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (delete_server_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_server_request ->
-    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_server_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Deletes the file transfer protocol-enabled server that you specify.\n\n\
-  \ No response returns from this operation."]
-
 module DescribeServer : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2000,6 +1968,38 @@ end
   \ The response contains a description of a server's properties. When you set \
    {!Types.type-endpoint_type} to VPC, the response will contain the \
    {!Types.type-endpoint_details}."]
+
+module DeleteServer : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (delete_server_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_server_request ->
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_server_request ->
+    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Deletes the file transfer protocol-enabled server that you specify.\n\n\
+  \ No response returns from this operation."]
 
 module ListServers : sig
   type errors =
@@ -2114,6 +2114,79 @@ end
    optionally add a session policy, and assign metadata with tags that can be used to group and \
    search for users."]
 
+module DescribeUser : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (describe_user_request, describe_user_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    describe_user_request ->
+    (describe_user_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    describe_user_request ->
+    (describe_user_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc
+  "Describes the user assigned to the specific file transfer protocol-enabled server, as \
+   identified by its {!Types.type-describe_user_request.server_id} property.\n\n\
+  \ The response from this call returns the properties of the user associated with the \
+   {!Types.type-describe_user_request.server_id} value that was specified."]
+
+module UpdateUser : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (update_user_request, update_user_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    update_user_request ->
+    (update_user_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    update_user_request ->
+    (update_user_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc
+  "Assigns new properties to a user. Parameters you pass modify any or all of the following: the \
+   home directory, role, and policy for the {!Types.type-update_user_request.user_name} and \
+   {!Types.type-update_user_request.server_id} you specify.\n\n\
+  \ The response returns the {!Types.type-update_user_request.server_id} and the \
+   {!Types.type-update_user_request.user_name} for the updated user.\n\n\
+  \ In the console, you can select {i Restricted} when you create or update a user. This ensures \
+   that the user can't access anything outside of their home directory. The programmatic way to \
+   configure this behavior is to update the user. Set their \
+   {!Types.type-update_user_request.home_directory_type} to [LOGICAL], and specify \
+   {!Types.type-update_user_request.home_directory_mappings} with [Entry] as root ([/]) and \
+   [Target] as their home directory.\n\n\
+  \ For example, if the user's home directory is [/test/admin-user], the following command updates \
+   the user so that their configuration in the console shows the {i Restricted} flag as selected.\n\n\
+  \  [ aws transfer update-user --server-id <server-id> --user-name admin-user \
+   --home-directory-type LOGICAL --home-directory-mappings \"\\[{\\\"Entry\\\":\\\"/\\\", \
+   \\\"Target\\\":\\\"/test/admin-user\\\"}\\]\"]"]
+
 module DeleteUser : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2145,36 +2218,6 @@ end
   "Deletes the user belonging to a file transfer protocol-enabled server you specify.\n\n\
   \ No response returns from this operation.\n\n\
   \  When you delete a user from a server, the user's information is lost."]
-
-module DescribeUser : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation : (describe_user_request, describe_user_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    describe_user_request ->
-    (describe_user_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    describe_user_request ->
-    (describe_user_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc
-  "Describes the user assigned to the specific file transfer protocol-enabled server, as \
-   identified by its {!Types.type-describe_user_request.server_id} property.\n\n\
-  \ The response from this call returns the properties of the user associated with the \
-   {!Types.type-describe_user_request.server_id} value that was specified."]
 
 module ListUsers : sig
   type errors =
@@ -2220,85 +2263,7 @@ end
   "Lists the users for a file transfer protocol-enabled server that you specify by passing the \
    {!Types.type-list_users_request.server_id} parameter."]
 
-module UpdateUser : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation : (update_user_request, update_user_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    update_user_request ->
-    (update_user_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    update_user_request ->
-    (update_user_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc
-  "Assigns new properties to a user. Parameters you pass modify any or all of the following: the \
-   home directory, role, and policy for the {!Types.type-update_user_request.user_name} and \
-   {!Types.type-update_user_request.server_id} you specify.\n\n\
-  \ The response returns the {!Types.type-update_user_request.server_id} and the \
-   {!Types.type-update_user_request.user_name} for the updated user.\n\n\
-  \ In the console, you can select {i Restricted} when you create or update a user. This ensures \
-   that the user can't access anything outside of their home directory. The programmatic way to \
-   configure this behavior is to update the user. Set their \
-   {!Types.type-update_user_request.home_directory_type} to [LOGICAL], and specify \
-   {!Types.type-update_user_request.home_directory_mappings} with [Entry] as root ([/]) and \
-   [Target] as their home directory.\n\n\
-  \ For example, if the user's home directory is [/test/admin-user], the following command updates \
-   the user so that their configuration in the console shows the {i Restricted} flag as selected.\n\n\
-  \  [ aws transfer update-user --server-id <server-id> --user-name admin-user \
-   --home-directory-type LOGICAL --home-directory-mappings \"\\[{\\\"Entry\\\":\\\"/\\\", \
-   \\\"Target\\\":\\\"/test/admin-user\\\"}\\]\"]"]
-
 [@@@ocaml.text "{2:resource-webappcustomization WebAppCustomization}"]
-
-module DeleteWebAppCustomization : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( delete_web_app_customization_request,
-      Smaws_Lib.Smithy_api.Types.unit_,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_web_app_customization_request ->
-    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_web_app_customization_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Deletes the [WebAppCustomization] object that corresponds to the web app ID specified."]
 
 module DescribeWebAppCustomization : sig
   type errors =
@@ -2371,6 +2336,41 @@ end
   "Assigns new customization properties to a web app. You can modify the icon file, logo file, and \
    title."]
 
+module DeleteWebAppCustomization : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( delete_web_app_customization_request,
+      Smaws_Lib.Smithy_api.Types.unit_,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_web_app_customization_request ->
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_web_app_customization_request ->
+    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Deletes the [WebAppCustomization] object that corresponds to the web app ID specified."]
+
 [@@@ocaml.text "{2:resource-webapp WebApp}"]
 
 module CreateWebApp : sig
@@ -2405,36 +2405,6 @@ end
   \ For more information about using VPC endpoints with Transfer Family, see {{: \
    https://docs.aws.amazon.com/transfer/latest/userguide/create-webapp-in-vpc.html }Create a \
    Transfer Family web app in a VPC}."]
-
-module DeleteWebApp : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (delete_web_app_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_web_app_request ->
-    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_web_app_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Deletes the specified web app."]
 
 module DescribeWebApp : sig
   type errors =
@@ -2471,6 +2441,70 @@ end
   \ For more information about using VPC endpoints with Transfer Family, see {{: \
    https://docs.aws.amazon.com/transfer/latest/userguide/create-webapp-in-vpc.html }Create a \
    Transfer Family web app in a VPC}."]
+
+module UpdateWebApp : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (update_web_app_request, update_web_app_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    update_web_app_request ->
+    (update_web_app_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    update_web_app_request ->
+    (update_web_app_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc
+  "Assigns new properties to a web app. You can modify the access point, identity provider \
+   details, endpoint configuration, and the web app units.\n\n\
+  \ For more information about using VPC endpoints with Transfer Family, see {{: \
+   https://docs.aws.amazon.com/transfer/latest/userguide/create-webapp-in-vpc.html }Create a \
+   Transfer Family web app in a VPC}."]
+
+module DeleteWebApp : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (delete_web_app_request, Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_web_app_request ->
+    (Smaws_Lib.Smithy_api.Types.unit_, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_web_app_request ->
+    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Deletes the specified web app."]
 
 module ListWebApps : sig
   type errors =
@@ -2519,40 +2553,6 @@ end
    https://docs.aws.amazon.com/transfer/latest/userguide/create-webapp-in-vpc.html }Create a \
    Transfer Family web app in a VPC}."]
 
-module UpdateWebApp : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (update_web_app_request, update_web_app_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    update_web_app_request ->
-    (update_web_app_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    update_web_app_request ->
-    (update_web_app_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc
-  "Assigns new properties to a web app. You can modify the access point, identity provider \
-   details, endpoint configuration, and the web app units.\n\n\
-  \ For more information about using VPC endpoints with Transfer Family, see {{: \
-   https://docs.aws.amazon.com/transfer/latest/userguide/create-webapp-in-vpc.html }Create a \
-   Transfer Family web app in a VPC}."]
-
 [@@@ocaml.text "{2:resource-workflow Workflow}"]
 
 module CreateWorkflow : sig
@@ -2590,6 +2590,35 @@ end
    created with any transfer servers by specifying the [workflow-details] field in \
    {!module-CreateServer} and {!module-UpdateServer} operations."]
 
+module DescribeWorkflow : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (describe_workflow_request, describe_workflow_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    describe_workflow_request ->
+    (describe_workflow_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    describe_workflow_request ->
+    ( describe_workflow_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Describes the specified workflow."]
+
 module DeleteWorkflow : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2619,35 +2648,6 @@ module DeleteWorkflow : sig
     result
 end
 [@@ocaml.doc "Deletes the specified workflow."]
-
-module DescribeWorkflow : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (describe_workflow_request, describe_workflow_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    describe_workflow_request ->
-    (describe_workflow_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    describe_workflow_request ->
-    ( describe_workflow_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Describes the specified workflow."]
 
 module ListWorkflows : sig
   type errors =

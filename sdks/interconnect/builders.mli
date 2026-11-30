@@ -124,6 +124,31 @@ val make_list_attach_points_request :
   unit ->
   list_attach_points_request
 
+val make_get_environment_response : environment:environment -> unit -> get_environment_response
+val make_get_environment_request : id:environment_id -> unit -> get_environment_request
+val make_delete_connection_response : connection:connection -> unit -> delete_connection_response
+
+val make_delete_connection_request :
+  ?client_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  identifier:connection_id ->
+  unit ->
+  delete_connection_request
+
+val make_get_connection_response : ?connection:connection -> unit -> get_connection_response
+val make_get_connection_request : identifier:connection_id -> unit -> get_connection_request
+val make_create_connection_response : ?connection:connection -> unit -> create_connection_response
+
+val make_create_connection_request :
+  ?client_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?tags:tag_map ->
+  ?remote_account:remote_account_identifier ->
+  ?description:connection_description ->
+  environment_id:environment_id ->
+  attach_point:attach_point ->
+  bandwidth:connection_bandwidth ->
+  unit ->
+  create_connection_request
+
 val make_describe_connection_proposal_response :
   location:location ->
   provider:provider ->
@@ -146,28 +171,3 @@ val make_accept_connection_proposal_request :
   attach_point:attach_point ->
   unit ->
   accept_connection_proposal_request
-
-val make_get_environment_response : environment:environment -> unit -> get_environment_response
-val make_get_environment_request : id:environment_id -> unit -> get_environment_request
-val make_get_connection_response : ?connection:connection -> unit -> get_connection_response
-val make_get_connection_request : identifier:connection_id -> unit -> get_connection_request
-val make_delete_connection_response : connection:connection -> unit -> delete_connection_response
-
-val make_delete_connection_request :
-  ?client_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  identifier:connection_id ->
-  unit ->
-  delete_connection_request
-
-val make_create_connection_response : ?connection:connection -> unit -> create_connection_response
-
-val make_create_connection_request :
-  ?client_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?tags:tag_map ->
-  ?remote_account:remote_account_identifier ->
-  ?description:connection_description ->
-  environment_id:environment_id ->
-  attach_point:attach_point ->
-  bandwidth:connection_bandwidth ->
-  unit ->
-  create_connection_request

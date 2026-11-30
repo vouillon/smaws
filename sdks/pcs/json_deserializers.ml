@@ -759,11 +759,6 @@ let queue_summary_of_yojson tree path =
 
 let queue_list_of_yojson tree path = list_of_yojson queue_summary_of_yojson tree path
 
-let list_tags_for_resource_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ tags = option_of_yojson (value_for_key response_tag_map_of_yojson "tags") _list path }
-    : list_tags_for_resource_response)
-
 let list_queues_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -774,6 +769,25 @@ let list_queues_response_of_yojson tree path =
      queues = value_for_key_or ~default:[] queue_list_of_yojson "queues" _list path;
    }
     : list_queues_response)
+
+let get_queue_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ queue = option_of_yojson (value_for_key queue_of_yojson "queue") _list path }
+    : get_queue_response)
+
+let delete_queue_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let create_queue_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ queue = option_of_yojson (value_for_key queue_of_yojson "queue") _list path }
+    : create_queue_response)
+
+let list_tags_for_resource_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ tags = option_of_yojson (value_for_key response_tag_map_of_yojson "tags") _list path }
+    : list_tags_for_resource_response)
 
 let compute_node_group_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -860,11 +874,6 @@ let list_clusters_response_of_yojson tree path =
    }
     : list_clusters_response)
 
-let get_queue_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ queue = option_of_yojson (value_for_key queue_of_yojson "queue") _list path }
-    : get_queue_response)
-
 let get_compute_node_group_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -878,10 +887,6 @@ let get_cluster_response_of_yojson tree path =
   ({ cluster = option_of_yojson (value_for_key cluster_of_yojson "cluster") _list path }
     : get_cluster_response)
 
-let delete_queue_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
 let delete_compute_node_group_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
@@ -889,11 +894,6 @@ let delete_compute_node_group_response_of_yojson tree path =
 let delete_cluster_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let create_queue_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ queue = option_of_yojson (value_for_key queue_of_yojson "queue") _list path }
-    : create_queue_response)
 
 let create_compute_node_group_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in

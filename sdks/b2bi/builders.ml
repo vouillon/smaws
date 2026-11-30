@@ -368,6 +368,106 @@ let make_transformer_summary ?sample_documents:(sample_documents_ : sample_docum
    }
     : transformer_summary)
 
+let make_list_transformers_response ?next_token:(next_token_ : page_token option)
+    ~transformers:(transformers_ : transformer_list) () =
+  ({ next_token = next_token_; transformers = transformers_ } : list_transformers_response)
+
+let make_list_transformers_request ?max_results:(max_results_ : max_results option)
+    ?next_token:(next_token_ : page_token option) () =
+  ({ max_results = max_results_; next_token = next_token_ } : list_transformers_request)
+
+let make_delete_transformer_request ~transformer_id:(transformer_id_ : transformer_id) () =
+  ({ transformer_id = transformer_id_ } : delete_transformer_request)
+
+let make_get_transformer_response ?sample_documents:(sample_documents_ : sample_documents option)
+    ?output_conversion:(output_conversion_ : output_conversion option)
+    ?mapping:(mapping_ : mapping option)
+    ?input_conversion:(input_conversion_ : input_conversion option)
+    ?sample_document:(sample_document_ : file_location option)
+    ?edi_type:(edi_type_ : edi_type option)
+    ?mapping_template:(mapping_template_ : mapping_template option)
+    ?file_format:(file_format_ : file_format option)
+    ?modified_at:(modified_at_ : modified_date option) ~created_at:(created_at_ : created_date)
+    ~status:(status_ : transformer_status) ~name:(name_ : transformer_name)
+    ~transformer_arn:(transformer_arn_ : resource_arn)
+    ~transformer_id:(transformer_id_ : transformer_id) () =
+  ({
+     sample_documents = sample_documents_;
+     output_conversion = output_conversion_;
+     mapping = mapping_;
+     input_conversion = input_conversion_;
+     sample_document = sample_document_;
+     edi_type = edi_type_;
+     mapping_template = mapping_template_;
+     file_format = file_format_;
+     modified_at = modified_at_;
+     created_at = created_at_;
+     status = status_;
+     name = name_;
+     transformer_arn = transformer_arn_;
+     transformer_id = transformer_id_;
+   }
+    : get_transformer_response)
+
+let make_get_transformer_request ~transformer_id:(transformer_id_ : transformer_id) () =
+  ({ transformer_id = transformer_id_ } : get_transformer_request)
+
+let make_create_transformer_response ?sample_documents:(sample_documents_ : sample_documents option)
+    ?output_conversion:(output_conversion_ : output_conversion option)
+    ?mapping:(mapping_ : mapping option)
+    ?input_conversion:(input_conversion_ : input_conversion option)
+    ?sample_document:(sample_document_ : file_location option)
+    ?edi_type:(edi_type_ : edi_type option)
+    ?mapping_template:(mapping_template_ : mapping_template option)
+    ?file_format:(file_format_ : file_format option) ~created_at:(created_at_ : created_date)
+    ~status:(status_ : transformer_status) ~name:(name_ : transformer_name)
+    ~transformer_arn:(transformer_arn_ : resource_arn)
+    ~transformer_id:(transformer_id_ : transformer_id) () =
+  ({
+     sample_documents = sample_documents_;
+     output_conversion = output_conversion_;
+     mapping = mapping_;
+     input_conversion = input_conversion_;
+     sample_document = sample_document_;
+     edi_type = edi_type_;
+     mapping_template = mapping_template_;
+     file_format = file_format_;
+     created_at = created_at_;
+     status = status_;
+     name = name_;
+     transformer_arn = transformer_arn_;
+     transformer_id = transformer_id_;
+   }
+    : create_transformer_response)
+
+let make_tag ~value:(value_ : tag_value) ~key:(key_ : tag_key) () =
+  ({ value = value_; key = key_ } : tag)
+
+let make_create_transformer_request ?sample_documents:(sample_documents_ : sample_documents option)
+    ?output_conversion:(output_conversion_ : output_conversion option)
+    ?mapping:(mapping_ : mapping option)
+    ?input_conversion:(input_conversion_ : input_conversion option)
+    ?sample_document:(sample_document_ : file_location option)
+    ?edi_type:(edi_type_ : edi_type option)
+    ?mapping_template:(mapping_template_ : mapping_template option)
+    ?file_format:(file_format_ : file_format option) ?tags:(tags_ : tag_list option)
+    ?client_token:(client_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ~name:(name_ : transformer_name) () =
+  ({
+     sample_documents = sample_documents_;
+     output_conversion = output_conversion_;
+     mapping = mapping_;
+     input_conversion = input_conversion_;
+     sample_document = sample_document_;
+     edi_type = edi_type_;
+     mapping_template = mapping_template_;
+     file_format = file_format_;
+     tags = tags_;
+     client_token = client_token_;
+     name = name_;
+   }
+    : create_transformer_request)
+
 let make_test_parsing_response
     ?validation_messages:(validation_messages_ : validation_messages option)
     ?parsed_split_file_contents:
@@ -431,9 +531,6 @@ let make_test_conversion_request ~target:(target_ : conversion_target)
     ~source:(source_ : conversion_source) () =
   ({ target = target_; source = source_ } : test_conversion_request)
 
-let make_tag ~value:(value_ : tag_value) ~key:(key_ : tag_key) () =
-  ({ value = value_; key = key_ } : tag)
-
 let make_tag_resource_request ~tags:(tags_ : tag_list)
     ~resource_ar_n:(resource_ar_n_ : amazon_resource_name) () =
   ({ tags = tags_; resource_ar_n = resource_ar_n_ } : tag_resource_request)
@@ -469,38 +566,6 @@ let make_profile_summary ?modified_at:(modified_at_ : modified_date option)
    }
     : profile_summary)
 
-let make_partnership_summary ?modified_at:(modified_at_ : modified_date option)
-    ?trading_partner_id:(trading_partner_id_ : trading_partner_id option)
-    ?capability_options:(capability_options_ : capability_options option)
-    ?capabilities:(capabilities_ : partnership_capabilities option)
-    ?name:(name_ : partner_name option) ~created_at:(created_at_ : created_date)
-    ~partnership_id:(partnership_id_ : partnership_id) ~profile_id:(profile_id_ : profile_id) () =
-  ({
-     modified_at = modified_at_;
-     created_at = created_at_;
-     trading_partner_id = trading_partner_id_;
-     capability_options = capability_options_;
-     capabilities = capabilities_;
-     name = name_;
-     partnership_id = partnership_id_;
-     profile_id = profile_id_;
-   }
-    : partnership_summary)
-
-let make_list_transformers_response ?next_token:(next_token_ : page_token option)
-    ~transformers:(transformers_ : transformer_list) () =
-  ({ next_token = next_token_; transformers = transformers_ } : list_transformers_response)
-
-let make_list_transformers_request ?max_results:(max_results_ : max_results option)
-    ?next_token:(next_token_ : page_token option) () =
-  ({ max_results = max_results_; next_token = next_token_ } : list_transformers_request)
-
-let make_list_tags_for_resource_response ?tags:(tags_ : tag_list option) () =
-  ({ tags = tags_ } : list_tags_for_resource_response)
-
-let make_list_tags_for_resource_request ~resource_ar_n:(resource_ar_n_ : amazon_resource_name) () =
-  ({ resource_ar_n = resource_ar_n_ } : list_tags_for_resource_request)
-
 let make_list_profiles_response ?next_token:(next_token_ : page_token option)
     ~profiles:(profiles_ : profile_list) () =
   ({ next_token = next_token_; profiles = profiles_ } : list_profiles_response)
@@ -509,79 +574,8 @@ let make_list_profiles_request ?max_results:(max_results_ : max_results option)
     ?next_token:(next_token_ : page_token option) () =
   ({ max_results = max_results_; next_token = next_token_ } : list_profiles_request)
 
-let make_list_partnerships_response ?next_token:(next_token_ : page_token option)
-    ~partnerships:(partnerships_ : partnership_list) () =
-  ({ next_token = next_token_; partnerships = partnerships_ } : list_partnerships_response)
-
-let make_list_partnerships_request ?max_results:(max_results_ : max_results option)
-    ?next_token:(next_token_ : page_token option) ?profile_id:(profile_id_ : profile_id option) () =
-  ({ max_results = max_results_; next_token = next_token_; profile_id = profile_id_ }
-    : list_partnerships_request)
-
-let make_capability_summary ?modified_at:(modified_at_ : modified_date option)
-    ~created_at:(created_at_ : created_date) ~type_:(type__ : capability_type)
-    ~name:(name_ : capability_name) ~capability_id:(capability_id_ : capability_id) () =
-  ({
-     modified_at = modified_at_;
-     created_at = created_at_;
-     type_ = type__;
-     name = name_;
-     capability_id = capability_id_;
-   }
-    : capability_summary)
-
-let make_list_capabilities_response ?next_token:(next_token_ : page_token option)
-    ~capabilities:(capabilities_ : capability_list) () =
-  ({ next_token = next_token_; capabilities = capabilities_ } : list_capabilities_response)
-
-let make_list_capabilities_request ?max_results:(max_results_ : max_results option)
-    ?next_token:(next_token_ : page_token option) () =
-  ({ max_results = max_results_; next_token = next_token_ } : list_capabilities_request)
-
-let make_get_transformer_response ?sample_documents:(sample_documents_ : sample_documents option)
-    ?output_conversion:(output_conversion_ : output_conversion option)
-    ?mapping:(mapping_ : mapping option)
-    ?input_conversion:(input_conversion_ : input_conversion option)
-    ?sample_document:(sample_document_ : file_location option)
-    ?edi_type:(edi_type_ : edi_type option)
-    ?mapping_template:(mapping_template_ : mapping_template option)
-    ?file_format:(file_format_ : file_format option)
-    ?modified_at:(modified_at_ : modified_date option) ~created_at:(created_at_ : created_date)
-    ~status:(status_ : transformer_status) ~name:(name_ : transformer_name)
-    ~transformer_arn:(transformer_arn_ : resource_arn)
-    ~transformer_id:(transformer_id_ : transformer_id) () =
-  ({
-     sample_documents = sample_documents_;
-     output_conversion = output_conversion_;
-     mapping = mapping_;
-     input_conversion = input_conversion_;
-     sample_document = sample_document_;
-     edi_type = edi_type_;
-     mapping_template = mapping_template_;
-     file_format = file_format_;
-     modified_at = modified_at_;
-     created_at = created_at_;
-     status = status_;
-     name = name_;
-     transformer_arn = transformer_arn_;
-     transformer_id = transformer_id_;
-   }
-    : get_transformer_response)
-
-let make_get_transformer_request ~transformer_id:(transformer_id_ : transformer_id) () =
-  ({ transformer_id = transformer_id_ } : get_transformer_request)
-
-let make_get_transformer_job_response
-    ?message:(message_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?output_files:(output_files_ : s3_location_list option)
-    ~status:(status_ : transformer_job_status) () =
-  ({ message = message_; output_files = output_files_; status = status_ }
-    : get_transformer_job_response)
-
-let make_get_transformer_job_request ~transformer_id:(transformer_id_ : transformer_id)
-    ~transformer_job_id:(transformer_job_id_ : transformer_job_id) () =
-  ({ transformer_id = transformer_id_; transformer_job_id = transformer_job_id_ }
-    : get_transformer_job_request)
+let make_delete_profile_request ~profile_id:(profile_id_ : profile_id) () =
+  ({ profile_id = profile_id_ } : delete_profile_request)
 
 let make_get_profile_response ?modified_at:(modified_at_ : modified_date option)
     ?log_group_name:(log_group_name_ : log_group_name option) ?logging:(logging_ : logging option)
@@ -605,148 +599,6 @@ let make_get_profile_response ?modified_at:(modified_at_ : modified_date option)
 
 let make_get_profile_request ~profile_id:(profile_id_ : profile_id) () =
   ({ profile_id = profile_id_ } : get_profile_request)
-
-let make_get_partnership_response ?modified_at:(modified_at_ : modified_date option)
-    ?trading_partner_id:(trading_partner_id_ : trading_partner_id option)
-    ?capability_options:(capability_options_ : capability_options option)
-    ?capabilities:(capabilities_ : partnership_capabilities option) ?phone:(phone_ : phone option)
-    ?email:(email_ : email option) ?name:(name_ : partner_name option)
-    ~created_at:(created_at_ : created_date) ~partnership_arn:(partnership_arn_ : resource_arn)
-    ~partnership_id:(partnership_id_ : partnership_id) ~profile_id:(profile_id_ : profile_id) () =
-  ({
-     modified_at = modified_at_;
-     created_at = created_at_;
-     trading_partner_id = trading_partner_id_;
-     capability_options = capability_options_;
-     capabilities = capabilities_;
-     phone = phone_;
-     email = email_;
-     name = name_;
-     partnership_arn = partnership_arn_;
-     partnership_id = partnership_id_;
-     profile_id = profile_id_;
-   }
-    : get_partnership_response)
-
-let make_get_partnership_request ~partnership_id:(partnership_id_ : partnership_id) () =
-  ({ partnership_id = partnership_id_ } : get_partnership_request)
-
-let make_get_capability_response ?modified_at:(modified_at_ : modified_date option)
-    ?instructions_documents:(instructions_documents_ : instructions_documents option)
-    ~created_at:(created_at_ : created_date)
-    ~configuration:(configuration_ : capability_configuration) ~type_:(type__ : capability_type)
-    ~name:(name_ : capability_name) ~capability_arn:(capability_arn_ : resource_arn)
-    ~capability_id:(capability_id_ : capability_id) () =
-  ({
-     modified_at = modified_at_;
-     created_at = created_at_;
-     instructions_documents = instructions_documents_;
-     configuration = configuration_;
-     type_ = type__;
-     name = name_;
-     capability_arn = capability_arn_;
-     capability_id = capability_id_;
-   }
-    : get_capability_response)
-
-let make_get_capability_request ~capability_id:(capability_id_ : capability_id) () =
-  ({ capability_id = capability_id_ } : get_capability_request)
-
-let make_generate_mapping_response
-    ?mapping_accuracy:(mapping_accuracy_ : Smaws_Lib.Smithy_api.Types.float_ option)
-    ~mapping_template:(mapping_template_ : Smaws_Lib.Smithy_api.Types.string_) () =
-  ({ mapping_accuracy = mapping_accuracy_; mapping_template = mapping_template_ }
-    : generate_mapping_response)
-
-let make_generate_mapping_request ~mapping_type:(mapping_type_ : mapping_type)
-    ~output_file_content:(output_file_content_ : generate_mapping_output_file_content)
-    ~input_file_content:(input_file_content_ : generate_mapping_input_file_content) () =
-  ({
-     mapping_type = mapping_type_;
-     output_file_content = output_file_content_;
-     input_file_content = input_file_content_;
-   }
-    : generate_mapping_request)
-
-let make_delete_transformer_request ~transformer_id:(transformer_id_ : transformer_id) () =
-  ({ transformer_id = transformer_id_ } : delete_transformer_request)
-
-let make_delete_profile_request ~profile_id:(profile_id_ : profile_id) () =
-  ({ profile_id = profile_id_ } : delete_profile_request)
-
-let make_delete_partnership_request ~partnership_id:(partnership_id_ : partnership_id) () =
-  ({ partnership_id = partnership_id_ } : delete_partnership_request)
-
-let make_delete_capability_request ~capability_id:(capability_id_ : capability_id) () =
-  ({ capability_id = capability_id_ } : delete_capability_request)
-
-let make_create_transformer_response ?sample_documents:(sample_documents_ : sample_documents option)
-    ?output_conversion:(output_conversion_ : output_conversion option)
-    ?mapping:(mapping_ : mapping option)
-    ?input_conversion:(input_conversion_ : input_conversion option)
-    ?sample_document:(sample_document_ : file_location option)
-    ?edi_type:(edi_type_ : edi_type option)
-    ?mapping_template:(mapping_template_ : mapping_template option)
-    ?file_format:(file_format_ : file_format option) ~created_at:(created_at_ : created_date)
-    ~status:(status_ : transformer_status) ~name:(name_ : transformer_name)
-    ~transformer_arn:(transformer_arn_ : resource_arn)
-    ~transformer_id:(transformer_id_ : transformer_id) () =
-  ({
-     sample_documents = sample_documents_;
-     output_conversion = output_conversion_;
-     mapping = mapping_;
-     input_conversion = input_conversion_;
-     sample_document = sample_document_;
-     edi_type = edi_type_;
-     mapping_template = mapping_template_;
-     file_format = file_format_;
-     created_at = created_at_;
-     status = status_;
-     name = name_;
-     transformer_arn = transformer_arn_;
-     transformer_id = transformer_id_;
-   }
-    : create_transformer_response)
-
-let make_create_transformer_request ?sample_documents:(sample_documents_ : sample_documents option)
-    ?output_conversion:(output_conversion_ : output_conversion option)
-    ?mapping:(mapping_ : mapping option)
-    ?input_conversion:(input_conversion_ : input_conversion option)
-    ?sample_document:(sample_document_ : file_location option)
-    ?edi_type:(edi_type_ : edi_type option)
-    ?mapping_template:(mapping_template_ : mapping_template option)
-    ?file_format:(file_format_ : file_format option) ?tags:(tags_ : tag_list option)
-    ?client_token:(client_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ~name:(name_ : transformer_name) () =
-  ({
-     sample_documents = sample_documents_;
-     output_conversion = output_conversion_;
-     mapping = mapping_;
-     input_conversion = input_conversion_;
-     sample_document = sample_document_;
-     edi_type = edi_type_;
-     mapping_template = mapping_template_;
-     file_format = file_format_;
-     tags = tags_;
-     client_token = client_token_;
-     name = name_;
-   }
-    : create_transformer_request)
-
-let make_create_starter_mapping_template_response
-    ~mapping_template:(mapping_template_ : Smaws_Lib.Smithy_api.Types.string_) () =
-  ({ mapping_template = mapping_template_ } : create_starter_mapping_template_response)
-
-let make_create_starter_mapping_template_request
-    ?output_sample_location:(output_sample_location_ : s3_location option)
-    ~template_details:(template_details_ : template_details)
-    ~mapping_type:(mapping_type_ : mapping_type) () =
-  ({
-     template_details = template_details_;
-     mapping_type = mapping_type_;
-     output_sample_location = output_sample_location_;
-   }
-    : create_starter_mapping_template_request)
 
 let make_create_profile_response ?log_group_name:(log_group_name_ : log_group_name option)
     ?logging:(logging_ : logging option) ?email:(email_ : email option)
@@ -781,6 +633,61 @@ let make_create_profile_request ?tags:(tags_ : tag_list option)
      name = name_;
    }
     : create_profile_request)
+
+let make_partnership_summary ?modified_at:(modified_at_ : modified_date option)
+    ?trading_partner_id:(trading_partner_id_ : trading_partner_id option)
+    ?capability_options:(capability_options_ : capability_options option)
+    ?capabilities:(capabilities_ : partnership_capabilities option)
+    ?name:(name_ : partner_name option) ~created_at:(created_at_ : created_date)
+    ~partnership_id:(partnership_id_ : partnership_id) ~profile_id:(profile_id_ : profile_id) () =
+  ({
+     modified_at = modified_at_;
+     created_at = created_at_;
+     trading_partner_id = trading_partner_id_;
+     capability_options = capability_options_;
+     capabilities = capabilities_;
+     name = name_;
+     partnership_id = partnership_id_;
+     profile_id = profile_id_;
+   }
+    : partnership_summary)
+
+let make_list_partnerships_response ?next_token:(next_token_ : page_token option)
+    ~partnerships:(partnerships_ : partnership_list) () =
+  ({ next_token = next_token_; partnerships = partnerships_ } : list_partnerships_response)
+
+let make_list_partnerships_request ?max_results:(max_results_ : max_results option)
+    ?next_token:(next_token_ : page_token option) ?profile_id:(profile_id_ : profile_id option) () =
+  ({ max_results = max_results_; next_token = next_token_; profile_id = profile_id_ }
+    : list_partnerships_request)
+
+let make_delete_partnership_request ~partnership_id:(partnership_id_ : partnership_id) () =
+  ({ partnership_id = partnership_id_ } : delete_partnership_request)
+
+let make_get_partnership_response ?modified_at:(modified_at_ : modified_date option)
+    ?trading_partner_id:(trading_partner_id_ : trading_partner_id option)
+    ?capability_options:(capability_options_ : capability_options option)
+    ?capabilities:(capabilities_ : partnership_capabilities option) ?phone:(phone_ : phone option)
+    ?email:(email_ : email option) ?name:(name_ : partner_name option)
+    ~created_at:(created_at_ : created_date) ~partnership_arn:(partnership_arn_ : resource_arn)
+    ~partnership_id:(partnership_id_ : partnership_id) ~profile_id:(profile_id_ : profile_id) () =
+  ({
+     modified_at = modified_at_;
+     created_at = created_at_;
+     trading_partner_id = trading_partner_id_;
+     capability_options = capability_options_;
+     capabilities = capabilities_;
+     phone = phone_;
+     email = email_;
+     name = name_;
+     partnership_arn = partnership_arn_;
+     partnership_id = partnership_id_;
+     profile_id = profile_id_;
+   }
+    : get_partnership_response)
+
+let make_get_partnership_request ~partnership_id:(partnership_id_ : partnership_id) () =
+  ({ partnership_id = partnership_id_ } : get_partnership_request)
 
 let make_create_partnership_response
     ?trading_partner_id:(trading_partner_id_ : trading_partner_id option)
@@ -819,6 +726,99 @@ let make_create_partnership_request ?tags:(tags_ : tag_list option)
      profile_id = profile_id_;
    }
     : create_partnership_request)
+
+let make_list_tags_for_resource_response ?tags:(tags_ : tag_list option) () =
+  ({ tags = tags_ } : list_tags_for_resource_response)
+
+let make_list_tags_for_resource_request ~resource_ar_n:(resource_ar_n_ : amazon_resource_name) () =
+  ({ resource_ar_n = resource_ar_n_ } : list_tags_for_resource_request)
+
+let make_capability_summary ?modified_at:(modified_at_ : modified_date option)
+    ~created_at:(created_at_ : created_date) ~type_:(type__ : capability_type)
+    ~name:(name_ : capability_name) ~capability_id:(capability_id_ : capability_id) () =
+  ({
+     modified_at = modified_at_;
+     created_at = created_at_;
+     type_ = type__;
+     name = name_;
+     capability_id = capability_id_;
+   }
+    : capability_summary)
+
+let make_list_capabilities_response ?next_token:(next_token_ : page_token option)
+    ~capabilities:(capabilities_ : capability_list) () =
+  ({ next_token = next_token_; capabilities = capabilities_ } : list_capabilities_response)
+
+let make_list_capabilities_request ?max_results:(max_results_ : max_results option)
+    ?next_token:(next_token_ : page_token option) () =
+  ({ max_results = max_results_; next_token = next_token_ } : list_capabilities_request)
+
+let make_get_transformer_job_response
+    ?message:(message_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?output_files:(output_files_ : s3_location_list option)
+    ~status:(status_ : transformer_job_status) () =
+  ({ message = message_; output_files = output_files_; status = status_ }
+    : get_transformer_job_response)
+
+let make_get_transformer_job_request ~transformer_id:(transformer_id_ : transformer_id)
+    ~transformer_job_id:(transformer_job_id_ : transformer_job_id) () =
+  ({ transformer_id = transformer_id_; transformer_job_id = transformer_job_id_ }
+    : get_transformer_job_request)
+
+let make_get_capability_response ?modified_at:(modified_at_ : modified_date option)
+    ?instructions_documents:(instructions_documents_ : instructions_documents option)
+    ~created_at:(created_at_ : created_date)
+    ~configuration:(configuration_ : capability_configuration) ~type_:(type__ : capability_type)
+    ~name:(name_ : capability_name) ~capability_arn:(capability_arn_ : resource_arn)
+    ~capability_id:(capability_id_ : capability_id) () =
+  ({
+     modified_at = modified_at_;
+     created_at = created_at_;
+     instructions_documents = instructions_documents_;
+     configuration = configuration_;
+     type_ = type__;
+     name = name_;
+     capability_arn = capability_arn_;
+     capability_id = capability_id_;
+   }
+    : get_capability_response)
+
+let make_get_capability_request ~capability_id:(capability_id_ : capability_id) () =
+  ({ capability_id = capability_id_ } : get_capability_request)
+
+let make_generate_mapping_response
+    ?mapping_accuracy:(mapping_accuracy_ : Smaws_Lib.Smithy_api.Types.float_ option)
+    ~mapping_template:(mapping_template_ : Smaws_Lib.Smithy_api.Types.string_) () =
+  ({ mapping_accuracy = mapping_accuracy_; mapping_template = mapping_template_ }
+    : generate_mapping_response)
+
+let make_generate_mapping_request ~mapping_type:(mapping_type_ : mapping_type)
+    ~output_file_content:(output_file_content_ : generate_mapping_output_file_content)
+    ~input_file_content:(input_file_content_ : generate_mapping_input_file_content) () =
+  ({
+     mapping_type = mapping_type_;
+     output_file_content = output_file_content_;
+     input_file_content = input_file_content_;
+   }
+    : generate_mapping_request)
+
+let make_delete_capability_request ~capability_id:(capability_id_ : capability_id) () =
+  ({ capability_id = capability_id_ } : delete_capability_request)
+
+let make_create_starter_mapping_template_response
+    ~mapping_template:(mapping_template_ : Smaws_Lib.Smithy_api.Types.string_) () =
+  ({ mapping_template = mapping_template_ } : create_starter_mapping_template_response)
+
+let make_create_starter_mapping_template_request
+    ?output_sample_location:(output_sample_location_ : s3_location option)
+    ~template_details:(template_details_ : template_details)
+    ~mapping_type:(mapping_type_ : mapping_type) () =
+  ({
+     template_details = template_details_;
+     mapping_type = mapping_type_;
+     output_sample_location = output_sample_location_;
+   }
+    : create_starter_mapping_template_request)
 
 let make_create_capability_response
     ?instructions_documents:(instructions_documents_ : instructions_documents option)

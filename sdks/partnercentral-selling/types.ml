@@ -2223,6 +2223,60 @@ type nonrec solution_list = solution_base list [@@ocaml.doc ""]
 
 type nonrec solution_identifiers = solution_identifier list [@@ocaml.doc ""]
 
+type nonrec list_solutions_response = {
+  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc
+        "A pagination token used to retrieve the next set of results in subsequent calls. This \
+         token is included in the response only if there are additional result pages available."]
+  solution_summaries : solution_list;
+      [@ocaml.doc "An array with minimal details for solutions matching the request criteria."]
+}
+[@@ocaml.doc ""]
+
+type nonrec page_size = int [@@ocaml.doc ""]
+
+type nonrec filter_status = solution_status list [@@ocaml.doc ""]
+
+type nonrec aws_marketplace_solution_arn_list = aws_marketplace_solution_arn list [@@ocaml.doc ""]
+
+type nonrec list_solutions_request = {
+  aws_marketplace_solution_arn : aws_marketplace_solution_arn_list option;
+      [@ocaml.doc "Filters results by AWS Marketplace solution ARN. You can provide up to 10 ARNs."]
+  category : string_list option;
+      [@ocaml.doc
+        "Filters the solutions based on the category to which they belong. This allows partners to \
+         search for solutions within specific categories, such as [Software], [Consulting], or \
+         [Managed Services]."]
+  identifier : solution_identifiers option;
+      [@ocaml.doc
+        "Filters the solutions based on their unique identifier. Use this filter to retrieve \
+         specific solutions by providing the solution's identifier for accurate results."]
+  status : filter_status option;
+      [@ocaml.doc
+        "Filters solutions based on their status. This filter helps partners manage their solution \
+         portfolios effectively."]
+  sort : solution_sort option;
+      [@ocaml.doc
+        "Object that configures sorting done on the response. Default [Sort.SortBy] is \
+         {!type-list_solutions_request.identifier}."]
+  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc
+        "A pagination token used to retrieve the next set of results in subsequent calls. This \
+         token is included in the response only if there are additional result pages available."]
+  max_results : page_size option;
+      [@ocaml.doc
+        "The maximum number of results returned by a single call. This value must be provided in \
+         the next call to retrieve the next set of results.\n\n\
+        \ Default: 20"]
+  catalog : catalog_identifier;
+      [@ocaml.doc
+        "Specifies the catalog associated with the request. This field takes a string value from a \
+         predefined list: [AWS] or [Sandbox]. The catalog determines which environment the \
+         solutions are listed in. Use [AWS] to list solutions in the Amazon Web Services catalog, \
+         and [Sandbox] to list solutions in a secure and isolated testing environment."]
+}
+[@@ocaml.doc ""]
+
 type nonrec solution = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec sender_contact_email = string [@@ocaml.doc ""]
@@ -2840,11 +2894,379 @@ type nonrec resource_snapshot_job_role_identifier = string [@@ocaml.doc ""]
 
 type nonrec resource_snapshot_job_role_arn = string [@@ocaml.doc ""]
 
-type nonrec resource_snapshot_job = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+type nonrec list_resource_snapshot_jobs_response = {
+  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc
+        "The token to retrieve the next set of results. If there are no additional results, this \
+         value is null."]
+  resource_snapshot_job_summaries : resource_snapshot_job_summary_list;
+      [@ocaml.doc "An array of resource snapshot job summary objects."]
+}
+[@@ocaml.doc ""]
 
-type nonrec resource_snapshot = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+type nonrec list_resource_snapshot_jobs_request = {
+  sort : sort_object option;
+      [@ocaml.doc
+        "Configures the sorting of the response. If omitted, results are sorted by [CreatedDate] \
+         in descending order."]
+  status : resource_snapshot_job_status option;
+      [@ocaml.doc "The status of the jobs to filter the response."]
+  engagement_identifier : engagement_identifier option;
+      [@ocaml.doc "The identifier of the engagement to filter the response."]
+  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc "The token for the next set of results."]
+  max_results : page_size option;
+      [@ocaml.doc
+        "The maximum number of results to return in a single call. If omitted, defaults to 50."]
+  catalog : catalog_identifier; [@ocaml.doc "Specifies the catalog related to the request."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_resource_snapshot_job_request = {
+  resource_snapshot_job_identifier : resource_snapshot_job_identifier;
+      [@ocaml.doc "The unique identifier of the resource snapshot job to be deleted."]
+  catalog : catalog_identifier;
+      [@ocaml.doc
+        "Specifies the catalog from which to delete the snapshot job. Valid values are [AWS] and \
+         [Sandbox]."]
+}
+[@@ocaml.doc ""]
 
 type nonrec resource_arn = string [@@ocaml.doc ""]
+
+type nonrec get_resource_snapshot_job_response = {
+  last_failure : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc
+        "If the job has encountered any failures, this field contains the error message from the \
+         most recent failure. This can be useful for troubleshooting issues with the job."]
+  last_successful_execution_date : date_time option;
+      [@ocaml.doc
+        "The date and time of the last successful execution of the job, in ISO 8601 format (UTC). \
+         Example: \"2023-05-01T20:37:46Z\""]
+  status : resource_snapshot_job_status option;
+      [@ocaml.doc
+        "The current status of the snapshot job. Valid values:\n\n\
+        \ \n\
+         {ul {- STOPPED: The job is not currently running.} {- RUNNING: The job is actively \
+         executing.}}"]
+  created_at : date_time option;
+      [@ocaml.doc
+        "The date and time when the snapshot job was created in ISO 8601 format (UTC). Example: \
+         \"2023-05-01T20:37:46Z\""]
+  resource_snapshot_template_name : resource_template_name option;
+      [@ocaml.doc
+        "The name of the template used for creating the snapshot. This is the same as the template \
+         name. It defines the structure and content of the snapshot."]
+  resource_arn : resource_arn option;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the resource being snapshotted. This provides a \
+         globally unique identifier for the resource across AWS."]
+  resource_id : resource_identifier option;
+      [@ocaml.doc
+        "The identifier of the specific resource being snapshotted. The format might vary \
+         depending on the ResourceType."]
+  resource_type : resource_type option;
+      [@ocaml.doc
+        "The type of resource being snapshotted. This would have \"Opportunity\" as a value as it \
+         is dependent on the supported resource type."]
+  engagement_id : engagement_identifier option;
+      [@ocaml.doc
+        "The identifier of the engagement associated with this snapshot job. This links the job to \
+         a specific engagement context."]
+  arn : resource_snapshot_job_arn option;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the snapshot job. This globally unique identifier can \
+         be used for resource-specific operations across AWS services."]
+  id : resource_snapshot_job_identifier option;
+      [@ocaml.doc
+        "The unique identifier of the snapshot job. This matches the ResourceSnapshotJobIdentifier \
+         provided in the request."]
+  catalog : catalog_identifier;
+      [@ocaml.doc
+        "The catalog in which the snapshot job was created. This will match the Catalog specified \
+         in the request."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_resource_snapshot_job_request = {
+  resource_snapshot_job_identifier : resource_snapshot_job_identifier;
+      [@ocaml.doc
+        "The unique identifier of the resource snapshot job to be retrieved. This identifier is \
+         crucial for pinpointing the specific job you want to query."]
+  catalog : catalog_identifier;
+      [@ocaml.doc
+        "Specifies the catalog related to the request. Valid values are:\n\n\
+        \ \n\
+         {ul {- AWS: Retrieves the snapshot job from the production AWS environment.} {- Sandbox: \
+         Retrieves the snapshot job from a sandbox environment used for testing or development \
+         purposes.}}"]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_resource_snapshot_job_response = {
+  arn : resource_snapshot_job_arn option;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the created snapshot job."]
+  id : resource_snapshot_job_identifier option;
+      [@ocaml.doc "The unique identifier for the created snapshot job."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_resource_snapshot_job_request = {
+  tags : tag_list option; [@ocaml.doc "A map of the key-value pairs of the tag or tags to assign."]
+  resource_snapshot_template_identifier : resource_template_name;
+      [@ocaml.doc "Specifies the name of the template that defines the schema for the snapshot."]
+  resource_identifier : resource_identifier;
+      [@ocaml.doc
+        "Specifies the identifier of the specific resource to be snapshotted. The format depends \
+         on the {!type-create_resource_snapshot_job_request.resource_type}."]
+  resource_type : resource_type;
+      [@ocaml.doc
+        "The type of resource for which the snapshot job is being created. Must be one of the \
+         supported resource types i.e. [Opportunity]"]
+  engagement_identifier : engagement_identifier;
+      [@ocaml.doc
+        "Specifies the identifier of the engagement associated with the resource to be snapshotted."]
+  client_token : client_token;
+      [@ocaml.doc
+        "A client-generated UUID used for idempotency check. The token helps prevent duplicate job \
+         creations."]
+  catalog : catalog_identifier;
+      [@ocaml.doc
+        "Specifies the catalog in which to create the snapshot job. Valid values are [AWS] and [ \
+         Sandbox]."]
+}
+[@@ocaml.doc ""]
+
+type nonrec resource_snapshot_job = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec list_resource_snapshots_response = {
+  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc
+        "The token to retrieve the next set of results. If there are no additional results, this \
+         value is null."]
+  resource_snapshot_summaries : resource_snapshot_summary_list;
+      [@ocaml.doc "An array of resource snapshot summary objects."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_resource_snapshots_request = {
+  created_by : aws_account option;
+      [@ocaml.doc
+        "Filters the response to include only snapshots of resources owned by the specified AWS \
+         account."]
+  resource_snapshot_template_identifier : resource_template_name option;
+      [@ocaml.doc
+        "Filters the response to include only snapshots created using the specified template."]
+  resource_identifier : resource_identifier option;
+      [@ocaml.doc "Filters the response to include only snapshots of the specified resource."]
+  resource_type : resource_type option;
+      [@ocaml.doc "Filters the response to include only snapshots of the specified resource type."]
+  engagement_identifier : engagement_identifier;
+      [@ocaml.doc "The unique identifier of the engagement associated with the snapshots."]
+  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc "The token for the next set of results."]
+  max_results : page_size option;
+      [@ocaml.doc "The maximum number of results to return in a single call."]
+  catalog : catalog_identifier; [@ocaml.doc "Specifies the catalog related to the request."]
+}
+[@@ocaml.doc ""]
+
+type nonrec engagement_resource_association_summary = {
+  created_by : aws_account option;
+      [@ocaml.doc
+        "The AWS account ID of the entity that owns the resource. Identifies the account \
+         responsible for or having primary control over the resource."]
+  resource_id : resource_identifier option;
+      [@ocaml.doc
+        "A unique identifier for the specific resource. Varies depending on the resource type."]
+  resource_type : resource_type option;
+      [@ocaml.doc "Categorizes the type of resource associated with the engagement."]
+  engagement_id : engagement_identifier option;
+      [@ocaml.doc "A unique identifier for the engagement associated with the resource."]
+  catalog : catalog_identifier;
+      [@ocaml.doc "Indicates the environment in which the resource and engagement exist."]
+}
+[@@ocaml.doc
+  "This provide a streamlined view of the relationships between engagements and resources. These \
+   summaries offer a crucial link between collaborative engagements and the specific resources \
+   involved, such as opportunities.These summaries are particularly valuable for partners \
+   navigating complex engagements with multiple resources. They enable quick insights into \
+   resource distribution across engagements, support efficient resource management, and help \
+   maintain a clear overview of collaborative activities."]
+
+type nonrec engagement_resource_association_summary_list =
+  engagement_resource_association_summary list
+[@@ocaml.doc ""]
+
+type nonrec list_engagement_resource_associations_response = {
+  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc
+        "A token to retrieve the next set of results. Use this token in a subsequent request to \
+         retrieve additional results if the response was truncated."]
+  engagement_resource_association_summaries : engagement_resource_association_summary_list;
+      [@ocaml.doc "A list of engagement-resource association summaries."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_engagement_resource_associations_request = {
+  created_by : aws_account option;
+      [@ocaml.doc
+        "Filters the response to include only snapshots of resources owned by the specified AWS \
+         account ID. Use this when you want to find associations related to resources owned by a \
+         particular account."]
+  resource_identifier : resource_identifier option;
+      [@ocaml.doc
+        "Filters the results to include only associations with the specified resource. Varies \
+         depending on the resource type. Use this when you want to find all engagements associated \
+         with a specific resource."]
+  resource_type : resource_type option;
+      [@ocaml.doc
+        "Filters the results to include only associations with resources of the specified type."]
+  engagement_identifier : engagement_identifier option;
+      [@ocaml.doc
+        "Filters the results to include only associations related to the specified engagement. Use \
+         this when you want to find all resources associated with a specific engagement."]
+  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc
+        "A token used for pagination of results. Include this token in subsequent requests to \
+         retrieve the next set of results."]
+  max_results : page_size option;
+      [@ocaml.doc
+        "Limits the number of results returned in a single call. Use this to control the number of \
+         results returned, especially useful for pagination."]
+  catalog : catalog_identifier;
+      [@ocaml.doc
+        "Specifies the catalog in which to search for engagement-resource associations. Valid \
+         Values: \"AWS\" or \"Sandbox\"\n\n\
+        \ \n\
+         {ul {- [AWS] for production environments.} {- [Sandbox] for testing and development \
+         purposes.}}"]
+}
+[@@ocaml.doc ""]
+
+type nonrec aws_account_id_or_alias_list = aws_account list [@@ocaml.doc ""]
+
+type nonrec get_resource_snapshot_response = {
+  target_member_accounts : aws_account_id_or_alias_list option;
+      [@ocaml.doc "Target member accounts associated with the resource snapshot."]
+  payload : resource_snapshot_payload option; [@ocaml.doc ""]
+  revision : resource_snapshot_revision option;
+      [@ocaml.doc
+        "The revision number of this snapshot. This is a positive integer that is sequential and \
+         unique within the context of a resource view."]
+  resource_snapshot_template_name : resource_template_name option;
+      [@ocaml.doc
+        "The name of the view used for this snapshot. This is the same as the template name."]
+  resource_id : resource_identifier option;
+      [@ocaml.doc
+        "The identifier of the specific resource that was snapshotted. Matches the \
+         ResourceIdentifier specified in the request."]
+  resource_type : resource_type option;
+      [@ocaml.doc
+        "The type of the resource that was snapshotted. Matches the ResourceType specified in the \
+         request."]
+  engagement_id : engagement_identifier option;
+      [@ocaml.doc
+        "The identifier of the engagement associated with this snapshot. Matches the \
+         EngagementIdentifier specified in the request."]
+  created_at : date_time option;
+      [@ocaml.doc
+        "The timestamp when the snapshot was created, in ISO 8601 format (e.g., \
+         \"2023-06-01T14:30:00Z\"). This allows for precise tracking of when the snapshot was \
+         taken."]
+  created_by : aws_account option;
+      [@ocaml.doc
+        "The AWS account ID of the principal (user or role) who created the snapshot. This helps \
+         in tracking the origin of the snapshot."]
+  arn : resource_arn option;
+      [@ocaml.doc "The Amazon Resource Name (ARN) that uniquely identifies the resource snapshot."]
+  catalog : catalog_identifier;
+      [@ocaml.doc
+        "The catalog in which the snapshot was created. Matches the Catalog specified in the \
+         request."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_resource_snapshot_request = {
+  revision : resource_snapshot_revision option;
+      [@ocaml.doc
+        "Specifies which revision of the snapshot to retrieve. If omitted returns the latest \
+         revision."]
+  resource_snapshot_template_identifier : resource_template_name;
+      [@ocaml.doc
+        "he name of the template that defines the schema for the snapshot. This template \
+         determines which subset of the resource data is included in the snapshot and must \
+         correspond to an existing and valid template for the specified \
+         {!type-get_resource_snapshot_request.resource_type}."]
+  resource_identifier : resource_identifier;
+      [@ocaml.doc
+        "The unique identifier of the specific resource that was snapshotted. The format and \
+         constraints of this identifier depend on the ResourceType specified. For [Opportunity] \
+         type, it will be an [opportunity ID]"]
+  resource_type : resource_type;
+      [@ocaml.doc
+        "Specifies the type of resource that was snapshotted. This field determines the structure \
+         and content of the snapshot payload. Valid value includes:[Opportunity]: For \
+         opportunity-related data."]
+  engagement_identifier : engagement_identifier;
+      [@ocaml.doc
+        "The unique identifier of the engagement associated with the snapshot. This field links \
+         the snapshot to a specific engagement context."]
+  catalog : catalog_identifier;
+      [@ocaml.doc
+        "Specifies the catalog related to the request. Valid values are:\n\n\
+        \ \n\
+         {ul {- AWS: Retrieves the snapshot from the production AWS environment.} {- Sandbox: \
+         Retrieves the snapshot from a sandbox environment used for testing or development \
+         purposes.}}"]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_resource_snapshot_response = {
+  revision : resource_snapshot_revision option;
+      [@ocaml.doc
+        "Specifies the revision number of the created snapshot. This field provides important \
+         information about the snapshot's place in the sequence of snapshots for the given \
+         resource."]
+  arn : resource_arn option;
+      [@ocaml.doc
+        "Specifies the Amazon Resource Name (ARN) that uniquely identifies the snapshot created."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_resource_snapshot_request = {
+  client_token : client_token;
+      [@ocaml.doc
+        "Specifies a unique, client-generated UUID to ensure that the request is handled exactly \
+         once. This token helps prevent duplicate snapshot creations."]
+  resource_snapshot_template_identifier : resource_template_name;
+      [@ocaml.doc
+        "The name of the template that defines the schema for the snapshot. This template \
+         determines which subset of the resource data will be included in the snapshot. Must \
+         correspond to an existing and valid template for the specified \
+         {!type-create_resource_snapshot_request.resource_type}."]
+  resource_identifier : resource_identifier;
+      [@ocaml.doc
+        "The unique identifier of the specific resource to be snapshotted. The format and \
+         constraints of this identifier depend on the \
+         {!type-create_resource_snapshot_request.resource_type} specified. For example: For \
+         [Opportunity] type, it will be an opportunity ID."]
+  resource_type : resource_type;
+      [@ocaml.doc
+        "Specifies the type of resource for which the snapshot is being created. This field \
+         determines the structure and content of the snapshot. Must be one of the supported \
+         resource types, such as: [Opportunity]."]
+  engagement_identifier : engagement_identifier;
+      [@ocaml.doc
+        "The unique identifier of the engagement associated with this snapshot. This field links \
+         the snapshot to a specific engagement context."]
+  catalog : catalog_identifier;
+      [@ocaml.doc
+        "Specifies the catalog where the snapshot is created. Valid values are [AWS] and [Sandbox]."]
+}
+[@@ocaml.doc ""]
+
+type nonrec resource_snapshot = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec related_entity_type =
   | AWS_MARKETPLACE_PRODUCTS [@ocaml.doc ""]
@@ -2999,6 +3421,137 @@ type nonrec prospecting_from_engagement_task_sort = {
 [@@ocaml.doc
   "Specifies the sort configuration for [ListProspectingFromEngagementTasks]. Contains the field \
    to sort by and the sort direction."]
+
+type nonrec list_prospecting_from_engagement_tasks_response = {
+  task_summaries : prospecting_task_summary_list;
+      [@ocaml.doc
+        "Prospecting task summaries matching the specified filters. Each summary includes the task \
+         identifier, name, status counters, and timing information. If no tasks match the filter \
+         criteria, the list is empty."]
+  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc
+        "A pagination token used to retrieve the next page of results. If this field is present, \
+         pass its value as {!type-list_prospecting_from_engagement_tasks_response.next_token} in \
+         the next call. If absent or empty, there are no further pages."]
+}
+[@@ocaml.doc
+  "Represents the response structure containing a paginated list of prospecting task summaries \
+   matching the request filters. Indicates through \
+   {!type-list_prospecting_from_engagement_tasks_response.next_token} when additional results are \
+   available."]
+
+type nonrec list_prospecting_from_engagement_tasks_request = {
+  sort : prospecting_from_engagement_task_sort option;
+      [@ocaml.doc
+        "Specifies the field and order used to sort the returned tasks. If omitted, tasks are \
+         returned in the default sort order."]
+  start_before : date_time option;
+      [@ocaml.doc
+        "Filters tasks to include only those that started before the specified timestamp. Use this \
+         with {!type-list_prospecting_from_engagement_tasks_request.start_after} to define a \
+         start-time range for your query. The format follows ISO 8601 date-time notation."]
+  start_after : date_time option;
+      [@ocaml.doc
+        "Filters tasks to include only those that started after the specified timestamp. Use this \
+         with {!type-list_prospecting_from_engagement_tasks_request.start_before} to define a \
+         start-time range for your query. The format follows ISO 8601 date-time notation."]
+  task_name : task_name_list option;
+      [@ocaml.doc
+        "Filters the results to include only tasks with the specified names. Provide up to 10 task \
+         names to narrow the list. If omitted, tasks are not filtered by name."]
+  task_identifier : task_identifier_list option;
+      [@ocaml.doc
+        "Filters the results to include only the tasks with the specified identifiers. Provide up \
+         to 10 task IDs to narrow the list to specific tasks. If omitted, tasks are not filtered \
+         by identifier."]
+  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc
+        "The pagination token from a previous call to this API. Include this value to retrieve the \
+         next page of results. If omitted, the first page is returned."]
+  max_results : page_size option;
+      [@ocaml.doc
+        "The maximum number of results to return in a single page. If additional results exist, \
+         the response includes a {!type-list_prospecting_from_engagement_tasks_request.next_token} \
+         value for retrieving the next page. If omitted, the API uses a service-defined default \
+         page size."]
+  catalog : catalog_identifier;
+      [@ocaml.doc
+        "Specifies the catalog to list tasks from. Specify [AWS] for production environments and \
+         [Sandbox] for testing and development purposes."]
+}
+[@@ocaml.doc
+  "Represents the request structure for listing prospecting tasks. All filter parameters are \
+   optional. Results are paginated \226\128\148 uses \
+   {!type-list_prospecting_from_engagement_tasks_request.next_token} from the response to retrieve \
+   subsequent pages."]
+
+type nonrec engagement_prospecting_result = {
+  message : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc
+        "A human-readable description of the failure for this engagement, including suggested \
+         recovery steps. This field is only populated when \
+         {!type-engagement_prospecting_result.status} is [FAILED]."]
+  reason_code : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc
+        "An enumerated code indicating the reason this engagement failed to process. This field is \
+         only populated when {!type-engagement_prospecting_result.status} is [FAILED]."]
+  status : prospecting_task_status;
+      [@ocaml.doc
+        "The processing status of this specific engagement. Possible values are [PENDING], \
+         [IN_PROGRESS], [COMPLETED], and [FAILED]."]
+  engagement_context_id : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc
+        "The identifier of the prospecting context created for this engagement. This field is only \
+         populated when the engagement was processed successfully (status is [COMPLETED]). Use \
+         this identifier to reference the prospecting context in subsequent operations."]
+  engagement_identifier : engagement_identifier;
+      [@ocaml.doc "The unique identifier of the engagement that was processed."]
+}
+[@@ocaml.doc
+  "Contains the result of processing a single engagement within a prospecting task. Each \
+   engagement is processed independently, so individual engagements can succeed or fail regardless \
+   of other engagements in the same task."]
+
+type nonrec engagement_prospecting_result_list = engagement_prospecting_result list [@@ocaml.doc ""]
+
+type nonrec get_prospecting_from_engagement_task_response = {
+  engagements : engagement_prospecting_result_list;
+      [@ocaml.doc
+        "An array of {!type-engagement_prospecting_result} entries for each engagement in the \
+         task. Each entry contains the processing status. For successfully completed engagements, \
+         includes the prospecting context identifier. For failed engagements, includes an error \
+         code and message."]
+  end_time : date_time option;
+      [@ocaml.doc
+        "The timestamp indicating when the task finished processing. This field is absent if the \
+         task is still in progress. The format follows ISO 8601 date-time notation."]
+  start_time : date_time;
+      [@ocaml.doc
+        "The timestamp indicating when the task was initiated. The format follows ISO 8601 \
+         date-time notation."]
+  task_name : task_name;
+      [@ocaml.doc "The descriptive name of the task that you provided when you created it."]
+  task_arn : prospecting_task_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the task."]
+  task_id : prospecting_task_identifier; [@ocaml.doc "The unique identifier of the task."]
+}
+[@@ocaml.doc
+  "Represents the response structure containing the full details of a prospecting task, including \
+   per-engagement processing results. Includes the [Status] field of each \
+   {!type-engagement_prospecting_result} entry to determine individual outcomes."]
+
+type nonrec get_prospecting_from_engagement_task_request = {
+  task_identifier : prospecting_task_identifier;
+      [@ocaml.doc
+        "The unique identifier of the prospecting task to retrieve. This value is returned in the \
+         [TaskId] field of the [StartProspectingFromEngagementTask] response."]
+  catalog : catalog_identifier;
+      [@ocaml.doc
+        "Specifies the catalog associated with the task. Specify [AWS] for production environments \
+         and [Sandbox] for testing and development purposes. The value must match the catalog used \
+         when the task was created."]
+}
+[@@ocaml.doc
+  "Represents the request structure for retrieving the status and results of a prospecting task."]
 
 type nonrec prospecting_from_engagement_task = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
@@ -3183,8 +3736,6 @@ type nonrec participant_type =
   | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc ""]
 
-type nonrec page_size = int [@@ocaml.doc ""]
-
 type nonrec opportunity_arn = string [@@ocaml.doc ""]
 
 type nonrec life_cycle_summary = {
@@ -3352,237 +3903,6 @@ type nonrec opportunity_sort = {
 
 type nonrec opportunity_identifiers = opportunity_identifier list [@@ocaml.doc ""]
 
-type nonrec opportunity_from_engagement_task = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec opportunity_engagement_invitation_sort_name =
-  | INVITATION_DATE [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec opportunity_engagement_invitation_sort = {
-  sort_by : opportunity_engagement_invitation_sort_name;
-      [@ocaml.doc
-        "Specifies the field by which the Engagement Invitations are sorted. Common values include \
-         [InvitationDate] and [Status]."]
-  sort_order : sort_order;
-      [@ocaml.doc
-        "Defines the order in which the Engagement Invitations are sorted. The values can be [ASC] \
-         (ascending) or [DESC] (descending)."]
-}
-[@@ocaml.doc
-  "Defines sorting options for retrieving Engagement Invitations. Sorting can be done based on \
-   various criteria like the invitation date or status."]
-
-type nonrec opportunity = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec member_page_size = int [@@ocaml.doc ""]
-
-type nonrec member_company_name = string [@@ocaml.doc ""]
-
-type nonrec list_tasks_sort_name =
-  | START_TIME [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec list_tasks_sort_base = {
-  sort_by : list_tasks_sort_name;
-      [@ocaml.doc "Specifies the field by which the task list should be sorted."]
-  sort_order : sort_order;
-      [@ocaml.doc "Determines the order in which the sorted results are presented."]
-}
-[@@ocaml.doc
-  "Defines the sorting parameters for listing tasks. This structure allows for specifying the \
-   field to sort by and the order of sorting."]
-
-type nonrec list_tags_for_resource_response = {
-  tags : tag_list;
-      [@ocaml.doc
-        "A map of the key-value pairs for the tag or tags assigned to the specified resource."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_tags_for_resource_request = {
-  resource_arn : taggable_resource_arn;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the resource for which you want to retrieve tags."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_solutions_response = {
-  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc
-        "A pagination token used to retrieve the next set of results in subsequent calls. This \
-         token is included in the response only if there are additional result pages available."]
-  solution_summaries : solution_list;
-      [@ocaml.doc "An array with minimal details for solutions matching the request criteria."]
-}
-[@@ocaml.doc ""]
-
-type nonrec filter_status = solution_status list [@@ocaml.doc ""]
-
-type nonrec aws_marketplace_solution_arn_list = aws_marketplace_solution_arn list [@@ocaml.doc ""]
-
-type nonrec list_solutions_request = {
-  aws_marketplace_solution_arn : aws_marketplace_solution_arn_list option;
-      [@ocaml.doc "Filters results by AWS Marketplace solution ARN. You can provide up to 10 ARNs."]
-  category : string_list option;
-      [@ocaml.doc
-        "Filters the solutions based on the category to which they belong. This allows partners to \
-         search for solutions within specific categories, such as [Software], [Consulting], or \
-         [Managed Services]."]
-  identifier : solution_identifiers option;
-      [@ocaml.doc
-        "Filters the solutions based on their unique identifier. Use this filter to retrieve \
-         specific solutions by providing the solution's identifier for accurate results."]
-  status : filter_status option;
-      [@ocaml.doc
-        "Filters solutions based on their status. This filter helps partners manage their solution \
-         portfolios effectively."]
-  sort : solution_sort option;
-      [@ocaml.doc
-        "Object that configures sorting done on the response. Default [Sort.SortBy] is \
-         {!type-list_solutions_request.identifier}."]
-  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc
-        "A pagination token used to retrieve the next set of results in subsequent calls. This \
-         token is included in the response only if there are additional result pages available."]
-  max_results : page_size option;
-      [@ocaml.doc
-        "The maximum number of results returned by a single call. This value must be provided in \
-         the next call to retrieve the next set of results.\n\n\
-        \ Default: 20"]
-  catalog : catalog_identifier;
-      [@ocaml.doc
-        "Specifies the catalog associated with the request. This field takes a string value from a \
-         predefined list: [AWS] or [Sandbox]. The catalog determines which environment the \
-         solutions are listed in. Use [AWS] to list solutions in the Amazon Web Services catalog, \
-         and [Sandbox] to list solutions in a secure and isolated testing environment."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_resource_snapshots_response = {
-  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc
-        "The token to retrieve the next set of results. If there are no additional results, this \
-         value is null."]
-  resource_snapshot_summaries : resource_snapshot_summary_list;
-      [@ocaml.doc "An array of resource snapshot summary objects."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_resource_snapshots_request = {
-  created_by : aws_account option;
-      [@ocaml.doc
-        "Filters the response to include only snapshots of resources owned by the specified AWS \
-         account."]
-  resource_snapshot_template_identifier : resource_template_name option;
-      [@ocaml.doc
-        "Filters the response to include only snapshots created using the specified template."]
-  resource_identifier : resource_identifier option;
-      [@ocaml.doc "Filters the response to include only snapshots of the specified resource."]
-  resource_type : resource_type option;
-      [@ocaml.doc "Filters the response to include only snapshots of the specified resource type."]
-  engagement_identifier : engagement_identifier;
-      [@ocaml.doc "The unique identifier of the engagement associated with the snapshots."]
-  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc "The token for the next set of results."]
-  max_results : page_size option;
-      [@ocaml.doc "The maximum number of results to return in a single call."]
-  catalog : catalog_identifier; [@ocaml.doc "Specifies the catalog related to the request."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_resource_snapshot_jobs_response = {
-  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc
-        "The token to retrieve the next set of results. If there are no additional results, this \
-         value is null."]
-  resource_snapshot_job_summaries : resource_snapshot_job_summary_list;
-      [@ocaml.doc "An array of resource snapshot job summary objects."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_resource_snapshot_jobs_request = {
-  sort : sort_object option;
-      [@ocaml.doc
-        "Configures the sorting of the response. If omitted, results are sorted by [CreatedDate] \
-         in descending order."]
-  status : resource_snapshot_job_status option;
-      [@ocaml.doc "The status of the jobs to filter the response."]
-  engagement_identifier : engagement_identifier option;
-      [@ocaml.doc "The identifier of the engagement to filter the response."]
-  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc "The token for the next set of results."]
-  max_results : page_size option;
-      [@ocaml.doc
-        "The maximum number of results to return in a single call. If omitted, defaults to 50."]
-  catalog : catalog_identifier; [@ocaml.doc "Specifies the catalog related to the request."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_prospecting_from_engagement_tasks_response = {
-  task_summaries : prospecting_task_summary_list;
-      [@ocaml.doc
-        "Prospecting task summaries matching the specified filters. Each summary includes the task \
-         identifier, name, status counters, and timing information. If no tasks match the filter \
-         criteria, the list is empty."]
-  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc
-        "A pagination token used to retrieve the next page of results. If this field is present, \
-         pass its value as {!type-list_prospecting_from_engagement_tasks_response.next_token} in \
-         the next call. If absent or empty, there are no further pages."]
-}
-[@@ocaml.doc
-  "Represents the response structure containing a paginated list of prospecting task summaries \
-   matching the request filters. Indicates through \
-   {!type-list_prospecting_from_engagement_tasks_response.next_token} when additional results are \
-   available."]
-
-type nonrec list_prospecting_from_engagement_tasks_request = {
-  sort : prospecting_from_engagement_task_sort option;
-      [@ocaml.doc
-        "Specifies the field and order used to sort the returned tasks. If omitted, tasks are \
-         returned in the default sort order."]
-  start_before : date_time option;
-      [@ocaml.doc
-        "Filters tasks to include only those that started before the specified timestamp. Use this \
-         with {!type-list_prospecting_from_engagement_tasks_request.start_after} to define a \
-         start-time range for your query. The format follows ISO 8601 date-time notation."]
-  start_after : date_time option;
-      [@ocaml.doc
-        "Filters tasks to include only those that started after the specified timestamp. Use this \
-         with {!type-list_prospecting_from_engagement_tasks_request.start_before} to define a \
-         start-time range for your query. The format follows ISO 8601 date-time notation."]
-  task_name : task_name_list option;
-      [@ocaml.doc
-        "Filters the results to include only tasks with the specified names. Provide up to 10 task \
-         names to narrow the list. If omitted, tasks are not filtered by name."]
-  task_identifier : task_identifier_list option;
-      [@ocaml.doc
-        "Filters the results to include only the tasks with the specified identifiers. Provide up \
-         to 10 task IDs to narrow the list to specific tasks. If omitted, tasks are not filtered \
-         by identifier."]
-  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc
-        "The pagination token from a previous call to this API. Include this value to retrieve the \
-         next page of results. If omitted, the first page is returned."]
-  max_results : page_size option;
-      [@ocaml.doc
-        "The maximum number of results to return in a single page. If additional results exist, \
-         the response includes a {!type-list_prospecting_from_engagement_tasks_request.next_token} \
-         value for retrieving the next page. If omitted, the API uses a service-defined default \
-         page size."]
-  catalog : catalog_identifier;
-      [@ocaml.doc
-        "Specifies the catalog to list tasks from. Specify [AWS] for production environments and \
-         [Sandbox] for testing and development purposes."]
-}
-[@@ocaml.doc
-  "Represents the request structure for listing prospecting tasks. All filter parameters are \
-   optional. Results are paginated \226\128\148 uses \
-   {!type-list_prospecting_from_engagement_tasks_request.next_token} from the response to retrieve \
-   subsequent pages."]
-
 type nonrec list_opportunity_from_engagement_task_summary = {
   context_id : context_identifier option;
       [@ocaml.doc
@@ -3646,6 +3966,21 @@ type nonrec list_opportunity_from_engagement_tasks_response = {
 }
 [@@ocaml.doc ""]
 
+type nonrec list_tasks_sort_name =
+  | START_TIME [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec list_tasks_sort_base = {
+  sort_by : list_tasks_sort_name;
+      [@ocaml.doc "Specifies the field by which the task list should be sorted."]
+  sort_order : sort_order;
+      [@ocaml.doc "Determines the order in which the sorted results are presented."]
+}
+[@@ocaml.doc
+  "Defines the sorting parameters for listing tasks. This structure allows for specifying the \
+   field to sort by and the order of sorting."]
+
 type nonrec engagement_identifiers = engagement_arn_or_identifier list [@@ocaml.doc ""]
 
 type nonrec context_identifiers = context_identifier list [@@ocaml.doc ""]
@@ -3692,6 +4027,219 @@ type nonrec list_opportunity_from_engagement_tasks_request = {
         "Specifies the maximum number of results to return in a single page of the response. Use \
          this parameter to control the number of items returned in each request, which can be \
          useful for performance tuning and managing large result sets."]
+}
+[@@ocaml.doc ""]
+
+type nonrec opportunity_from_engagement_task = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec opportunity_engagement_invitation_sort_name =
+  | INVITATION_DATE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec opportunity_engagement_invitation_sort = {
+  sort_by : opportunity_engagement_invitation_sort_name;
+      [@ocaml.doc
+        "Specifies the field by which the Engagement Invitations are sorted. Common values include \
+         [InvitationDate] and [Status]."]
+  sort_order : sort_order;
+      [@ocaml.doc
+        "Defines the order in which the Engagement Invitations are sorted. The values can be [ASC] \
+         (ascending) or [DESC] (descending)."]
+}
+[@@ocaml.doc
+  "Defines sorting options for retrieving Engagement Invitations. Sorting can be done based on \
+   various criteria like the invitation date or status."]
+
+type nonrec get_aws_opportunity_summary_response = {
+  catalog : catalog_identifier;
+      [@ocaml.doc
+        "Specifies the catalog in which the AWS Opportunity exists. This is the environment (e.g., \
+         [AWS] or [Sandbox]) where the opportunity is being managed."]
+  cosell_motion : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc
+        "Engagement classification for this opportunity. Read-only. Null before scoring. Known \
+         values: [AWS Field-engaged], [Agent-engaged], [Partner-led]."]
+  project : aws_opportunity_project option;
+      [@ocaml.doc
+        "Provides details about the project associated with the AWS Opportunity, including the \
+         customer\226\128\153s business problem, expected outcomes, and project scope. This \
+         information is crucial for understanding the broader context of the opportunity."]
+  customer : aws_opportunity_customer option;
+      [@ocaml.doc
+        "Provides details about the customer associated with the AWS Opportunity, including \
+         account information, industry, and other customer data. These details help partners \
+         understand the business context of the opportunity."]
+  related_entity_ids : aws_opportunity_related_entities option;
+      [@ocaml.doc
+        "Lists related entity identifiers, such as AWS products or partner solutions, associated \
+         with the AWS Opportunity. These identifiers provide additional context and help partners \
+         understand which AWS services are involved."]
+  involvement_type_change_reason : involvement_type_change_reason option;
+      [@ocaml.doc
+        "Provides a reason for any changes in the involvement type of AWS in the opportunity. This \
+         field is used to track why the level of AWS engagement has changed from [For Visibility \
+         Only] to [Co-sell] offering transparency into the partnership dynamics."]
+  insights : aws_opportunity_insights option;
+      [@ocaml.doc
+        "Provides insights into the AWS Opportunity, including engagement score and recommended \
+         actions that AWS suggests for the partner."]
+  opportunity_team : aws_opportunity_team_members_list option;
+      [@ocaml.doc
+        "Details the AWS opportunity team, including members involved. This information helps \
+         partners know who from AWS is engaged and what their role is."]
+  life_cycle : aws_opportunity_life_cycle option;
+      [@ocaml.doc
+        "Contains lifecycle information for the AWS Opportunity, including review status, stage, \
+         and target close date. This field is crucial for partners to monitor the progression of \
+         the opportunity."]
+  visibility : visibility option;
+      [@ocaml.doc
+        "Defines the visibility level for the AWS Opportunity. Use [Full] visibility for most \
+         cases, while [Limited] visibility is reserved for special programs or sensitive \
+         opportunities."]
+  involvement_type : sales_involvement_type option;
+      [@ocaml.doc
+        "Specifies the type of involvement AWS has in the opportunity, such as direct cosell or \
+         advisory support. This field helps partners understand the role AWS plays in advancing \
+         the opportunity."]
+  origin : opportunity_origin option;
+      [@ocaml.doc
+        "Specifies whether the AWS Opportunity originated from AWS or the partner. This helps \
+         distinguish between opportunities that were sourced by AWS and those referred by the \
+         partner."]
+  related_opportunity_id : opportunity_identifier option;
+      [@ocaml.doc
+        "Provides the unique identifier of the related partner opportunity, allowing partners to \
+         link the AWS Opportunity to their corresponding opportunity in their CRM system."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_aws_opportunity_summary_request = {
+  related_opportunity_identifier : opportunity_identifier;
+      [@ocaml.doc
+        "The unique identifier for the related partner opportunity. Use this field to correlate an \
+         AWS opportunity with its corresponding partner opportunity."]
+  catalog : catalog_identifier;
+      [@ocaml.doc
+        "Specifies the catalog in which the AWS Opportunity is located. Accepted values include \
+         [AWS] for production opportunities or [Sandbox] for testing purposes. The catalog \
+         determines which environment the opportunity data is pulled from."]
+}
+[@@ocaml.doc ""]
+
+type nonrec disassociate_opportunity_request = {
+  related_entity_identifier : Smaws_Lib.Smithy_api.Types.string_;
+      [@ocaml.doc
+        "The related entity's identifier that you want to disassociate from the opportunity. \
+         Depending on the type of entity, this could be a simple identifier or an Amazon Resource \
+         Name (ARN) for entities managed through Amazon Web Services Marketplace.\n\n\
+        \ For Amazon Web Services Marketplace entities, use the Amazon Web Services Marketplace \
+         API to obtain the necessary ARNs. For guidance on retrieving these ARNs, see {{: \
+         https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/welcome.html } \
+         Amazon Web Services MarketplaceUsing the Amazon Web Services Marketplace Catalog API}.\n\n\
+        \ Validation: Ensure the identifier or ARN is valid and corresponds to an existing entity. \
+         An incorrect or invalid identifier results in an error."]
+  related_entity_type : related_entity_type;
+      [@ocaml.doc
+        "The type of the entity that you're disassociating from the opportunity. When you specify \
+         the entity type, it helps the system correctly process the disassociation request to \
+         ensure that the right connections are removed.\n\n\
+        \ Examples of entity types include Partner Solution, Amazon Web Services product, and \
+         Amazon Web Services Marketplaceoffer. Ensure that the value matches one of the expected \
+         entity types.\n\n\
+        \ Validation: Provide a valid entity type to help ensure successful disassociation. An \
+         invalid or incorrect entity type results in an error."]
+  opportunity_identifier : opportunity_identifier;
+      [@ocaml.doc
+        "The opportunity's unique identifier for when you want to disassociate it from related \
+         entities. This identifier helps to ensure that the correct opportunity is updated.\n\n\
+        \ Validation: Ensure that the provided identifier corresponds to an existing opportunity \
+         in the Amazon Web Services system because incorrect identifiers result in an error and no \
+         changes are made."]
+  catalog : catalog_identifier;
+      [@ocaml.doc
+        "Specifies the catalog associated with the request. This field takes a string value from a \
+         predefined list: [AWS] or [Sandbox]. The catalog determines which environment the \
+         opportunity disassociation is made in. Use [AWS] to disassociate opportunities in the \
+         Amazon Web Services catalog, and [Sandbox] for testing in secure, isolated environments."]
+}
+[@@ocaml.doc ""]
+
+type nonrec associate_opportunity_request = {
+  related_entity_identifier : Smaws_Lib.Smithy_api.Types.string_;
+      [@ocaml.doc
+        "Requires the related entity's unique identifier when you want to associate it with the [ \
+         Opportunity]. For Amazon Web Services Marketplace entities, provide the Amazon Resource \
+         Name (ARN). Use the {{: \
+         https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/welcome.html } \
+         Amazon Web Services Marketplace API} to obtain the ARN."]
+  related_entity_type : related_entity_type;
+      [@ocaml.doc
+        "Specifies the entity type that you're associating with the [ Opportunity]. This helps to \
+         categorize and properly process the association."]
+  opportunity_identifier : opportunity_identifier;
+      [@ocaml.doc
+        "Requires the [Opportunity]'s unique identifier when you want to associate it with a \
+         related entity. Provide the correct identifier so the intended opportunity is updated \
+         with the association."]
+  catalog : catalog_identifier;
+      [@ocaml.doc
+        "Specifies the catalog associated with the request. This field takes a string value from a \
+         predefined list: [AWS] or [Sandbox]. The catalog determines which environment the \
+         opportunity association is made in. Use [AWS] to associate opportunities in the Amazon \
+         Web Services catalog, and [Sandbox] for testing in secure, isolated environments."]
+}
+[@@ocaml.doc ""]
+
+type nonrec assignee_contact = {
+  business_title : job_title;
+      [@ocaml.doc
+        "Specifies the business title of the assignee managing the opportunity. This helps clarify \
+         the individual's role and responsibilities within the organization. Use the value \
+         [PartnerAccountManager] to update details of the opportunity owner."]
+  phone : phone_number option;
+      [@ocaml.doc
+        "Specifies the contact phone number of the assignee responsible for the opportunity or \
+         engagement. This field enables direct communication for time-sensitive matters and \
+         facilitates coordination between AWS and partner teams."]
+  last_name : name;
+      [@ocaml.doc
+        "Specifies the last name of the assignee managing the opportunity. The system \
+         automatically retrieves this value from the user profile by referencing the associated \
+         email address."]
+  first_name : name;
+      [@ocaml.doc
+        "Specifies the first name of the assignee managing the opportunity. The system \
+         automatically retrieves this value from the user profile by referencing the associated \
+         email address."]
+  email : email;
+      [@ocaml.doc
+        "Provides the email address of the assignee. This email is used for communications and \
+         notifications related to the opportunity."]
+}
+[@@ocaml.doc
+  "Represents the contact details of the individual assigned to manage the opportunity within the \
+   partner organization. This helps to ensure that there is a point of contact for the \
+   opportunity's progress."]
+
+type nonrec assign_opportunity_request = {
+  assignee : assignee_contact;
+      [@ocaml.doc
+        "Specifies the user or team member responsible for managing the assigned opportunity. This \
+         field identifies the {i Assignee} based on the partner's internal team structure. Ensure \
+         that the email address is associated with a registered user in your Partner Central \
+         account."]
+  identifier : opportunity_identifier;
+      [@ocaml.doc
+        "Requires the [Opportunity]'s unique identifier when you want to assign it to another \
+         user. Provide the correct identifier so the intended opportunity is reassigned."]
+  catalog : catalog_identifier;
+      [@ocaml.doc
+        "Specifies the catalog associated with the request. This field takes a string value from a \
+         predefined list: [AWS] or [Sandbox]. The catalog determines which environment the \
+         opportunity is assigned in. Use [AWS] to assign real opportunities in the Amazon Web \
+         Services catalog, and [Sandbox] for testing in secure, isolated environments."]
 }
 [@@ocaml.doc ""]
 
@@ -3789,6 +4337,233 @@ type nonrec list_opportunities_request = {
 }
 [@@ocaml.doc ""]
 
+type nonrec get_opportunity_response = {
+  opportunity_team : partner_opportunity_team_members_list option;
+      [@ocaml.doc
+        "Represents the internal team handling the opportunity. Specify the members involved in \
+         collaborating on this opportunity within the partner's organization."]
+  life_cycle : life_cycle option;
+      [@ocaml.doc "An object that contains lifecycle details for the [Opportunity]."]
+  related_entity_identifiers : related_entity_identifiers;
+      [@ocaml.doc
+        "Provides information about the associations of other entities with the opportunity. These \
+         entities include identifiers for [AWSProducts], [Partner Solutions], and \
+         [AWSMarketplaceOffers]."]
+  created_date : date_time;
+      [@ocaml.doc "{!type-date_time} when the [Opportunity] was last created."]
+  last_modified_date : date_time;
+      [@ocaml.doc "{!type-date_time} when the opportunity was last modified."]
+  arn : opportunity_arn option;
+      [@ocaml.doc "The Amazon Resource Name (ARN) that uniquely identifies the opportunity."]
+  id : opportunity_identifier;
+      [@ocaml.doc "Read-only, system generated [Opportunity] unique identifier."]
+  software_revenue : software_revenue option;
+      [@ocaml.doc
+        "Specifies details of a customer's procurement terms. Required only for partners in \
+         eligible programs."]
+  marketing : marketing option;
+      [@ocaml.doc "An object that contains marketing details for the [Opportunity]."]
+  opportunity_type : opportunity_type option;
+      [@ocaml.doc
+        "Specifies the opportunity type as renewal, new, or expansion.\n\n\
+        \ Opportunity types:\n\n\
+        \ \n\
+         {ul {- New opportunity: Represents a new business opportunity with a potential customer \
+         that's not previously engaged with your solutions or services.} {- Renewal opportunity: \
+         Represents an opportunity to renew an existing contract or subscription with a current \
+         customer, which helps to ensure service continuity.} {- Expansion opportunity: Represents \
+         an opportunity to expand the scope of a customer's contract or subscription, either by \
+         adding new services or increasing the volume of existing services.}}"]
+  project : project option;
+      [@ocaml.doc "An object that contains project details summary for the [Opportunity]."]
+  customer : customer option;
+      [@ocaml.doc "Specifies details of the customer associated with the [Opportunity]."]
+  partner_opportunity_identifier : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc
+        "Specifies the opportunity's unique identifier in the partner's CRM system. This value is \
+         essential to track and reconcile because it's included in the outbound payload sent back \
+         to the partner."]
+  national_security : national_security option;
+      [@ocaml.doc
+        "Indicates whether the [Opportunity] pertains to a national security project. This field \
+         must be set to [true] only when the customer's industry is {i Government}. Additional \
+         privacy and security measures apply during the review and management process for \
+         opportunities marked as {!type-get_opportunity_response.national_security}."]
+  primary_needs_from_aws : primary_needs_from_aws option;
+      [@ocaml.doc
+        "Identifies the type of support the partner needs from Amazon Web Services.\n\n\
+        \ Valid values:\n\n\
+        \ \n\
+         {ul {- Cosell\226\128\148Architectural Validation: Confirmation from Amazon Web Services \
+         that the partner's proposed solution architecture is aligned with Amazon Web Services \
+         best practices and poses minimal architectural risks.} {- Cosell\226\128\148Business \
+         Presentation: Request Amazon Web Services seller's participation in a joint customer \
+         presentation.} {- Cosell\226\128\148Competitive Information: Access to Amazon Web \
+         Services competitive resources and support for the partner's proposed solution.} {- \
+         Cosell\226\128\148Pricing Assistance: Connect with an Amazon Web Services seller for \
+         support situations where a partner may be receiving an upfront discount on a service (for \
+         example: EDP deals).} {- Cosell\226\128\148Technical Consultation: Connect with an Amazon \
+         Web Services Solutions Architect to address the partner's questions about the proposed \
+         solution.} {- Cosell\226\128\148Total Cost of Ownership Evaluation: Assistance with \
+         quoting different cost savings of proposed solutions on Amazon Web Services versus \
+         on-premises or a traditional hosting environment.} {- Cosell\226\128\148Deal Support: \
+         Request Amazon Web Services seller's support to progress the opportunity (for example: \
+         joint customer call, strategic positioning).} {- Cosell\226\128\148Support for Public \
+         Tender/RFx: Opportunity related to the public sector where the partner needs Amazon Web \
+         Services RFx support.}}"]
+  catalog : catalog_identifier;
+      [@ocaml.doc
+        "Specifies the catalog associated with the request. This field takes a string value from a \
+         predefined list: [AWS] or [Sandbox]. The catalog determines which environment the \
+         opportunity information is retrieved from. Use [AWS] to retrieve opportunities in the \
+         Amazon Web Services catalog, and [Sandbox] to retrieve opportunities in a secure and \
+         isolated testing environment."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_opportunity_request = {
+  identifier : opportunity_identifier;
+      [@ocaml.doc "Read-only, system generated [Opportunity] unique identifier."]
+  catalog : catalog_identifier;
+      [@ocaml.doc
+        "Specifies the catalog associated with the request. This field takes a string value from a \
+         predefined list: [AWS] or [Sandbox]. The catalog determines which environment the \
+         opportunity is fetched from. Use [AWS] to retrieve opportunities in the Amazon Web \
+         Services catalog, and [Sandbox] to retrieve opportunities in a secure, isolated testing \
+         environment."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_opportunity_response = {
+  last_modified_date : date_time option;
+      [@ocaml.doc
+        "{!type-date_time} when the opportunity was last modified. When the [Opportunity] is \
+         created, its value is [CreatedDate]."]
+  partner_opportunity_identifier : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc
+        "Specifies the opportunity's unique identifier in the partner's CRM system. This value is \
+         essential to track and reconcile because it's included in the outbound payload sent back \
+         to the partner."]
+  id : opportunity_identifier;
+      [@ocaml.doc
+        "Read-only, system-generated [Opportunity] unique identifier. Amazon Web Services creates \
+         this identifier, and it's used for all subsequent opportunity actions, such as updates, \
+         associations, and submissions. It helps to ensure that each opportunity is accurately \
+         tracked and managed."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_opportunity_request = {
+  tags : tag_list option; [@ocaml.doc "A map of the key-value pairs of the tag or tags to assign."]
+  opportunity_team : partner_opportunity_team_members_list option;
+      [@ocaml.doc
+        "Represents the internal team handling the opportunity. Specify collaborating members of \
+         this opportunity who are within the partner's organization."]
+  origin : opportunity_origin option;
+      [@ocaml.doc
+        "Specifies the origin of the opportunity, indicating if it was sourced from Amazon Web \
+         Services or the partner. For all opportunities created with [Catalog: AWS], this field \
+         must only be [Partner Referral]. However, when using [Catalog: Sandbox], you can set this \
+         field to [AWS Referral] to simulate Amazon Web Services referral creation. This allows \
+         Amazon Web Services-originated flows testing in the sandbox catalog."]
+  life_cycle : life_cycle option;
+      [@ocaml.doc "An object that contains lifecycle details for the [Opportunity]."]
+  client_token : client_token;
+      [@ocaml.doc
+        "Required to be unique, and should be unchanging, it can be randomly generated or a \
+         meaningful string.\n\n\
+        \ Default: None\n\n\
+        \ Best practice: To help ensure uniqueness and avoid conflicts, use a Universally Unique \
+         Identifier (UUID) as the {!type-create_opportunity_request.client_token}. You can use \
+         standard libraries from most programming languages to generate this. If you use the same \
+         client token, the API returns the following error: \"Conflicting client token submitted \
+         for a new request body.\""]
+  software_revenue : software_revenue option;
+      [@ocaml.doc
+        "Specifies details of a customer's procurement terms. This is required only for partners \
+         in eligible programs."]
+  marketing : marketing option;
+      [@ocaml.doc "This object contains marketing details and is optional for an opportunity."]
+  opportunity_type : opportunity_type option;
+      [@ocaml.doc
+        "Specifies the opportunity type as a renewal, new, or expansion.\n\n\
+        \ Opportunity types:\n\n\
+        \ \n\
+         {ul {- New opportunity: Represents a new business opportunity with a potential customer \
+         that's not previously engaged with your solutions or services.} {- Renewal opportunity: \
+         Represents an opportunity to renew an existing contract or subscription with a current \
+         customer, ensuring continuity of service.} {- Expansion opportunity: Represents an \
+         opportunity to expand the scope of an existing contract or subscription, either by adding \
+         new services or increasing the volume of existing services for a current customer.}}"]
+  project : project option;
+      [@ocaml.doc "An object that contains project details for the [Opportunity]."]
+  customer : customer option;
+      [@ocaml.doc "Specifies customer details associated with the [Opportunity]."]
+  partner_opportunity_identifier : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc
+        "Specifies the opportunity's unique identifier in the partner's CRM system. This value is \
+         essential to track and reconcile because it's included in the outbound payload to the \
+         partner.\n\n\
+        \ This field allows partners to link an opportunity to their CRM, which helps to ensure \
+         seamless integration and accurate synchronization between the Partner Central API and the \
+         partner's internal systems."]
+  national_security : national_security option;
+      [@ocaml.doc
+        "Indicates whether the [Opportunity] pertains to a national security project. This field \
+         must be set to [true] only when the customer's industry is {i Government}. Additional \
+         privacy and security measures apply during the review and management process for \
+         opportunities marked as {!type-create_opportunity_request.national_security}."]
+  primary_needs_from_aws : primary_needs_from_aws option;
+      [@ocaml.doc
+        "Identifies the type of support the partner needs from Amazon Web Services.\n\n\
+        \ Valid values:\n\n\
+        \ \n\
+         {ul {- Cosell\226\128\148Architectural Validation: Confirmation from Amazon Web Services \
+         that the partner's proposed solution architecture is aligned with Amazon Web Services \
+         best practices and poses minimal architectural risks.} {- Cosell\226\128\148Business \
+         Presentation: Request Amazon Web Services seller's participation in a joint customer \
+         presentation.} {- Cosell\226\128\148Competitive Information: Access to Amazon Web \
+         Services competitive resources and support for the partner's proposed solution.} {- \
+         Cosell\226\128\148Pricing Assistance: Connect with an Amazon Web Services seller for \
+         support situations where a partner may be receiving an upfront discount on a service (for \
+         example: EDP deals).} {- Cosell\226\128\148Technical Consultation: Connect with an Amazon \
+         Web Services Solutions Architect to address the partner's questions about the proposed \
+         solution.} {- Cosell\226\128\148Total Cost of Ownership Evaluation: Assistance with \
+         quoting different cost savings of proposed solutions on Amazon Web Services versus \
+         on-premises or a traditional hosting environment.} {- Cosell\226\128\148Deal Support: \
+         Request Amazon Web Services seller's support to progress the opportunity (for example: \
+         joint customer call, strategic positioning).} {- Cosell\226\128\148Support for Public \
+         Tender/RFx: Opportunity related to the public sector where the partner needs Amazon Web \
+         Services RFx support.}}"]
+  catalog : catalog_identifier;
+      [@ocaml.doc
+        "Specifies the catalog associated with the request. This field takes a string value from a \
+         predefined list: [AWS] or [Sandbox]. The catalog determines which environment the \
+         opportunity is created in. Use [AWS] to create opportunities in the Amazon Web Services \
+         catalog, and [Sandbox] for testing in secure, isolated environments."]
+}
+[@@ocaml.doc ""]
+
+type nonrec opportunity = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec member_page_size = int [@@ocaml.doc ""]
+
+type nonrec member_company_name = string [@@ocaml.doc ""]
+
+type nonrec list_tags_for_resource_response = {
+  tags : tag_list;
+      [@ocaml.doc
+        "A map of the key-value pairs for the tag or tags assigned to the specified resource."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_tags_for_resource_request = {
+  resource_arn : taggable_resource_arn;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the resource for which you want to retrieve tags."]
+}
+[@@ocaml.doc ""]
+
 type nonrec engagement_title = string [@@ocaml.doc ""]
 
 type nonrec engagement_context_type_list = engagement_context_type list [@@ocaml.doc ""]
@@ -3874,79 +4649,6 @@ type nonrec list_engagements_request = {
          these accounts. This filter is useful for finding engagements created by specific team \
          members."]
   catalog : catalog_identifier; [@ocaml.doc "Specifies the catalog related to the request."]
-}
-[@@ocaml.doc ""]
-
-type nonrec engagement_resource_association_summary = {
-  created_by : aws_account option;
-      [@ocaml.doc
-        "The AWS account ID of the entity that owns the resource. Identifies the account \
-         responsible for or having primary control over the resource."]
-  resource_id : resource_identifier option;
-      [@ocaml.doc
-        "A unique identifier for the specific resource. Varies depending on the resource type."]
-  resource_type : resource_type option;
-      [@ocaml.doc "Categorizes the type of resource associated with the engagement."]
-  engagement_id : engagement_identifier option;
-      [@ocaml.doc "A unique identifier for the engagement associated with the resource."]
-  catalog : catalog_identifier;
-      [@ocaml.doc "Indicates the environment in which the resource and engagement exist."]
-}
-[@@ocaml.doc
-  "This provide a streamlined view of the relationships between engagements and resources. These \
-   summaries offer a crucial link between collaborative engagements and the specific resources \
-   involved, such as opportunities.These summaries are particularly valuable for partners \
-   navigating complex engagements with multiple resources. They enable quick insights into \
-   resource distribution across engagements, support efficient resource management, and help \
-   maintain a clear overview of collaborative activities."]
-
-type nonrec engagement_resource_association_summary_list =
-  engagement_resource_association_summary list
-[@@ocaml.doc ""]
-
-type nonrec list_engagement_resource_associations_response = {
-  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc
-        "A token to retrieve the next set of results. Use this token in a subsequent request to \
-         retrieve additional results if the response was truncated."]
-  engagement_resource_association_summaries : engagement_resource_association_summary_list;
-      [@ocaml.doc "A list of engagement-resource association summaries."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_engagement_resource_associations_request = {
-  created_by : aws_account option;
-      [@ocaml.doc
-        "Filters the response to include only snapshots of resources owned by the specified AWS \
-         account ID. Use this when you want to find associations related to resources owned by a \
-         particular account."]
-  resource_identifier : resource_identifier option;
-      [@ocaml.doc
-        "Filters the results to include only associations with the specified resource. Varies \
-         depending on the resource type. Use this when you want to find all engagements associated \
-         with a specific resource."]
-  resource_type : resource_type option;
-      [@ocaml.doc
-        "Filters the results to include only associations with resources of the specified type."]
-  engagement_identifier : engagement_identifier option;
-      [@ocaml.doc
-        "Filters the results to include only associations related to the specified engagement. Use \
-         this when you want to find all resources associated with a specific engagement."]
-  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc
-        "A token used for pagination of results. Include this token in subsequent requests to \
-         retrieve the next set of results."]
-  max_results : page_size option;
-      [@ocaml.doc
-        "Limits the number of results returned in a single call. Use this to control the number of \
-         results returned, especially useful for pagination."]
-  catalog : catalog_identifier;
-      [@ocaml.doc
-        "Specifies the catalog in which to search for engagement-resource associations. Valid \
-         Values: \"AWS\" or \"Sandbox\"\n\n\
-        \ \n\
-         {ul {- [AWS] for production environments.} {- [Sandbox] for testing and development \
-         purposes.}}"]
 }
 [@@ocaml.doc ""]
 
@@ -4094,8 +4796,6 @@ type nonrec engagement_invitations_payload_type = engagement_invitation_payload_
 [@@ocaml.doc ""]
 
 type nonrec invitation_status_list = invitation_status list [@@ocaml.doc ""]
-
-type nonrec aws_account_id_or_alias_list = aws_account list [@@ocaml.doc ""]
 
 type nonrec list_engagement_invitations_request = {
   sender_aws_account_id : aws_account_id_or_alias_list option;
@@ -4367,316 +5067,6 @@ type nonrec get_selling_system_settings_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec get_resource_snapshot_response = {
-  target_member_accounts : aws_account_id_or_alias_list option;
-      [@ocaml.doc "Target member accounts associated with the resource snapshot."]
-  payload : resource_snapshot_payload option; [@ocaml.doc ""]
-  revision : resource_snapshot_revision option;
-      [@ocaml.doc
-        "The revision number of this snapshot. This is a positive integer that is sequential and \
-         unique within the context of a resource view."]
-  resource_snapshot_template_name : resource_template_name option;
-      [@ocaml.doc
-        "The name of the view used for this snapshot. This is the same as the template name."]
-  resource_id : resource_identifier option;
-      [@ocaml.doc
-        "The identifier of the specific resource that was snapshotted. Matches the \
-         ResourceIdentifier specified in the request."]
-  resource_type : resource_type option;
-      [@ocaml.doc
-        "The type of the resource that was snapshotted. Matches the ResourceType specified in the \
-         request."]
-  engagement_id : engagement_identifier option;
-      [@ocaml.doc
-        "The identifier of the engagement associated with this snapshot. Matches the \
-         EngagementIdentifier specified in the request."]
-  created_at : date_time option;
-      [@ocaml.doc
-        "The timestamp when the snapshot was created, in ISO 8601 format (e.g., \
-         \"2023-06-01T14:30:00Z\"). This allows for precise tracking of when the snapshot was \
-         taken."]
-  created_by : aws_account option;
-      [@ocaml.doc
-        "The AWS account ID of the principal (user or role) who created the snapshot. This helps \
-         in tracking the origin of the snapshot."]
-  arn : resource_arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) that uniquely identifies the resource snapshot."]
-  catalog : catalog_identifier;
-      [@ocaml.doc
-        "The catalog in which the snapshot was created. Matches the Catalog specified in the \
-         request."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_resource_snapshot_request = {
-  revision : resource_snapshot_revision option;
-      [@ocaml.doc
-        "Specifies which revision of the snapshot to retrieve. If omitted returns the latest \
-         revision."]
-  resource_snapshot_template_identifier : resource_template_name;
-      [@ocaml.doc
-        "he name of the template that defines the schema for the snapshot. This template \
-         determines which subset of the resource data is included in the snapshot and must \
-         correspond to an existing and valid template for the specified \
-         {!type-get_resource_snapshot_request.resource_type}."]
-  resource_identifier : resource_identifier;
-      [@ocaml.doc
-        "The unique identifier of the specific resource that was snapshotted. The format and \
-         constraints of this identifier depend on the ResourceType specified. For [Opportunity] \
-         type, it will be an [opportunity ID]"]
-  resource_type : resource_type;
-      [@ocaml.doc
-        "Specifies the type of resource that was snapshotted. This field determines the structure \
-         and content of the snapshot payload. Valid value includes:[Opportunity]: For \
-         opportunity-related data."]
-  engagement_identifier : engagement_identifier;
-      [@ocaml.doc
-        "The unique identifier of the engagement associated with the snapshot. This field links \
-         the snapshot to a specific engagement context."]
-  catalog : catalog_identifier;
-      [@ocaml.doc
-        "Specifies the catalog related to the request. Valid values are:\n\n\
-        \ \n\
-         {ul {- AWS: Retrieves the snapshot from the production AWS environment.} {- Sandbox: \
-         Retrieves the snapshot from a sandbox environment used for testing or development \
-         purposes.}}"]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_resource_snapshot_job_response = {
-  last_failure : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc
-        "If the job has encountered any failures, this field contains the error message from the \
-         most recent failure. This can be useful for troubleshooting issues with the job."]
-  last_successful_execution_date : date_time option;
-      [@ocaml.doc
-        "The date and time of the last successful execution of the job, in ISO 8601 format (UTC). \
-         Example: \"2023-05-01T20:37:46Z\""]
-  status : resource_snapshot_job_status option;
-      [@ocaml.doc
-        "The current status of the snapshot job. Valid values:\n\n\
-        \ \n\
-         {ul {- STOPPED: The job is not currently running.} {- RUNNING: The job is actively \
-         executing.}}"]
-  created_at : date_time option;
-      [@ocaml.doc
-        "The date and time when the snapshot job was created in ISO 8601 format (UTC). Example: \
-         \"2023-05-01T20:37:46Z\""]
-  resource_snapshot_template_name : resource_template_name option;
-      [@ocaml.doc
-        "The name of the template used for creating the snapshot. This is the same as the template \
-         name. It defines the structure and content of the snapshot."]
-  resource_arn : resource_arn option;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the resource being snapshotted. This provides a \
-         globally unique identifier for the resource across AWS."]
-  resource_id : resource_identifier option;
-      [@ocaml.doc
-        "The identifier of the specific resource being snapshotted. The format might vary \
-         depending on the ResourceType."]
-  resource_type : resource_type option;
-      [@ocaml.doc
-        "The type of resource being snapshotted. This would have \"Opportunity\" as a value as it \
-         is dependent on the supported resource type."]
-  engagement_id : engagement_identifier option;
-      [@ocaml.doc
-        "The identifier of the engagement associated with this snapshot job. This links the job to \
-         a specific engagement context."]
-  arn : resource_snapshot_job_arn option;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the snapshot job. This globally unique identifier can \
-         be used for resource-specific operations across AWS services."]
-  id : resource_snapshot_job_identifier option;
-      [@ocaml.doc
-        "The unique identifier of the snapshot job. This matches the ResourceSnapshotJobIdentifier \
-         provided in the request."]
-  catalog : catalog_identifier;
-      [@ocaml.doc
-        "The catalog in which the snapshot job was created. This will match the Catalog specified \
-         in the request."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_resource_snapshot_job_request = {
-  resource_snapshot_job_identifier : resource_snapshot_job_identifier;
-      [@ocaml.doc
-        "The unique identifier of the resource snapshot job to be retrieved. This identifier is \
-         crucial for pinpointing the specific job you want to query."]
-  catalog : catalog_identifier;
-      [@ocaml.doc
-        "Specifies the catalog related to the request. Valid values are:\n\n\
-        \ \n\
-         {ul {- AWS: Retrieves the snapshot job from the production AWS environment.} {- Sandbox: \
-         Retrieves the snapshot job from a sandbox environment used for testing or development \
-         purposes.}}"]
-}
-[@@ocaml.doc ""]
-
-type nonrec engagement_prospecting_result = {
-  message : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc
-        "A human-readable description of the failure for this engagement, including suggested \
-         recovery steps. This field is only populated when \
-         {!type-engagement_prospecting_result.status} is [FAILED]."]
-  reason_code : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc
-        "An enumerated code indicating the reason this engagement failed to process. This field is \
-         only populated when {!type-engagement_prospecting_result.status} is [FAILED]."]
-  status : prospecting_task_status;
-      [@ocaml.doc
-        "The processing status of this specific engagement. Possible values are [PENDING], \
-         [IN_PROGRESS], [COMPLETED], and [FAILED]."]
-  engagement_context_id : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc
-        "The identifier of the prospecting context created for this engagement. This field is only \
-         populated when the engagement was processed successfully (status is [COMPLETED]). Use \
-         this identifier to reference the prospecting context in subsequent operations."]
-  engagement_identifier : engagement_identifier;
-      [@ocaml.doc "The unique identifier of the engagement that was processed."]
-}
-[@@ocaml.doc
-  "Contains the result of processing a single engagement within a prospecting task. Each \
-   engagement is processed independently, so individual engagements can succeed or fail regardless \
-   of other engagements in the same task."]
-
-type nonrec engagement_prospecting_result_list = engagement_prospecting_result list [@@ocaml.doc ""]
-
-type nonrec get_prospecting_from_engagement_task_response = {
-  engagements : engagement_prospecting_result_list;
-      [@ocaml.doc
-        "An array of {!type-engagement_prospecting_result} entries for each engagement in the \
-         task. Each entry contains the processing status. For successfully completed engagements, \
-         includes the prospecting context identifier. For failed engagements, includes an error \
-         code and message."]
-  end_time : date_time option;
-      [@ocaml.doc
-        "The timestamp indicating when the task finished processing. This field is absent if the \
-         task is still in progress. The format follows ISO 8601 date-time notation."]
-  start_time : date_time;
-      [@ocaml.doc
-        "The timestamp indicating when the task was initiated. The format follows ISO 8601 \
-         date-time notation."]
-  task_name : task_name;
-      [@ocaml.doc "The descriptive name of the task that you provided when you created it."]
-  task_arn : prospecting_task_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the task."]
-  task_id : prospecting_task_identifier; [@ocaml.doc "The unique identifier of the task."]
-}
-[@@ocaml.doc
-  "Represents the response structure containing the full details of a prospecting task, including \
-   per-engagement processing results. Includes the [Status] field of each \
-   {!type-engagement_prospecting_result} entry to determine individual outcomes."]
-
-type nonrec get_prospecting_from_engagement_task_request = {
-  task_identifier : prospecting_task_identifier;
-      [@ocaml.doc
-        "The unique identifier of the prospecting task to retrieve. This value is returned in the \
-         [TaskId] field of the [StartProspectingFromEngagementTask] response."]
-  catalog : catalog_identifier;
-      [@ocaml.doc
-        "Specifies the catalog associated with the task. Specify [AWS] for production environments \
-         and [Sandbox] for testing and development purposes. The value must match the catalog used \
-         when the task was created."]
-}
-[@@ocaml.doc
-  "Represents the request structure for retrieving the status and results of a prospecting task."]
-
-type nonrec get_opportunity_response = {
-  opportunity_team : partner_opportunity_team_members_list option;
-      [@ocaml.doc
-        "Represents the internal team handling the opportunity. Specify the members involved in \
-         collaborating on this opportunity within the partner's organization."]
-  life_cycle : life_cycle option;
-      [@ocaml.doc "An object that contains lifecycle details for the [Opportunity]."]
-  related_entity_identifiers : related_entity_identifiers;
-      [@ocaml.doc
-        "Provides information about the associations of other entities with the opportunity. These \
-         entities include identifiers for [AWSProducts], [Partner Solutions], and \
-         [AWSMarketplaceOffers]."]
-  created_date : date_time;
-      [@ocaml.doc "{!type-date_time} when the [Opportunity] was last created."]
-  last_modified_date : date_time;
-      [@ocaml.doc "{!type-date_time} when the opportunity was last modified."]
-  arn : opportunity_arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) that uniquely identifies the opportunity."]
-  id : opportunity_identifier;
-      [@ocaml.doc "Read-only, system generated [Opportunity] unique identifier."]
-  software_revenue : software_revenue option;
-      [@ocaml.doc
-        "Specifies details of a customer's procurement terms. Required only for partners in \
-         eligible programs."]
-  marketing : marketing option;
-      [@ocaml.doc "An object that contains marketing details for the [Opportunity]."]
-  opportunity_type : opportunity_type option;
-      [@ocaml.doc
-        "Specifies the opportunity type as renewal, new, or expansion.\n\n\
-        \ Opportunity types:\n\n\
-        \ \n\
-         {ul {- New opportunity: Represents a new business opportunity with a potential customer \
-         that's not previously engaged with your solutions or services.} {- Renewal opportunity: \
-         Represents an opportunity to renew an existing contract or subscription with a current \
-         customer, which helps to ensure service continuity.} {- Expansion opportunity: Represents \
-         an opportunity to expand the scope of a customer's contract or subscription, either by \
-         adding new services or increasing the volume of existing services.}}"]
-  project : project option;
-      [@ocaml.doc "An object that contains project details summary for the [Opportunity]."]
-  customer : customer option;
-      [@ocaml.doc "Specifies details of the customer associated with the [Opportunity]."]
-  partner_opportunity_identifier : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc
-        "Specifies the opportunity's unique identifier in the partner's CRM system. This value is \
-         essential to track and reconcile because it's included in the outbound payload sent back \
-         to the partner."]
-  national_security : national_security option;
-      [@ocaml.doc
-        "Indicates whether the [Opportunity] pertains to a national security project. This field \
-         must be set to [true] only when the customer's industry is {i Government}. Additional \
-         privacy and security measures apply during the review and management process for \
-         opportunities marked as {!type-get_opportunity_response.national_security}."]
-  primary_needs_from_aws : primary_needs_from_aws option;
-      [@ocaml.doc
-        "Identifies the type of support the partner needs from Amazon Web Services.\n\n\
-        \ Valid values:\n\n\
-        \ \n\
-         {ul {- Cosell\226\128\148Architectural Validation: Confirmation from Amazon Web Services \
-         that the partner's proposed solution architecture is aligned with Amazon Web Services \
-         best practices and poses minimal architectural risks.} {- Cosell\226\128\148Business \
-         Presentation: Request Amazon Web Services seller's participation in a joint customer \
-         presentation.} {- Cosell\226\128\148Competitive Information: Access to Amazon Web \
-         Services competitive resources and support for the partner's proposed solution.} {- \
-         Cosell\226\128\148Pricing Assistance: Connect with an Amazon Web Services seller for \
-         support situations where a partner may be receiving an upfront discount on a service (for \
-         example: EDP deals).} {- Cosell\226\128\148Technical Consultation: Connect with an Amazon \
-         Web Services Solutions Architect to address the partner's questions about the proposed \
-         solution.} {- Cosell\226\128\148Total Cost of Ownership Evaluation: Assistance with \
-         quoting different cost savings of proposed solutions on Amazon Web Services versus \
-         on-premises or a traditional hosting environment.} {- Cosell\226\128\148Deal Support: \
-         Request Amazon Web Services seller's support to progress the opportunity (for example: \
-         joint customer call, strategic positioning).} {- Cosell\226\128\148Support for Public \
-         Tender/RFx: Opportunity related to the public sector where the partner needs Amazon Web \
-         Services RFx support.}}"]
-  catalog : catalog_identifier;
-      [@ocaml.doc
-        "Specifies the catalog associated with the request. This field takes a string value from a \
-         predefined list: [AWS] or [Sandbox]. The catalog determines which environment the \
-         opportunity information is retrieved from. Use [AWS] to retrieve opportunities in the \
-         Amazon Web Services catalog, and [Sandbox] to retrieve opportunities in a secure and \
-         isolated testing environment."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_opportunity_request = {
-  identifier : opportunity_identifier;
-      [@ocaml.doc "Read-only, system generated [Opportunity] unique identifier."]
-  catalog : catalog_identifier;
-      [@ocaml.doc
-        "Specifies the catalog associated with the request. This field takes a string value from a \
-         predefined list: [AWS] or [Sandbox]. The catalog determines which environment the \
-         opportunity is fetched from. Use [AWS] to retrieve opportunities in the Amazon Web \
-         Services catalog, and [Sandbox] to retrieve opportunities in a secure, isolated testing \
-         environment."]
-}
-[@@ocaml.doc ""]
-
 type nonrec engagement_description = string [@@ocaml.doc ""]
 
 type nonrec engagement_context_payload =
@@ -4860,328 +5250,62 @@ type nonrec get_engagement_invitation_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec get_aws_opportunity_summary_response = {
-  catalog : catalog_identifier;
-      [@ocaml.doc
-        "Specifies the catalog in which the AWS Opportunity exists. This is the environment (e.g., \
-         [AWS] or [Sandbox]) where the opportunity is being managed."]
-  cosell_motion : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc
-        "Engagement classification for this opportunity. Read-only. Null before scoring. Known \
-         values: [AWS Field-engaged], [Agent-engaged], [Partner-led]."]
-  project : aws_opportunity_project option;
-      [@ocaml.doc
-        "Provides details about the project associated with the AWS Opportunity, including the \
-         customer\226\128\153s business problem, expected outcomes, and project scope. This \
-         information is crucial for understanding the broader context of the opportunity."]
-  customer : aws_opportunity_customer option;
-      [@ocaml.doc
-        "Provides details about the customer associated with the AWS Opportunity, including \
-         account information, industry, and other customer data. These details help partners \
-         understand the business context of the opportunity."]
-  related_entity_ids : aws_opportunity_related_entities option;
-      [@ocaml.doc
-        "Lists related entity identifiers, such as AWS products or partner solutions, associated \
-         with the AWS Opportunity. These identifiers provide additional context and help partners \
-         understand which AWS services are involved."]
-  involvement_type_change_reason : involvement_type_change_reason option;
-      [@ocaml.doc
-        "Provides a reason for any changes in the involvement type of AWS in the opportunity. This \
-         field is used to track why the level of AWS engagement has changed from [For Visibility \
-         Only] to [Co-sell] offering transparency into the partnership dynamics."]
-  insights : aws_opportunity_insights option;
-      [@ocaml.doc
-        "Provides insights into the AWS Opportunity, including engagement score and recommended \
-         actions that AWS suggests for the partner."]
-  opportunity_team : aws_opportunity_team_members_list option;
-      [@ocaml.doc
-        "Details the AWS opportunity team, including members involved. This information helps \
-         partners know who from AWS is engaged and what their role is."]
-  life_cycle : aws_opportunity_life_cycle option;
-      [@ocaml.doc
-        "Contains lifecycle information for the AWS Opportunity, including review status, stage, \
-         and target close date. This field is crucial for partners to monitor the progression of \
-         the opportunity."]
-  visibility : visibility option;
-      [@ocaml.doc
-        "Defines the visibility level for the AWS Opportunity. Use [Full] visibility for most \
-         cases, while [Limited] visibility is reserved for special programs or sensitive \
-         opportunities."]
-  involvement_type : sales_involvement_type option;
-      [@ocaml.doc
-        "Specifies the type of involvement AWS has in the opportunity, such as direct cosell or \
-         advisory support. This field helps partners understand the role AWS plays in advancing \
-         the opportunity."]
-  origin : opportunity_origin option;
-      [@ocaml.doc
-        "Specifies whether the AWS Opportunity originated from AWS or the partner. This helps \
-         distinguish between opportunities that were sourced by AWS and those referred by the \
-         partner."]
-  related_opportunity_id : opportunity_identifier option;
-      [@ocaml.doc
-        "Provides the unique identifier of the related partner opportunity, allowing partners to \
-         link the AWS Opportunity to their corresponding opportunity in their CRM system."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_aws_opportunity_summary_request = {
-  related_opportunity_identifier : opportunity_identifier;
-      [@ocaml.doc
-        "The unique identifier for the related partner opportunity. Use this field to correlate an \
-         AWS opportunity with its corresponding partner opportunity."]
-  catalog : catalog_identifier;
-      [@ocaml.doc
-        "Specifies the catalog in which the AWS Opportunity is located. Accepted values include \
-         [AWS] for production opportunities or [Sandbox] for testing purposes. The catalog \
-         determines which environment the opportunity data is pulled from."]
-}
-[@@ocaml.doc ""]
-
 type nonrec engagement_invitation_arn = string [@@ocaml.doc ""]
+
+type nonrec accept_engagement_invitation_request = {
+  identifier : engagement_invitation_arn_or_identifier;
+      [@ocaml.doc
+        "The {!type-accept_engagement_invitation_request.identifier} parameter in the \
+         {!type-accept_engagement_invitation_request} specifies the unique identifier of the \
+         [EngagementInvitation] to be accepted. Providing the correct identifier ensures that the \
+         intended invitation is accepted."]
+  catalog : catalog_identifier;
+      [@ocaml.doc
+        "The [CatalogType] parameter specifies the catalog associated with the engagement \
+         invitation. Accepted values are [AWS] and [Sandbox], which determine the environment in \
+         which the engagement invitation is managed."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_engagement_invitation_response = {
+  arn : engagement_invitation_arn;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) that uniquely identifies the engagement invitation."]
+  id : engagement_invitation_identifier;
+      [@ocaml.doc "Unique identifier assigned to the newly created engagement invitation."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_engagement_invitation_request = {
+  invitation : invitation;
+      [@ocaml.doc
+        "The {!type-create_engagement_invitation_request.invitation} object all information \
+         necessary to initiate an engagement invitation to a partner. It contains a personalized \
+         message from the sender, the invitation's receiver, and a payload. The {!type-payload} \
+         can be the [OpportunityInvitation], which includes detailed structures for sender \
+         contacts, partner responsibilities, customer information, and project details, or \
+         [LeadInvitation], which includes structures for customer information and interaction \
+         details."]
+  engagement_identifier : engagement_identifier;
+      [@ocaml.doc
+        "The unique identifier of the [Engagement] associated with the invitation. This parameter \
+         ensures the invitation is created within the correct [Engagement] context."]
+  client_token : client_token;
+      [@ocaml.doc
+        "Specifies a unique, client-generated UUID to ensure that the request is handled exactly \
+         once. This token helps prevent duplicate invitation creations."]
+  catalog : catalog_identifier;
+      [@ocaml.doc
+        "Specifies the catalog related to the engagement. Accepted values are [AWS] and [Sandbox], \
+         which determine the environment in which the engagement is managed."]
+}
+[@@ocaml.doc ""]
 
 type nonrec engagement_invitation = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec engagement_from_opportunity_task = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec engagement_by_accepting_invitation_task = Smaws_Lib.CoreTypes.Resource.t
-[@@ocaml.doc ""]
-
-type nonrec engagement = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec disassociate_opportunity_request = {
-  related_entity_identifier : Smaws_Lib.Smithy_api.Types.string_;
-      [@ocaml.doc
-        "The related entity's identifier that you want to disassociate from the opportunity. \
-         Depending on the type of entity, this could be a simple identifier or an Amazon Resource \
-         Name (ARN) for entities managed through Amazon Web Services Marketplace.\n\n\
-        \ For Amazon Web Services Marketplace entities, use the Amazon Web Services Marketplace \
-         API to obtain the necessary ARNs. For guidance on retrieving these ARNs, see {{: \
-         https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/welcome.html } \
-         Amazon Web Services MarketplaceUsing the Amazon Web Services Marketplace Catalog API}.\n\n\
-        \ Validation: Ensure the identifier or ARN is valid and corresponds to an existing entity. \
-         An incorrect or invalid identifier results in an error."]
-  related_entity_type : related_entity_type;
-      [@ocaml.doc
-        "The type of the entity that you're disassociating from the opportunity. When you specify \
-         the entity type, it helps the system correctly process the disassociation request to \
-         ensure that the right connections are removed.\n\n\
-        \ Examples of entity types include Partner Solution, Amazon Web Services product, and \
-         Amazon Web Services Marketplaceoffer. Ensure that the value matches one of the expected \
-         entity types.\n\n\
-        \ Validation: Provide a valid entity type to help ensure successful disassociation. An \
-         invalid or incorrect entity type results in an error."]
-  opportunity_identifier : opportunity_identifier;
-      [@ocaml.doc
-        "The opportunity's unique identifier for when you want to disassociate it from related \
-         entities. This identifier helps to ensure that the correct opportunity is updated.\n\n\
-        \ Validation: Ensure that the provided identifier corresponds to an existing opportunity \
-         in the Amazon Web Services system because incorrect identifiers result in an error and no \
-         changes are made."]
-  catalog : catalog_identifier;
-      [@ocaml.doc
-        "Specifies the catalog associated with the request. This field takes a string value from a \
-         predefined list: [AWS] or [Sandbox]. The catalog determines which environment the \
-         opportunity disassociation is made in. Use [AWS] to disassociate opportunities in the \
-         Amazon Web Services catalog, and [Sandbox] for testing in secure, isolated environments."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_resource_snapshot_job_request = {
-  resource_snapshot_job_identifier : resource_snapshot_job_identifier;
-      [@ocaml.doc "The unique identifier of the resource snapshot job to be deleted."]
-  catalog : catalog_identifier;
-      [@ocaml.doc
-        "Specifies the catalog from which to delete the snapshot job. Valid values are [AWS] and \
-         [Sandbox]."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_resource_snapshot_response = {
-  revision : resource_snapshot_revision option;
-      [@ocaml.doc
-        "Specifies the revision number of the created snapshot. This field provides important \
-         information about the snapshot's place in the sequence of snapshots for the given \
-         resource."]
-  arn : resource_arn option;
-      [@ocaml.doc
-        "Specifies the Amazon Resource Name (ARN) that uniquely identifies the snapshot created."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_resource_snapshot_request = {
-  client_token : client_token;
-      [@ocaml.doc
-        "Specifies a unique, client-generated UUID to ensure that the request is handled exactly \
-         once. This token helps prevent duplicate snapshot creations."]
-  resource_snapshot_template_identifier : resource_template_name;
-      [@ocaml.doc
-        "The name of the template that defines the schema for the snapshot. This template \
-         determines which subset of the resource data will be included in the snapshot. Must \
-         correspond to an existing and valid template for the specified \
-         {!type-create_resource_snapshot_request.resource_type}."]
-  resource_identifier : resource_identifier;
-      [@ocaml.doc
-        "The unique identifier of the specific resource to be snapshotted. The format and \
-         constraints of this identifier depend on the \
-         {!type-create_resource_snapshot_request.resource_type} specified. For example: For \
-         [Opportunity] type, it will be an opportunity ID."]
-  resource_type : resource_type;
-      [@ocaml.doc
-        "Specifies the type of resource for which the snapshot is being created. This field \
-         determines the structure and content of the snapshot. Must be one of the supported \
-         resource types, such as: [Opportunity]."]
-  engagement_identifier : engagement_identifier;
-      [@ocaml.doc
-        "The unique identifier of the engagement associated with this snapshot. This field links \
-         the snapshot to a specific engagement context."]
-  catalog : catalog_identifier;
-      [@ocaml.doc
-        "Specifies the catalog where the snapshot is created. Valid values are [AWS] and [Sandbox]."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_resource_snapshot_job_response = {
-  arn : resource_snapshot_job_arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the created snapshot job."]
-  id : resource_snapshot_job_identifier option;
-      [@ocaml.doc "The unique identifier for the created snapshot job."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_resource_snapshot_job_request = {
-  tags : tag_list option; [@ocaml.doc "A map of the key-value pairs of the tag or tags to assign."]
-  resource_snapshot_template_identifier : resource_template_name;
-      [@ocaml.doc "Specifies the name of the template that defines the schema for the snapshot."]
-  resource_identifier : resource_identifier;
-      [@ocaml.doc
-        "Specifies the identifier of the specific resource to be snapshotted. The format depends \
-         on the {!type-create_resource_snapshot_job_request.resource_type}."]
-  resource_type : resource_type;
-      [@ocaml.doc
-        "The type of resource for which the snapshot job is being created. Must be one of the \
-         supported resource types i.e. [Opportunity]"]
-  engagement_identifier : engagement_identifier;
-      [@ocaml.doc
-        "Specifies the identifier of the engagement associated with the resource to be snapshotted."]
-  client_token : client_token;
-      [@ocaml.doc
-        "A client-generated UUID used for idempotency check. The token helps prevent duplicate job \
-         creations."]
-  catalog : catalog_identifier;
-      [@ocaml.doc
-        "Specifies the catalog in which to create the snapshot job. Valid values are [AWS] and [ \
-         Sandbox]."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_opportunity_response = {
-  last_modified_date : date_time option;
-      [@ocaml.doc
-        "{!type-date_time} when the opportunity was last modified. When the [Opportunity] is \
-         created, its value is [CreatedDate]."]
-  partner_opportunity_identifier : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc
-        "Specifies the opportunity's unique identifier in the partner's CRM system. This value is \
-         essential to track and reconcile because it's included in the outbound payload sent back \
-         to the partner."]
-  id : opportunity_identifier;
-      [@ocaml.doc
-        "Read-only, system-generated [Opportunity] unique identifier. Amazon Web Services creates \
-         this identifier, and it's used for all subsequent opportunity actions, such as updates, \
-         associations, and submissions. It helps to ensure that each opportunity is accurately \
-         tracked and managed."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_opportunity_request = {
-  tags : tag_list option; [@ocaml.doc "A map of the key-value pairs of the tag or tags to assign."]
-  opportunity_team : partner_opportunity_team_members_list option;
-      [@ocaml.doc
-        "Represents the internal team handling the opportunity. Specify collaborating members of \
-         this opportunity who are within the partner's organization."]
-  origin : opportunity_origin option;
-      [@ocaml.doc
-        "Specifies the origin of the opportunity, indicating if it was sourced from Amazon Web \
-         Services or the partner. For all opportunities created with [Catalog: AWS], this field \
-         must only be [Partner Referral]. However, when using [Catalog: Sandbox], you can set this \
-         field to [AWS Referral] to simulate Amazon Web Services referral creation. This allows \
-         Amazon Web Services-originated flows testing in the sandbox catalog."]
-  life_cycle : life_cycle option;
-      [@ocaml.doc "An object that contains lifecycle details for the [Opportunity]."]
-  client_token : client_token;
-      [@ocaml.doc
-        "Required to be unique, and should be unchanging, it can be randomly generated or a \
-         meaningful string.\n\n\
-        \ Default: None\n\n\
-        \ Best practice: To help ensure uniqueness and avoid conflicts, use a Universally Unique \
-         Identifier (UUID) as the {!type-create_opportunity_request.client_token}. You can use \
-         standard libraries from most programming languages to generate this. If you use the same \
-         client token, the API returns the following error: \"Conflicting client token submitted \
-         for a new request body.\""]
-  software_revenue : software_revenue option;
-      [@ocaml.doc
-        "Specifies details of a customer's procurement terms. This is required only for partners \
-         in eligible programs."]
-  marketing : marketing option;
-      [@ocaml.doc "This object contains marketing details and is optional for an opportunity."]
-  opportunity_type : opportunity_type option;
-      [@ocaml.doc
-        "Specifies the opportunity type as a renewal, new, or expansion.\n\n\
-        \ Opportunity types:\n\n\
-        \ \n\
-         {ul {- New opportunity: Represents a new business opportunity with a potential customer \
-         that's not previously engaged with your solutions or services.} {- Renewal opportunity: \
-         Represents an opportunity to renew an existing contract or subscription with a current \
-         customer, ensuring continuity of service.} {- Expansion opportunity: Represents an \
-         opportunity to expand the scope of an existing contract or subscription, either by adding \
-         new services or increasing the volume of existing services for a current customer.}}"]
-  project : project option;
-      [@ocaml.doc "An object that contains project details for the [Opportunity]."]
-  customer : customer option;
-      [@ocaml.doc "Specifies customer details associated with the [Opportunity]."]
-  partner_opportunity_identifier : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc
-        "Specifies the opportunity's unique identifier in the partner's CRM system. This value is \
-         essential to track and reconcile because it's included in the outbound payload to the \
-         partner.\n\n\
-        \ This field allows partners to link an opportunity to their CRM, which helps to ensure \
-         seamless integration and accurate synchronization between the Partner Central API and the \
-         partner's internal systems."]
-  national_security : national_security option;
-      [@ocaml.doc
-        "Indicates whether the [Opportunity] pertains to a national security project. This field \
-         must be set to [true] only when the customer's industry is {i Government}. Additional \
-         privacy and security measures apply during the review and management process for \
-         opportunities marked as {!type-create_opportunity_request.national_security}."]
-  primary_needs_from_aws : primary_needs_from_aws option;
-      [@ocaml.doc
-        "Identifies the type of support the partner needs from Amazon Web Services.\n\n\
-        \ Valid values:\n\n\
-        \ \n\
-         {ul {- Cosell\226\128\148Architectural Validation: Confirmation from Amazon Web Services \
-         that the partner's proposed solution architecture is aligned with Amazon Web Services \
-         best practices and poses minimal architectural risks.} {- Cosell\226\128\148Business \
-         Presentation: Request Amazon Web Services seller's participation in a joint customer \
-         presentation.} {- Cosell\226\128\148Competitive Information: Access to Amazon Web \
-         Services competitive resources and support for the partner's proposed solution.} {- \
-         Cosell\226\128\148Pricing Assistance: Connect with an Amazon Web Services seller for \
-         support situations where a partner may be receiving an upfront discount on a service (for \
-         example: EDP deals).} {- Cosell\226\128\148Technical Consultation: Connect with an Amazon \
-         Web Services Solutions Architect to address the partner's questions about the proposed \
-         solution.} {- Cosell\226\128\148Total Cost of Ownership Evaluation: Assistance with \
-         quoting different cost savings of proposed solutions on Amazon Web Services versus \
-         on-premises or a traditional hosting environment.} {- Cosell\226\128\148Deal Support: \
-         Request Amazon Web Services seller's support to progress the opportunity (for example: \
-         joint customer call, strategic positioning).} {- Cosell\226\128\148Support for Public \
-         Tender/RFx: Opportunity related to the public sector where the partner needs Amazon Web \
-         Services RFx support.}}"]
-  catalog : catalog_identifier;
-      [@ocaml.doc
-        "Specifies the catalog associated with the request. This field takes a string value from a \
-         predefined list: [AWS] or [Sandbox]. The catalog determines which environment the \
-         opportunity is created in. Use [AWS] to create opportunities in the Amazon Web Services \
-         catalog, and [Sandbox] for testing in secure, isolated environments."]
-}
 [@@ocaml.doc ""]
 
 type nonrec create_engagement_response = {
@@ -5228,39 +5352,7 @@ type nonrec create_engagement_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec create_engagement_invitation_response = {
-  arn : engagement_invitation_arn;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) that uniquely identifies the engagement invitation."]
-  id : engagement_invitation_identifier;
-      [@ocaml.doc "Unique identifier assigned to the newly created engagement invitation."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_engagement_invitation_request = {
-  invitation : invitation;
-      [@ocaml.doc
-        "The {!type-create_engagement_invitation_request.invitation} object all information \
-         necessary to initiate an engagement invitation to a partner. It contains a personalized \
-         message from the sender, the invitation's receiver, and a payload. The {!type-payload} \
-         can be the [OpportunityInvitation], which includes detailed structures for sender \
-         contacts, partner responsibilities, customer information, and project details, or \
-         [LeadInvitation], which includes structures for customer information and interaction \
-         details."]
-  engagement_identifier : engagement_identifier;
-      [@ocaml.doc
-        "The unique identifier of the [Engagement] associated with the invitation. This parameter \
-         ensures the invitation is created within the correct [Engagement] context."]
-  client_token : client_token;
-      [@ocaml.doc
-        "Specifies a unique, client-generated UUID to ensure that the request is handled exactly \
-         once. This token helps prevent duplicate invitation creations."]
-  catalog : catalog_identifier;
-      [@ocaml.doc
-        "Specifies the catalog related to the engagement. Accepted values are [AWS] and [Sandbox], \
-         which determine the environment in which the engagement is managed."]
-}
-[@@ocaml.doc ""]
+type nonrec engagement = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec create_engagement_context_response = {
   context_id : engagement_context_identifier option;
@@ -5307,97 +5399,5 @@ type nonrec create_engagement_context_request = {
          string value from a predefined list: [AWS] or [Sandbox]. The catalog determines which \
          environment the engagement context is created in. Use [AWS] to create contexts in the \
          production environment, and [Sandbox] for testing in secure, isolated environments."]
-}
-[@@ocaml.doc ""]
-
-type nonrec associate_opportunity_request = {
-  related_entity_identifier : Smaws_Lib.Smithy_api.Types.string_;
-      [@ocaml.doc
-        "Requires the related entity's unique identifier when you want to associate it with the [ \
-         Opportunity]. For Amazon Web Services Marketplace entities, provide the Amazon Resource \
-         Name (ARN). Use the {{: \
-         https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/welcome.html } \
-         Amazon Web Services Marketplace API} to obtain the ARN."]
-  related_entity_type : related_entity_type;
-      [@ocaml.doc
-        "Specifies the entity type that you're associating with the [ Opportunity]. This helps to \
-         categorize and properly process the association."]
-  opportunity_identifier : opportunity_identifier;
-      [@ocaml.doc
-        "Requires the [Opportunity]'s unique identifier when you want to associate it with a \
-         related entity. Provide the correct identifier so the intended opportunity is updated \
-         with the association."]
-  catalog : catalog_identifier;
-      [@ocaml.doc
-        "Specifies the catalog associated with the request. This field takes a string value from a \
-         predefined list: [AWS] or [Sandbox]. The catalog determines which environment the \
-         opportunity association is made in. Use [AWS] to associate opportunities in the Amazon \
-         Web Services catalog, and [Sandbox] for testing in secure, isolated environments."]
-}
-[@@ocaml.doc ""]
-
-type nonrec assignee_contact = {
-  business_title : job_title;
-      [@ocaml.doc
-        "Specifies the business title of the assignee managing the opportunity. This helps clarify \
-         the individual's role and responsibilities within the organization. Use the value \
-         [PartnerAccountManager] to update details of the opportunity owner."]
-  phone : phone_number option;
-      [@ocaml.doc
-        "Specifies the contact phone number of the assignee responsible for the opportunity or \
-         engagement. This field enables direct communication for time-sensitive matters and \
-         facilitates coordination between AWS and partner teams."]
-  last_name : name;
-      [@ocaml.doc
-        "Specifies the last name of the assignee managing the opportunity. The system \
-         automatically retrieves this value from the user profile by referencing the associated \
-         email address."]
-  first_name : name;
-      [@ocaml.doc
-        "Specifies the first name of the assignee managing the opportunity. The system \
-         automatically retrieves this value from the user profile by referencing the associated \
-         email address."]
-  email : email;
-      [@ocaml.doc
-        "Provides the email address of the assignee. This email is used for communications and \
-         notifications related to the opportunity."]
-}
-[@@ocaml.doc
-  "Represents the contact details of the individual assigned to manage the opportunity within the \
-   partner organization. This helps to ensure that there is a point of contact for the \
-   opportunity's progress."]
-
-type nonrec assign_opportunity_request = {
-  assignee : assignee_contact;
-      [@ocaml.doc
-        "Specifies the user or team member responsible for managing the assigned opportunity. This \
-         field identifies the {i Assignee} based on the partner's internal team structure. Ensure \
-         that the email address is associated with a registered user in your Partner Central \
-         account."]
-  identifier : opportunity_identifier;
-      [@ocaml.doc
-        "Requires the [Opportunity]'s unique identifier when you want to assign it to another \
-         user. Provide the correct identifier so the intended opportunity is reassigned."]
-  catalog : catalog_identifier;
-      [@ocaml.doc
-        "Specifies the catalog associated with the request. This field takes a string value from a \
-         predefined list: [AWS] or [Sandbox]. The catalog determines which environment the \
-         opportunity is assigned in. Use [AWS] to assign real opportunities in the Amazon Web \
-         Services catalog, and [Sandbox] for testing in secure, isolated environments."]
-}
-[@@ocaml.doc ""]
-
-type nonrec accept_engagement_invitation_request = {
-  identifier : engagement_invitation_arn_or_identifier;
-      [@ocaml.doc
-        "The {!type-accept_engagement_invitation_request.identifier} parameter in the \
-         {!type-accept_engagement_invitation_request} specifies the unique identifier of the \
-         [EngagementInvitation] to be accepted. Providing the correct identifier ensures that the \
-         intended invitation is accepted."]
-  catalog : catalog_identifier;
-      [@ocaml.doc
-        "The [CatalogType] parameter specifies the catalog associated with the engagement \
-         invitation. Accepted values are [AWS] and [Sandbox], which determine the environment in \
-         which the engagement invitation is managed."]
 }
 [@@ocaml.doc ""]

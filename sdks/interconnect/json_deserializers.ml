@@ -259,25 +259,6 @@ let list_attach_points_response_of_yojson tree path =
    }
     : list_attach_points_response)
 
-let describe_connection_proposal_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     location = value_for_key_or ~default:"" location_of_yojson "location" _list path;
-     provider =
-       value_for_key_or
-         ~default:(Unknown_value "" : provider)
-         provider_of_yojson "provider" _list path;
-     environment_id =
-       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
-     bandwidth = value_for_key_or ~default:"" connection_bandwidth_of_yojson "bandwidth" _list path;
-   }
-    : describe_connection_proposal_response)
-
-let accept_connection_proposal_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ connection = option_of_yojson (value_for_key connection_of_yojson "connection") _list path }
-    : accept_connection_proposal_response)
-
 let get_environment_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -298,11 +279,6 @@ let get_environment_response_of_yojson tree path =
          environment_of_yojson "environment" _list path;
    }
     : get_environment_response)
-
-let get_connection_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ connection = option_of_yojson (value_for_key connection_of_yojson "connection") _list path }
-    : get_connection_response)
 
 let delete_connection_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -332,7 +308,31 @@ let delete_connection_response_of_yojson tree path =
    }
     : delete_connection_response)
 
+let get_connection_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ connection = option_of_yojson (value_for_key connection_of_yojson "connection") _list path }
+    : get_connection_response)
+
 let create_connection_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ connection = option_of_yojson (value_for_key connection_of_yojson "connection") _list path }
     : create_connection_response)
+
+let describe_connection_proposal_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     location = value_for_key_or ~default:"" location_of_yojson "location" _list path;
+     provider =
+       value_for_key_or
+         ~default:(Unknown_value "" : provider)
+         provider_of_yojson "provider" _list path;
+     environment_id =
+       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
+     bandwidth = value_for_key_or ~default:"" connection_bandwidth_of_yojson "bandwidth" _list path;
+   }
+    : describe_connection_proposal_response)
+
+let accept_connection_proposal_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ connection = option_of_yojson (value_for_key connection_of_yojson "connection") _list path }
+    : accept_connection_proposal_response)

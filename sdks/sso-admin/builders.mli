@@ -114,6 +114,115 @@ val make_tag_resource_request :
   tag_resource_request
 
 val make_scope_details : ?authorized_targets:scope_targets -> scope:scope -> unit -> scope_details
+val make_authorization_code_grant : ?redirect_uris:redirect_uris -> unit -> authorization_code_grant
+
+val make_authorized_token_issuer :
+  ?authorized_audiences:token_issuer_audiences ->
+  ?trusted_token_issuer_arn:trusted_token_issuer_arn ->
+  unit ->
+  authorized_token_issuer
+
+val make_jwt_bearer_grant :
+  ?authorized_token_issuers:authorized_token_issuers -> unit -> jwt_bearer_grant
+
+val make_refresh_token_grant : unit -> unit
+val make_grant_item : grant:grant -> grant_type:grant_type -> unit -> grant_item
+
+val make_list_application_grants_response :
+  ?next_token:token -> grants:grants -> unit -> list_application_grants_response
+
+val make_list_application_grants_request :
+  ?next_token:token -> application_arn:application_arn -> unit -> list_application_grants_request
+
+val make_delete_application_grant_request :
+  grant_type:grant_type ->
+  application_arn:application_arn ->
+  unit ->
+  delete_application_grant_request
+
+val make_get_application_grant_response : grant:grant -> unit -> get_application_grant_response
+
+val make_get_application_grant_request :
+  grant_type:grant_type -> application_arn:application_arn -> unit -> get_application_grant_request
+
+val make_put_application_grant_request :
+  grant:grant ->
+  grant_type:grant_type ->
+  application_arn:application_arn ->
+  unit ->
+  put_application_grant_request
+
+val make_iam_authentication_method :
+  actor_policy:actor_policy_document -> unit -> iam_authentication_method
+
+val make_authentication_method_item :
+  ?authentication_method:authentication_method ->
+  ?authentication_method_type:authentication_method_type ->
+  unit ->
+  authentication_method_item
+
+val make_list_application_authentication_methods_response :
+  ?next_token:token ->
+  ?authentication_methods:authentication_methods ->
+  unit ->
+  list_application_authentication_methods_response
+
+val make_list_application_authentication_methods_request :
+  ?next_token:token ->
+  application_arn:application_arn ->
+  unit ->
+  list_application_authentication_methods_request
+
+val make_delete_application_authentication_method_request :
+  authentication_method_type:authentication_method_type ->
+  application_arn:application_arn ->
+  unit ->
+  delete_application_authentication_method_request
+
+val make_get_application_authentication_method_response :
+  ?authentication_method:authentication_method ->
+  unit ->
+  get_application_authentication_method_response
+
+val make_get_application_authentication_method_request :
+  authentication_method_type:authentication_method_type ->
+  application_arn:application_arn ->
+  unit ->
+  get_application_authentication_method_request
+
+val make_put_application_authentication_method_request :
+  authentication_method:authentication_method ->
+  authentication_method_type:authentication_method_type ->
+  application_arn:application_arn ->
+  unit ->
+  put_application_authentication_method_request
+
+val make_list_application_access_scopes_response :
+  ?next_token:token -> scopes:scopes -> unit -> list_application_access_scopes_response
+
+val make_list_application_access_scopes_request :
+  ?next_token:token ->
+  ?max_results:max_results ->
+  application_arn:application_arn ->
+  unit ->
+  list_application_access_scopes_request
+
+val make_delete_application_access_scope_request :
+  scope:scope -> application_arn:application_arn -> unit -> delete_application_access_scope_request
+
+val make_get_application_access_scope_response :
+  ?authorized_targets:scope_targets -> scope:scope -> unit -> get_application_access_scope_response
+
+val make_get_application_access_scope_request :
+  scope:scope -> application_arn:application_arn -> unit -> get_application_access_scope_request
+
+val make_put_application_access_scope_request :
+  ?authorized_targets:scope_targets ->
+  application_arn:application_arn ->
+  scope:scope ->
+  unit ->
+  put_application_access_scope_request
+
 val make_remove_region_response : ?status:region_status -> unit -> remove_region_response
 
 val make_remove_region_request :
@@ -924,112 +1033,3 @@ val make_add_region_response : ?status:region_status -> unit -> add_region_respo
 
 val make_add_region_request :
   region_name:region_name -> instance_arn:instance_arn -> unit -> add_region_request
-
-val make_refresh_token_grant : unit -> unit
-val make_authorization_code_grant : ?redirect_uris:redirect_uris -> unit -> authorization_code_grant
-
-val make_authorized_token_issuer :
-  ?authorized_audiences:token_issuer_audiences ->
-  ?trusted_token_issuer_arn:trusted_token_issuer_arn ->
-  unit ->
-  authorized_token_issuer
-
-val make_jwt_bearer_grant :
-  ?authorized_token_issuers:authorized_token_issuers -> unit -> jwt_bearer_grant
-
-val make_put_application_grant_request :
-  grant:grant ->
-  grant_type:grant_type ->
-  application_arn:application_arn ->
-  unit ->
-  put_application_grant_request
-
-val make_iam_authentication_method :
-  actor_policy:actor_policy_document -> unit -> iam_authentication_method
-
-val make_put_application_authentication_method_request :
-  authentication_method:authentication_method ->
-  authentication_method_type:authentication_method_type ->
-  application_arn:application_arn ->
-  unit ->
-  put_application_authentication_method_request
-
-val make_put_application_access_scope_request :
-  ?authorized_targets:scope_targets ->
-  application_arn:application_arn ->
-  scope:scope ->
-  unit ->
-  put_application_access_scope_request
-
-val make_grant_item : grant:grant -> grant_type:grant_type -> unit -> grant_item
-
-val make_list_application_grants_response :
-  ?next_token:token -> grants:grants -> unit -> list_application_grants_response
-
-val make_list_application_grants_request :
-  ?next_token:token -> application_arn:application_arn -> unit -> list_application_grants_request
-
-val make_authentication_method_item :
-  ?authentication_method:authentication_method ->
-  ?authentication_method_type:authentication_method_type ->
-  unit ->
-  authentication_method_item
-
-val make_list_application_authentication_methods_response :
-  ?next_token:token ->
-  ?authentication_methods:authentication_methods ->
-  unit ->
-  list_application_authentication_methods_response
-
-val make_list_application_authentication_methods_request :
-  ?next_token:token ->
-  application_arn:application_arn ->
-  unit ->
-  list_application_authentication_methods_request
-
-val make_list_application_access_scopes_response :
-  ?next_token:token -> scopes:scopes -> unit -> list_application_access_scopes_response
-
-val make_list_application_access_scopes_request :
-  ?next_token:token ->
-  ?max_results:max_results ->
-  application_arn:application_arn ->
-  unit ->
-  list_application_access_scopes_request
-
-val make_get_application_grant_response : grant:grant -> unit -> get_application_grant_response
-
-val make_get_application_grant_request :
-  grant_type:grant_type -> application_arn:application_arn -> unit -> get_application_grant_request
-
-val make_get_application_authentication_method_response :
-  ?authentication_method:authentication_method ->
-  unit ->
-  get_application_authentication_method_response
-
-val make_get_application_authentication_method_request :
-  authentication_method_type:authentication_method_type ->
-  application_arn:application_arn ->
-  unit ->
-  get_application_authentication_method_request
-
-val make_get_application_access_scope_response :
-  ?authorized_targets:scope_targets -> scope:scope -> unit -> get_application_access_scope_response
-
-val make_get_application_access_scope_request :
-  scope:scope -> application_arn:application_arn -> unit -> get_application_access_scope_request
-
-val make_delete_application_grant_request :
-  grant_type:grant_type ->
-  application_arn:application_arn ->
-  unit ->
-  delete_application_grant_request
-
-val make_delete_application_authentication_method_request :
-  authentication_method_type:authentication_method_type ->
-  application_arn:application_arn ->
-  unit ->
-  delete_application_authentication_method_request
-
-val make_delete_application_access_scope_request :
-  scope:scope -> application_arn:application_arn -> unit -> delete_application_access_scope_request

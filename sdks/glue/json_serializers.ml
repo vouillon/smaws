@@ -2876,7 +2876,7 @@ let update_glossary_term_request_to_yojson (x : update_glossary_term_request) =
       ( "ClientToken",
         Some
           (hash_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("LongDescription", option_to_yojson glossary_long_description_to_yojson x.long_description);
       ("ShortDescription", option_to_yojson glossary_short_description_to_yojson x.short_description);
       ("Name", option_to_yojson glossary_term_name_to_yojson x.name);
@@ -2892,7 +2892,7 @@ let update_glossary_request_to_yojson (x : update_glossary_request) =
       ( "ClientToken",
         Some
           (hash_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Description", option_to_yojson metadata_description_to_yojson x.description);
       ("Name", option_to_yojson glossary_name_to_yojson x.name);
       ("Identifier", Some (glossary_id_to_yojson x.identifier));
@@ -3844,7 +3844,7 @@ let update_asset_request_to_yojson (x : update_asset_request) =
       ( "ClientToken",
         Some
           (hash_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Description", option_to_yojson asset_description_to_yojson x.description);
       ("Name", option_to_yojson asset_name_to_yojson x.name);
       ("Identifier", Some (asset_id_to_yojson x.identifier));
@@ -4978,7 +4978,7 @@ let put_form_type_request_to_yojson (x : put_form_type_request) =
       ( "ClientToken",
         Some
           (hash_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Schema", Some (form_type_schema_to_yojson x.schema));
       ("Name", Some (form_type_name_to_yojson x.name));
     ]
@@ -5044,7 +5044,7 @@ let put_attachment_request_to_yojson (x : put_attachment_request) =
       ( "ClientToken",
         Some
           (hash_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("FormTypeId", Some (form_type_id_to_yojson x.form_type_id));
       ("Content", Some (form_content_to_yojson x.content));
       ("AttachmentName", Some (attachment_name_to_yojson x.attachment_name));
@@ -5069,7 +5069,7 @@ let put_asset_type_request_to_yojson (x : put_asset_type_request) =
       ( "ClientToken",
         Some
           (hash_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Forms", Some (asset_type_forms_map_to_yojson x.forms));
       ("Name", Some (asset_type_name_to_yojson x.name));
     ]
@@ -5092,7 +5092,7 @@ let put_asset_request_to_yojson (x : put_asset_request) =
       ( "ClientToken",
         Some
           (hash_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Forms", Some (asset_form_map_to_yojson x.forms));
       ("Description", option_to_yojson asset_description_to_yojson x.description);
       ("Name", Some (asset_name_to_yojson x.name));
@@ -6364,7 +6364,7 @@ let disassociate_glossary_terms_request_to_yojson (x : disassociate_glossary_ter
       ( "ClientToken",
         Some
           (hash_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("GlossaryTermIdentifiers", Some (glossary_term_id_list_to_yojson x.glossary_term_identifiers));
       ("AssetIdentifier", Some (asset_id_to_yojson x.asset_identifier));
     ]
@@ -6886,7 +6886,7 @@ let create_glossary_term_request_to_yojson (x : create_glossary_term_request) =
       ( "ClientToken",
         Some
           (hash_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("LongDescription", option_to_yojson glossary_long_description_to_yojson x.long_description);
       ("ShortDescription", option_to_yojson glossary_short_description_to_yojson x.short_description);
       ("Name", Some (glossary_term_name_to_yojson x.name));
@@ -6899,7 +6899,7 @@ let create_glossary_request_to_yojson (x : create_glossary_request) =
       ( "ClientToken",
         Some
           (hash_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Description", option_to_yojson metadata_description_to_yojson x.description);
       ("Name", Some (glossary_name_to_yojson x.name));
     ]
@@ -7241,7 +7241,7 @@ let associate_glossary_terms_request_to_yojson (x : associate_glossary_terms_req
       ( "ClientToken",
         Some
           (hash_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("GlossaryTermIdentifiers", Some (glossary_term_id_list_to_yojson x.glossary_term_identifiers));
       ("AssetIdentifier", Some (asset_id_to_yojson x.asset_identifier));
     ]

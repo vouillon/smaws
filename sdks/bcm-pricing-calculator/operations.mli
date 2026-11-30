@@ -1030,34 +1030,6 @@ module CreateWorkloadEstimate : sig
 end
 [@@ocaml.doc "Creates a new workload estimate to model costs for a specific workload."]
 
-module DeleteWorkloadEstimate : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error | `DataUnavailableException of data_unavailable_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( delete_workload_estimate_request,
-      delete_workload_estimate_response,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_workload_estimate_request ->
-    (delete_workload_estimate_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_workload_estimate_request ->
-    ( delete_workload_estimate_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Deletes an existing workload estimate."]
-
 module GetWorkloadEstimate : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1087,6 +1059,65 @@ module GetWorkloadEstimate : sig
     result
 end
 [@@ocaml.doc "Retrieves details of a specific workload estimate."]
+
+module UpdateWorkloadEstimate : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `DataUnavailableException of data_unavailable_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( update_workload_estimate_request,
+      update_workload_estimate_response,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    update_workload_estimate_request ->
+    (update_workload_estimate_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    update_workload_estimate_request ->
+    ( update_workload_estimate_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Updates an existing workload estimate."]
+
+module DeleteWorkloadEstimate : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `DataUnavailableException of data_unavailable_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( delete_workload_estimate_request,
+      delete_workload_estimate_response,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_workload_estimate_request ->
+    (delete_workload_estimate_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_workload_estimate_request ->
+    ( delete_workload_estimate_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Deletes an existing workload estimate."]
 
 module ListWorkloadEstimates : sig
   type errors =
@@ -1135,10 +1166,11 @@ module ListWorkloadEstimates : sig
 end
 [@@ocaml.doc "Lists all workload estimates for the account."]
 
-module UpdateWorkloadEstimate : sig
+[@@@ocaml.text "{2:resource-workloadestimateusage WorkloadEstimateUsage}"]
+
+module ListWorkloadEstimateUsage : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
     | `DataUnavailableException of data_unavailable_exception
     | `ResourceNotFoundException of resource_not_found_exception ]
   [@@ocaml.doc " The protocol's errors and those the operation declares "]
@@ -1146,27 +1178,44 @@ module UpdateWorkloadEstimate : sig
   val error_to_string : errors -> string
 
   val operation :
-    ( update_workload_estimate_request,
-      update_workload_estimate_response,
+    ( list_workload_estimate_usage_request,
+      list_workload_estimate_usage_response,
       [> errors ] )
     Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
-    update_workload_estimate_request ->
-    (update_workload_estimate_response, [> errors ]) result
+    list_workload_estimate_usage_request ->
+    (list_workload_estimate_usage_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
-    update_workload_estimate_request ->
-    ( update_workload_estimate_response Smaws_Lib.Response.t,
+    list_workload_estimate_usage_request ->
+    ( list_workload_estimate_usage_response Smaws_Lib.Response.t,
       [> errors ] * Smaws_Lib.Response.metadata )
     result
-end
-[@@ocaml.doc "Updates an existing workload estimate."]
 
-[@@@ocaml.text "{2:resource-workloadestimateusage WorkloadEstimateUsage}"]
+  val paginator :
+    ( list_workload_estimate_usage_request,
+      list_workload_estimate_usage_response,
+      [> errors ] )
+    Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_workload_estimate_usage_request ->
+    (list_workload_estimate_usage_response, [> errors ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_workload_estimate_usage_response -> workload_estimate_usage_items
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
+end
+[@@ocaml.doc "Lists the usage associated with a workload estimate."]
 
 module BatchCreateWorkloadEstimateUsage : sig
   type errors =
@@ -1278,52 +1327,3 @@ end
   \  The {!module-BatchUpdateWorkloadEstimateUsage} operation doesn't have its own IAM permission. \
    To authorize this operation for Amazon Web Services principals, include the permission \
    [bcm-pricing-calculator:UpdateWorkloadEstimateUsage] in your policies."]
-
-module ListWorkloadEstimateUsage : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `DataUnavailableException of data_unavailable_exception
-    | `ResourceNotFoundException of resource_not_found_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( list_workload_estimate_usage_request,
-      list_workload_estimate_usage_response,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_workload_estimate_usage_request ->
-    (list_workload_estimate_usage_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    list_workload_estimate_usage_request ->
-    ( list_workload_estimate_usage_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-
-  val paginator :
-    ( list_workload_estimate_usage_request,
-      list_workload_estimate_usage_response,
-      [> errors ] )
-    Smaws_Lib.Paginator.t
-  [@@ocaml.doc
-    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
-
-  val pages :
-    'http_type Smaws_Lib.Context.t ->
-    list_workload_estimate_usage_request ->
-    (list_workload_estimate_usage_response, [> errors ]) result Seq.t
-  [@@ocaml.doc
-    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
-    \        element "]
-
-  val items : list_workload_estimate_usage_response -> workload_estimate_usage_items
-  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
-end
-[@@ocaml.doc "Lists the usage associated with a workload estimate."]

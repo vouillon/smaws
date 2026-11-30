@@ -6414,79 +6414,68 @@ end
 
 module Waiters = struct
   let rec jmespath_of_get_command_invocation_result (x : get_command_invocation_result) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "CloudWatchOutputConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_cloud_watch_output_config v)
-            x.cloud_watch_output_config );
-        ( "StandardErrorUrl",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.standard_error_url );
-        ( "StandardErrorContent",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.standard_error_content );
-        ( "StandardOutputUrl",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.standard_output_url );
-        ( "StandardOutputContent",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.standard_output_content );
-        ( "StatusDetails",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.status_details
-        );
-        ( "Status",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_command_invocation_status v)
-            x.status );
-        ( "ExecutionEndDateTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.execution_end_date_time );
-        ( "ExecutionElapsedTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.execution_elapsed_time );
-        ( "ExecutionStartDateTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.execution_start_date_time );
-        ( "ResponseCode",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.response_code );
-        ( "PluginName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.plugin_name );
-        ( "DocumentVersion",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.document_version );
-        ( "DocumentName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.document_name
-        );
-        ( "Comment",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.comment );
-        ( "InstanceId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.instance_id );
-        ( "CommandId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.command_id );
+        Smaws_Lib.Waiter.Convert.optional "CloudWatchOutputConfig"
+          (fun v -> jmespath_of_cloud_watch_output_config v)
+          x.cloud_watch_output_config;
+        Smaws_Lib.Waiter.Convert.optional "StandardErrorUrl"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.standard_error_url;
+        Smaws_Lib.Waiter.Convert.optional "StandardErrorContent"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.standard_error_content;
+        Smaws_Lib.Waiter.Convert.optional "StandardOutputUrl"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.standard_output_url;
+        Smaws_Lib.Waiter.Convert.optional "StandardOutputContent"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.standard_output_content;
+        Smaws_Lib.Waiter.Convert.optional "StatusDetails"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.status_details;
+        Smaws_Lib.Waiter.Convert.optional "Status"
+          (fun v -> jmespath_of_command_invocation_status v)
+          x.status;
+        Smaws_Lib.Waiter.Convert.optional "ExecutionEndDateTime"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.execution_end_date_time;
+        Smaws_Lib.Waiter.Convert.optional "ExecutionElapsedTime"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.execution_elapsed_time;
+        Smaws_Lib.Waiter.Convert.optional "ExecutionStartDateTime"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.execution_start_date_time;
+        Smaws_Lib.Waiter.Convert.optional "ResponseCode"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.response_code;
+        Smaws_Lib.Waiter.Convert.optional "PluginName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.plugin_name;
+        Smaws_Lib.Waiter.Convert.optional "DocumentVersion"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.document_version;
+        Smaws_Lib.Waiter.Convert.optional "DocumentName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.document_name;
+        Smaws_Lib.Waiter.Convert.optional "Comment" (fun v -> Smaws_Lib.Jmespath.String v) x.comment;
+        Smaws_Lib.Waiter.Convert.optional "InstanceId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.instance_id;
+        Smaws_Lib.Waiter.Convert.optional "CommandId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.command_id;
       ]
 
   and jmespath_of_cloud_watch_output_config (x : cloud_watch_output_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "CloudWatchOutputEnabled",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.cloud_watch_output_enabled );
-        ( "CloudWatchLogGroupName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.cloud_watch_log_group_name );
+        Smaws_Lib.Waiter.Convert.optional "CloudWatchOutputEnabled"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.cloud_watch_output_enabled;
+        Smaws_Lib.Waiter.Convert.optional "CloudWatchLogGroupName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.cloud_watch_log_group_name;
       ]
 
   and jmespath_of_command_invocation_status (x : command_invocation_status) =

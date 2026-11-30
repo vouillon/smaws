@@ -6,9 +6,9 @@ module Errors : sig
     | `AccessDeniedException of access_denied_exception
     | `InternalServerException of internal_server_exception
     | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception
+    | `ResourceNotFoundException of resource_not_found_exception
     | `ConflictException of conflict_exception
     | `DecoderManifestValidationException of decoder_manifest_validation_exception
     | `InvalidSignalsException of invalid_signals_exception
@@ -504,37 +504,6 @@ end
    Web Services Region and feature availability} in the {i Amazon Web Services IoT FleetWise \
    Developer Guide}."]
 
-module DeleteCampaign : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (delete_campaign_request, delete_campaign_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_campaign_request ->
-    (delete_campaign_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_campaign_request ->
-    ( delete_campaign_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Deletes a data collection campaign. Deleting a campaign suspends all data collection and \
-   removes it from any vehicles."]
-
 module GetCampaign : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -566,6 +535,37 @@ end
    https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html }Amazon \
    Web Services Region and feature availability} in the {i Amazon Web Services IoT FleetWise \
    Developer Guide}."]
+
+module DeleteCampaign : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (delete_campaign_request, delete_campaign_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_campaign_request ->
+    (delete_campaign_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_campaign_request ->
+    ( delete_campaign_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Deletes a data collection campaign. Deleting a campaign suspends all data collection and \
+   removes it from any vehicles."]
 
 module ListCampaigns : sig
   type errors =
@@ -686,6 +686,35 @@ end
    network interface.} {- Each network interface has a unique ID.} {- The signal decoders are \
    specified in the model manifest.}}"]
 
+module GetDecoderManifest : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (get_decoder_manifest_request, get_decoder_manifest_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_decoder_manifest_request ->
+    (get_decoder_manifest_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_decoder_manifest_request ->
+    ( get_decoder_manifest_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Retrieves information about a created decoder manifest."]
+
 module DeleteDecoderManifest : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -720,35 +749,6 @@ end
 [@@ocaml.doc
   "Deletes a decoder manifest. You can't delete a decoder manifest if it has vehicles associated \
    with it."]
-
-module GetDecoderManifest : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (get_decoder_manifest_request, get_decoder_manifest_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_decoder_manifest_request ->
-    (get_decoder_manifest_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_decoder_manifest_request ->
-    ( get_decoder_manifest_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Retrieves information about a created decoder manifest."]
 
 module ImportDecoderManifest : sig
   type errors =
@@ -1029,6 +1029,31 @@ end
    https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleets.html }Fleets} in the {i \
    Amazon Web Services IoT FleetWise Developer Guide}."]
 
+module GetFleet : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (get_fleet_request, get_fleet_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t -> get_fleet_request -> (get_fleet_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_fleet_request ->
+    (get_fleet_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc "Retrieves information about a fleet."]
+
 module DeleteFleet : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1058,31 +1083,6 @@ end
    For more information, see {{: \
    https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/delete-fleet-cli.html }Delete a \
    fleet (AWS CLI)} in the {i Amazon Web Services IoT FleetWise Developer Guide}."]
-
-module GetFleet : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation : (get_fleet_request, get_fleet_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t -> get_fleet_request -> (get_fleet_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_fleet_request ->
-    (get_fleet_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc "Retrieves information about a fleet."]
 
 module ListFleets : sig
   type errors =
@@ -1257,6 +1257,35 @@ end
    https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/vehicle-models.html }Vehicle \
    models} in the {i Amazon Web Services IoT FleetWise Developer Guide}."]
 
+module GetModelManifest : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (get_model_manifest_request, get_model_manifest_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_model_manifest_request ->
+    (get_model_manifest_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_model_manifest_request ->
+    ( get_model_manifest_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Retrieves information about a vehicle model (model manifest)."]
+
 module DeleteModelManifest : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1290,11 +1319,11 @@ module DeleteModelManifest : sig
 end
 [@@ocaml.doc "Deletes a vehicle model (model manifest)."]
 
-module GetModelManifest : sig
+module ListModelManifests : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
-    | `ResourceNotFoundException of resource_not_found_exception
+    | `InternalServerException of internal_server_exception
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ]
   [@@ocaml.doc " The protocol's errors and those the operation declares "]
@@ -1302,22 +1331,42 @@ module GetModelManifest : sig
   val error_to_string : errors -> string
 
   val operation :
-    (get_model_manifest_request, get_model_manifest_response, [> errors ]) Smaws_Lib.Operation.t
+    (list_model_manifests_request, list_model_manifests_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
-    get_model_manifest_request ->
-    (get_model_manifest_response, [> errors ]) result
+    list_model_manifests_request ->
+    (list_model_manifests_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
-    get_model_manifest_request ->
-    ( get_model_manifest_response Smaws_Lib.Response.t,
+    list_model_manifests_request ->
+    ( list_model_manifests_response Smaws_Lib.Response.t,
       [> errors ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    (list_model_manifests_request, list_model_manifests_response, [> errors ]) Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_model_manifests_request ->
+    (list_model_manifests_response, [> errors ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_model_manifests_response -> model_manifest_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
-[@@ocaml.doc "Retrieves information about a vehicle model (model manifest)."]
+[@@ocaml.doc
+  "Retrieves a list of vehicle models (model manifests). \n\n\
+  \  This API operation uses pagination. Specify the \
+   {!Types.type-list_model_manifests_request.next_token} parameter in the request to return more \
+   results."]
 
 module ListModelManifestNodes : sig
   type errors =
@@ -1375,55 +1424,6 @@ end
   \  This API operation uses pagination. Specify the \
    {!Types.type-list_model_manifest_nodes_request.next_token} parameter in the request to return \
    more results."]
-
-module ListModelManifests : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (list_model_manifests_request, list_model_manifests_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_model_manifests_request ->
-    (list_model_manifests_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    list_model_manifests_request ->
-    ( list_model_manifests_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-
-  val paginator :
-    (list_model_manifests_request, list_model_manifests_response, [> errors ]) Smaws_Lib.Paginator.t
-  [@@ocaml.doc
-    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
-
-  val pages :
-    'http_type Smaws_Lib.Context.t ->
-    list_model_manifests_request ->
-    (list_model_manifests_response, [> errors ]) result Seq.t
-  [@@ocaml.doc
-    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
-    \        element "]
-
-  val items : list_model_manifests_response -> model_manifest_summaries
-  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
-end
-[@@ocaml.doc
-  "Retrieves a list of vehicle models (model manifests). \n\n\
-  \  This API operation uses pagination. Specify the \
-   {!Types.type-list_model_manifests_request.next_token} parameter in the request to return more \
-   results."]
 
 module UpdateModelManifest : sig
   type errors =
@@ -1500,6 +1500,35 @@ end
 [@@ocaml.doc
   "Creates a collection of standardized signals that can be reused to create vehicle models."]
 
+module GetSignalCatalog : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (get_signal_catalog_request, get_signal_catalog_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_signal_catalog_request ->
+    (get_signal_catalog_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_signal_catalog_request ->
+    ( get_signal_catalog_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Retrieves information about a signal catalog."]
+
 module DeleteSignalCatalog : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1533,11 +1562,11 @@ module DeleteSignalCatalog : sig
 end
 [@@ocaml.doc "Deletes a signal catalog."]
 
-module GetSignalCatalog : sig
+module ListSignalCatalogs : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
-    | `ResourceNotFoundException of resource_not_found_exception
+    | `InternalServerException of internal_server_exception
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ]
   [@@ocaml.doc " The protocol's errors and those the operation declares "]
@@ -1545,22 +1574,43 @@ module GetSignalCatalog : sig
   val error_to_string : errors -> string
 
   val operation :
-    (get_signal_catalog_request, get_signal_catalog_response, [> errors ]) Smaws_Lib.Operation.t
+    (list_signal_catalogs_request, list_signal_catalogs_response, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
-    get_signal_catalog_request ->
-    (get_signal_catalog_response, [> errors ]) result
+    list_signal_catalogs_request ->
+    (list_signal_catalogs_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
-    get_signal_catalog_request ->
-    ( get_signal_catalog_response Smaws_Lib.Response.t,
+    list_signal_catalogs_request ->
+    ( list_signal_catalogs_response Smaws_Lib.Response.t,
       [> errors ] * Smaws_Lib.Response.metadata )
     result
+
+  val paginator :
+    (list_signal_catalogs_request, list_signal_catalogs_response, [> errors ]) Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_signal_catalogs_request ->
+    (list_signal_catalogs_response, [> errors ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_signal_catalogs_response -> signal_catalog_summaries
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
-[@@ocaml.doc "Retrieves information about a signal catalog."]
+[@@ocaml.doc
+  "Lists all the created signal catalogs in an Amazon Web Services account. \n\n\
+  \ You can use to list information about each signal (node) specified in a signal catalog.\n\n\
+  \  This API operation uses pagination. Specify the \
+   {!Types.type-list_signal_catalogs_request.next_token} parameter in the request to return more \
+   results."]
 
 module ImportSignalCatalog : sig
   type errors =
@@ -1656,56 +1706,6 @@ end
    {!Types.type-list_signal_catalog_nodes_request.next_token} parameter in the request to return \
    more results."]
 
-module ListSignalCatalogs : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (list_signal_catalogs_request, list_signal_catalogs_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_signal_catalogs_request ->
-    (list_signal_catalogs_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    list_signal_catalogs_request ->
-    ( list_signal_catalogs_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-
-  val paginator :
-    (list_signal_catalogs_request, list_signal_catalogs_response, [> errors ]) Smaws_Lib.Paginator.t
-  [@@ocaml.doc
-    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
-
-  val pages :
-    'http_type Smaws_Lib.Context.t ->
-    list_signal_catalogs_request ->
-    (list_signal_catalogs_response, [> errors ]) result Seq.t
-  [@@ocaml.doc
-    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
-    \        element "]
-
-  val items : list_signal_catalogs_response -> signal_catalog_summaries
-  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
-end
-[@@ocaml.doc
-  "Lists all the created signal catalogs in an Amazon Web Services account. \n\n\
-  \ You can use to list information about each signal (node) specified in a signal catalog.\n\n\
-  \  This API operation uses pagination. Specify the \
-   {!Types.type-list_signal_catalogs_request.next_token} parameter in the request to return more \
-   results."]
-
 module UpdateSignalCatalog : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1789,38 +1789,6 @@ end
    Web Services Region and feature availability} in the {i Amazon Web Services IoT FleetWise \
    Developer Guide}."]
 
-module DeleteStateTemplate : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( delete_state_template_request,
-      delete_state_template_response,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_state_template_request ->
-    (delete_state_template_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_state_template_request ->
-    ( delete_state_template_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Deletes a state template."]
-
 module GetStateTemplate : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1856,6 +1824,38 @@ end
    https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html }Amazon \
    Web Services Region and feature availability} in the {i Amazon Web Services IoT FleetWise \
    Developer Guide}."]
+
+module DeleteStateTemplate : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( delete_state_template_request,
+      delete_state_template_response,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_state_template_request ->
+    (delete_state_template_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_state_template_request ->
+    ( delete_state_template_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Deletes a state template."]
 
 module ListStateTemplates : sig
   type errors =
@@ -1951,40 +1951,6 @@ end
 
 [@@@ocaml.text "{2:resource-vehicle Vehicle}"]
 
-module AssociateVehicleFleet : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `LimitExceededException of limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( associate_vehicle_fleet_request,
-      associate_vehicle_fleet_response,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    associate_vehicle_fleet_request ->
-    (associate_vehicle_fleet_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    associate_vehicle_fleet_request ->
-    ( associate_vehicle_fleet_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Adds, or associates, a vehicle with a fleet."]
-
 module CreateVehicle : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2022,68 +1988,6 @@ end
    https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/create-vehicle-cli.html }Create \
    a vehicle (AWS CLI)} in the {i Amazon Web Services IoT FleetWise Developer Guide}."]
 
-module DeleteVehicle : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (delete_vehicle_request, delete_vehicle_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_vehicle_request ->
-    (delete_vehicle_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_vehicle_request ->
-    (delete_vehicle_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc "Deletes a vehicle and removes it from any campaigns."]
-
-module DisassociateVehicleFleet : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( disassociate_vehicle_fleet_request,
-      disassociate_vehicle_fleet_response,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    disassociate_vehicle_fleet_request ->
-    (disassociate_vehicle_fleet_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    disassociate_vehicle_fleet_request ->
-    ( disassociate_vehicle_fleet_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Removes, or disassociates, a vehicle from a fleet. Disassociating a vehicle from a fleet \
-   doesn't delete the vehicle."]
-
 module GetVehicle : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2110,6 +2014,69 @@ module GetVehicle : sig
     (get_vehicle_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Retrieves information about a vehicle."]
+
+module UpdateVehicle : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (update_vehicle_request, update_vehicle_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    update_vehicle_request ->
+    (update_vehicle_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    update_vehicle_request ->
+    (update_vehicle_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc
+  "Updates a vehicle.\n\n\
+  \  Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more \
+   information, see {{: \
+   https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html }Amazon \
+   Web Services Region and feature availability} in the {i Amazon Web Services IoT FleetWise \
+   Developer Guide}."]
+
+module DeleteVehicle : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (delete_vehicle_request, delete_vehicle_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_vehicle_request ->
+    (delete_vehicle_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_vehicle_request ->
+    (delete_vehicle_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc "Deletes a vehicle and removes it from any campaigns."]
 
 module ListVehicles : sig
   type errors =
@@ -2155,11 +2122,10 @@ end
   \  This API operation uses pagination. Specify the \
    {!Types.type-list_vehicles_request.next_token} parameter in the request to return more results."]
 
-module UpdateVehicle : sig
+module AssociateVehicleFleet : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
     | `InternalServerException of internal_server_exception
     | `LimitExceededException of limit_exceeded_exception
     | `ResourceNotFoundException of resource_not_found_exception
@@ -2170,26 +2136,60 @@ module UpdateVehicle : sig
   val error_to_string : errors -> string
 
   val operation :
-    (update_vehicle_request, update_vehicle_response, [> errors ]) Smaws_Lib.Operation.t
+    ( associate_vehicle_fleet_request,
+      associate_vehicle_fleet_response,
+      [> errors ] )
+    Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
-    update_vehicle_request ->
-    (update_vehicle_response, [> errors ]) result
+    associate_vehicle_fleet_request ->
+    (associate_vehicle_fleet_response, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
-    update_vehicle_request ->
-    (update_vehicle_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+    associate_vehicle_fleet_request ->
+    ( associate_vehicle_fleet_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Adds, or associates, a vehicle with a fleet."]
+
+module DisassociateVehicleFleet : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( disassociate_vehicle_fleet_request,
+      disassociate_vehicle_fleet_response,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    disassociate_vehicle_fleet_request ->
+    (disassociate_vehicle_fleet_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    disassociate_vehicle_fleet_request ->
+    ( disassociate_vehicle_fleet_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
 end
 [@@ocaml.doc
-  "Updates a vehicle.\n\n\
-  \  Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more \
-   information, see {{: \
-   https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html }Amazon \
-   Web Services Region and feature availability} in the {i Amazon Web Services IoT FleetWise \
-   Developer Guide}."]
+  "Removes, or disassociates, a vehicle from a fleet. Disassociating a vehicle from a fleet \
+   doesn't delete the vehicle."]
 
 [@@@ocaml.text "{2:resource-fleetassociation FleetAssociation}"]
 

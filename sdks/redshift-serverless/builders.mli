@@ -62,22 +62,23 @@ val make_workgroup :
   unit ->
   workgroup
 
-val make_vpc_security_group_membership :
-  ?status:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?vpc_security_group_id:vpc_security_group_id ->
+val make_list_workgroups_response :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  workgroups:workgroup_list ->
   unit ->
-  vpc_security_group_membership
+  list_workgroups_response
 
-val make_usage_limit :
-  ?breach_action:usage_limit_breach_action ->
-  ?period:usage_limit_period ->
-  ?amount:Smaws_Lib.Smithy_api.Types.long ->
-  ?usage_type:usage_limit_usage_type ->
-  ?resource_arn:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?usage_limit_arn:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?usage_limit_id:Smaws_Lib.Smithy_api.Types.string_ ->
+val make_list_workgroups_request :
+  ?owner_account:owner_account ->
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
   unit ->
-  usage_limit
+  list_workgroups_request
+
+val make_delete_workgroup_response : workgroup:workgroup -> unit -> delete_workgroup_response
+
+val make_delete_workgroup_request :
+  workgroup_name:workgroup_name -> unit -> delete_workgroup_request
 
 val make_update_workgroup_response : workgroup:workgroup -> unit -> update_workgroup_response
 
@@ -98,6 +99,47 @@ val make_update_workgroup_request :
   unit ->
   update_workgroup_request
 
+val make_get_workgroup_response : workgroup:workgroup -> unit -> get_workgroup_response
+val make_get_workgroup_request : workgroup_name:workgroup_name -> unit -> get_workgroup_request
+val make_create_workgroup_response : ?workgroup:workgroup -> unit -> create_workgroup_response
+val make_tag : value:tag_value -> key:tag_key -> unit -> tag
+
+val make_create_workgroup_request :
+  ?extra_compute_for_automatic_optimization:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?track_name:track_name ->
+  ?ip_address_type:ip_address_type ->
+  ?price_performance_target:performance_target ->
+  ?max_capacity:Smaws_Lib.Smithy_api.Types.integer ->
+  ?port:Smaws_Lib.Smithy_api.Types.integer ->
+  ?tags:tag_list ->
+  ?publicly_accessible:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?subnet_ids:subnet_id_list ->
+  ?security_group_ids:security_group_id_list ->
+  ?config_parameters:config_parameter_list ->
+  ?enhanced_vpc_routing:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?base_capacity:Smaws_Lib.Smithy_api.Types.integer ->
+  namespace_name:namespace_name ->
+  workgroup_name:workgroup_name ->
+  unit ->
+  create_workgroup_request
+
+val make_vpc_security_group_membership :
+  ?status:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?vpc_security_group_id:vpc_security_group_id ->
+  unit ->
+  vpc_security_group_membership
+
+val make_usage_limit :
+  ?breach_action:usage_limit_breach_action ->
+  ?period:usage_limit_period ->
+  ?amount:Smaws_Lib.Smithy_api.Types.long ->
+  ?usage_type:usage_limit_usage_type ->
+  ?resource_arn:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?usage_limit_arn:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?usage_limit_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  usage_limit
+
 val make_update_usage_limit_response :
   ?usage_limit:usage_limit -> unit -> update_usage_limit_response
 
@@ -107,6 +149,40 @@ val make_update_usage_limit_request :
   usage_limit_id:Smaws_Lib.Smithy_api.Types.string_ ->
   unit ->
   update_usage_limit_request
+
+val make_list_usage_limits_response :
+  ?next_token:pagination_token -> ?usage_limits:usage_limits -> unit -> list_usage_limits_response
+
+val make_list_usage_limits_request :
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  ?next_token:pagination_token ->
+  ?usage_type:usage_limit_usage_type ->
+  ?resource_arn:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  list_usage_limits_request
+
+val make_get_usage_limit_response : ?usage_limit:usage_limit -> unit -> get_usage_limit_response
+
+val make_get_usage_limit_request :
+  usage_limit_id:Smaws_Lib.Smithy_api.Types.string_ -> unit -> get_usage_limit_request
+
+val make_delete_usage_limit_response :
+  ?usage_limit:usage_limit -> unit -> delete_usage_limit_response
+
+val make_delete_usage_limit_request :
+  usage_limit_id:Smaws_Lib.Smithy_api.Types.string_ -> unit -> delete_usage_limit_request
+
+val make_create_usage_limit_response :
+  ?usage_limit:usage_limit -> unit -> create_usage_limit_response
+
+val make_create_usage_limit_request :
+  ?breach_action:usage_limit_breach_action ->
+  ?period:usage_limit_period ->
+  amount:Smaws_Lib.Smithy_api.Types.long ->
+  usage_type:usage_limit_usage_type ->
+  resource_arn:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  create_usage_limit_request
 
 val make_update_target :
   ?workgroup_version:Smaws_Lib.Smithy_api.Types.string_ ->
@@ -168,8 +244,6 @@ val make_update_snapshot_copy_configuration_request :
   snapshot_copy_configuration_id:Smaws_Lib.Smithy_api.Types.string_ ->
   unit ->
   update_snapshot_copy_configuration_request
-
-val make_tag : value:tag_value -> key:tag_key -> unit -> tag
 
 val make_create_snapshot_schedule_action_parameters :
   ?tags:tag_list ->
@@ -336,12 +410,6 @@ val make_table_restore_status :
   unit ->
   table_restore_status
 
-val make_scheduled_action_association :
-  ?scheduled_action_name:scheduled_action_name ->
-  ?namespace_name:namespace_name ->
-  unit ->
-  scheduled_action_association
-
 val make_restore_table_from_snapshot_response :
   ?table_restore_status:table_restore_status -> unit -> restore_table_from_snapshot_response
 
@@ -358,23 +426,6 @@ val make_restore_table_from_snapshot_request :
   namespace_name:Smaws_Lib.Smithy_api.Types.string_ ->
   unit ->
   restore_table_from_snapshot_request
-
-val make_restore_table_from_recovery_point_response :
-  ?table_restore_status:table_restore_status -> unit -> restore_table_from_recovery_point_response
-
-val make_restore_table_from_recovery_point_request :
-  ?activate_case_sensitive_identifier:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?target_schema_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?target_database_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?source_schema_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  new_table_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  source_table_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  source_database_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  recovery_point_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  workgroup_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  namespace_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  restore_table_from_recovery_point_request
 
 val make_restore_from_snapshot_response :
   ?namespace:namespace ->
@@ -393,6 +444,169 @@ val make_restore_from_snapshot_request :
   namespace_name:namespace_name ->
   unit ->
   restore_from_snapshot_request
+
+val make_list_table_restore_status_response :
+  ?table_restore_statuses:table_restore_status_list ->
+  ?next_token:pagination_token ->
+  unit ->
+  list_table_restore_status_response
+
+val make_list_table_restore_status_request :
+  ?workgroup_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?namespace_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  ?next_token:pagination_token ->
+  unit ->
+  list_table_restore_status_request
+
+val make_list_snapshots_response :
+  ?snapshots:snapshot_list ->
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  list_snapshots_response
+
+val make_list_snapshots_request :
+  ?end_time:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?start_time:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?owner_account:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?namespace_arn:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?namespace_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  list_snapshots_request
+
+val make_list_snapshot_copy_configurations_response :
+  ?next_token:pagination_token ->
+  snapshot_copy_configurations:snapshot_copy_configurations ->
+  unit ->
+  list_snapshot_copy_configurations_response
+
+val make_list_snapshot_copy_configurations_request :
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  ?next_token:pagination_token ->
+  ?namespace_name:namespace_name ->
+  unit ->
+  list_snapshot_copy_configurations_request
+
+val make_get_table_restore_status_response :
+  ?table_restore_status:table_restore_status -> unit -> get_table_restore_status_response
+
+val make_get_table_restore_status_request :
+  table_restore_request_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  get_table_restore_status_request
+
+val make_get_snapshot_response : ?snapshot:snapshot -> unit -> get_snapshot_response
+
+val make_get_snapshot_request :
+  ?snapshot_arn:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?owner_account:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?snapshot_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  get_snapshot_request
+
+val make_delete_snapshot_copy_configuration_response :
+  snapshot_copy_configuration:snapshot_copy_configuration ->
+  unit ->
+  delete_snapshot_copy_configuration_response
+
+val make_delete_snapshot_copy_configuration_request :
+  snapshot_copy_configuration_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  delete_snapshot_copy_configuration_request
+
+val make_delete_snapshot_response : ?snapshot:snapshot -> unit -> delete_snapshot_response
+
+val make_delete_snapshot_request :
+  snapshot_name:Smaws_Lib.Smithy_api.Types.string_ -> unit -> delete_snapshot_request
+
+val make_create_snapshot_copy_configuration_response :
+  snapshot_copy_configuration:snapshot_copy_configuration ->
+  unit ->
+  create_snapshot_copy_configuration_response
+
+val make_create_snapshot_copy_configuration_request :
+  ?destination_kms_key_id:kms_key_id ->
+  ?snapshot_retention_period:Smaws_Lib.Smithy_api.Types.integer ->
+  destination_region:Smaws_Lib.Smithy_api.Types.string_ ->
+  namespace_name:namespace_name ->
+  unit ->
+  create_snapshot_copy_configuration_request
+
+val make_create_snapshot_response : ?snapshot:snapshot -> unit -> create_snapshot_response
+
+val make_create_snapshot_request :
+  ?tags:tag_list ->
+  ?retention_period:Smaws_Lib.Smithy_api.Types.integer ->
+  snapshot_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  namespace_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  create_snapshot_request
+
+val make_scheduled_action_association :
+  ?scheduled_action_name:scheduled_action_name ->
+  ?namespace_name:namespace_name ->
+  unit ->
+  scheduled_action_association
+
+val make_list_scheduled_actions_response :
+  ?scheduled_actions:scheduled_actions_list ->
+  ?next_token:pagination_token ->
+  unit ->
+  list_scheduled_actions_response
+
+val make_list_scheduled_actions_request :
+  ?namespace_name:namespace_name ->
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  ?next_token:pagination_token ->
+  unit ->
+  list_scheduled_actions_request
+
+val make_get_scheduled_action_response :
+  ?scheduled_action:scheduled_action_response -> unit -> get_scheduled_action_response
+
+val make_get_scheduled_action_request :
+  scheduled_action_name:scheduled_action_name -> unit -> get_scheduled_action_request
+
+val make_delete_scheduled_action_response :
+  ?scheduled_action:scheduled_action_response -> unit -> delete_scheduled_action_response
+
+val make_delete_scheduled_action_request :
+  scheduled_action_name:scheduled_action_name -> unit -> delete_scheduled_action_request
+
+val make_create_scheduled_action_response :
+  ?scheduled_action:scheduled_action_response -> unit -> create_scheduled_action_response
+
+val make_create_scheduled_action_request :
+  ?end_time:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?start_time:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?scheduled_action_description:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  namespace_name:namespace_name ->
+  role_arn:iam_role_arn ->
+  schedule:schedule ->
+  target_action:target_action ->
+  scheduled_action_name:scheduled_action_name ->
+  unit ->
+  create_scheduled_action_request
+
+val make_restore_table_from_recovery_point_response :
+  ?table_restore_status:table_restore_status -> unit -> restore_table_from_recovery_point_response
+
+val make_restore_table_from_recovery_point_request :
+  ?activate_case_sensitive_identifier:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?target_schema_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?target_database_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?source_schema_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  new_table_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  source_table_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  source_database_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  recovery_point_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  workgroup_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  namespace_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  restore_table_from_recovery_point_request
 
 val make_restore_from_recovery_point_response :
   ?namespace:namespace ->
@@ -433,6 +647,194 @@ val make_reservation :
   ?reservation_id:reservation_id ->
   unit ->
   reservation
+
+val make_list_reservations_response :
+  ?next_token:pagination_token ->
+  reservations_list:reservations_list ->
+  unit ->
+  list_reservations_response
+
+val make_list_reservations_request :
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  ?next_token:pagination_token ->
+  unit ->
+  list_reservations_request
+
+val make_list_reservation_offerings_response :
+  ?next_token:pagination_token ->
+  reservation_offerings_list:reservation_offerings_list ->
+  unit ->
+  list_reservation_offerings_response
+
+val make_list_reservation_offerings_request :
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  ?next_token:pagination_token ->
+  unit ->
+  list_reservation_offerings_request
+
+val make_get_reservation_offering_response :
+  reservation_offering:reservation_offering -> unit -> get_reservation_offering_response
+
+val make_get_reservation_offering_request :
+  offering_id:offering_id -> unit -> get_reservation_offering_request
+
+val make_get_reservation_response : reservation:reservation -> unit -> get_reservation_response
+val make_get_reservation_request : reservation_id:reservation_id -> unit -> get_reservation_request
+
+val make_create_reservation_response :
+  ?reservation:reservation -> unit -> create_reservation_response
+
+val make_create_reservation_request :
+  ?client_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  offering_id:offering_id ->
+  capacity:capacity ->
+  unit ->
+  create_reservation_request
+
+val make_recovery_point :
+  ?namespace_arn:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?workgroup_name:workgroup_name ->
+  ?namespace_name:namespace_name ->
+  ?total_size_in_mega_bytes:Smaws_Lib.Smithy_api.Types.double ->
+  ?recovery_point_create_time:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?recovery_point_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  recovery_point
+
+val make_list_recovery_points_response :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?recovery_points:recovery_point_list ->
+  unit ->
+  list_recovery_points_response
+
+val make_list_recovery_points_request :
+  ?namespace_arn:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?namespace_name:namespace_name ->
+  ?end_time:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?start_time:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  list_recovery_points_request
+
+val make_get_recovery_point_response :
+  ?recovery_point:recovery_point -> unit -> get_recovery_point_response
+
+val make_get_recovery_point_request :
+  recovery_point_id:Smaws_Lib.Smithy_api.Types.string_ -> unit -> get_recovery_point_request
+
+val make_convert_recovery_point_to_snapshot_response :
+  ?snapshot:snapshot -> unit -> convert_recovery_point_to_snapshot_response
+
+val make_convert_recovery_point_to_snapshot_request :
+  ?tags:tag_list ->
+  ?retention_period:Smaws_Lib.Smithy_api.Types.integer ->
+  snapshot_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  recovery_point_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  convert_recovery_point_to_snapshot_request
+
+val make_list_namespaces_response :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  namespaces:namespace_list ->
+  unit ->
+  list_namespaces_response
+
+val make_list_namespaces_request :
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  list_namespaces_request
+
+val make_delete_namespace_response : namespace:namespace -> unit -> delete_namespace_response
+
+val make_delete_namespace_request :
+  ?final_snapshot_retention_period:Smaws_Lib.Smithy_api.Types.integer ->
+  ?final_snapshot_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  namespace_name:namespace_name ->
+  unit ->
+  delete_namespace_request
+
+val make_get_namespace_response : namespace:namespace -> unit -> get_namespace_response
+val make_get_namespace_request : namespace_name:namespace_name -> unit -> get_namespace_request
+val make_create_namespace_response : ?namespace:namespace -> unit -> create_namespace_response
+
+val make_create_namespace_request :
+  ?redshift_idc_application_arn:redshift_idc_application_arn ->
+  ?admin_password_secret_kms_key_id:kms_key_id ->
+  ?manage_admin_password:Smaws_Lib.Smithy_api.Types.boolean_ ->
+  ?tags:tag_list ->
+  ?log_exports:log_export_list ->
+  ?iam_roles:iam_role_arn_list ->
+  ?default_iam_role_arn:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?kms_key_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?db_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?admin_user_password:db_password ->
+  ?admin_username:db_user ->
+  namespace_name:namespace_name ->
+  unit ->
+  create_namespace_request
+
+val make_managed_workgroup_list_item :
+  ?creation_date:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?status:managed_workgroup_status ->
+  ?source_arn:source_arn ->
+  ?managed_workgroup_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?managed_workgroup_name:managed_workgroup_name ->
+  unit ->
+  managed_workgroup_list_item
+
+val make_list_managed_workgroups_response :
+  ?managed_workgroups:managed_workgroups ->
+  ?next_token:pagination_token ->
+  unit ->
+  list_managed_workgroups_response
+
+val make_list_managed_workgroups_request :
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  ?next_token:pagination_token ->
+  ?source_arn:source_arn ->
+  unit ->
+  list_managed_workgroups_request
+
+val make_list_endpoint_access_response :
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  endpoints:endpoint_access_list ->
+  unit ->
+  list_endpoint_access_response
+
+val make_list_endpoint_access_request :
+  ?owner_account:owner_account ->
+  ?vpc_id:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?workgroup_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
+  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  list_endpoint_access_request
+
+val make_get_endpoint_access_response :
+  ?endpoint:endpoint_access -> unit -> get_endpoint_access_response
+
+val make_get_endpoint_access_request :
+  endpoint_name:Smaws_Lib.Smithy_api.Types.string_ -> unit -> get_endpoint_access_request
+
+val make_delete_endpoint_access_response :
+  ?endpoint:endpoint_access -> unit -> delete_endpoint_access_response
+
+val make_delete_endpoint_access_request :
+  endpoint_name:Smaws_Lib.Smithy_api.Types.string_ -> unit -> delete_endpoint_access_request
+
+val make_create_endpoint_access_response :
+  ?endpoint:endpoint_access -> unit -> create_endpoint_access_response
+
+val make_create_endpoint_access_request :
+  ?owner_account:owner_account ->
+  ?vpc_security_group_ids:vpc_security_group_id_list ->
+  workgroup_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  subnet_ids:subnet_id_list ->
+  endpoint_name:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  create_endpoint_access_request
 
 val make_put_resource_policy_response :
   ?resource_policy:resource_policy -> unit -> put_resource_policy_response
@@ -554,407 +956,3 @@ val make_create_custom_domain_association_request :
   workgroup_name:workgroup_name ->
   unit ->
   create_custom_domain_association_request
-
-val make_recovery_point :
-  ?namespace_arn:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?workgroup_name:workgroup_name ->
-  ?namespace_name:namespace_name ->
-  ?total_size_in_mega_bytes:Smaws_Lib.Smithy_api.Types.double ->
-  ?recovery_point_create_time:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?recovery_point_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  recovery_point
-
-val make_managed_workgroup_list_item :
-  ?creation_date:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?status:managed_workgroup_status ->
-  ?source_arn:source_arn ->
-  ?managed_workgroup_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?managed_workgroup_name:managed_workgroup_name ->
-  unit ->
-  managed_workgroup_list_item
-
-val make_list_workgroups_response :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  workgroups:workgroup_list ->
-  unit ->
-  list_workgroups_response
-
-val make_list_workgroups_request :
-  ?owner_account:owner_account ->
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  list_workgroups_request
-
-val make_list_usage_limits_response :
-  ?next_token:pagination_token -> ?usage_limits:usage_limits -> unit -> list_usage_limits_response
-
-val make_list_usage_limits_request :
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  ?next_token:pagination_token ->
-  ?usage_type:usage_limit_usage_type ->
-  ?resource_arn:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  list_usage_limits_request
-
-val make_list_table_restore_status_response :
-  ?table_restore_statuses:table_restore_status_list ->
-  ?next_token:pagination_token ->
-  unit ->
-  list_table_restore_status_response
-
-val make_list_table_restore_status_request :
-  ?workgroup_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?namespace_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  ?next_token:pagination_token ->
-  unit ->
-  list_table_restore_status_request
-
-val make_list_snapshots_response :
-  ?snapshots:snapshot_list ->
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  list_snapshots_response
-
-val make_list_snapshots_request :
-  ?end_time:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?start_time:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?owner_account:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?namespace_arn:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?namespace_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  list_snapshots_request
-
-val make_list_snapshot_copy_configurations_response :
-  ?next_token:pagination_token ->
-  snapshot_copy_configurations:snapshot_copy_configurations ->
-  unit ->
-  list_snapshot_copy_configurations_response
-
-val make_list_snapshot_copy_configurations_request :
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  ?next_token:pagination_token ->
-  ?namespace_name:namespace_name ->
-  unit ->
-  list_snapshot_copy_configurations_request
-
-val make_list_scheduled_actions_response :
-  ?scheduled_actions:scheduled_actions_list ->
-  ?next_token:pagination_token ->
-  unit ->
-  list_scheduled_actions_response
-
-val make_list_scheduled_actions_request :
-  ?namespace_name:namespace_name ->
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  ?next_token:pagination_token ->
-  unit ->
-  list_scheduled_actions_request
-
-val make_list_reservations_response :
-  ?next_token:pagination_token ->
-  reservations_list:reservations_list ->
-  unit ->
-  list_reservations_response
-
-val make_list_reservations_request :
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  ?next_token:pagination_token ->
-  unit ->
-  list_reservations_request
-
-val make_list_reservation_offerings_response :
-  ?next_token:pagination_token ->
-  reservation_offerings_list:reservation_offerings_list ->
-  unit ->
-  list_reservation_offerings_response
-
-val make_list_reservation_offerings_request :
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  ?next_token:pagination_token ->
-  unit ->
-  list_reservation_offerings_request
-
-val make_list_recovery_points_response :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?recovery_points:recovery_point_list ->
-  unit ->
-  list_recovery_points_response
-
-val make_list_recovery_points_request :
-  ?namespace_arn:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?namespace_name:namespace_name ->
-  ?end_time:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?start_time:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  list_recovery_points_request
-
-val make_list_namespaces_response :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  namespaces:namespace_list ->
-  unit ->
-  list_namespaces_response
-
-val make_list_namespaces_request :
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  list_namespaces_request
-
-val make_list_managed_workgroups_response :
-  ?managed_workgroups:managed_workgroups ->
-  ?next_token:pagination_token ->
-  unit ->
-  list_managed_workgroups_response
-
-val make_list_managed_workgroups_request :
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  ?next_token:pagination_token ->
-  ?source_arn:source_arn ->
-  unit ->
-  list_managed_workgroups_request
-
-val make_list_endpoint_access_response :
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  endpoints:endpoint_access_list ->
-  unit ->
-  list_endpoint_access_response
-
-val make_list_endpoint_access_request :
-  ?owner_account:owner_account ->
-  ?vpc_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?workgroup_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?max_results:Smaws_Lib.Smithy_api.Types.integer ->
-  ?next_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  list_endpoint_access_request
-
-val make_get_workgroup_response : workgroup:workgroup -> unit -> get_workgroup_response
-val make_get_workgroup_request : workgroup_name:workgroup_name -> unit -> get_workgroup_request
-val make_get_usage_limit_response : ?usage_limit:usage_limit -> unit -> get_usage_limit_response
-
-val make_get_usage_limit_request :
-  usage_limit_id:Smaws_Lib.Smithy_api.Types.string_ -> unit -> get_usage_limit_request
-
-val make_get_table_restore_status_response :
-  ?table_restore_status:table_restore_status -> unit -> get_table_restore_status_response
-
-val make_get_table_restore_status_request :
-  table_restore_request_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  get_table_restore_status_request
-
-val make_get_snapshot_response : ?snapshot:snapshot -> unit -> get_snapshot_response
-
-val make_get_snapshot_request :
-  ?snapshot_arn:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?owner_account:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?snapshot_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  get_snapshot_request
-
-val make_get_scheduled_action_response :
-  ?scheduled_action:scheduled_action_response -> unit -> get_scheduled_action_response
-
-val make_get_scheduled_action_request :
-  scheduled_action_name:scheduled_action_name -> unit -> get_scheduled_action_request
-
-val make_get_reservation_response : reservation:reservation -> unit -> get_reservation_response
-val make_get_reservation_request : reservation_id:reservation_id -> unit -> get_reservation_request
-
-val make_get_reservation_offering_response :
-  reservation_offering:reservation_offering -> unit -> get_reservation_offering_response
-
-val make_get_reservation_offering_request :
-  offering_id:offering_id -> unit -> get_reservation_offering_request
-
-val make_get_recovery_point_response :
-  ?recovery_point:recovery_point -> unit -> get_recovery_point_response
-
-val make_get_recovery_point_request :
-  recovery_point_id:Smaws_Lib.Smithy_api.Types.string_ -> unit -> get_recovery_point_request
-
-val make_get_namespace_response : namespace:namespace -> unit -> get_namespace_response
-val make_get_namespace_request : namespace_name:namespace_name -> unit -> get_namespace_request
-
-val make_get_endpoint_access_response :
-  ?endpoint:endpoint_access -> unit -> get_endpoint_access_response
-
-val make_get_endpoint_access_request :
-  endpoint_name:Smaws_Lib.Smithy_api.Types.string_ -> unit -> get_endpoint_access_request
-
-val make_delete_workgroup_response : workgroup:workgroup -> unit -> delete_workgroup_response
-
-val make_delete_workgroup_request :
-  workgroup_name:workgroup_name -> unit -> delete_workgroup_request
-
-val make_delete_usage_limit_response :
-  ?usage_limit:usage_limit -> unit -> delete_usage_limit_response
-
-val make_delete_usage_limit_request :
-  usage_limit_id:Smaws_Lib.Smithy_api.Types.string_ -> unit -> delete_usage_limit_request
-
-val make_delete_snapshot_response : ?snapshot:snapshot -> unit -> delete_snapshot_response
-
-val make_delete_snapshot_request :
-  snapshot_name:Smaws_Lib.Smithy_api.Types.string_ -> unit -> delete_snapshot_request
-
-val make_delete_snapshot_copy_configuration_response :
-  snapshot_copy_configuration:snapshot_copy_configuration ->
-  unit ->
-  delete_snapshot_copy_configuration_response
-
-val make_delete_snapshot_copy_configuration_request :
-  snapshot_copy_configuration_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  delete_snapshot_copy_configuration_request
-
-val make_delete_scheduled_action_response :
-  ?scheduled_action:scheduled_action_response -> unit -> delete_scheduled_action_response
-
-val make_delete_scheduled_action_request :
-  scheduled_action_name:scheduled_action_name -> unit -> delete_scheduled_action_request
-
-val make_delete_namespace_response : namespace:namespace -> unit -> delete_namespace_response
-
-val make_delete_namespace_request :
-  ?final_snapshot_retention_period:Smaws_Lib.Smithy_api.Types.integer ->
-  ?final_snapshot_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  namespace_name:namespace_name ->
-  unit ->
-  delete_namespace_request
-
-val make_delete_endpoint_access_response :
-  ?endpoint:endpoint_access -> unit -> delete_endpoint_access_response
-
-val make_delete_endpoint_access_request :
-  endpoint_name:Smaws_Lib.Smithy_api.Types.string_ -> unit -> delete_endpoint_access_request
-
-val make_create_workgroup_response : ?workgroup:workgroup -> unit -> create_workgroup_response
-
-val make_create_workgroup_request :
-  ?extra_compute_for_automatic_optimization:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?track_name:track_name ->
-  ?ip_address_type:ip_address_type ->
-  ?price_performance_target:performance_target ->
-  ?max_capacity:Smaws_Lib.Smithy_api.Types.integer ->
-  ?port:Smaws_Lib.Smithy_api.Types.integer ->
-  ?tags:tag_list ->
-  ?publicly_accessible:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?subnet_ids:subnet_id_list ->
-  ?security_group_ids:security_group_id_list ->
-  ?config_parameters:config_parameter_list ->
-  ?enhanced_vpc_routing:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?base_capacity:Smaws_Lib.Smithy_api.Types.integer ->
-  namespace_name:namespace_name ->
-  workgroup_name:workgroup_name ->
-  unit ->
-  create_workgroup_request
-
-val make_create_usage_limit_response :
-  ?usage_limit:usage_limit -> unit -> create_usage_limit_response
-
-val make_create_usage_limit_request :
-  ?breach_action:usage_limit_breach_action ->
-  ?period:usage_limit_period ->
-  amount:Smaws_Lib.Smithy_api.Types.long ->
-  usage_type:usage_limit_usage_type ->
-  resource_arn:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  create_usage_limit_request
-
-val make_create_snapshot_response : ?snapshot:snapshot -> unit -> create_snapshot_response
-
-val make_create_snapshot_request :
-  ?tags:tag_list ->
-  ?retention_period:Smaws_Lib.Smithy_api.Types.integer ->
-  snapshot_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  namespace_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  create_snapshot_request
-
-val make_create_snapshot_copy_configuration_response :
-  snapshot_copy_configuration:snapshot_copy_configuration ->
-  unit ->
-  create_snapshot_copy_configuration_response
-
-val make_create_snapshot_copy_configuration_request :
-  ?destination_kms_key_id:kms_key_id ->
-  ?snapshot_retention_period:Smaws_Lib.Smithy_api.Types.integer ->
-  destination_region:Smaws_Lib.Smithy_api.Types.string_ ->
-  namespace_name:namespace_name ->
-  unit ->
-  create_snapshot_copy_configuration_request
-
-val make_create_scheduled_action_response :
-  ?scheduled_action:scheduled_action_response -> unit -> create_scheduled_action_response
-
-val make_create_scheduled_action_request :
-  ?end_time:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?start_time:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?scheduled_action_description:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?enabled:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  namespace_name:namespace_name ->
-  role_arn:iam_role_arn ->
-  schedule:schedule ->
-  target_action:target_action ->
-  scheduled_action_name:scheduled_action_name ->
-  unit ->
-  create_scheduled_action_request
-
-val make_create_reservation_response :
-  ?reservation:reservation -> unit -> create_reservation_response
-
-val make_create_reservation_request :
-  ?client_token:Smaws_Lib.Smithy_api.Types.string_ ->
-  offering_id:offering_id ->
-  capacity:capacity ->
-  unit ->
-  create_reservation_request
-
-val make_create_namespace_response : ?namespace:namespace -> unit -> create_namespace_response
-
-val make_create_namespace_request :
-  ?redshift_idc_application_arn:redshift_idc_application_arn ->
-  ?admin_password_secret_kms_key_id:kms_key_id ->
-  ?manage_admin_password:Smaws_Lib.Smithy_api.Types.boolean_ ->
-  ?tags:tag_list ->
-  ?log_exports:log_export_list ->
-  ?iam_roles:iam_role_arn_list ->
-  ?default_iam_role_arn:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?kms_key_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?db_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?admin_user_password:db_password ->
-  ?admin_username:db_user ->
-  namespace_name:namespace_name ->
-  unit ->
-  create_namespace_request
-
-val make_create_endpoint_access_response :
-  ?endpoint:endpoint_access -> unit -> create_endpoint_access_response
-
-val make_create_endpoint_access_request :
-  ?owner_account:owner_account ->
-  ?vpc_security_group_ids:vpc_security_group_id_list ->
-  workgroup_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  subnet_ids:subnet_id_list ->
-  endpoint_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  create_endpoint_access_request
-
-val make_convert_recovery_point_to_snapshot_response :
-  ?snapshot:snapshot -> unit -> convert_recovery_point_to_snapshot_response
-
-val make_convert_recovery_point_to_snapshot_request :
-  ?tags:tag_list ->
-  ?retention_period:Smaws_Lib.Smithy_api.Types.integer ->
-  snapshot_name:Smaws_Lib.Smithy_api.Types.string_ ->
-  recovery_point_id:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  convert_recovery_point_to_snapshot_request

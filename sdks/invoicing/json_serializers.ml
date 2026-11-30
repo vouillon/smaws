@@ -25,7 +25,7 @@ let update_procurement_portal_preference_status_request_to_yojson
       ( "ClientToken",
         Some
           (basic_string_without_space_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ( "PurchaseOrderRetrievalPreferenceStatusReason",
         option_to_yojson basic_string_to_yojson x.purchase_order_retrieval_preference_status_reason
       );
@@ -61,7 +61,7 @@ let update_invoice_unit_request_to_yojson (x : update_invoice_unit_request) =
       ( "ClientToken",
         Some
           (basic_string_without_space_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Rule", option_to_yojson invoice_unit_rule_to_yojson x.rule);
       ( "TaxInheritanceDisabled",
         option_to_yojson tax_inheritance_disabled_flag_to_yojson x.tax_inheritance_disabled );
@@ -225,7 +225,7 @@ let put_procurement_portal_preference_request_to_yojson
       ( "ClientToken",
         Some
           (basic_string_without_space_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Contacts", Some (contacts_to_yojson x.contacts));
       ( "PurchaseOrderRetrievalEnabled",
         Some
@@ -371,7 +371,7 @@ let delete_procurement_portal_preference_request_to_yojson
       ( "ClientToken",
         Some
           (basic_string_without_space_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ( "ProcurementPortalPreferenceArn",
         Some
           (procurement_portal_preference_arn_string_to_yojson x.procurement_portal_preference_arn)
@@ -384,7 +384,7 @@ let delete_invoice_unit_request_to_yojson (x : delete_invoice_unit_request) =
       ( "ClientToken",
         Some
           (basic_string_without_space_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("InvoiceUnitArn", Some (invoice_unit_arn_string_to_yojson x.invoice_unit_arn));
     ]
 
@@ -395,7 +395,7 @@ let create_procurement_portal_preference_request_to_yojson
       ( "ClientToken",
         Some
           (basic_string_without_space_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("ResourceTags", option_to_yojson resource_tag_list_to_yojson x.resource_tags);
       ("Contacts", Some (contacts_to_yojson x.contacts));
       ( "PurchaseOrderRetrievalEnabled",
@@ -429,7 +429,7 @@ let create_invoice_unit_request_to_yojson (x : create_invoice_unit_request) =
       ( "ClientToken",
         Some
           (basic_string_without_space_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("ResourceTags", option_to_yojson resource_tag_list_to_yojson x.resource_tags);
       ("Rule", Some (invoice_unit_rule_to_yojson x.rule));
       ( "TaxInheritanceDisabled",

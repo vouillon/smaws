@@ -93,7 +93,7 @@ let update_public_dns_namespace_request_to_yojson (x : update_public_dns_namespa
       ( "UpdaterRequestId",
         Some
           (resource_id_to_yojson
-             (Option.value x.updater_request_id ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.updater_request_id with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Id", Some (arn_to_yojson x.id));
     ]
 
@@ -119,7 +119,7 @@ let update_private_dns_namespace_request_to_yojson (x : update_private_dns_names
       ( "UpdaterRequestId",
         Some
           (resource_id_to_yojson
-             (Option.value x.updater_request_id ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.updater_request_id with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Id", Some (arn_to_yojson x.id));
     ]
 
@@ -148,7 +148,7 @@ let update_http_namespace_request_to_yojson (x : update_http_namespace_request) 
       ( "UpdaterRequestId",
         Some
           (resource_id_to_yojson
-             (Option.value x.updater_request_id ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.updater_request_id with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Id", Some (arn_to_yojson x.id));
     ]
 
@@ -242,7 +242,7 @@ let register_instance_request_to_yojson (x : register_instance_request) =
       ( "CreatorRequestId",
         Some
           (resource_id_to_yojson
-             (Option.value x.creator_request_id ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.creator_request_id with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("InstanceId", Some (instance_id_to_yojson x.instance_id));
       ("ServiceId", Some (arn_to_yojson x.service_id));
     ]
@@ -422,7 +422,7 @@ let create_service_request_to_yojson (x : create_service_request) =
       ( "CreatorRequestId",
         Some
           (resource_id_to_yojson
-             (Option.value x.creator_request_id ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.creator_request_id with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("NamespaceId", option_to_yojson arn_to_yojson x.namespace_id);
       ("Name", Some (service_name_to_yojson x.name));
     ]
@@ -445,7 +445,7 @@ let create_public_dns_namespace_request_to_yojson (x : create_public_dns_namespa
       ( "CreatorRequestId",
         Some
           (resource_id_to_yojson
-             (Option.value x.creator_request_id ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.creator_request_id with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Name", Some (namespace_name_public_to_yojson x.name));
     ]
 
@@ -468,7 +468,7 @@ let create_private_dns_namespace_request_to_yojson (x : create_private_dns_names
       ( "CreatorRequestId",
         Some
           (resource_id_to_yojson
-             (Option.value x.creator_request_id ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.creator_request_id with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Name", Some (namespace_name_private_to_yojson x.name));
     ]
 
@@ -480,6 +480,6 @@ let create_http_namespace_request_to_yojson (x : create_http_namespace_request) 
       ( "CreatorRequestId",
         Some
           (resource_id_to_yojson
-             (Option.value x.creator_request_id ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.creator_request_id with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Name", Some (namespace_name_http_to_yojson x.name));
     ]

@@ -1,22 +1,64 @@
 open Smaws_Lib.Json.DeserializeHelpers
 open Types
 
-let throttling_exception_of_yojson tree path =
+let next_token_of_yojson = string_of_yojson
+let alias_of_yojson = string_of_yojson
+let policy_store_id_of_yojson = string_of_yojson
+let resource_arn_of_yojson = string_of_yojson
+let timestamp_format_of_yojson = timestamp_iso_8601_of_yojson
+
+let alias_state_of_yojson (tree : t) path =
+  ((match tree with
+    | `String "PendingDeletion" -> PENDING_DELETION
+    | `String "Active" -> ACTIVE
+    | `String value -> Unknown_value value
+    | _ -> raise (deserialize_wrong_type_error path "AliasState")
+     : alias_state)
+    : alias_state)
+
+let policy_store_alias_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     quota_code =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "quotaCode")
-         _list path;
-     service_code =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "serviceCode")
-         _list path;
+     state =
+       value_for_key_or
+         ~default:(Unknown_value "" : alias_state)
+         alias_state_of_yojson "state" _list path;
+     created_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "createdAt" _list path;
+     alias_arn = value_for_key_or ~default:"" resource_arn_of_yojson "aliasArn" _list path;
+     policy_store_id =
+       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
+     alias_name = value_for_key_or ~default:"" alias_of_yojson "aliasName" _list path;
+   }
+    : policy_store_alias_item)
+
+let policy_store_alias_list_of_yojson tree path =
+  list_of_yojson policy_store_alias_item_of_yojson tree path
+
+let list_policy_store_aliases_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     policy_store_aliases =
+       value_for_key_or ~default:[] policy_store_alias_list_of_yojson "policyStoreAliases" _list
+         path;
+     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
+   }
+    : list_policy_store_aliases_output)
+
+let invalid_state_exception_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
      message =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "message" _list path;
    }
-    : throttling_exception)
+    : invalid_state_exception)
+
+let delete_policy_store_alias_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
 
 let resource_type_of_yojson (tree : t) path =
   ((match tree with
@@ -47,101 +89,48 @@ let resource_not_found_exception_of_yojson tree path =
    }
     : resource_not_found_exception)
 
-let internal_server_exception_of_yojson tree path =
+let get_policy_store_alias_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     message =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "message" _list path;
-   }
-    : internal_server_exception)
-
-let access_denied_exception_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     message =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "message" _list path;
-   }
-    : access_denied_exception)
-
-let untag_resource_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let amazon_resource_name_of_yojson = string_of_yojson
-let tag_key_of_yojson = string_of_yojson
-
-let too_many_tags_exception_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource_name =
-       option_of_yojson (value_for_key amazon_resource_name_of_yojson "resourceName") _list path;
-     message =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message")
-         _list path;
-   }
-    : too_many_tags_exception)
-
-let tag_resource_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let tag_value_of_yojson = string_of_yojson
-let tag_map_of_yojson tree path = map_of_yojson tag_key_of_yojson tag_value_of_yojson tree path
-
-let list_tags_for_resource_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ tags = option_of_yojson (value_for_key tag_map_of_yojson "tags") _list path }
-    : list_tags_for_resource_output)
-
-let validation_mode_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "STRICT" -> STRICT
-    | `String "OFF" -> OFF
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ValidationMode")
-     : validation_mode)
-    : validation_mode)
-
-let validation_settings_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     mode =
+     state =
        value_for_key_or
-         ~default:(Unknown_value "" : validation_mode)
-         validation_mode_of_yojson "mode" _list path;
-   }
-    : validation_settings)
-
-let user_pool_arn_of_yojson = string_of_yojson
-let static_policy_description_of_yojson = string_of_yojson
-let policy_statement_of_yojson = string_of_yojson
-let policy_store_id_of_yojson = string_of_yojson
-let policy_template_id_of_yojson = string_of_yojson
-let timestamp_format_of_yojson = timestamp_iso_8601_of_yojson
-
-let update_policy_template_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     last_updated_date =
+         ~default:(Unknown_value "" : alias_state)
+         alias_state_of_yojson "state" _list path;
+     created_at =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "lastUpdatedDate" _list path;
-     created_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "createdDate" _list path;
-     policy_template_id =
-       value_for_key_or ~default:"" policy_template_id_of_yojson "policyTemplateId" _list path;
+         timestamp_format_of_yojson "createdAt" _list path;
+     alias_arn = value_for_key_or ~default:"" resource_arn_of_yojson "aliasArn" _list path;
      policy_store_id =
        value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
+     alias_name = value_for_key_or ~default:"" alias_of_yojson "aliasName" _list path;
    }
-    : update_policy_template_output)
+    : get_policy_store_alias_output)
 
-let policy_template_description_of_yojson = string_of_yojson
-let policy_template_name_of_yojson = string_of_yojson
+let service_quota_exceeded_exception_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     quota_code =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "quotaCode")
+         _list path;
+     service_code =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "serviceCode")
+         _list path;
+     resource_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : resource_type)
+         resource_type_of_yojson "resourceType" _list path;
+     resource_id =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceId")
+         _list path;
+     message =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
+   }
+    : service_quota_exceeded_exception)
 
 let resource_conflict_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -170,9 +159,64 @@ let conflict_exception_of_yojson tree path =
    }
     : conflict_exception)
 
-let resource_arn_of_yojson = string_of_yojson
+let create_policy_store_alias_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     created_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "createdAt" _list path;
+     alias_arn = value_for_key_or ~default:"" resource_arn_of_yojson "aliasArn" _list path;
+     policy_store_id =
+       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
+     alias_name = value_for_key_or ~default:"" alias_of_yojson "aliasName" _list path;
+   }
+    : create_policy_store_alias_output)
 
-let update_policy_store_output_of_yojson tree path =
+let policy_template_id_of_yojson = string_of_yojson
+let policy_template_description_of_yojson = string_of_yojson
+let policy_template_name_of_yojson = string_of_yojson
+
+let policy_template_item_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     name = option_of_yojson (value_for_key policy_template_name_of_yojson "name") _list path;
+     last_updated_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "lastUpdatedDate" _list path;
+     created_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "createdDate" _list path;
+     description =
+       option_of_yojson
+         (value_for_key policy_template_description_of_yojson "description")
+         _list path;
+     policy_template_id =
+       value_for_key_or ~default:"" policy_template_id_of_yojson "policyTemplateId" _list path;
+     policy_store_id =
+       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
+   }
+    : policy_template_item)
+
+let policy_templates_list_of_yojson tree path =
+  list_of_yojson policy_template_item_of_yojson tree path
+
+let list_policy_templates_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     policy_templates =
+       value_for_key_or ~default:[] policy_templates_list_of_yojson "policyTemplates" _list path;
+     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
+   }
+    : list_policy_templates_output)
+
+let delete_policy_template_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let update_policy_template_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      last_updated_date =
@@ -183,22 +227,57 @@ let update_policy_store_output_of_yojson tree path =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          timestamp_format_of_yojson "createdDate" _list path;
-     arn = value_for_key_or ~default:"" resource_arn_of_yojson "arn" _list path;
+     policy_template_id =
+       value_for_key_or ~default:"" policy_template_id_of_yojson "policyTemplateId" _list path;
      policy_store_id =
        value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
    }
-    : update_policy_store_output)
+    : update_policy_template_output)
 
-let deletion_protection_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "DISABLED" -> DISABLED
-    | `String "ENABLED" -> ENABLED
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "DeletionProtection")
-     : deletion_protection)
-    : deletion_protection)
+let policy_statement_of_yojson = string_of_yojson
 
-let policy_store_description_of_yojson = string_of_yojson
+let get_policy_template_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     name = option_of_yojson (value_for_key policy_template_name_of_yojson "name") _list path;
+     last_updated_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "lastUpdatedDate" _list path;
+     created_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "createdDate" _list path;
+     statement = value_for_key_or ~default:"" policy_statement_of_yojson "statement" _list path;
+     description =
+       option_of_yojson
+         (value_for_key policy_template_description_of_yojson "description")
+         _list path;
+     policy_template_id =
+       value_for_key_or ~default:"" policy_template_id_of_yojson "policyTemplateId" _list path;
+     policy_store_id =
+       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
+   }
+    : get_policy_template_output)
+
+let create_policy_template_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     last_updated_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "lastUpdatedDate" _list path;
+     created_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "createdDate" _list path;
+     policy_template_id =
+       value_for_key_or ~default:"" policy_template_id_of_yojson "policyTemplateId" _list path;
+     policy_store_id =
+       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
+   }
+    : create_policy_template_output)
+
 let policy_id_of_yojson = string_of_yojson
 
 let policy_type_of_yojson (tree : t) path =
@@ -235,97 +314,15 @@ let action_identifier_of_yojson tree path =
 let action_identifier_list_of_yojson tree path =
   list_of_yojson action_identifier_of_yojson tree path
 
-let policy_effect_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "Forbid" -> FORBID
-    | `String "Permit" -> PERMIT
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "PolicyEffect")
-     : policy_effect)
-    : policy_effect)
+let static_policy_description_of_yojson = string_of_yojson
 
-let update_policy_output_of_yojson tree path =
+let static_policy_definition_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     effect_ = option_of_yojson (value_for_key policy_effect_of_yojson "effect") _list path;
-     last_updated_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "lastUpdatedDate" _list path;
-     created_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "createdDate" _list path;
-     actions =
-       option_of_yojson (value_for_key action_identifier_list_of_yojson "actions") _list path;
-     resource = option_of_yojson (value_for_key entity_identifier_of_yojson "resource") _list path;
-     principal = option_of_yojson (value_for_key entity_identifier_of_yojson "principal") _list path;
-     policy_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : policy_type)
-         policy_type_of_yojson "policyType" _list path;
-     policy_id = value_for_key_or ~default:"" policy_id_of_yojson "policyId" _list path;
-     policy_store_id =
-       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
+     description =
+       option_of_yojson (value_for_key static_policy_description_of_yojson "description") _list path;
    }
-    : update_policy_output)
-
-let policy_name_of_yojson = string_of_yojson
-
-let service_quota_exceeded_exception_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     quota_code =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "quotaCode")
-         _list path;
-     service_code =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "serviceCode")
-         _list path;
-     resource_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : resource_type)
-         resource_type_of_yojson "resourceType" _list path;
-     resource_id =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceId")
-         _list path;
-     message =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "message" _list path;
-   }
-    : service_quota_exceeded_exception)
-
-let claim_of_yojson = string_of_yojson
-let audience_of_yojson = string_of_yojson
-let audiences_of_yojson tree path = list_of_yojson audience_of_yojson tree path
-let client_id_of_yojson = string_of_yojson
-let client_ids_of_yojson tree path = list_of_yojson client_id_of_yojson tree path
-let group_entity_type_of_yojson = string_of_yojson
-let issuer_of_yojson = string_of_yojson
-let entity_id_prefix_of_yojson = string_of_yojson
-let identity_source_id_of_yojson = string_of_yojson
-
-let update_identity_source_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     policy_store_id =
-       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
-     last_updated_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "lastUpdatedDate" _list path;
-     identity_source_id =
-       value_for_key_or ~default:"" identity_source_id_of_yojson "identitySourceId" _list path;
-     created_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "createdDate" _list path;
-   }
-    : update_identity_source_output)
-
-let principal_entity_type_of_yojson = string_of_yojson
+    : static_policy_definition_item)
 
 let template_linked_policy_definition_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -337,161 +334,6 @@ let template_linked_policy_definition_item_of_yojson tree path =
    }
     : template_linked_policy_definition_item)
 
-let template_linked_policy_definition_detail_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     resource = option_of_yojson (value_for_key entity_identifier_of_yojson "resource") _list path;
-     principal = option_of_yojson (value_for_key entity_identifier_of_yojson "principal") _list path;
-     policy_template_id =
-       value_for_key_or ~default:"" policy_template_id_of_yojson "policyTemplateId" _list path;
-   }
-    : template_linked_policy_definition_detail)
-
-let string_attribute_of_yojson = string_of_yojson
-
-let static_policy_definition_item_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     description =
-       option_of_yojson (value_for_key static_policy_description_of_yojson "description") _list path;
-   }
-    : static_policy_definition_item)
-
-let static_policy_definition_detail_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     statement = value_for_key_or ~default:"" policy_statement_of_yojson "statement" _list path;
-     description =
-       option_of_yojson (value_for_key static_policy_description_of_yojson "description") _list path;
-   }
-    : static_policy_definition_detail)
-
-let boolean_attribute_of_yojson = bool_of_yojson
-let long_attribute_of_yojson = long_of_yojson
-let ip_addr_of_yojson = string_of_yojson
-let decimal_of_yojson = string_of_yojson
-let datetime_attribute_of_yojson = string_of_yojson
-let duration_of_yojson = string_of_yojson
-
-let rec attribute_value_of_yojson (tree : t) path =
-  let key, value_ = union_member_of_yojson tree path in
-  (match key with
-   | "duration" -> Duration (duration_of_yojson value_ path)
-   | "datetime" -> Datetime (datetime_attribute_of_yojson value_ path)
-   | "decimal" -> Decimal (decimal_of_yojson value_ path)
-   | "ipaddr" -> Ipaddr (ip_addr_of_yojson value_ path)
-   | "record" -> Record (record_attribute_of_yojson value_ path)
-   | "set" -> Set (set_attribute_of_yojson value_ path)
-   | "string" -> String (string_attribute_of_yojson value_ path)
-   | "long" -> Long (long_attribute_of_yojson value_ path)
-   | "entityIdentifier" -> EntityIdentifier (entity_identifier_of_yojson value_ path)
-   | "boolean" -> Boolean (boolean_attribute_of_yojson value_ path)
-   | unknown -> Unknown_value unknown
-    : attribute_value)
-
-and record_attribute_of_yojson tree path =
-  map_of_yojson Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson attribute_value_of_yojson
-    tree path
-
-and set_attribute_of_yojson tree path = list_of_yojson attribute_value_of_yojson tree path
-
-let schema_json_of_yojson = string_of_yojson
-let namespace_of_yojson = string_of_yojson
-let namespace_list_of_yojson tree path = list_of_yojson namespace_of_yojson tree path
-
-let put_schema_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     last_updated_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "lastUpdatedDate" _list path;
-     created_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "createdDate" _list path;
-     namespaces = value_for_key_or ~default:[] namespace_list_of_yojson "namespaces" _list path;
-     policy_store_id =
-       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
-   }
-    : put_schema_output)
-
-let policy_template_item_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     name = option_of_yojson (value_for_key policy_template_name_of_yojson "name") _list path;
-     last_updated_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "lastUpdatedDate" _list path;
-     created_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "createdDate" _list path;
-     description =
-       option_of_yojson
-         (value_for_key policy_template_description_of_yojson "description")
-         _list path;
-     policy_template_id =
-       value_for_key_or ~default:"" policy_template_id_of_yojson "policyTemplateId" _list path;
-     policy_store_id =
-       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
-   }
-    : policy_template_item)
-
-let policy_templates_list_of_yojson tree path =
-  list_of_yojson policy_template_item_of_yojson tree path
-
-let policy_store_item_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     description =
-       option_of_yojson (value_for_key policy_store_description_of_yojson "description") _list path;
-     last_updated_date =
-       option_of_yojson (value_for_key timestamp_format_of_yojson "lastUpdatedDate") _list path;
-     created_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "createdDate" _list path;
-     arn = value_for_key_or ~default:"" resource_arn_of_yojson "arn" _list path;
-     policy_store_id =
-       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
-   }
-    : policy_store_item)
-
-let policy_store_list_of_yojson tree path = list_of_yojson policy_store_item_of_yojson tree path
-let alias_of_yojson = string_of_yojson
-
-let alias_state_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "PendingDeletion" -> PENDING_DELETION
-    | `String "Active" -> ACTIVE
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "AliasState")
-     : alias_state)
-    : alias_state)
-
-let policy_store_alias_item_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     state =
-       value_for_key_or
-         ~default:(Unknown_value "" : alias_state)
-         alias_state_of_yojson "state" _list path;
-     created_at =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "createdAt" _list path;
-     alias_arn = value_for_key_or ~default:"" resource_arn_of_yojson "aliasArn" _list path;
-     policy_store_id =
-       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
-     alias_name = value_for_key_or ~default:"" alias_of_yojson "aliasName" _list path;
-   }
-    : policy_store_alias_item)
-
-let policy_store_alias_list_of_yojson tree path =
-  list_of_yojson policy_store_alias_item_of_yojson tree path
-
 let policy_definition_item_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
@@ -500,6 +342,17 @@ let policy_definition_item_of_yojson (tree : t) path =
    | "static" -> Static (static_policy_definition_item_of_yojson value_ path)
    | unknown -> Unknown_value unknown
     : policy_definition_item)
+
+let policy_effect_of_yojson (tree : t) path =
+  ((match tree with
+    | `String "Forbid" -> FORBID
+    | `String "Permit" -> PERMIT
+    | `String value -> Unknown_value value
+    | _ -> raise (deserialize_wrong_type_error path "PolicyEffect")
+     : policy_effect)
+    : policy_effect)
+
+let policy_name_of_yojson = string_of_yojson
 
 let policy_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -534,6 +387,63 @@ let policy_item_of_yojson tree path =
 
 let policy_list_of_yojson tree path = list_of_yojson policy_item_of_yojson tree path
 
+let list_policies_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     policies = value_for_key_or ~default:[] policy_list_of_yojson "policies" _list path;
+     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
+   }
+    : list_policies_output)
+
+let delete_policy_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let update_policy_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     effect_ = option_of_yojson (value_for_key policy_effect_of_yojson "effect") _list path;
+     last_updated_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "lastUpdatedDate" _list path;
+     created_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "createdDate" _list path;
+     actions =
+       option_of_yojson (value_for_key action_identifier_list_of_yojson "actions") _list path;
+     resource = option_of_yojson (value_for_key entity_identifier_of_yojson "resource") _list path;
+     principal = option_of_yojson (value_for_key entity_identifier_of_yojson "principal") _list path;
+     policy_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : policy_type)
+         policy_type_of_yojson "policyType" _list path;
+     policy_id = value_for_key_or ~default:"" policy_id_of_yojson "policyId" _list path;
+     policy_store_id =
+       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
+   }
+    : update_policy_output)
+
+let static_policy_definition_detail_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     statement = value_for_key_or ~default:"" policy_statement_of_yojson "statement" _list path;
+     description =
+       option_of_yojson (value_for_key static_policy_description_of_yojson "description") _list path;
+   }
+    : static_policy_definition_detail)
+
+let template_linked_policy_definition_detail_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     resource = option_of_yojson (value_for_key entity_identifier_of_yojson "resource") _list path;
+     principal = option_of_yojson (value_for_key entity_identifier_of_yojson "principal") _list path;
+     policy_template_id =
+       value_for_key_or ~default:"" policy_template_id_of_yojson "policyTemplateId" _list path;
+   }
+    : template_linked_policy_definition_detail)
+
 let policy_definition_detail_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
   (match key with
@@ -543,6 +453,68 @@ let policy_definition_detail_of_yojson (tree : t) path =
    | unknown -> Unknown_value unknown
     : policy_definition_detail)
 
+let get_policy_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     name = option_of_yojson (value_for_key policy_name_of_yojson "name") _list path;
+     effect_ = option_of_yojson (value_for_key policy_effect_of_yojson "effect") _list path;
+     last_updated_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "lastUpdatedDate" _list path;
+     created_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "createdDate" _list path;
+     definition =
+       value_for_key_or
+         ~default:(Unknown_value "" : policy_definition_detail)
+         policy_definition_detail_of_yojson "definition" _list path;
+     actions =
+       option_of_yojson (value_for_key action_identifier_list_of_yojson "actions") _list path;
+     resource = option_of_yojson (value_for_key entity_identifier_of_yojson "resource") _list path;
+     principal = option_of_yojson (value_for_key entity_identifier_of_yojson "principal") _list path;
+     policy_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : policy_type)
+         policy_type_of_yojson "policyType" _list path;
+     policy_id = value_for_key_or ~default:"" policy_id_of_yojson "policyId" _list path;
+     policy_store_id =
+       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
+   }
+    : get_policy_output)
+
+let create_policy_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     effect_ = option_of_yojson (value_for_key policy_effect_of_yojson "effect") _list path;
+     last_updated_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "lastUpdatedDate" _list path;
+     created_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "createdDate" _list path;
+     actions =
+       option_of_yojson (value_for_key action_identifier_list_of_yojson "actions") _list path;
+     resource = option_of_yojson (value_for_key entity_identifier_of_yojson "resource") _list path;
+     principal = option_of_yojson (value_for_key entity_identifier_of_yojson "principal") _list path;
+     policy_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : policy_type)
+         policy_type_of_yojson "policyType" _list path;
+     policy_id = value_for_key_or ~default:"" policy_id_of_yojson "policyId" _list path;
+     policy_store_id =
+       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
+   }
+    : create_policy_output)
+
+let client_id_of_yojson = string_of_yojson
+let client_ids_of_yojson tree path = list_of_yojson client_id_of_yojson tree path
+let user_pool_arn_of_yojson = string_of_yojson
+let discovery_url_of_yojson = string_of_yojson
+
 let open_id_issuer_of_yojson (tree : t) path =
   ((match tree with
     | `String "COGNITO" -> COGNITO
@@ -550,6 +522,60 @@ let open_id_issuer_of_yojson (tree : t) path =
     | _ -> raise (deserialize_wrong_type_error path "OpenIdIssuer")
      : open_id_issuer)
     : open_id_issuer)
+
+let identity_source_item_details_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     open_id_issuer =
+       option_of_yojson (value_for_key open_id_issuer_of_yojson "openIdIssuer") _list path;
+     discovery_url =
+       option_of_yojson (value_for_key discovery_url_of_yojson "discoveryUrl") _list path;
+     user_pool_arn =
+       option_of_yojson (value_for_key user_pool_arn_of_yojson "userPoolArn") _list path;
+     client_ids = option_of_yojson (value_for_key client_ids_of_yojson "clientIds") _list path;
+   }
+    : identity_source_item_details)
+
+let identity_source_id_of_yojson = string_of_yojson
+let principal_entity_type_of_yojson = string_of_yojson
+let issuer_of_yojson = string_of_yojson
+let group_entity_type_of_yojson = string_of_yojson
+
+let cognito_group_configuration_item_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     group_entity_type =
+       option_of_yojson (value_for_key group_entity_type_of_yojson "groupEntityType") _list path;
+   }
+    : cognito_group_configuration_item)
+
+let cognito_user_pool_configuration_item_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     group_configuration =
+       option_of_yojson
+         (value_for_key cognito_group_configuration_item_of_yojson "groupConfiguration")
+         _list path;
+     issuer = value_for_key_or ~default:"" issuer_of_yojson "issuer" _list path;
+     client_ids = value_for_key_or ~default:[] client_ids_of_yojson "clientIds" _list path;
+     user_pool_arn = value_for_key_or ~default:"" user_pool_arn_of_yojson "userPoolArn" _list path;
+   }
+    : cognito_user_pool_configuration_item)
+
+let entity_id_prefix_of_yojson = string_of_yojson
+let claim_of_yojson = string_of_yojson
+
+let open_id_connect_group_configuration_item_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     group_entity_type =
+       value_for_key_or ~default:"" group_entity_type_of_yojson "groupEntityType" _list path;
+     group_claim = value_for_key_or ~default:"" claim_of_yojson "groupClaim" _list path;
+   }
+    : open_id_connect_group_configuration_item)
+
+let audience_of_yojson = string_of_yojson
+let audiences_of_yojson tree path = list_of_yojson audience_of_yojson tree path
 
 let open_id_connect_access_token_configuration_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -579,52 +605,6 @@ let open_id_connect_token_selection_item_of_yojson (tree : t) path =
    | unknown -> Unknown_value unknown
     : open_id_connect_token_selection_item)
 
-let open_id_connect_access_token_configuration_detail_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     audiences = option_of_yojson (value_for_key audiences_of_yojson "audiences") _list path;
-     principal_id_claim =
-       Some (value_for_key_or ~default:"sub" claim_of_yojson "principalIdClaim" _list path);
-   }
-    : open_id_connect_access_token_configuration_detail)
-
-let open_id_connect_identity_token_configuration_detail_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     client_ids = option_of_yojson (value_for_key client_ids_of_yojson "clientIds") _list path;
-     principal_id_claim =
-       Some (value_for_key_or ~default:"sub" claim_of_yojson "principalIdClaim" _list path);
-   }
-    : open_id_connect_identity_token_configuration_detail)
-
-let open_id_connect_token_selection_detail_of_yojson (tree : t) path =
-  let key, value_ = union_member_of_yojson tree path in
-  (match key with
-   | "identityTokenOnly" ->
-       IdentityTokenOnly (open_id_connect_identity_token_configuration_detail_of_yojson value_ path)
-   | "accessTokenOnly" ->
-       AccessTokenOnly (open_id_connect_access_token_configuration_detail_of_yojson value_ path)
-   | unknown -> Unknown_value unknown
-    : open_id_connect_token_selection_detail)
-
-let open_id_connect_group_configuration_item_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     group_entity_type =
-       value_for_key_or ~default:"" group_entity_type_of_yojson "groupEntityType" _list path;
-     group_claim = value_for_key_or ~default:"" claim_of_yojson "groupClaim" _list path;
-   }
-    : open_id_connect_group_configuration_item)
-
-let open_id_connect_group_configuration_detail_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     group_entity_type =
-       value_for_key_or ~default:"" group_entity_type_of_yojson "groupEntityType" _list path;
-     group_claim = value_for_key_or ~default:"" claim_of_yojson "groupClaim" _list path;
-   }
-    : open_id_connect_group_configuration_detail)
-
 let open_id_connect_configuration_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -641,97 +621,6 @@ let open_id_connect_configuration_item_of_yojson tree path =
      issuer = value_for_key_or ~default:"" issuer_of_yojson "issuer" _list path;
    }
     : open_id_connect_configuration_item)
-
-let open_id_connect_configuration_detail_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     token_selection =
-       value_for_key_or
-         ~default:(Unknown_value "" : open_id_connect_token_selection_detail)
-         open_id_connect_token_selection_detail_of_yojson "tokenSelection" _list path;
-     group_configuration =
-       option_of_yojson
-         (value_for_key open_id_connect_group_configuration_detail_of_yojson "groupConfiguration")
-         _list path;
-     entity_id_prefix =
-       option_of_yojson (value_for_key entity_id_prefix_of_yojson "entityIdPrefix") _list path;
-     issuer = value_for_key_or ~default:"" issuer_of_yojson "issuer" _list path;
-   }
-    : open_id_connect_configuration_detail)
-
-let next_token_of_yojson = string_of_yojson
-
-let list_policy_templates_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     policy_templates =
-       value_for_key_or ~default:[] policy_templates_list_of_yojson "policyTemplates" _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-   }
-    : list_policy_templates_output)
-
-let list_policy_stores_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     policy_stores =
-       value_for_key_or ~default:[] policy_store_list_of_yojson "policyStores" _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-   }
-    : list_policy_stores_output)
-
-let list_policy_store_aliases_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     policy_store_aliases =
-       value_for_key_or ~default:[] policy_store_alias_list_of_yojson "policyStoreAliases" _list
-         path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-   }
-    : list_policy_store_aliases_output)
-
-let list_policies_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     policies = value_for_key_or ~default:[] policy_list_of_yojson "policies" _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-   }
-    : list_policies_output)
-
-let discovery_url_of_yojson = string_of_yojson
-
-let identity_source_item_details_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     open_id_issuer =
-       option_of_yojson (value_for_key open_id_issuer_of_yojson "openIdIssuer") _list path;
-     discovery_url =
-       option_of_yojson (value_for_key discovery_url_of_yojson "discoveryUrl") _list path;
-     user_pool_arn =
-       option_of_yojson (value_for_key user_pool_arn_of_yojson "userPoolArn") _list path;
-     client_ids = option_of_yojson (value_for_key client_ids_of_yojson "clientIds") _list path;
-   }
-    : identity_source_item_details)
-
-let cognito_group_configuration_item_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     group_entity_type =
-       option_of_yojson (value_for_key group_entity_type_of_yojson "groupEntityType") _list path;
-   }
-    : cognito_group_configuration_item)
-
-let cognito_user_pool_configuration_item_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     group_configuration =
-       option_of_yojson
-         (value_for_key cognito_group_configuration_item_of_yojson "groupConfiguration")
-         _list path;
-     issuer = value_for_key_or ~default:"" issuer_of_yojson "issuer" _list path;
-     client_ids = value_for_key_or ~default:[] client_ids_of_yojson "clientIds" _list path;
-     user_pool_arn = value_for_key_or ~default:"" user_pool_arn_of_yojson "userPoolArn" _list path;
-   }
-    : cognito_user_pool_configuration_item)
 
 let configuration_item_of_yojson (tree : t) path =
   let key, value_ = union_member_of_yojson tree path in
@@ -778,21 +667,259 @@ let list_identity_sources_output_of_yojson tree path =
    }
     : list_identity_sources_output)
 
-let kms_key_of_yojson = string_of_yojson
-let encryption_context_value_of_yojson = string_of_yojson
-let encryption_context_key_of_yojson = string_of_yojson
+let delete_identity_source_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
 
-let encryption_context_of_yojson tree path =
-  map_of_yojson encryption_context_key_of_yojson encryption_context_value_of_yojson tree path
-
-let kms_encryption_state_of_yojson tree path =
+let update_identity_source_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     encryption_context =
-       value_for_key_or ~default:[] encryption_context_of_yojson "encryptionContext" _list path;
-     key = value_for_key_or ~default:"" kms_key_of_yojson "key" _list path;
+     policy_store_id =
+       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
+     last_updated_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "lastUpdatedDate" _list path;
+     identity_source_id =
+       value_for_key_or ~default:"" identity_source_id_of_yojson "identitySourceId" _list path;
+     created_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "createdDate" _list path;
    }
-    : kms_encryption_state)
+    : update_identity_source_output)
+
+let identity_source_details_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     open_id_issuer =
+       option_of_yojson (value_for_key open_id_issuer_of_yojson "openIdIssuer") _list path;
+     discovery_url =
+       option_of_yojson (value_for_key discovery_url_of_yojson "discoveryUrl") _list path;
+     user_pool_arn =
+       option_of_yojson (value_for_key user_pool_arn_of_yojson "userPoolArn") _list path;
+     client_ids = option_of_yojson (value_for_key client_ids_of_yojson "clientIds") _list path;
+   }
+    : identity_source_details)
+
+let cognito_group_configuration_detail_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     group_entity_type =
+       option_of_yojson (value_for_key group_entity_type_of_yojson "groupEntityType") _list path;
+   }
+    : cognito_group_configuration_detail)
+
+let cognito_user_pool_configuration_detail_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     group_configuration =
+       option_of_yojson
+         (value_for_key cognito_group_configuration_detail_of_yojson "groupConfiguration")
+         _list path;
+     issuer = value_for_key_or ~default:"" issuer_of_yojson "issuer" _list path;
+     client_ids = value_for_key_or ~default:[] client_ids_of_yojson "clientIds" _list path;
+     user_pool_arn = value_for_key_or ~default:"" user_pool_arn_of_yojson "userPoolArn" _list path;
+   }
+    : cognito_user_pool_configuration_detail)
+
+let open_id_connect_group_configuration_detail_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     group_entity_type =
+       value_for_key_or ~default:"" group_entity_type_of_yojson "groupEntityType" _list path;
+     group_claim = value_for_key_or ~default:"" claim_of_yojson "groupClaim" _list path;
+   }
+    : open_id_connect_group_configuration_detail)
+
+let open_id_connect_access_token_configuration_detail_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     audiences = option_of_yojson (value_for_key audiences_of_yojson "audiences") _list path;
+     principal_id_claim =
+       Some (value_for_key_or ~default:"sub" claim_of_yojson "principalIdClaim" _list path);
+   }
+    : open_id_connect_access_token_configuration_detail)
+
+let open_id_connect_identity_token_configuration_detail_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     client_ids = option_of_yojson (value_for_key client_ids_of_yojson "clientIds") _list path;
+     principal_id_claim =
+       Some (value_for_key_or ~default:"sub" claim_of_yojson "principalIdClaim" _list path);
+   }
+    : open_id_connect_identity_token_configuration_detail)
+
+let open_id_connect_token_selection_detail_of_yojson (tree : t) path =
+  let key, value_ = union_member_of_yojson tree path in
+  (match key with
+   | "identityTokenOnly" ->
+       IdentityTokenOnly (open_id_connect_identity_token_configuration_detail_of_yojson value_ path)
+   | "accessTokenOnly" ->
+       AccessTokenOnly (open_id_connect_access_token_configuration_detail_of_yojson value_ path)
+   | unknown -> Unknown_value unknown
+    : open_id_connect_token_selection_detail)
+
+let open_id_connect_configuration_detail_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     token_selection =
+       value_for_key_or
+         ~default:(Unknown_value "" : open_id_connect_token_selection_detail)
+         open_id_connect_token_selection_detail_of_yojson "tokenSelection" _list path;
+     group_configuration =
+       option_of_yojson
+         (value_for_key open_id_connect_group_configuration_detail_of_yojson "groupConfiguration")
+         _list path;
+     entity_id_prefix =
+       option_of_yojson (value_for_key entity_id_prefix_of_yojson "entityIdPrefix") _list path;
+     issuer = value_for_key_or ~default:"" issuer_of_yojson "issuer" _list path;
+   }
+    : open_id_connect_configuration_detail)
+
+let configuration_detail_of_yojson (tree : t) path =
+  let key, value_ = union_member_of_yojson tree path in
+  (match key with
+   | "openIdConnectConfiguration" ->
+       OpenIdConnectConfiguration (open_id_connect_configuration_detail_of_yojson value_ path)
+   | "cognitoUserPoolConfiguration" ->
+       CognitoUserPoolConfiguration (cognito_user_pool_configuration_detail_of_yojson value_ path)
+   | unknown -> Unknown_value unknown
+    : configuration_detail)
+
+let get_identity_source_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     configuration =
+       option_of_yojson (value_for_key configuration_detail_of_yojson "configuration") _list path;
+     principal_entity_type =
+       value_for_key_or ~default:"" principal_entity_type_of_yojson "principalEntityType" _list path;
+     policy_store_id =
+       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
+     last_updated_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "lastUpdatedDate" _list path;
+     identity_source_id =
+       value_for_key_or ~default:"" identity_source_id_of_yojson "identitySourceId" _list path;
+     details =
+       option_of_yojson (value_for_key identity_source_details_of_yojson "details") _list path;
+     created_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "createdDate" _list path;
+   }
+    : get_identity_source_output)
+
+let create_identity_source_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     policy_store_id =
+       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
+     last_updated_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "lastUpdatedDate" _list path;
+     identity_source_id =
+       value_for_key_or ~default:"" identity_source_id_of_yojson "identitySourceId" _list path;
+     created_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "createdDate" _list path;
+   }
+    : create_identity_source_output)
+
+let batch_get_policy_output_item_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     name = option_of_yojson (value_for_key policy_name_of_yojson "name") _list path;
+     last_updated_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "lastUpdatedDate" _list path;
+     created_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "createdDate" _list path;
+     definition =
+       value_for_key_or
+         ~default:(Unknown_value "" : policy_definition_detail)
+         policy_definition_detail_of_yojson "definition" _list path;
+     policy_type =
+       value_for_key_or
+         ~default:(Unknown_value "" : policy_type)
+         policy_type_of_yojson "policyType" _list path;
+     policy_id = value_for_key_or ~default:"" policy_id_of_yojson "policyId" _list path;
+     policy_store_id =
+       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
+   }
+    : batch_get_policy_output_item)
+
+let batch_get_policy_output_list_of_yojson tree path =
+  list_of_yojson batch_get_policy_output_item_of_yojson tree path
+
+let batch_get_policy_error_code_of_yojson (tree : t) path =
+  ((match tree with
+    | `String "POLICY_STORE_ALIAS_NOT_FOUND" -> POLICY_STORE_ALIAS_NOT_FOUND
+    | `String "POLICY_NOT_FOUND" -> POLICY_NOT_FOUND
+    | `String "POLICY_STORE_NOT_FOUND" -> POLICY_STORE_NOT_FOUND
+    | `String value -> Unknown_value value
+    | _ -> raise (deserialize_wrong_type_error path "BatchGetPolicyErrorCode")
+     : batch_get_policy_error_code)
+    : batch_get_policy_error_code)
+
+let batch_get_policy_error_item_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     message =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
+     policy_id =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "policyId" _list path;
+     policy_store_id =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "policyStoreId" _list path;
+     code =
+       value_for_key_or
+         ~default:(Unknown_value "" : batch_get_policy_error_code)
+         batch_get_policy_error_code_of_yojson "code" _list path;
+   }
+    : batch_get_policy_error_item)
+
+let batch_get_policy_error_list_of_yojson tree path =
+  list_of_yojson batch_get_policy_error_item_of_yojson tree path
+
+let batch_get_policy_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     errors = value_for_key_or ~default:[] batch_get_policy_error_list_of_yojson "errors" _list path;
+     results =
+       value_for_key_or ~default:[] batch_get_policy_output_list_of_yojson "results" _list path;
+   }
+    : batch_get_policy_output)
+
+let namespace_of_yojson = string_of_yojson
+let namespace_list_of_yojson tree path = list_of_yojson namespace_of_yojson tree path
+
+let put_schema_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     last_updated_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "lastUpdatedDate" _list path;
+     created_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "createdDate" _list path;
+     namespaces = value_for_key_or ~default:[] namespace_list_of_yojson "namespaces" _list path;
+     policy_store_id =
+       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
+   }
+    : put_schema_output)
+
+let schema_json_of_yojson = string_of_yojson
 
 let decision_of_yojson (tree : t) path =
   ((match tree with
@@ -838,6 +965,36 @@ let is_authorized_with_token_output_of_yojson tree path =
    }
     : is_authorized_with_token_output)
 
+let boolean_attribute_of_yojson = bool_of_yojson
+let long_attribute_of_yojson = long_of_yojson
+let string_attribute_of_yojson = string_of_yojson
+let ip_addr_of_yojson = string_of_yojson
+let decimal_of_yojson = string_of_yojson
+let datetime_attribute_of_yojson = string_of_yojson
+let duration_of_yojson = string_of_yojson
+
+let rec attribute_value_of_yojson (tree : t) path =
+  let key, value_ = union_member_of_yojson tree path in
+  (match key with
+   | "duration" -> Duration (duration_of_yojson value_ path)
+   | "datetime" -> Datetime (datetime_attribute_of_yojson value_ path)
+   | "decimal" -> Decimal (decimal_of_yojson value_ path)
+   | "ipaddr" -> Ipaddr (ip_addr_of_yojson value_ path)
+   | "record" -> Record (record_attribute_of_yojson value_ path)
+   | "set" -> Set (set_attribute_of_yojson value_ path)
+   | "string" -> String (string_attribute_of_yojson value_ path)
+   | "long" -> Long (long_attribute_of_yojson value_ path)
+   | "entityIdentifier" -> EntityIdentifier (entity_identifier_of_yojson value_ path)
+   | "boolean" -> Boolean (boolean_attribute_of_yojson value_ path)
+   | unknown -> Unknown_value unknown
+    : attribute_value)
+
+and record_attribute_of_yojson tree path =
+  map_of_yojson Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson attribute_value_of_yojson
+    tree path
+
+and set_attribute_of_yojson tree path = list_of_yojson attribute_value_of_yojson tree path
+
 let context_map_of_yojson tree path =
   map_of_yojson Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson attribute_value_of_yojson
     tree path
@@ -866,28 +1023,6 @@ let is_authorized_output_of_yojson tree path =
    }
     : is_authorized_output)
 
-let invalid_state_exception_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     message =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "message" _list path;
-   }
-    : invalid_state_exception)
-
-let identity_source_details_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     open_id_issuer =
-       option_of_yojson (value_for_key open_id_issuer_of_yojson "openIdIssuer") _list path;
-     discovery_url =
-       option_of_yojson (value_for_key discovery_url_of_yojson "discoveryUrl") _list path;
-     user_pool_arn =
-       option_of_yojson (value_for_key user_pool_arn_of_yojson "userPoolArn") _list path;
-     client_ids = option_of_yojson (value_for_key client_ids_of_yojson "clientIds") _list path;
-   }
-    : identity_source_details)
-
 let get_schema_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -905,296 +1040,6 @@ let get_schema_output_of_yojson tree path =
        value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
    }
     : get_schema_output)
-
-let get_policy_template_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     name = option_of_yojson (value_for_key policy_template_name_of_yojson "name") _list path;
-     last_updated_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "lastUpdatedDate" _list path;
-     created_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "createdDate" _list path;
-     statement = value_for_key_or ~default:"" policy_statement_of_yojson "statement" _list path;
-     description =
-       option_of_yojson
-         (value_for_key policy_template_description_of_yojson "description")
-         _list path;
-     policy_template_id =
-       value_for_key_or ~default:"" policy_template_id_of_yojson "policyTemplateId" _list path;
-     policy_store_id =
-       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
-   }
-    : get_policy_template_output)
-
-let encryption_state_of_yojson (tree : t) path =
-  let key, value_ = union_member_of_yojson tree path in
-  (match key with
-   | "default" -> Default (Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson value_ path)
-   | "kmsEncryptionState" -> KmsEncryptionState (kms_encryption_state_of_yojson value_ path)
-   | unknown -> Unknown_value unknown
-    : encryption_state)
-
-let cedar_version_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "CEDAR_4" -> CEDAR_4
-    | `String "CEDAR_2" -> CEDAR_2
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "CedarVersion")
-     : cedar_version)
-    : cedar_version)
-
-let get_policy_store_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     tags = option_of_yojson (value_for_key tag_map_of_yojson "tags") _list path;
-     cedar_version =
-       option_of_yojson (value_for_key cedar_version_of_yojson "cedarVersion") _list path;
-     encryption_state =
-       option_of_yojson (value_for_key encryption_state_of_yojson "encryptionState") _list path;
-     deletion_protection =
-       option_of_yojson
-         (value_for_key deletion_protection_of_yojson "deletionProtection")
-         _list path;
-     description =
-       option_of_yojson (value_for_key policy_store_description_of_yojson "description") _list path;
-     last_updated_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "lastUpdatedDate" _list path;
-     created_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "createdDate" _list path;
-     validation_settings =
-       value_for_key_or
-         ~default:({ mode = (Unknown_value "" : validation_mode) } : validation_settings)
-         validation_settings_of_yojson "validationSettings" _list path;
-     arn = value_for_key_or ~default:"" resource_arn_of_yojson "arn" _list path;
-     policy_store_id =
-       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
-   }
-    : get_policy_store_output)
-
-let get_policy_store_alias_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     state =
-       value_for_key_or
-         ~default:(Unknown_value "" : alias_state)
-         alias_state_of_yojson "state" _list path;
-     created_at =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "createdAt" _list path;
-     alias_arn = value_for_key_or ~default:"" resource_arn_of_yojson "aliasArn" _list path;
-     policy_store_id =
-       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
-     alias_name = value_for_key_or ~default:"" alias_of_yojson "aliasName" _list path;
-   }
-    : get_policy_store_alias_output)
-
-let get_policy_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     name = option_of_yojson (value_for_key policy_name_of_yojson "name") _list path;
-     effect_ = option_of_yojson (value_for_key policy_effect_of_yojson "effect") _list path;
-     last_updated_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "lastUpdatedDate" _list path;
-     created_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "createdDate" _list path;
-     definition =
-       value_for_key_or
-         ~default:(Unknown_value "" : policy_definition_detail)
-         policy_definition_detail_of_yojson "definition" _list path;
-     actions =
-       option_of_yojson (value_for_key action_identifier_list_of_yojson "actions") _list path;
-     resource = option_of_yojson (value_for_key entity_identifier_of_yojson "resource") _list path;
-     principal = option_of_yojson (value_for_key entity_identifier_of_yojson "principal") _list path;
-     policy_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : policy_type)
-         policy_type_of_yojson "policyType" _list path;
-     policy_id = value_for_key_or ~default:"" policy_id_of_yojson "policyId" _list path;
-     policy_store_id =
-       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
-   }
-    : get_policy_output)
-
-let cognito_group_configuration_detail_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     group_entity_type =
-       option_of_yojson (value_for_key group_entity_type_of_yojson "groupEntityType") _list path;
-   }
-    : cognito_group_configuration_detail)
-
-let cognito_user_pool_configuration_detail_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     group_configuration =
-       option_of_yojson
-         (value_for_key cognito_group_configuration_detail_of_yojson "groupConfiguration")
-         _list path;
-     issuer = value_for_key_or ~default:"" issuer_of_yojson "issuer" _list path;
-     client_ids = value_for_key_or ~default:[] client_ids_of_yojson "clientIds" _list path;
-     user_pool_arn = value_for_key_or ~default:"" user_pool_arn_of_yojson "userPoolArn" _list path;
-   }
-    : cognito_user_pool_configuration_detail)
-
-let configuration_detail_of_yojson (tree : t) path =
-  let key, value_ = union_member_of_yojson tree path in
-  (match key with
-   | "openIdConnectConfiguration" ->
-       OpenIdConnectConfiguration (open_id_connect_configuration_detail_of_yojson value_ path)
-   | "cognitoUserPoolConfiguration" ->
-       CognitoUserPoolConfiguration (cognito_user_pool_configuration_detail_of_yojson value_ path)
-   | unknown -> Unknown_value unknown
-    : configuration_detail)
-
-let get_identity_source_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     configuration =
-       option_of_yojson (value_for_key configuration_detail_of_yojson "configuration") _list path;
-     principal_entity_type =
-       value_for_key_or ~default:"" principal_entity_type_of_yojson "principalEntityType" _list path;
-     policy_store_id =
-       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
-     last_updated_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "lastUpdatedDate" _list path;
-     identity_source_id =
-       value_for_key_or ~default:"" identity_source_id_of_yojson "identitySourceId" _list path;
-     details =
-       option_of_yojson (value_for_key identity_source_details_of_yojson "details") _list path;
-     created_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "createdDate" _list path;
-   }
-    : get_identity_source_output)
-
-let delete_policy_template_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let delete_policy_store_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let delete_policy_store_alias_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let delete_policy_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let delete_identity_source_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let create_policy_template_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     last_updated_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "lastUpdatedDate" _list path;
-     created_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "createdDate" _list path;
-     policy_template_id =
-       value_for_key_or ~default:"" policy_template_id_of_yojson "policyTemplateId" _list path;
-     policy_store_id =
-       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
-   }
-    : create_policy_template_output)
-
-let create_policy_store_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     last_updated_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "lastUpdatedDate" _list path;
-     created_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "createdDate" _list path;
-     arn = value_for_key_or ~default:"" resource_arn_of_yojson "arn" _list path;
-     policy_store_id =
-       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
-   }
-    : create_policy_store_output)
-
-let create_policy_store_alias_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     created_at =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "createdAt" _list path;
-     alias_arn = value_for_key_or ~default:"" resource_arn_of_yojson "aliasArn" _list path;
-     policy_store_id =
-       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
-     alias_name = value_for_key_or ~default:"" alias_of_yojson "aliasName" _list path;
-   }
-    : create_policy_store_alias_output)
-
-let create_policy_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     effect_ = option_of_yojson (value_for_key policy_effect_of_yojson "effect") _list path;
-     last_updated_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "lastUpdatedDate" _list path;
-     created_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "createdDate" _list path;
-     actions =
-       option_of_yojson (value_for_key action_identifier_list_of_yojson "actions") _list path;
-     resource = option_of_yojson (value_for_key entity_identifier_of_yojson "resource") _list path;
-     principal = option_of_yojson (value_for_key entity_identifier_of_yojson "principal") _list path;
-     policy_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : policy_type)
-         policy_type_of_yojson "policyType" _list path;
-     policy_id = value_for_key_or ~default:"" policy_id_of_yojson "policyId" _list path;
-     policy_store_id =
-       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
-   }
-    : create_policy_output)
-
-let create_identity_source_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     policy_store_id =
-       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
-     last_updated_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "lastUpdatedDate" _list path;
-     identity_source_id =
-       value_for_key_or ~default:"" identity_source_id_of_yojson "identitySourceId" _list path;
-     created_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_format_of_yojson "createdDate" _list path;
-   }
-    : create_identity_source_output)
 
 let batch_is_authorized_with_token_input_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1279,10 +1124,43 @@ let batch_is_authorized_output_of_yojson tree path =
    }
     : batch_is_authorized_output)
 
-let batch_get_policy_output_item_of_yojson tree path =
+let policy_store_description_of_yojson = string_of_yojson
+
+let policy_store_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     name = option_of_yojson (value_for_key policy_name_of_yojson "name") _list path;
+     description =
+       option_of_yojson (value_for_key policy_store_description_of_yojson "description") _list path;
+     last_updated_date =
+       option_of_yojson (value_for_key timestamp_format_of_yojson "lastUpdatedDate") _list path;
+     created_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "createdDate" _list path;
+     arn = value_for_key_or ~default:"" resource_arn_of_yojson "arn" _list path;
+     policy_store_id =
+       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
+   }
+    : policy_store_item)
+
+let policy_store_list_of_yojson tree path = list_of_yojson policy_store_item_of_yojson tree path
+
+let list_policy_stores_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     policy_stores =
+       value_for_key_or ~default:[] policy_store_list_of_yojson "policyStores" _list path;
+     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
+   }
+    : list_policy_stores_output)
+
+let delete_policy_store_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let update_policy_store_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
      last_updated_date =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
@@ -1291,60 +1169,184 @@ let batch_get_policy_output_item_of_yojson tree path =
        value_for_key_or
          ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
          timestamp_format_of_yojson "createdDate" _list path;
-     definition =
-       value_for_key_or
-         ~default:(Unknown_value "" : policy_definition_detail)
-         policy_definition_detail_of_yojson "definition" _list path;
-     policy_type =
-       value_for_key_or
-         ~default:(Unknown_value "" : policy_type)
-         policy_type_of_yojson "policyType" _list path;
-     policy_id = value_for_key_or ~default:"" policy_id_of_yojson "policyId" _list path;
+     arn = value_for_key_or ~default:"" resource_arn_of_yojson "arn" _list path;
      policy_store_id =
        value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
    }
-    : batch_get_policy_output_item)
+    : update_policy_store_output)
 
-let batch_get_policy_output_list_of_yojson tree path =
-  list_of_yojson batch_get_policy_output_item_of_yojson tree path
-
-let batch_get_policy_error_code_of_yojson (tree : t) path =
+let validation_mode_of_yojson (tree : t) path =
   ((match tree with
-    | `String "POLICY_STORE_ALIAS_NOT_FOUND" -> POLICY_STORE_ALIAS_NOT_FOUND
-    | `String "POLICY_NOT_FOUND" -> POLICY_NOT_FOUND
-    | `String "POLICY_STORE_NOT_FOUND" -> POLICY_STORE_NOT_FOUND
+    | `String "STRICT" -> STRICT
+    | `String "OFF" -> OFF
     | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "BatchGetPolicyErrorCode")
-     : batch_get_policy_error_code)
-    : batch_get_policy_error_code)
+    | _ -> raise (deserialize_wrong_type_error path "ValidationMode")
+     : validation_mode)
+    : validation_mode)
 
-let batch_get_policy_error_item_of_yojson tree path =
+let validation_settings_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     mode =
+       value_for_key_or
+         ~default:(Unknown_value "" : validation_mode)
+         validation_mode_of_yojson "mode" _list path;
+   }
+    : validation_settings)
+
+let deletion_protection_of_yojson (tree : t) path =
+  ((match tree with
+    | `String "DISABLED" -> DISABLED
+    | `String "ENABLED" -> ENABLED
+    | `String value -> Unknown_value value
+    | _ -> raise (deserialize_wrong_type_error path "DeletionProtection")
+     : deletion_protection)
+    : deletion_protection)
+
+let kms_key_of_yojson = string_of_yojson
+let encryption_context_value_of_yojson = string_of_yojson
+let encryption_context_key_of_yojson = string_of_yojson
+
+let encryption_context_of_yojson tree path =
+  map_of_yojson encryption_context_key_of_yojson encryption_context_value_of_yojson tree path
+
+let kms_encryption_state_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     encryption_context =
+       value_for_key_or ~default:[] encryption_context_of_yojson "encryptionContext" _list path;
+     key = value_for_key_or ~default:"" kms_key_of_yojson "key" _list path;
+   }
+    : kms_encryption_state)
+
+let encryption_state_of_yojson (tree : t) path =
+  let key, value_ = union_member_of_yojson tree path in
+  (match key with
+   | "default" -> Default (Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson value_ path)
+   | "kmsEncryptionState" -> KmsEncryptionState (kms_encryption_state_of_yojson value_ path)
+   | unknown -> Unknown_value unknown
+    : encryption_state)
+
+let cedar_version_of_yojson (tree : t) path =
+  ((match tree with
+    | `String "CEDAR_4" -> CEDAR_4
+    | `String "CEDAR_2" -> CEDAR_2
+    | `String value -> Unknown_value value
+    | _ -> raise (deserialize_wrong_type_error path "CedarVersion")
+     : cedar_version)
+    : cedar_version)
+
+let tag_value_of_yojson = string_of_yojson
+let tag_key_of_yojson = string_of_yojson
+let tag_map_of_yojson tree path = map_of_yojson tag_key_of_yojson tag_value_of_yojson tree path
+
+let get_policy_store_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     tags = option_of_yojson (value_for_key tag_map_of_yojson "tags") _list path;
+     cedar_version =
+       option_of_yojson (value_for_key cedar_version_of_yojson "cedarVersion") _list path;
+     encryption_state =
+       option_of_yojson (value_for_key encryption_state_of_yojson "encryptionState") _list path;
+     deletion_protection =
+       option_of_yojson
+         (value_for_key deletion_protection_of_yojson "deletionProtection")
+         _list path;
+     description =
+       option_of_yojson (value_for_key policy_store_description_of_yojson "description") _list path;
+     last_updated_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "lastUpdatedDate" _list path;
+     created_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "createdDate" _list path;
+     validation_settings =
+       value_for_key_or
+         ~default:({ mode = (Unknown_value "" : validation_mode) } : validation_settings)
+         validation_settings_of_yojson "validationSettings" _list path;
+     arn = value_for_key_or ~default:"" resource_arn_of_yojson "arn" _list path;
+     policy_store_id =
+       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
+   }
+    : get_policy_store_output)
+
+let create_policy_store_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     last_updated_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "lastUpdatedDate" _list path;
+     created_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_format_of_yojson "createdDate" _list path;
+     arn = value_for_key_or ~default:"" resource_arn_of_yojson "arn" _list path;
+     policy_store_id =
+       value_for_key_or ~default:"" policy_store_id_of_yojson "policyStoreId" _list path;
+   }
+    : create_policy_store_output)
+
+let throttling_exception_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     quota_code =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "quotaCode")
+         _list path;
+     service_code =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "serviceCode")
+         _list path;
+     message =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
+   }
+    : throttling_exception)
+
+let internal_server_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
        value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "message" _list path;
-     policy_id =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "policyId" _list path;
-     policy_store_id =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "policyStoreId" _list path;
-     code =
-       value_for_key_or
-         ~default:(Unknown_value "" : batch_get_policy_error_code)
-         batch_get_policy_error_code_of_yojson "code" _list path;
    }
-    : batch_get_policy_error_item)
+    : internal_server_exception)
 
-let batch_get_policy_error_list_of_yojson tree path =
-  list_of_yojson batch_get_policy_error_item_of_yojson tree path
-
-let batch_get_policy_output_of_yojson tree path =
+let access_denied_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     errors = value_for_key_or ~default:[] batch_get_policy_error_list_of_yojson "errors" _list path;
-     results =
-       value_for_key_or ~default:[] batch_get_policy_output_list_of_yojson "results" _list path;
+     message =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
-    : batch_get_policy_output)
+    : access_denied_exception)
+
+let untag_resource_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let amazon_resource_name_of_yojson = string_of_yojson
+
+let too_many_tags_exception_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     resource_name =
+       option_of_yojson (value_for_key amazon_resource_name_of_yojson "resourceName") _list path;
+     message =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message")
+         _list path;
+   }
+    : too_many_tags_exception)
+
+let tag_resource_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let list_tags_for_resource_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ tags = option_of_yojson (value_for_key tag_map_of_yojson "tags") _list path }
+    : list_tags_for_resource_output)

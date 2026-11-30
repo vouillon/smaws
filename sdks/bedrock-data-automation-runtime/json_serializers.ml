@@ -177,7 +177,7 @@ let invoke_data_automation_async_request_to_yojson (x : invoke_data_automation_a
       ( "clientToken",
         Some
           (idempotency_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]
 
 let get_data_automation_status_request_to_yojson (x : get_data_automation_status_request) =

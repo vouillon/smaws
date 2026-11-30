@@ -939,20 +939,18 @@ end
 module Waiters = struct
   let rec jmespath_of_describe_certificate_authority_audit_report_response
       (x : describe_certificate_authority_audit_report_response) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "CreatedAt",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.created_at );
-        ("S3Key", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.s3_key);
-        ( "S3BucketName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.s3_bucket_name
-        );
-        ( "AuditReportStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_audit_report_status v)
-            x.audit_report_status );
+        Smaws_Lib.Waiter.Convert.optional "CreatedAt"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.created_at;
+        Smaws_Lib.Waiter.Convert.optional "S3Key" (fun v -> Smaws_Lib.Jmespath.String v) x.s3_key;
+        Smaws_Lib.Waiter.Convert.optional "S3BucketName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.s3_bucket_name;
+        Smaws_Lib.Waiter.Convert.optional "AuditReportStatus"
+          (fun v -> jmespath_of_audit_report_status v)
+          x.audit_report_status;
       ]
 
   and jmespath_of_audit_report_status (x : audit_report_status) =

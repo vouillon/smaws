@@ -155,6 +155,53 @@ let workload_estimate_usage_item_of_yojson tree path =
 let workload_estimate_usage_items_of_yojson tree path =
   list_of_yojson workload_estimate_usage_item_of_yojson tree path
 
+let service_quota_exceeded_exception_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     quota_code =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "quotaCode")
+         _list path;
+     service_code =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "serviceCode")
+         _list path;
+     resource_type =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceType" _list path;
+     resource_id =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceId" _list path;
+     message =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
+   }
+    : service_quota_exceeded_exception)
+
+let resource_not_found_exception_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     resource_type =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceType" _list path;
+     resource_id =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceId" _list path;
+     message =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
+   }
+    : resource_not_found_exception)
+
+let data_unavailable_exception_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     message =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
+   }
+    : data_unavailable_exception)
+
 let workload_estimate_update_usage_error_code_of_yojson (tree : t) path =
   ((match tree with
     | `String "INTERNAL_SERVER_ERROR" -> INTERNAL_SERVER_ERROR
@@ -165,6 +212,171 @@ let workload_estimate_update_usage_error_code_of_yojson (tree : t) path =
     | _ -> raise (deserialize_wrong_type_error path "WorkloadEstimateUpdateUsageErrorCode")
      : workload_estimate_update_usage_error_code)
     : workload_estimate_update_usage_error_code)
+
+let batch_update_workload_estimate_usage_error_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     error_code =
+       option_of_yojson
+         (value_for_key workload_estimate_update_usage_error_code_of_yojson "errorCode")
+         _list path;
+     error_message =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "errorMessage")
+         _list path;
+     id = option_of_yojson (value_for_key resource_id_of_yojson "id") _list path;
+   }
+    : batch_update_workload_estimate_usage_error)
+
+let batch_update_workload_estimate_usage_errors_of_yojson tree path =
+  list_of_yojson batch_update_workload_estimate_usage_error_of_yojson tree path
+
+let batch_update_workload_estimate_usage_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     errors =
+       option_of_yojson
+         (value_for_key batch_update_workload_estimate_usage_errors_of_yojson "errors")
+         _list path;
+     items =
+       option_of_yojson (value_for_key workload_estimate_usage_items_of_yojson "items") _list path;
+   }
+    : batch_update_workload_estimate_usage_response)
+
+let batch_delete_workload_estimate_usage_error_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     error_code =
+       option_of_yojson
+         (value_for_key workload_estimate_update_usage_error_code_of_yojson "errorCode")
+         _list path;
+     error_message =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "errorMessage")
+         _list path;
+     id = option_of_yojson (value_for_key resource_id_of_yojson "id") _list path;
+   }
+    : batch_delete_workload_estimate_usage_error)
+
+let batch_delete_workload_estimate_usage_errors_of_yojson tree path =
+  list_of_yojson batch_delete_workload_estimate_usage_error_of_yojson tree path
+
+let batch_delete_workload_estimate_usage_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     errors =
+       option_of_yojson
+         (value_for_key batch_delete_workload_estimate_usage_errors_of_yojson "errors")
+         _list path;
+   }
+    : batch_delete_workload_estimate_usage_response)
+
+let conflict_exception_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     resource_type =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceType" _list path;
+     resource_id =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceId" _list path;
+     message =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
+   }
+    : conflict_exception)
+
+let key_of_yojson = string_of_yojson
+
+let batch_create_workload_estimate_usage_item_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     key = option_of_yojson (value_for_key key_of_yojson "key") _list path;
+     historical_usage =
+       option_of_yojson
+         (value_for_key historical_usage_entity_of_yojson "historicalUsage")
+         _list path;
+     status =
+       option_of_yojson (value_for_key workload_estimate_cost_status_of_yojson "status") _list path;
+     currency = option_of_yojson (value_for_key currency_code_of_yojson "currency") _list path;
+     cost =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson "cost")
+         _list path;
+     quantity =
+       option_of_yojson
+         (value_for_key workload_estimate_usage_quantity_of_yojson "quantity")
+         _list path;
+     group = option_of_yojson (value_for_key usage_group_of_yojson "group") _list path;
+     usage_account_id =
+       option_of_yojson (value_for_key account_id_of_yojson "usageAccountId") _list path;
+     id = option_of_yojson (value_for_key resource_id_of_yojson "id") _list path;
+     location =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "location")
+         _list path;
+     operation = value_for_key_or ~default:"" operation_of_yojson "operation" _list path;
+     usage_type = value_for_key_or ~default:"" usage_type_of_yojson "usageType" _list path;
+     service_code = value_for_key_or ~default:"" service_code_of_yojson "serviceCode" _list path;
+   }
+    : batch_create_workload_estimate_usage_item)
+
+let batch_create_workload_estimate_usage_items_of_yojson tree path =
+  list_of_yojson batch_create_workload_estimate_usage_item_of_yojson tree path
+
+let batch_create_workload_estimate_usage_code_of_yojson (tree : t) path =
+  ((match tree with
+    | `String "INTERNAL_SERVER_ERROR" -> INTERNAL_SERVER_ERROR
+    | `String "CONFLICT" -> CONFLICT
+    | `String "NOT_FOUND" -> NOT_FOUND
+    | `String "BAD_REQUEST" -> BAD_REQUEST
+    | `String value -> Unknown_value value
+    | _ -> raise (deserialize_wrong_type_error path "BatchCreateWorkloadEstimateUsageCode")
+     : batch_create_workload_estimate_usage_code)
+    : batch_create_workload_estimate_usage_code)
+
+let batch_create_workload_estimate_usage_error_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     error_message =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "errorMessage")
+         _list path;
+     error_code =
+       option_of_yojson
+         (value_for_key batch_create_workload_estimate_usage_code_of_yojson "errorCode")
+         _list path;
+     key = option_of_yojson (value_for_key key_of_yojson "key") _list path;
+   }
+    : batch_create_workload_estimate_usage_error)
+
+let batch_create_workload_estimate_usage_errors_of_yojson tree path =
+  list_of_yojson batch_create_workload_estimate_usage_error_of_yojson tree path
+
+let batch_create_workload_estimate_usage_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     errors =
+       option_of_yojson
+         (value_for_key batch_create_workload_estimate_usage_errors_of_yojson "errors")
+         _list path;
+     items =
+       option_of_yojson
+         (value_for_key batch_create_workload_estimate_usage_items_of_yojson "items")
+         _list path;
+   }
+    : batch_create_workload_estimate_usage_response)
+
+let next_page_token_of_yojson = string_of_yojson
+
+let list_workload_estimate_usage_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token = option_of_yojson (value_for_key next_page_token_of_yojson "nextToken") _list path;
+     items =
+       option_of_yojson (value_for_key workload_estimate_usage_items_of_yojson "items") _list path;
+   }
+    : list_workload_estimate_usage_response)
 
 let workload_estimate_name_of_yojson = string_of_yojson
 
@@ -229,42 +441,18 @@ let workload_estimate_summary_of_yojson tree path =
 let workload_estimate_summaries_of_yojson tree path =
   list_of_yojson workload_estimate_summary_of_yojson tree path
 
-let uuid_of_yojson = string_of_yojson
-
-let usage_quantity_result_of_yojson tree path =
+let list_workload_estimates_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     unit_ =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "unit")
-         _list path;
-     amount =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson "amount")
-         _list path;
+     next_token = option_of_yojson (value_for_key next_page_token_of_yojson "nextToken") _list path;
+     items =
+       option_of_yojson (value_for_key workload_estimate_summaries_of_yojson "items") _list path;
    }
-    : usage_quantity_result)
+    : list_workload_estimates_response)
 
-let usage_quantity_of_yojson tree path =
+let delete_workload_estimate_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     amount =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson "amount")
-         _list path;
-     unit_ =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "unit")
-         _list path;
-     start_hour =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-            "startHour")
-         _list path;
-   }
-    : usage_quantity)
-
-let usage_quantities_of_yojson tree path = list_of_yojson usage_quantity_of_yojson tree path
+  (() : unit)
 
 let update_workload_estimate_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -303,44 +491,122 @@ let update_workload_estimate_response_of_yojson tree path =
    }
     : update_workload_estimate_response)
 
-let resource_not_found_exception_of_yojson tree path =
+let get_workload_estimate_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_type =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "resourceType" _list path;
-     resource_id =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "resourceId" _list path;
-     message =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "message" _list path;
+     failure_message =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "failureMessage")
+         _list path;
+     cost_currency =
+       option_of_yojson (value_for_key currency_code_of_yojson "costCurrency") _list path;
+     total_cost =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson "totalCost")
+         _list path;
+     status =
+       option_of_yojson (value_for_key workload_estimate_status_of_yojson "status") _list path;
+     rate_timestamp =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+            "rateTimestamp")
+         _list path;
+     rate_type =
+       option_of_yojson (value_for_key workload_estimate_rate_type_of_yojson "rateType") _list path;
+     expires_at =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+            "expiresAt")
+         _list path;
+     created_at =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+            "createdAt")
+         _list path;
+     name = option_of_yojson (value_for_key workload_estimate_name_of_yojson "name") _list path;
+     id = value_for_key_or ~default:"" resource_id_of_yojson "id" _list path;
    }
-    : resource_not_found_exception)
+    : get_workload_estimate_response)
 
-let data_unavailable_exception_of_yojson tree path =
+let create_workload_estimate_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     message =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "message" _list path;
+     failure_message =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "failureMessage")
+         _list path;
+     cost_currency =
+       option_of_yojson (value_for_key currency_code_of_yojson "costCurrency") _list path;
+     total_cost =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson "totalCost")
+         _list path;
+     status =
+       option_of_yojson (value_for_key workload_estimate_status_of_yojson "status") _list path;
+     rate_timestamp =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+            "rateTimestamp")
+         _list path;
+     rate_type =
+       option_of_yojson (value_for_key workload_estimate_rate_type_of_yojson "rateType") _list path;
+     expires_at =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+            "expiresAt")
+         _list path;
+     created_at =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+            "createdAt")
+         _list path;
+     name = option_of_yojson (value_for_key workload_estimate_name_of_yojson "name") _list path;
+     id = value_for_key_or ~default:"" resource_id_of_yojson "id" _list path;
    }
-    : data_unavailable_exception)
+    : create_workload_estimate_response)
 
-let conflict_exception_of_yojson tree path =
+let resource_tag_value_of_yojson = string_of_yojson
+let resource_tag_key_of_yojson = string_of_yojson
+
+let tags_of_yojson tree path =
+  map_of_yojson resource_tag_key_of_yojson resource_tag_value_of_yojson tree path
+
+let uuid_of_yojson = string_of_yojson
+
+let usage_quantity_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_type =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "resourceType" _list path;
-     resource_id =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "resourceId" _list path;
-     message =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "message" _list path;
+     unit_ =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "unit")
+         _list path;
+     amount =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson "amount")
+         _list path;
    }
-    : conflict_exception)
+    : usage_quantity_result)
+
+let usage_quantity_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     amount =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson "amount")
+         _list path;
+     unit_ =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "unit")
+         _list path;
+     start_hour =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+            "startHour")
+         _list path;
+   }
+    : usage_quantity)
+
+let usage_quantities_of_yojson tree path = list_of_yojson usage_quantity_of_yojson tree path
 
 let rate_type_of_yojson (tree : t) path =
   ((match tree with
@@ -371,29 +637,6 @@ let update_preferences_response_of_yojson tree path =
          _list path;
    }
     : update_preferences_response)
-
-let service_quota_exceeded_exception_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     quota_code =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "quotaCode")
-         _list path;
-     service_code =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "serviceCode")
-         _list path;
-     resource_type =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "resourceType" _list path;
-     resource_id =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "resourceId" _list path;
-     message =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "message" _list path;
-   }
-    : service_quota_exceeded_exception)
 
 let bill_scenario_name_of_yojson = string_of_yojson
 
@@ -548,12 +791,6 @@ let untag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
 
-let resource_tag_key_of_yojson = string_of_yojson
-let resource_tag_value_of_yojson = string_of_yojson
-
-let tags_of_yojson tree path =
-  map_of_yojson resource_tag_key_of_yojson resource_tag_value_of_yojson tree path
-
 let tag_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
@@ -574,8 +811,6 @@ let purchase_agreement_type_of_yojson (tree : t) path =
      : purchase_agreement_type)
     : purchase_agreement_type)
 
-let next_page_token_of_yojson = string_of_yojson
-
 let negate_savings_plan_action_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ savings_plan_id = option_of_yojson (value_for_key uuid_of_yojson "savingsPlanId") _list path }
@@ -588,24 +823,6 @@ let negate_reserved_instance_action_of_yojson tree path =
        option_of_yojson (value_for_key uuid_of_yojson "reservedInstancesId") _list path;
    }
     : negate_reserved_instance_action)
-
-let list_workload_estimates_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_page_token_of_yojson "nextToken") _list path;
-     items =
-       option_of_yojson (value_for_key workload_estimate_summaries_of_yojson "items") _list path;
-   }
-    : list_workload_estimates_response)
-
-let list_workload_estimate_usage_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_page_token_of_yojson "nextToken") _list path;
-     items =
-       option_of_yojson (value_for_key workload_estimate_usage_items_of_yojson "items") _list path;
-   }
-    : list_workload_estimate_usage_response)
 
 let list_tags_for_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -959,45 +1176,6 @@ let list_bill_estimate_commitments_response_of_yojson tree path =
    }
     : list_bill_estimate_commitments_response)
 
-let key_of_yojson = string_of_yojson
-
-let get_workload_estimate_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     failure_message =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "failureMessage")
-         _list path;
-     cost_currency =
-       option_of_yojson (value_for_key currency_code_of_yojson "costCurrency") _list path;
-     total_cost =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson "totalCost")
-         _list path;
-     status =
-       option_of_yojson (value_for_key workload_estimate_status_of_yojson "status") _list path;
-     rate_timestamp =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-            "rateTimestamp")
-         _list path;
-     rate_type =
-       option_of_yojson (value_for_key workload_estimate_rate_type_of_yojson "rateType") _list path;
-     expires_at =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-            "expiresAt")
-         _list path;
-     created_at =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-            "createdAt")
-         _list path;
-     name = option_of_yojson (value_for_key workload_estimate_name_of_yojson "name") _list path;
-     id = value_for_key_or ~default:"" resource_id_of_yojson "id" _list path;
-   }
-    : get_workload_estimate_response)
-
 let get_preferences_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1091,10 +1269,6 @@ let get_bill_estimate_response_of_yojson tree path =
    }
     : get_bill_estimate_response)
 
-let delete_workload_estimate_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
 let delete_bill_scenario_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
@@ -1102,43 +1276,6 @@ let delete_bill_scenario_response_of_yojson tree path =
 let delete_bill_estimate_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let create_workload_estimate_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     failure_message =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "failureMessage")
-         _list path;
-     cost_currency =
-       option_of_yojson (value_for_key currency_code_of_yojson "costCurrency") _list path;
-     total_cost =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson "totalCost")
-         _list path;
-     status =
-       option_of_yojson (value_for_key workload_estimate_status_of_yojson "status") _list path;
-     rate_timestamp =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-            "rateTimestamp")
-         _list path;
-     rate_type =
-       option_of_yojson (value_for_key workload_estimate_rate_type_of_yojson "rateType") _list path;
-     expires_at =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-            "expiresAt")
-         _list path;
-     created_at =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-            "createdAt")
-         _list path;
-     name = option_of_yojson (value_for_key workload_estimate_name_of_yojson "name") _list path;
-     id = value_for_key_or ~default:"" resource_id_of_yojson "id" _list path;
-   }
-    : create_workload_estimate_response)
 
 let create_bill_scenario_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1215,36 +1352,6 @@ let create_bill_estimate_response_of_yojson tree path =
    }
     : create_bill_estimate_response)
 
-let batch_update_workload_estimate_usage_error_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     error_code =
-       option_of_yojson
-         (value_for_key workload_estimate_update_usage_error_code_of_yojson "errorCode")
-         _list path;
-     error_message =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "errorMessage")
-         _list path;
-     id = option_of_yojson (value_for_key resource_id_of_yojson "id") _list path;
-   }
-    : batch_update_workload_estimate_usage_error)
-
-let batch_update_workload_estimate_usage_errors_of_yojson tree path =
-  list_of_yojson batch_update_workload_estimate_usage_error_of_yojson tree path
-
-let batch_update_workload_estimate_usage_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     errors =
-       option_of_yojson
-         (value_for_key batch_update_workload_estimate_usage_errors_of_yojson "errors")
-         _list path;
-     items =
-       option_of_yojson (value_for_key workload_estimate_usage_items_of_yojson "items") _list path;
-   }
-    : batch_update_workload_estimate_usage_response)
-
 let batch_update_bill_scenario_usage_modification_error_code_of_yojson (tree : t) path =
   ((match tree with
     | `String "INTERNAL_SERVER_ERROR" -> INTERNAL_SERVER_ERROR
@@ -1291,81 +1398,6 @@ let batch_update_bill_scenario_usage_modification_response_of_yojson tree path =
    }
     : batch_update_bill_scenario_usage_modification_response)
 
-let batch_update_bill_scenario_commitment_modification_error_code_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "INTERNAL_SERVER_ERROR" -> INTERNAL_SERVER_ERROR
-    | `String "CONFLICT" -> CONFLICT
-    | `String "NOT_FOUND" -> NOT_FOUND
-    | `String "BAD_REQUEST" -> BAD_REQUEST
-    | `String value -> Unknown_value value
-    | _ ->
-        raise
-          (deserialize_wrong_type_error path
-             "BatchUpdateBillScenarioCommitmentModificationErrorCode")
-     : batch_update_bill_scenario_commitment_modification_error_code)
-    : batch_update_bill_scenario_commitment_modification_error_code)
-
-let batch_update_bill_scenario_commitment_modification_error_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     error_message =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "errorMessage")
-         _list path;
-     error_code =
-       option_of_yojson
-         (value_for_key batch_update_bill_scenario_commitment_modification_error_code_of_yojson
-            "errorCode")
-         _list path;
-     id = option_of_yojson (value_for_key resource_id_of_yojson "id") _list path;
-   }
-    : batch_update_bill_scenario_commitment_modification_error)
-
-let batch_update_bill_scenario_commitment_modification_errors_of_yojson tree path =
-  list_of_yojson batch_update_bill_scenario_commitment_modification_error_of_yojson tree path
-
-let batch_update_bill_scenario_commitment_modification_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     errors =
-       option_of_yojson
-         (value_for_key batch_update_bill_scenario_commitment_modification_errors_of_yojson "errors")
-         _list path;
-     items =
-       option_of_yojson
-         (value_for_key bill_scenario_commitment_modification_items_of_yojson "items")
-         _list path;
-   }
-    : batch_update_bill_scenario_commitment_modification_response)
-
-let batch_delete_workload_estimate_usage_error_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     error_code =
-       option_of_yojson
-         (value_for_key workload_estimate_update_usage_error_code_of_yojson "errorCode")
-         _list path;
-     error_message =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "errorMessage")
-         _list path;
-     id = option_of_yojson (value_for_key resource_id_of_yojson "id") _list path;
-   }
-    : batch_delete_workload_estimate_usage_error)
-
-let batch_delete_workload_estimate_usage_errors_of_yojson tree path =
-  list_of_yojson batch_delete_workload_estimate_usage_error_of_yojson tree path
-
-let batch_delete_workload_estimate_usage_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     errors =
-       option_of_yojson
-         (value_for_key batch_delete_workload_estimate_usage_errors_of_yojson "errors")
-         _list path;
-   }
-    : batch_delete_workload_estimate_usage_response)
-
 let batch_delete_bill_scenario_usage_modification_error_code_of_yojson (tree : t) path =
   ((match tree with
     | `String "INTERNAL_SERVER_ERROR" -> INTERNAL_SERVER_ERROR
@@ -1406,127 +1438,6 @@ let batch_delete_bill_scenario_usage_modification_response_of_yojson tree path =
          _list path;
    }
     : batch_delete_bill_scenario_usage_modification_response)
-
-let batch_delete_bill_scenario_commitment_modification_error_code_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "INTERNAL_SERVER_ERROR" -> INTERNAL_SERVER_ERROR
-    | `String "CONFLICT" -> CONFLICT
-    | `String "BAD_REQUEST" -> BAD_REQUEST
-    | `String value -> Unknown_value value
-    | _ ->
-        raise
-          (deserialize_wrong_type_error path
-             "BatchDeleteBillScenarioCommitmentModificationErrorCode")
-     : batch_delete_bill_scenario_commitment_modification_error_code)
-    : batch_delete_bill_scenario_commitment_modification_error_code)
-
-let batch_delete_bill_scenario_commitment_modification_error_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     error_message =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "errorMessage")
-         _list path;
-     error_code =
-       option_of_yojson
-         (value_for_key batch_delete_bill_scenario_commitment_modification_error_code_of_yojson
-            "errorCode")
-         _list path;
-     id = option_of_yojson (value_for_key resource_id_of_yojson "id") _list path;
-   }
-    : batch_delete_bill_scenario_commitment_modification_error)
-
-let batch_delete_bill_scenario_commitment_modification_errors_of_yojson tree path =
-  list_of_yojson batch_delete_bill_scenario_commitment_modification_error_of_yojson tree path
-
-let batch_delete_bill_scenario_commitment_modification_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     errors =
-       option_of_yojson
-         (value_for_key batch_delete_bill_scenario_commitment_modification_errors_of_yojson "errors")
-         _list path;
-   }
-    : batch_delete_bill_scenario_commitment_modification_response)
-
-let batch_create_workload_estimate_usage_item_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     key = option_of_yojson (value_for_key key_of_yojson "key") _list path;
-     historical_usage =
-       option_of_yojson
-         (value_for_key historical_usage_entity_of_yojson "historicalUsage")
-         _list path;
-     status =
-       option_of_yojson (value_for_key workload_estimate_cost_status_of_yojson "status") _list path;
-     currency = option_of_yojson (value_for_key currency_code_of_yojson "currency") _list path;
-     cost =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson "cost")
-         _list path;
-     quantity =
-       option_of_yojson
-         (value_for_key workload_estimate_usage_quantity_of_yojson "quantity")
-         _list path;
-     group = option_of_yojson (value_for_key usage_group_of_yojson "group") _list path;
-     usage_account_id =
-       option_of_yojson (value_for_key account_id_of_yojson "usageAccountId") _list path;
-     id = option_of_yojson (value_for_key resource_id_of_yojson "id") _list path;
-     location =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "location")
-         _list path;
-     operation = value_for_key_or ~default:"" operation_of_yojson "operation" _list path;
-     usage_type = value_for_key_or ~default:"" usage_type_of_yojson "usageType" _list path;
-     service_code = value_for_key_or ~default:"" service_code_of_yojson "serviceCode" _list path;
-   }
-    : batch_create_workload_estimate_usage_item)
-
-let batch_create_workload_estimate_usage_items_of_yojson tree path =
-  list_of_yojson batch_create_workload_estimate_usage_item_of_yojson tree path
-
-let batch_create_workload_estimate_usage_code_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "INTERNAL_SERVER_ERROR" -> INTERNAL_SERVER_ERROR
-    | `String "CONFLICT" -> CONFLICT
-    | `String "NOT_FOUND" -> NOT_FOUND
-    | `String "BAD_REQUEST" -> BAD_REQUEST
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "BatchCreateWorkloadEstimateUsageCode")
-     : batch_create_workload_estimate_usage_code)
-    : batch_create_workload_estimate_usage_code)
-
-let batch_create_workload_estimate_usage_error_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     error_message =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "errorMessage")
-         _list path;
-     error_code =
-       option_of_yojson
-         (value_for_key batch_create_workload_estimate_usage_code_of_yojson "errorCode")
-         _list path;
-     key = option_of_yojson (value_for_key key_of_yojson "key") _list path;
-   }
-    : batch_create_workload_estimate_usage_error)
-
-let batch_create_workload_estimate_usage_errors_of_yojson tree path =
-  list_of_yojson batch_create_workload_estimate_usage_error_of_yojson tree path
-
-let batch_create_workload_estimate_usage_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     errors =
-       option_of_yojson
-         (value_for_key batch_create_workload_estimate_usage_errors_of_yojson "errors")
-         _list path;
-     items =
-       option_of_yojson
-         (value_for_key batch_create_workload_estimate_usage_items_of_yojson "items")
-         _list path;
-   }
-    : batch_create_workload_estimate_usage_response)
 
 let batch_create_bill_scenario_usage_modification_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1602,6 +1513,95 @@ let batch_create_bill_scenario_usage_modification_response_of_yojson tree path =
          _list path;
    }
     : batch_create_bill_scenario_usage_modification_response)
+
+let batch_update_bill_scenario_commitment_modification_error_code_of_yojson (tree : t) path =
+  ((match tree with
+    | `String "INTERNAL_SERVER_ERROR" -> INTERNAL_SERVER_ERROR
+    | `String "CONFLICT" -> CONFLICT
+    | `String "NOT_FOUND" -> NOT_FOUND
+    | `String "BAD_REQUEST" -> BAD_REQUEST
+    | `String value -> Unknown_value value
+    | _ ->
+        raise
+          (deserialize_wrong_type_error path
+             "BatchUpdateBillScenarioCommitmentModificationErrorCode")
+     : batch_update_bill_scenario_commitment_modification_error_code)
+    : batch_update_bill_scenario_commitment_modification_error_code)
+
+let batch_update_bill_scenario_commitment_modification_error_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     error_message =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "errorMessage")
+         _list path;
+     error_code =
+       option_of_yojson
+         (value_for_key batch_update_bill_scenario_commitment_modification_error_code_of_yojson
+            "errorCode")
+         _list path;
+     id = option_of_yojson (value_for_key resource_id_of_yojson "id") _list path;
+   }
+    : batch_update_bill_scenario_commitment_modification_error)
+
+let batch_update_bill_scenario_commitment_modification_errors_of_yojson tree path =
+  list_of_yojson batch_update_bill_scenario_commitment_modification_error_of_yojson tree path
+
+let batch_update_bill_scenario_commitment_modification_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     errors =
+       option_of_yojson
+         (value_for_key batch_update_bill_scenario_commitment_modification_errors_of_yojson "errors")
+         _list path;
+     items =
+       option_of_yojson
+         (value_for_key bill_scenario_commitment_modification_items_of_yojson "items")
+         _list path;
+   }
+    : batch_update_bill_scenario_commitment_modification_response)
+
+let batch_delete_bill_scenario_commitment_modification_error_code_of_yojson (tree : t) path =
+  ((match tree with
+    | `String "INTERNAL_SERVER_ERROR" -> INTERNAL_SERVER_ERROR
+    | `String "CONFLICT" -> CONFLICT
+    | `String "BAD_REQUEST" -> BAD_REQUEST
+    | `String value -> Unknown_value value
+    | _ ->
+        raise
+          (deserialize_wrong_type_error path
+             "BatchDeleteBillScenarioCommitmentModificationErrorCode")
+     : batch_delete_bill_scenario_commitment_modification_error_code)
+    : batch_delete_bill_scenario_commitment_modification_error_code)
+
+let batch_delete_bill_scenario_commitment_modification_error_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     error_message =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "errorMessage")
+         _list path;
+     error_code =
+       option_of_yojson
+         (value_for_key batch_delete_bill_scenario_commitment_modification_error_code_of_yojson
+            "errorCode")
+         _list path;
+     id = option_of_yojson (value_for_key resource_id_of_yojson "id") _list path;
+   }
+    : batch_delete_bill_scenario_commitment_modification_error)
+
+let batch_delete_bill_scenario_commitment_modification_errors_of_yojson tree path =
+  list_of_yojson batch_delete_bill_scenario_commitment_modification_error_of_yojson tree path
+
+let batch_delete_bill_scenario_commitment_modification_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     errors =
+       option_of_yojson
+         (value_for_key batch_delete_bill_scenario_commitment_modification_errors_of_yojson "errors")
+         _list path;
+   }
+    : batch_delete_bill_scenario_commitment_modification_response)
 
 let batch_create_bill_scenario_commitment_modification_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in

@@ -570,6 +570,12 @@ let make_failed_report_output
     ?error_code:(error_code_ : failed_report_error_code option) () =
   ({ error_message = error_message_; error_code = error_code_ } : failed_report_output)
 
+let make_list_tags_for_resource_response ?resource_tags:(resource_tags_ : tags option) () =
+  ({ resource_tags = resource_tags_ } : list_tags_for_resource_response)
+
+let make_list_tags_for_resource_request ~arn:(arn_ : plan_arn) () =
+  ({ arn = arn_ } : list_tags_for_resource_request)
+
 let make_abbreviated_plan
     ?recovery_time_objective_minutes:
       (recovery_time_objective_minutes_ : Smaws_Lib.Smithy_api.Types.integer option)
@@ -597,11 +603,48 @@ let make_abbreviated_plan
    }
     : abbreviated_plan)
 
-let make_list_tags_for_resource_response ?resource_tags:(resource_tags_ : tags option) () =
-  ({ resource_tags = resource_tags_ } : list_tags_for_resource_response)
+let make_list_plans_response ?next_token:(next_token_ : next_token option)
+    ?plans:(plans_ : plan_list option) () =
+  ({ next_token = next_token_; plans = plans_ } : list_plans_response)
 
-let make_list_tags_for_resource_request ~arn:(arn_ : plan_arn) () =
-  ({ arn = arn_ } : list_tags_for_resource_request)
+let make_list_plans_request ?next_token:(next_token_ : next_token option)
+    ?max_results:(max_results_ : max_results option) () =
+  ({ next_token = next_token_; max_results = max_results_ } : list_plans_request)
+
+let make_delete_plan_response () = (() : unit)
+let make_delete_plan_request ~arn:(arn_ : plan_arn) () = ({ arn = arn_ } : delete_plan_request)
+let make_get_plan_response ?plan:(plan_ : plan option) () = ({ plan = plan_ } : get_plan_response)
+let make_get_plan_request ~arn:(arn_ : plan_arn) () = ({ arn = arn_ } : get_plan_request)
+
+let make_create_plan_response ?plan:(plan_ : plan option) () =
+  ({ plan = plan_ } : create_plan_response)
+
+let make_create_plan_request ?tags:(tags_ : tags option)
+    ?primary_region:(primary_region_ : region option)
+    ?report_configuration:(report_configuration_ : report_configuration option)
+    ?triggers:(triggers_ : trigger_list option)
+    ?associated_alarms:(associated_alarms_ : associated_alarm_map option)
+    ?recovery_time_objective_minutes:
+      (recovery_time_objective_minutes_ : Smaws_Lib.Smithy_api.Types.integer option)
+    ?description:(description_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ~recovery_approach:(recovery_approach_ : recovery_approach) ~regions:(regions_ : region_list)
+    ~name:(name_ : plan_name) ~execution_role:(execution_role_ : iam_role_arn)
+    ~workflows:(workflows_ : workflow_list) () =
+  ({
+     tags = tags_;
+     primary_region = primary_region_;
+     recovery_approach = recovery_approach_;
+     regions = regions_;
+     name = name_;
+     report_configuration = report_configuration_;
+     triggers = triggers_;
+     associated_alarms = associated_alarms_;
+     recovery_time_objective_minutes = recovery_time_objective_minutes_;
+     execution_role = execution_role_;
+     workflows = workflows_;
+     description = description_;
+   }
+    : create_plan_request)
 
 let make_list_route53_health_checks_response ?next_token:(next_token_ : next_token option)
     ?health_checks:(health_checks_ : route53_health_check_list option) () =
@@ -638,14 +681,6 @@ let make_list_route53_health_checks_in_region_request ?next_token:(next_token_ :
      arn = arn_;
    }
     : list_route53_health_checks_in_region_request)
-
-let make_list_plans_response ?next_token:(next_token_ : next_token option)
-    ?plans:(plans_ : plan_list option) () =
-  ({ next_token = next_token_; plans = plans_ } : list_plans_response)
-
-let make_list_plans_request ?next_token:(next_token_ : next_token option)
-    ?max_results:(max_results_ : max_results option) () =
-  ({ next_token = next_token_; max_results = max_results_ } : list_plans_request)
 
 let make_list_plans_in_region_response ?next_token:(next_token_ : next_token option)
     ?plans:(plans_ : plan_list option) () =
@@ -735,9 +770,6 @@ let make_list_plan_execution_events_request ?name:(name_ : step_name option)
    }
     : list_plan_execution_events_request)
 
-let make_get_plan_response ?plan:(plan_ : plan option) () = ({ plan = plan_ } : get_plan_response)
-let make_get_plan_request ~arn:(arn_ : plan_arn) () = ({ arn = arn_ } : get_plan_request)
-
 let make_get_plan_in_region_response ?plan:(plan_ : plan option) () =
   ({ plan = plan_ } : get_plan_in_region_response)
 
@@ -820,39 +852,6 @@ let make_get_plan_evaluation_status_request ?next_token:(next_token_ : next_toke
     ?max_results:(max_results_ : max_results option) ~plan_arn:(plan_arn_ : plan_arn) () =
   ({ next_token = next_token_; max_results = max_results_; plan_arn = plan_arn_ }
     : get_plan_evaluation_status_request)
-
-let make_delete_plan_response () = (() : unit)
-let make_delete_plan_request ~arn:(arn_ : plan_arn) () = ({ arn = arn_ } : delete_plan_request)
-
-let make_create_plan_response ?plan:(plan_ : plan option) () =
-  ({ plan = plan_ } : create_plan_response)
-
-let make_create_plan_request ?tags:(tags_ : tags option)
-    ?primary_region:(primary_region_ : region option)
-    ?report_configuration:(report_configuration_ : report_configuration option)
-    ?triggers:(triggers_ : trigger_list option)
-    ?associated_alarms:(associated_alarms_ : associated_alarm_map option)
-    ?recovery_time_objective_minutes:
-      (recovery_time_objective_minutes_ : Smaws_Lib.Smithy_api.Types.integer option)
-    ?description:(description_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ~recovery_approach:(recovery_approach_ : recovery_approach) ~regions:(regions_ : region_list)
-    ~name:(name_ : plan_name) ~execution_role:(execution_role_ : iam_role_arn)
-    ~workflows:(workflows_ : workflow_list) () =
-  ({
-     tags = tags_;
-     primary_region = primary_region_;
-     recovery_approach = recovery_approach_;
-     regions = regions_;
-     name = name_;
-     report_configuration = report_configuration_;
-     triggers = triggers_;
-     associated_alarms = associated_alarms_;
-     recovery_time_objective_minutes = recovery_time_objective_minutes_;
-     execution_role = execution_role_;
-     workflows = workflows_;
-     description = description_;
-   }
-    : create_plan_request)
 
 let make_cancel_plan_execution_response () = (() : unit)
 

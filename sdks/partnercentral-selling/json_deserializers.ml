@@ -1594,6 +1594,18 @@ let solution_list_of_yojson tree path = list_of_yojson solution_base_of_yojson t
 let solution_identifiers_of_yojson tree path =
   list_of_yojson solution_identifier_of_yojson tree path
 
+let list_solutions_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "NextToken")
+         _list path;
+     solution_summaries =
+       value_for_key_or ~default:[] solution_list_of_yojson "SolutionSummaries" _list path;
+   }
+    : list_solutions_response)
+
 let sender_contact_email_of_yojson = string_of_yojson
 
 let sender_contact_of_yojson tree path =
@@ -2192,7 +2204,144 @@ let resource_snapshot_job_summary_list_of_yojson tree path =
   list_of_yojson resource_snapshot_job_summary_of_yojson tree path
 
 let resource_snapshot_job_role_arn_of_yojson = string_of_yojson
+
+let list_resource_snapshot_jobs_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "NextToken")
+         _list path;
+     resource_snapshot_job_summaries =
+       value_for_key_or ~default:[] resource_snapshot_job_summary_list_of_yojson
+         "ResourceSnapshotJobSummaries" _list path;
+   }
+    : list_resource_snapshot_jobs_response)
+
 let resource_arn_of_yojson = string_of_yojson
+
+let get_resource_snapshot_job_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     last_failure =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "LastFailure")
+         _list path;
+     last_successful_execution_date =
+       option_of_yojson (value_for_key date_time_of_yojson "LastSuccessfulExecutionDate") _list path;
+     status =
+       option_of_yojson (value_for_key resource_snapshot_job_status_of_yojson "Status") _list path;
+     created_at = option_of_yojson (value_for_key date_time_of_yojson "CreatedAt") _list path;
+     resource_snapshot_template_name =
+       option_of_yojson
+         (value_for_key resource_template_name_of_yojson "ResourceSnapshotTemplateName")
+         _list path;
+     resource_arn = option_of_yojson (value_for_key resource_arn_of_yojson "ResourceArn") _list path;
+     resource_id =
+       option_of_yojson (value_for_key resource_identifier_of_yojson "ResourceId") _list path;
+     resource_type =
+       option_of_yojson (value_for_key resource_type_of_yojson "ResourceType") _list path;
+     engagement_id =
+       option_of_yojson (value_for_key engagement_identifier_of_yojson "EngagementId") _list path;
+     arn = option_of_yojson (value_for_key resource_snapshot_job_arn_of_yojson "Arn") _list path;
+     id =
+       option_of_yojson (value_for_key resource_snapshot_job_identifier_of_yojson "Id") _list path;
+     catalog = value_for_key_or ~default:"" catalog_identifier_of_yojson "Catalog" _list path;
+   }
+    : get_resource_snapshot_job_response)
+
+let create_resource_snapshot_job_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     arn = option_of_yojson (value_for_key resource_snapshot_job_arn_of_yojson "Arn") _list path;
+     id =
+       option_of_yojson (value_for_key resource_snapshot_job_identifier_of_yojson "Id") _list path;
+   }
+    : create_resource_snapshot_job_response)
+
+let list_resource_snapshots_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "NextToken")
+         _list path;
+     resource_snapshot_summaries =
+       value_for_key_or ~default:[] resource_snapshot_summary_list_of_yojson
+         "ResourceSnapshotSummaries" _list path;
+   }
+    : list_resource_snapshots_response)
+
+let engagement_resource_association_summary_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     created_by = option_of_yojson (value_for_key aws_account_of_yojson "CreatedBy") _list path;
+     resource_id =
+       option_of_yojson (value_for_key resource_identifier_of_yojson "ResourceId") _list path;
+     resource_type =
+       option_of_yojson (value_for_key resource_type_of_yojson "ResourceType") _list path;
+     engagement_id =
+       option_of_yojson (value_for_key engagement_identifier_of_yojson "EngagementId") _list path;
+     catalog = value_for_key_or ~default:"" catalog_identifier_of_yojson "Catalog" _list path;
+   }
+    : engagement_resource_association_summary)
+
+let engagement_resource_association_summary_list_of_yojson tree path =
+  list_of_yojson engagement_resource_association_summary_of_yojson tree path
+
+let list_engagement_resource_associations_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "NextToken")
+         _list path;
+     engagement_resource_association_summaries =
+       value_for_key_or ~default:[] engagement_resource_association_summary_list_of_yojson
+         "EngagementResourceAssociationSummaries" _list path;
+   }
+    : list_engagement_resource_associations_response)
+
+let aws_account_id_or_alias_list_of_yojson tree path =
+  list_of_yojson aws_account_of_yojson tree path
+
+let get_resource_snapshot_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     target_member_accounts =
+       option_of_yojson
+         (value_for_key aws_account_id_or_alias_list_of_yojson "TargetMemberAccounts")
+         _list path;
+     payload =
+       option_of_yojson (value_for_key resource_snapshot_payload_of_yojson "Payload") _list path;
+     revision =
+       option_of_yojson (value_for_key resource_snapshot_revision_of_yojson "Revision") _list path;
+     resource_snapshot_template_name =
+       option_of_yojson
+         (value_for_key resource_template_name_of_yojson "ResourceSnapshotTemplateName")
+         _list path;
+     resource_id =
+       option_of_yojson (value_for_key resource_identifier_of_yojson "ResourceId") _list path;
+     resource_type =
+       option_of_yojson (value_for_key resource_type_of_yojson "ResourceType") _list path;
+     engagement_id =
+       option_of_yojson (value_for_key engagement_identifier_of_yojson "EngagementId") _list path;
+     created_at = option_of_yojson (value_for_key date_time_of_yojson "CreatedAt") _list path;
+     created_by = option_of_yojson (value_for_key aws_account_of_yojson "CreatedBy") _list path;
+     arn = option_of_yojson (value_for_key resource_arn_of_yojson "Arn") _list path;
+     catalog = value_for_key_or ~default:"" catalog_identifier_of_yojson "Catalog" _list path;
+   }
+    : get_resource_snapshot_response)
+
+let create_resource_snapshot_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     revision =
+       option_of_yojson (value_for_key resource_snapshot_revision_of_yojson "Revision") _list path;
+     arn = option_of_yojson (value_for_key resource_arn_of_yojson "Arn") _list path;
+   }
+    : create_resource_snapshot_response)
+
 let rejection_reason_string_of_yojson = string_of_yojson
 
 let receiver_responsibility_of_yojson (tree : t) path =
@@ -2268,6 +2417,66 @@ let prospecting_task_summary_of_yojson tree path =
 
 let prospecting_task_summary_list_of_yojson tree path =
   list_of_yojson prospecting_task_summary_of_yojson tree path
+
+let list_prospecting_from_engagement_tasks_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     task_summaries =
+       value_for_key_or ~default:[] prospecting_task_summary_list_of_yojson "TaskSummaries" _list
+         path;
+     next_token =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "NextToken")
+         _list path;
+   }
+    : list_prospecting_from_engagement_tasks_response)
+
+let engagement_prospecting_result_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     message =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Message")
+         _list path;
+     reason_code =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "ReasonCode")
+         _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : prospecting_task_status)
+         prospecting_task_status_of_yojson "Status" _list path;
+     engagement_context_id =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+            "EngagementContextId")
+         _list path;
+     engagement_identifier =
+       value_for_key_or ~default:"" engagement_identifier_of_yojson "EngagementIdentifier" _list
+         path;
+   }
+    : engagement_prospecting_result)
+
+let engagement_prospecting_result_list_of_yojson tree path =
+  list_of_yojson engagement_prospecting_result_of_yojson tree path
+
+let get_prospecting_from_engagement_task_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     engagements =
+       value_for_key_or ~default:[] engagement_prospecting_result_list_of_yojson "Engagements" _list
+         path;
+     end_time = option_of_yojson (value_for_key date_time_of_yojson "EndTime") _list path;
+     start_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_time_of_yojson "StartTime" _list path;
+     task_name = value_for_key_or ~default:"" task_name_of_yojson "TaskName" _list path;
+     task_arn = value_for_key_or ~default:"" prospecting_task_arn_of_yojson "TaskArn" _list path;
+     task_id =
+       value_for_key_or ~default:"" prospecting_task_identifier_of_yojson "TaskId" _list path;
+   }
+    : get_prospecting_from_engagement_task_response)
 
 let project_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2483,64 +2692,6 @@ let opportunity_summary_of_yojson tree path =
 let opportunity_summaries_of_yojson tree path =
   list_of_yojson opportunity_summary_of_yojson tree path
 
-let member_company_name_of_yojson = string_of_yojson
-
-let list_tags_for_resource_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path }
-    : list_tags_for_resource_response)
-
-let list_solutions_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "NextToken")
-         _list path;
-     solution_summaries =
-       value_for_key_or ~default:[] solution_list_of_yojson "SolutionSummaries" _list path;
-   }
-    : list_solutions_response)
-
-let list_resource_snapshots_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "NextToken")
-         _list path;
-     resource_snapshot_summaries =
-       value_for_key_or ~default:[] resource_snapshot_summary_list_of_yojson
-         "ResourceSnapshotSummaries" _list path;
-   }
-    : list_resource_snapshots_response)
-
-let list_resource_snapshot_jobs_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "NextToken")
-         _list path;
-     resource_snapshot_job_summaries =
-       value_for_key_or ~default:[] resource_snapshot_job_summary_list_of_yojson
-         "ResourceSnapshotJobSummaries" _list path;
-   }
-    : list_resource_snapshot_jobs_response)
-
-let list_prospecting_from_engagement_tasks_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     task_summaries =
-       value_for_key_or ~default:[] prospecting_task_summary_list_of_yojson "TaskSummaries" _list
-         path;
-     next_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "NextToken")
-         _list path;
-   }
-    : list_prospecting_from_engagement_tasks_response)
-
 let list_opportunity_from_engagement_task_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2583,6 +2734,47 @@ let list_opportunity_from_engagement_tasks_response_of_yojson tree path =
    }
     : list_opportunity_from_engagement_tasks_response)
 
+let get_aws_opportunity_summary_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     catalog = value_for_key_or ~default:"" catalog_identifier_of_yojson "Catalog" _list path;
+     cosell_motion =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "CosellMotion")
+         _list path;
+     project =
+       option_of_yojson (value_for_key aws_opportunity_project_of_yojson "Project") _list path;
+     customer =
+       option_of_yojson (value_for_key aws_opportunity_customer_of_yojson "Customer") _list path;
+     related_entity_ids =
+       option_of_yojson
+         (value_for_key aws_opportunity_related_entities_of_yojson "RelatedEntityIds")
+         _list path;
+     involvement_type_change_reason =
+       option_of_yojson
+         (value_for_key involvement_type_change_reason_of_yojson "InvolvementTypeChangeReason")
+         _list path;
+     insights =
+       option_of_yojson (value_for_key aws_opportunity_insights_of_yojson "Insights") _list path;
+     opportunity_team =
+       option_of_yojson
+         (value_for_key aws_opportunity_team_members_list_of_yojson "OpportunityTeam")
+         _list path;
+     life_cycle =
+       option_of_yojson (value_for_key aws_opportunity_life_cycle_of_yojson "LifeCycle") _list path;
+     visibility = option_of_yojson (value_for_key visibility_of_yojson "Visibility") _list path;
+     involvement_type =
+       option_of_yojson
+         (value_for_key sales_involvement_type_of_yojson "InvolvementType")
+         _list path;
+     origin = option_of_yojson (value_for_key opportunity_origin_of_yojson "Origin") _list path;
+     related_opportunity_id =
+       option_of_yojson
+         (value_for_key opportunity_identifier_of_yojson "RelatedOpportunityId")
+         _list path;
+   }
+    : get_aws_opportunity_summary_response)
+
 let list_opportunities_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2595,6 +2787,80 @@ let list_opportunities_response_of_yojson tree path =
          path;
    }
     : list_opportunities_response)
+
+let get_opportunity_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     opportunity_team =
+       option_of_yojson
+         (value_for_key partner_opportunity_team_members_list_of_yojson "OpportunityTeam")
+         _list path;
+     life_cycle = option_of_yojson (value_for_key life_cycle_of_yojson "LifeCycle") _list path;
+     related_entity_identifiers =
+       value_for_key_or
+         ~default:
+           ({
+              aws_marketplace_products = None;
+              aws_marketplace_solutions = None;
+              aws_products = None;
+              solutions = None;
+              aws_marketplace_offer_sets = None;
+              aws_marketplace_offers = None;
+            }
+             : related_entity_identifiers)
+         related_entity_identifiers_of_yojson "RelatedEntityIdentifiers" _list path;
+     created_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_time_of_yojson "CreatedDate" _list path;
+     last_modified_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_time_of_yojson "LastModifiedDate" _list path;
+     arn = option_of_yojson (value_for_key opportunity_arn_of_yojson "Arn") _list path;
+     id = value_for_key_or ~default:"" opportunity_identifier_of_yojson "Id" _list path;
+     software_revenue =
+       option_of_yojson (value_for_key software_revenue_of_yojson "SoftwareRevenue") _list path;
+     marketing = option_of_yojson (value_for_key marketing_of_yojson "Marketing") _list path;
+     opportunity_type =
+       option_of_yojson (value_for_key opportunity_type_of_yojson "OpportunityType") _list path;
+     project = option_of_yojson (value_for_key project_of_yojson "Project") _list path;
+     customer = option_of_yojson (value_for_key customer_of_yojson "Customer") _list path;
+     partner_opportunity_identifier =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+            "PartnerOpportunityIdentifier")
+         _list path;
+     national_security =
+       option_of_yojson (value_for_key national_security_of_yojson "NationalSecurity") _list path;
+     primary_needs_from_aws =
+       option_of_yojson
+         (value_for_key primary_needs_from_aws_of_yojson "PrimaryNeedsFromAws")
+         _list path;
+     catalog = value_for_key_or ~default:"" catalog_identifier_of_yojson "Catalog" _list path;
+   }
+    : get_opportunity_response)
+
+let create_opportunity_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     last_modified_date =
+       option_of_yojson (value_for_key date_time_of_yojson "LastModifiedDate") _list path;
+     partner_opportunity_identifier =
+       option_of_yojson
+         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+            "PartnerOpportunityIdentifier")
+         _list path;
+     id = value_for_key_or ~default:"" opportunity_identifier_of_yojson "Id" _list path;
+   }
+    : create_opportunity_response)
+
+let member_company_name_of_yojson = string_of_yojson
+
+let list_tags_for_resource_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path }
+    : list_tags_for_resource_response)
 
 let engagement_title_of_yojson = string_of_yojson
 
@@ -2637,36 +2903,6 @@ let list_engagements_response_of_yojson tree path =
          path;
    }
     : list_engagements_response)
-
-let engagement_resource_association_summary_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     created_by = option_of_yojson (value_for_key aws_account_of_yojson "CreatedBy") _list path;
-     resource_id =
-       option_of_yojson (value_for_key resource_identifier_of_yojson "ResourceId") _list path;
-     resource_type =
-       option_of_yojson (value_for_key resource_type_of_yojson "ResourceType") _list path;
-     engagement_id =
-       option_of_yojson (value_for_key engagement_identifier_of_yojson "EngagementId") _list path;
-     catalog = value_for_key_or ~default:"" catalog_identifier_of_yojson "Catalog" _list path;
-   }
-    : engagement_resource_association_summary)
-
-let engagement_resource_association_summary_list_of_yojson tree path =
-  list_of_yojson engagement_resource_association_summary_of_yojson tree path
-
-let list_engagement_resource_associations_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "NextToken")
-         _list path;
-     engagement_resource_association_summaries =
-       value_for_key_or ~default:[] engagement_resource_association_summary_list_of_yojson
-         "EngagementResourceAssociationSummaries" _list path;
-   }
-    : list_engagement_resource_associations_response)
 
 let engagement_member_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2768,9 +3004,6 @@ let list_engagement_invitations_response_of_yojson tree path =
          _list path;
    }
     : list_engagement_invitations_response)
-
-let aws_account_id_or_alias_list_of_yojson tree path =
-  list_of_yojson aws_account_of_yojson tree path
 
 let list_engagement_from_opportunity_task_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2902,164 +3135,6 @@ let get_selling_system_settings_response_of_yojson tree path =
    }
     : get_selling_system_settings_response)
 
-let get_resource_snapshot_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     target_member_accounts =
-       option_of_yojson
-         (value_for_key aws_account_id_or_alias_list_of_yojson "TargetMemberAccounts")
-         _list path;
-     payload =
-       option_of_yojson (value_for_key resource_snapshot_payload_of_yojson "Payload") _list path;
-     revision =
-       option_of_yojson (value_for_key resource_snapshot_revision_of_yojson "Revision") _list path;
-     resource_snapshot_template_name =
-       option_of_yojson
-         (value_for_key resource_template_name_of_yojson "ResourceSnapshotTemplateName")
-         _list path;
-     resource_id =
-       option_of_yojson (value_for_key resource_identifier_of_yojson "ResourceId") _list path;
-     resource_type =
-       option_of_yojson (value_for_key resource_type_of_yojson "ResourceType") _list path;
-     engagement_id =
-       option_of_yojson (value_for_key engagement_identifier_of_yojson "EngagementId") _list path;
-     created_at = option_of_yojson (value_for_key date_time_of_yojson "CreatedAt") _list path;
-     created_by = option_of_yojson (value_for_key aws_account_of_yojson "CreatedBy") _list path;
-     arn = option_of_yojson (value_for_key resource_arn_of_yojson "Arn") _list path;
-     catalog = value_for_key_or ~default:"" catalog_identifier_of_yojson "Catalog" _list path;
-   }
-    : get_resource_snapshot_response)
-
-let get_resource_snapshot_job_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     last_failure =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "LastFailure")
-         _list path;
-     last_successful_execution_date =
-       option_of_yojson (value_for_key date_time_of_yojson "LastSuccessfulExecutionDate") _list path;
-     status =
-       option_of_yojson (value_for_key resource_snapshot_job_status_of_yojson "Status") _list path;
-     created_at = option_of_yojson (value_for_key date_time_of_yojson "CreatedAt") _list path;
-     resource_snapshot_template_name =
-       option_of_yojson
-         (value_for_key resource_template_name_of_yojson "ResourceSnapshotTemplateName")
-         _list path;
-     resource_arn = option_of_yojson (value_for_key resource_arn_of_yojson "ResourceArn") _list path;
-     resource_id =
-       option_of_yojson (value_for_key resource_identifier_of_yojson "ResourceId") _list path;
-     resource_type =
-       option_of_yojson (value_for_key resource_type_of_yojson "ResourceType") _list path;
-     engagement_id =
-       option_of_yojson (value_for_key engagement_identifier_of_yojson "EngagementId") _list path;
-     arn = option_of_yojson (value_for_key resource_snapshot_job_arn_of_yojson "Arn") _list path;
-     id =
-       option_of_yojson (value_for_key resource_snapshot_job_identifier_of_yojson "Id") _list path;
-     catalog = value_for_key_or ~default:"" catalog_identifier_of_yojson "Catalog" _list path;
-   }
-    : get_resource_snapshot_job_response)
-
-let engagement_prospecting_result_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     message =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Message")
-         _list path;
-     reason_code =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "ReasonCode")
-         _list path;
-     status =
-       value_for_key_or
-         ~default:(Unknown_value "" : prospecting_task_status)
-         prospecting_task_status_of_yojson "Status" _list path;
-     engagement_context_id =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-            "EngagementContextId")
-         _list path;
-     engagement_identifier =
-       value_for_key_or ~default:"" engagement_identifier_of_yojson "EngagementIdentifier" _list
-         path;
-   }
-    : engagement_prospecting_result)
-
-let engagement_prospecting_result_list_of_yojson tree path =
-  list_of_yojson engagement_prospecting_result_of_yojson tree path
-
-let get_prospecting_from_engagement_task_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     engagements =
-       value_for_key_or ~default:[] engagement_prospecting_result_list_of_yojson "Engagements" _list
-         path;
-     end_time = option_of_yojson (value_for_key date_time_of_yojson "EndTime") _list path;
-     start_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         date_time_of_yojson "StartTime" _list path;
-     task_name = value_for_key_or ~default:"" task_name_of_yojson "TaskName" _list path;
-     task_arn = value_for_key_or ~default:"" prospecting_task_arn_of_yojson "TaskArn" _list path;
-     task_id =
-       value_for_key_or ~default:"" prospecting_task_identifier_of_yojson "TaskId" _list path;
-   }
-    : get_prospecting_from_engagement_task_response)
-
-let get_opportunity_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     opportunity_team =
-       option_of_yojson
-         (value_for_key partner_opportunity_team_members_list_of_yojson "OpportunityTeam")
-         _list path;
-     life_cycle = option_of_yojson (value_for_key life_cycle_of_yojson "LifeCycle") _list path;
-     related_entity_identifiers =
-       value_for_key_or
-         ~default:
-           ({
-              aws_marketplace_products = None;
-              aws_marketplace_solutions = None;
-              aws_products = None;
-              solutions = None;
-              aws_marketplace_offer_sets = None;
-              aws_marketplace_offers = None;
-            }
-             : related_entity_identifiers)
-         related_entity_identifiers_of_yojson "RelatedEntityIdentifiers" _list path;
-     created_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         date_time_of_yojson "CreatedDate" _list path;
-     last_modified_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         date_time_of_yojson "LastModifiedDate" _list path;
-     arn = option_of_yojson (value_for_key opportunity_arn_of_yojson "Arn") _list path;
-     id = value_for_key_or ~default:"" opportunity_identifier_of_yojson "Id" _list path;
-     software_revenue =
-       option_of_yojson (value_for_key software_revenue_of_yojson "SoftwareRevenue") _list path;
-     marketing = option_of_yojson (value_for_key marketing_of_yojson "Marketing") _list path;
-     opportunity_type =
-       option_of_yojson (value_for_key opportunity_type_of_yojson "OpportunityType") _list path;
-     project = option_of_yojson (value_for_key project_of_yojson "Project") _list path;
-     customer = option_of_yojson (value_for_key customer_of_yojson "Customer") _list path;
-     partner_opportunity_identifier =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-            "PartnerOpportunityIdentifier")
-         _list path;
-     national_security =
-       option_of_yojson (value_for_key national_security_of_yojson "NationalSecurity") _list path;
-     primary_needs_from_aws =
-       option_of_yojson
-         (value_for_key primary_needs_from_aws_of_yojson "PrimaryNeedsFromAws")
-         _list path;
-     catalog = value_for_key_or ~default:"" catalog_identifier_of_yojson "Catalog" _list path;
-   }
-    : get_opportunity_response)
-
 let engagement_description_of_yojson = string_of_yojson
 
 let engagement_context_payload_of_yojson (tree : t) path =
@@ -3172,80 +3247,15 @@ let get_engagement_invitation_response_of_yojson tree path =
    }
     : get_engagement_invitation_response)
 
-let get_aws_opportunity_summary_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     catalog = value_for_key_or ~default:"" catalog_identifier_of_yojson "Catalog" _list path;
-     cosell_motion =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "CosellMotion")
-         _list path;
-     project =
-       option_of_yojson (value_for_key aws_opportunity_project_of_yojson "Project") _list path;
-     customer =
-       option_of_yojson (value_for_key aws_opportunity_customer_of_yojson "Customer") _list path;
-     related_entity_ids =
-       option_of_yojson
-         (value_for_key aws_opportunity_related_entities_of_yojson "RelatedEntityIds")
-         _list path;
-     involvement_type_change_reason =
-       option_of_yojson
-         (value_for_key involvement_type_change_reason_of_yojson "InvolvementTypeChangeReason")
-         _list path;
-     insights =
-       option_of_yojson (value_for_key aws_opportunity_insights_of_yojson "Insights") _list path;
-     opportunity_team =
-       option_of_yojson
-         (value_for_key aws_opportunity_team_members_list_of_yojson "OpportunityTeam")
-         _list path;
-     life_cycle =
-       option_of_yojson (value_for_key aws_opportunity_life_cycle_of_yojson "LifeCycle") _list path;
-     visibility = option_of_yojson (value_for_key visibility_of_yojson "Visibility") _list path;
-     involvement_type =
-       option_of_yojson
-         (value_for_key sales_involvement_type_of_yojson "InvolvementType")
-         _list path;
-     origin = option_of_yojson (value_for_key opportunity_origin_of_yojson "Origin") _list path;
-     related_opportunity_id =
-       option_of_yojson
-         (value_for_key opportunity_identifier_of_yojson "RelatedOpportunityId")
-         _list path;
-   }
-    : get_aws_opportunity_summary_response)
-
 let engagement_invitation_arn_of_yojson = string_of_yojson
 
-let create_resource_snapshot_response_of_yojson tree path =
+let create_engagement_invitation_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     revision =
-       option_of_yojson (value_for_key resource_snapshot_revision_of_yojson "Revision") _list path;
-     arn = option_of_yojson (value_for_key resource_arn_of_yojson "Arn") _list path;
+     arn = value_for_key_or ~default:"" engagement_invitation_arn_of_yojson "Arn" _list path;
+     id = value_for_key_or ~default:"" engagement_invitation_identifier_of_yojson "Id" _list path;
    }
-    : create_resource_snapshot_response)
-
-let create_resource_snapshot_job_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     arn = option_of_yojson (value_for_key resource_snapshot_job_arn_of_yojson "Arn") _list path;
-     id =
-       option_of_yojson (value_for_key resource_snapshot_job_identifier_of_yojson "Id") _list path;
-   }
-    : create_resource_snapshot_job_response)
-
-let create_opportunity_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     last_modified_date =
-       option_of_yojson (value_for_key date_time_of_yojson "LastModifiedDate") _list path;
-     partner_opportunity_identifier =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-            "PartnerOpportunityIdentifier")
-         _list path;
-     id = value_for_key_or ~default:"" opportunity_identifier_of_yojson "Id" _list path;
-   }
-    : create_opportunity_response)
+    : create_engagement_invitation_response)
 
 let create_engagement_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3255,14 +3265,6 @@ let create_engagement_response_of_yojson tree path =
      id = option_of_yojson (value_for_key engagement_identifier_of_yojson "Id") _list path;
    }
     : create_engagement_response)
-
-let create_engagement_invitation_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     arn = value_for_key_or ~default:"" engagement_invitation_arn_of_yojson "Arn" _list path;
-     id = value_for_key_or ~default:"" engagement_invitation_identifier_of_yojson "Id" _list path;
-   }
-    : create_engagement_invitation_response)
 
 let create_engagement_context_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in

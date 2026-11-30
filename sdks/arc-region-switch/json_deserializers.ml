@@ -1308,7 +1308,10 @@ let report_output_of_yojson (tree : t) path =
    | unknown -> Unknown_value unknown
     : report_output)
 
-let plan_warnings_of_yojson tree path = list_of_yojson resource_warning_of_yojson tree path
+let list_tags_for_resource_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ resource_tags = option_of_yojson (value_for_key tags_of_yojson "resourceTags") _list path }
+    : list_tags_for_resource_response)
 
 let abbreviated_plan_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1352,10 +1355,28 @@ let abbreviated_plan_of_yojson tree path =
 let plan_list_of_yojson tree path = list_of_yojson abbreviated_plan_of_yojson tree path
 let next_token_of_yojson = string_of_yojson
 
-let list_tags_for_resource_response_of_yojson tree path =
+let list_plans_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_tags = option_of_yojson (value_for_key tags_of_yojson "resourceTags") _list path }
-    : list_tags_for_resource_response)
+  ({
+     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
+     plans = option_of_yojson (value_for_key plan_list_of_yojson "plans") _list path;
+   }
+    : list_plans_response)
+
+let delete_plan_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let get_plan_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ plan = option_of_yojson (value_for_key plan_of_yojson "plan") _list path } : get_plan_response)
+
+let create_plan_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ plan = option_of_yojson (value_for_key plan_of_yojson "plan") _list path }
+    : create_plan_response)
+
+let plan_warnings_of_yojson tree path = list_of_yojson resource_warning_of_yojson tree path
 
 let list_route53_health_checks_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1378,14 +1399,6 @@ let list_route53_health_checks_in_region_response_of_yojson tree path =
          _list path;
    }
     : list_route53_health_checks_in_region_response)
-
-let list_plans_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     plans = option_of_yojson (value_for_key plan_list_of_yojson "plans") _list path;
-   }
-    : list_plans_response)
 
 let list_plans_in_region_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1565,10 +1578,6 @@ let list_plan_execution_events_response_of_yojson tree path =
    }
     : list_plan_execution_events_response)
 
-let get_plan_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ plan = option_of_yojson (value_for_key plan_of_yojson "plan") _list path } : get_plan_response)
-
 let get_plan_in_region_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ plan = option_of_yojson (value_for_key plan_of_yojson "plan") _list path }
@@ -1685,15 +1694,6 @@ let get_plan_evaluation_status_response_of_yojson tree path =
      plan_arn = value_for_key_or ~default:"" plan_arn_of_yojson "planArn" _list path;
    }
     : get_plan_evaluation_status_response)
-
-let delete_plan_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let create_plan_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ plan = option_of_yojson (value_for_key plan_of_yojson "plan") _list path }
-    : create_plan_response)
 
 let cancel_plan_execution_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in

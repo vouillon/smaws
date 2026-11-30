@@ -817,11 +817,44 @@ let start_plan_execution_request_to_yojson (x : start_plan_execution_request) =
       ("planArn", Some (plan_arn_to_yojson x.plan_arn));
     ]
 
+let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
+  assoc_to_yojson [ ("arn", Some (plan_arn_to_yojson x.arn)) ]
+
 let next_token_to_yojson = string_to_yojson
 let max_results_to_yojson = int_to_yojson
 
-let list_tags_for_resource_request_to_yojson (x : list_tags_for_resource_request) =
+let list_plans_request_to_yojson (x : list_plans_request) =
+  assoc_to_yojson
+    [
+      ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
+      ("maxResults", option_to_yojson max_results_to_yojson x.max_results);
+    ]
+
+let delete_plan_request_to_yojson (x : delete_plan_request) =
   assoc_to_yojson [ ("arn", Some (plan_arn_to_yojson x.arn)) ]
+
+let get_plan_request_to_yojson (x : get_plan_request) =
+  assoc_to_yojson [ ("arn", Some (plan_arn_to_yojson x.arn)) ]
+
+let create_plan_request_to_yojson (x : create_plan_request) =
+  assoc_to_yojson
+    [
+      ("tags", option_to_yojson tags_to_yojson x.tags);
+      ("primaryRegion", option_to_yojson region_to_yojson x.primary_region);
+      ("recoveryApproach", Some (recovery_approach_to_yojson x.recovery_approach));
+      ("regions", Some (region_list_to_yojson x.regions));
+      ("name", Some (plan_name_to_yojson x.name));
+      ("reportConfiguration", option_to_yojson report_configuration_to_yojson x.report_configuration);
+      ("triggers", option_to_yojson trigger_list_to_yojson x.triggers);
+      ("associatedAlarms", option_to_yojson associated_alarm_map_to_yojson x.associated_alarms);
+      ( "recoveryTimeObjectiveMinutes",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
+          x.recovery_time_objective_minutes );
+      ("executionRole", Some (iam_role_arn_to_yojson x.execution_role));
+      ("workflows", Some (workflow_list_to_yojson x.workflows));
+      ( "description",
+        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.description );
+    ]
 
 let list_route53_health_checks_request_to_yojson (x : list_route53_health_checks_request) =
   assoc_to_yojson
@@ -842,13 +875,6 @@ let list_route53_health_checks_in_region_request_to_yojson
       ("recordName", option_to_yojson route53_record_name_to_yojson x.record_name);
       ("hostedZoneId", option_to_yojson route53_hosted_zone_id_to_yojson x.hosted_zone_id);
       ("arn", Some (plan_arn_to_yojson x.arn));
-    ]
-
-let list_plans_request_to_yojson (x : list_plans_request) =
-  assoc_to_yojson
-    [
-      ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("maxResults", option_to_yojson max_results_to_yojson x.max_results);
     ]
 
 let list_plans_in_region_request_to_yojson (x : list_plans_in_region_request) =
@@ -898,9 +924,6 @@ let list_plan_execution_events_request_to_yojson (x : list_plan_execution_events
       ("planArn", Some (plan_arn_to_yojson x.plan_arn));
     ]
 
-let get_plan_request_to_yojson (x : get_plan_request) =
-  assoc_to_yojson [ ("arn", Some (plan_arn_to_yojson x.arn)) ]
-
 let get_plan_in_region_request_to_yojson (x : get_plan_in_region_request) =
   assoc_to_yojson [ ("arn", Some (plan_arn_to_yojson x.arn)) ]
 
@@ -923,29 +946,6 @@ let get_plan_evaluation_status_request_to_yojson (x : get_plan_evaluation_status
       ("nextToken", option_to_yojson next_token_to_yojson x.next_token);
       ("maxResults", option_to_yojson max_results_to_yojson x.max_results);
       ("planArn", Some (plan_arn_to_yojson x.plan_arn));
-    ]
-
-let delete_plan_request_to_yojson (x : delete_plan_request) =
-  assoc_to_yojson [ ("arn", Some (plan_arn_to_yojson x.arn)) ]
-
-let create_plan_request_to_yojson (x : create_plan_request) =
-  assoc_to_yojson
-    [
-      ("tags", option_to_yojson tags_to_yojson x.tags);
-      ("primaryRegion", option_to_yojson region_to_yojson x.primary_region);
-      ("recoveryApproach", Some (recovery_approach_to_yojson x.recovery_approach));
-      ("regions", Some (region_list_to_yojson x.regions));
-      ("name", Some (plan_name_to_yojson x.name));
-      ("reportConfiguration", option_to_yojson report_configuration_to_yojson x.report_configuration);
-      ("triggers", option_to_yojson trigger_list_to_yojson x.triggers);
-      ("associatedAlarms", option_to_yojson associated_alarm_map_to_yojson x.associated_alarms);
-      ( "recoveryTimeObjectiveMinutes",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.integer_to_yojson
-          x.recovery_time_objective_minutes );
-      ("executionRole", Some (iam_role_arn_to_yojson x.execution_role));
-      ("workflows", Some (workflow_list_to_yojson x.workflows));
-      ( "description",
-        option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson x.description );
     ]
 
 let cancel_plan_execution_request_to_yojson (x : cancel_plan_execution_request) =

@@ -3,12 +3,12 @@ open Types
 module Errors : sig
   type t =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
     | `InternalServerException of internal_server_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `ValidationException of validation_exception
-    | `OcuLimitExceededException of ocu_limit_exceeded_exception
-    | `ResourceNotFoundException of resource_not_found_exception ]
+    | `ConflictException of conflict_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `OcuLimitExceededException of ocu_limit_exceeded_exception ]
 
   val error_to_string : t -> string
 end
@@ -510,6 +510,37 @@ end
    https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-data-access.html \
    }Data access control for Amazon OpenSearch Serverless}."]
 
+module GetAccessPolicy : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (get_access_policy_request, get_access_policy_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_access_policy_request ->
+    (get_access_policy_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_access_policy_request ->
+    ( get_access_policy_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Returns an OpenSearch Serverless access policy. For more information, see {{: \
+   https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-data-access.html \
+   }Data access control for Amazon OpenSearch Serverless}."]
+
 module DeleteAccessPolicy : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -539,37 +570,6 @@ module DeleteAccessPolicy : sig
 end
 [@@ocaml.doc
   "Deletes an OpenSearch Serverless access policy. For more information, see {{: \
-   https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-data-access.html \
-   }Data access control for Amazon OpenSearch Serverless}."]
-
-module GetAccessPolicy : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (get_access_policy_request, get_access_policy_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_access_policy_request ->
-    (get_access_policy_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_access_policy_request ->
-    ( get_access_policy_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Returns an OpenSearch Serverless access policy. For more information, see {{: \
    https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-data-access.html \
    }Data access control for Amazon OpenSearch Serverless}."]
 
@@ -975,6 +975,34 @@ end
    https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html#serverless-semantic-enrichment \
    }About automatic semantic enrichment} in the {i OpenSearch User Guide}."]
 
+module GetIndex : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (get_index_request, get_index_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t -> get_index_request -> (get_index_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_index_request ->
+    (get_index_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc
+  "Retrieves information about an index in an OpenSearch Serverless collection, including its \
+   schema definition. The index might be configured to conduct automatic semantic enrichment \
+   ingestion and search. For more information, see {{: \
+   https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html#serverless-semantic-enrichment \
+   }About automatic semantic enrichment}."]
+
 module DeleteIndex : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1002,34 +1030,6 @@ end
   "Deletes an index from an OpenSearch Serverless collection. Be aware that the index might be \
    configured to conduct automatic semantic enrichment ingestion and search. For more information, \
    see {{: \
-   https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html#serverless-semantic-enrichment \
-   }About automatic semantic enrichment}."]
-
-module GetIndex : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation : (get_index_request, get_index_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t -> get_index_request -> (get_index_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_index_request ->
-    (get_index_response Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc
-  "Retrieves information about an index in an OpenSearch Serverless collection, including its \
-   schema definition. The index might be configured to conduct automatic semantic enrichment \
-   ingestion and search. For more information, see {{: \
    https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-manage.html#serverless-semantic-enrichment \
    }About automatic semantic enrichment}."]
 
@@ -1222,6 +1222,38 @@ end
    https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-saml.html }SAML \
    authentication for Amazon OpenSearch Serverless}."]
 
+module GetSecurityConfig : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (get_security_config_request, get_security_config_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_security_config_request ->
+    (get_security_config_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_security_config_request ->
+    ( get_security_config_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Returns information about an OpenSearch Serverless security configuration. For more \
+   information, see {{: \
+   https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-saml.html }SAML \
+   authentication for Amazon OpenSearch Serverless}."]
+
 module DeleteSecurityConfig : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1254,38 +1286,6 @@ module DeleteSecurityConfig : sig
 end
 [@@ocaml.doc
   "Deletes a security configuration for OpenSearch Serverless. For more information, see {{: \
-   https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-saml.html }SAML \
-   authentication for Amazon OpenSearch Serverless}."]
-
-module GetSecurityConfig : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (get_security_config_request, get_security_config_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_security_config_request ->
-    (get_security_config_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_security_config_request ->
-    ( get_security_config_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Returns information about an OpenSearch Serverless security configuration. For more \
-   information, see {{: \
    https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-saml.html }SAML \
    authentication for Amazon OpenSearch Serverless}."]
 
@@ -1376,38 +1376,6 @@ end
 
 [@@@ocaml.text "{2:resource-securitypolicy SecurityPolicy}"]
 
-module DeleteSecurityPolicy : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( delete_security_policy_request,
-      delete_security_policy_response,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_security_policy_request ->
-    (delete_security_policy_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_security_policy_request ->
-    ( delete_security_policy_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Deletes an OpenSearch Serverless security policy."]
-
 module GetSecurityPolicy : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1441,6 +1409,38 @@ end
    }Network access for Amazon OpenSearch Serverless} and {{: \
    https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-encryption.html \
    }Encryption at rest for Amazon OpenSearch Serverless}."]
+
+module DeleteSecurityPolicy : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( delete_security_policy_request,
+      delete_security_policy_response,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_security_policy_request ->
+    (delete_security_policy_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_security_policy_request ->
+    ( delete_security_policy_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Deletes an OpenSearch Serverless security policy."]
 
 module ListSecurityPolicies : sig
   type errors =

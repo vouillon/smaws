@@ -449,26 +449,6 @@ type nonrec vehicle_status = {
 
 type nonrec vehicle_status_list = vehicle_status list [@@ocaml.doc ""]
 
-type nonrec vehicle_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec vehicle_middleware_protocol =
-  | ROS_2 [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec vehicle_middleware_name = string [@@ocaml.doc ""]
-
-type nonrec vehicle_middleware = {
-  protocol_name : vehicle_middleware_protocol;
-      [@ocaml.doc "The protocol name of the vehicle middleware."]
-  name : vehicle_middleware_name; [@ocaml.doc "The name of the vehicle middleware."]
-}
-[@@ocaml.doc
-  "The vehicle middleware defined as a type of network interface. Examples of vehicle middleware \
-   include [ROS2] and [SOME/IP]."]
-
-type nonrec vehicle_association_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
 type nonrec validation_exception_reason =
   | OTHER [@ocaml.doc ""]
   | FIELD_VALIDATION_FAILED [@ocaml.doc ""]
@@ -501,6 +481,170 @@ type nonrec validation_exception = {
 }
 [@@ocaml.doc
   "The input fails to satisfy the constraints specified by an Amazon Web Services service."]
+
+type nonrec retry_after_seconds = int [@@ocaml.doc ""]
+
+type nonrec throttling_exception = {
+  retry_after_seconds : retry_after_seconds option;
+      [@ocaml.doc "The number of seconds to wait before retrying the command."]
+  service_code : string_ option;
+      [@ocaml.doc "The code for the service that couldn't be completed due to throttling."]
+  quota_code : string_ option;
+      [@ocaml.doc "The quota identifier of the applied throttling rules for this request."]
+  message : string_; [@ocaml.doc ""]
+}
+[@@ocaml.doc "The request couldn't be completed due to throttling."]
+
+type nonrec resource_not_found_exception = {
+  resource_type : string_; [@ocaml.doc "The type of resource that wasn't found."]
+  resource_id : string_; [@ocaml.doc "The identifier of the resource that wasn't found."]
+  message : string_; [@ocaml.doc ""]
+}
+[@@ocaml.doc "The resource wasn't found."]
+
+type nonrec internal_server_exception = {
+  retry_after_seconds : retry_after_seconds option;
+      [@ocaml.doc "The number of seconds to wait before retrying the command."]
+  message : string_; [@ocaml.doc ""]
+}
+[@@ocaml.doc "The request couldn't be completed because the server temporarily failed."]
+
+type nonrec access_denied_exception = { message : string_ [@ocaml.doc ""] }
+[@@ocaml.doc "You don't have sufficient permission to perform this action."]
+
+type nonrec list_fleets_for_vehicle_response = {
+  next_token : next_token option;
+      [@ocaml.doc
+        "The token to retrieve the next set of results, or [null] if there are no more results."]
+  fleets : fleets option; [@ocaml.doc "A list of fleet IDs that the vehicle is associated with."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_fleets_for_vehicle_request = {
+  max_results : max_results option;
+      [@ocaml.doc "The maximum number of items to return, between 1 and 100, inclusive."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "A pagination token for the next set of results.\n\n\
+        \ If the results of a search are large, only a portion of the results are returned, and a \
+         {!type-list_fleets_for_vehicle_request.next_token} pagination token is returned in the \
+         response. To retrieve the next set of results, reissue the search request and include the \
+         returned token. When all results have been returned, the response does not contain a \
+         pagination token value."]
+  vehicle_name : vehicle_name; [@ocaml.doc "The ID of the vehicle to retrieve information about."]
+}
+[@@ocaml.doc ""]
+
+type nonrec fleet_association_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec disassociate_vehicle_fleet_response = unit [@@ocaml.doc ""]
+
+type nonrec disassociate_vehicle_fleet_request = {
+  fleet_id : fleet_id; [@ocaml.doc "The unique ID of a fleet."]
+  vehicle_name : vehicle_name;
+      [@ocaml.doc "The unique ID of the vehicle to disassociate from the fleet."]
+}
+[@@ocaml.doc ""]
+
+type nonrec limit_exceeded_exception = {
+  resource_type : string_; [@ocaml.doc "The type of resource that was exceeded."]
+  resource_id : string_; [@ocaml.doc "The identifier of the resource that was exceeded."]
+  message : string_; [@ocaml.doc ""]
+}
+[@@ocaml.doc "A service quota was exceeded."]
+
+type nonrec associate_vehicle_fleet_response = unit [@@ocaml.doc ""]
+
+type nonrec associate_vehicle_fleet_request = {
+  fleet_id : fleet_id; [@ocaml.doc "The ID of a fleet."]
+  vehicle_name : vehicle_name;
+      [@ocaml.doc "The unique ID of the vehicle to associate with the fleet."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_vehicles_response = {
+  next_token : next_token option;
+      [@ocaml.doc
+        "The token to retrieve the next set of results, or [null] if there are no more results."]
+  vehicle_summaries : vehicle_summaries option;
+      [@ocaml.doc "A list of vehicles and information about them."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_response_scope =
+  | METADATA_ONLY [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec list_vehicles_request = {
+  list_response_scope : list_response_scope option;
+      [@ocaml.doc
+        "When you set the {!type-list_vehicles_request.list_response_scope} parameter to \
+         [METADATA_ONLY], the list response includes: vehicle name, Amazon Resource Name (ARN), \
+         creation time, and last modification time."]
+  max_results : list_vehicles_max_results option;
+      [@ocaml.doc "The maximum number of items to return, between 1 and 100, inclusive."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "A pagination token for the next set of results.\n\n\
+        \ If the results of a search are large, only a portion of the results are returned, and a \
+         {!type-list_vehicles_request.next_token} pagination token is returned in the response. To \
+         retrieve the next set of results, reissue the search request and include the returned \
+         token. When all results have been returned, the response does not contain a pagination \
+         token value."]
+  attribute_values : attribute_values_list option;
+      [@ocaml.doc
+        "Static information about a vehicle attribute value in string format. You can use this \
+         optional parameter in conjunction with {!type-list_vehicles_request.attribute_names} to \
+         list the vehicles containing all the {!type-list_vehicles_request.attribute_values} \
+         corresponding to the {!type-list_vehicles_request.attribute_names} filter. For example, \
+         {!type-list_vehicles_request.attribute_values} could be \"[1.3 L R2, Blue]\" and the \
+         corresponding {!type-list_vehicles_request.attribute_names} filter could be \
+         \"[Vehicle.Body.Engine.Type, Vehicle.Color]\". In this case, the API will filter vehicles \
+         with attribute name [Vehicle.Body.Engine.Type] that contains a value of [1.3 L R2] AND an \
+         attribute name [Vehicle.Color] that contains a value of \"[Blue]\". A request must \
+         contain unique values for the {!type-list_vehicles_request.attribute_names} filter and \
+         the matching number of {!type-list_vehicles_request.attribute_values} filter to return \
+         the subset of vehicles that match the attributes filter condition."]
+  attribute_names : attribute_names_list option;
+      [@ocaml.doc
+        "The fully qualified names of the attributes. You can use this optional parameter to list \
+         the vehicles containing all the attributes in the request. For example, \
+         {!type-list_vehicles_request.attribute_names} could be \"[Vehicle.Body.Engine.Type, \
+         Vehicle.Color]\" and the corresponding {!type-list_vehicles_request.attribute_values} \
+         could be \"[1.3 L R2, Blue]\" . In this case, the API will filter vehicles with an \
+         attribute name [Vehicle.Body.Engine.Type] that contains a value of [1.3 L R2] AND an \
+         attribute name [Vehicle.Color] that contains a value of \"[Blue]\". A request must \
+         contain unique values for the {!type-list_vehicles_request.attribute_names} filter and \
+         the matching number of {!type-list_vehicles_request.attribute_values} filters to return \
+         the subset of vehicles that match the attributes filter condition."]
+  model_manifest_arn : arn option;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of a vehicle model (model manifest). You can use this \
+         optional parameter to list only the vehicles created from a certain vehicle model."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_vehicle_response = {
+  arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the deleted vehicle."]
+  vehicle_name : vehicle_name; [@ocaml.doc "The ID of the deleted vehicle."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_vehicle_request = {
+  vehicle_name : vehicle_name; [@ocaml.doc "The ID of the vehicle to delete."]
+}
+[@@ocaml.doc ""]
+
+type nonrec conflict_exception = {
+  resource_type : string_;
+      [@ocaml.doc "The type of resource on which there are conflicting operations.."]
+  resource : string_; [@ocaml.doc "The resource on which there are conflicting operations."]
+  message : string_; [@ocaml.doc ""]
+}
+[@@ocaml.doc
+  "The request has conflicting operations. This can occur if you're trying to perform more than \
+   one operation on the same resource at the same time."]
 
 type nonrec update_vehicle_response = {
   arn : arn option; [@ocaml.doc "The ARN of the updated vehicle."]
@@ -535,52 +679,110 @@ type nonrec update_vehicle_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec retry_after_seconds = int [@@ocaml.doc ""]
-
-type nonrec throttling_exception = {
-  retry_after_seconds : retry_after_seconds option;
-      [@ocaml.doc "The number of seconds to wait before retrying the command."]
-  service_code : string_ option;
-      [@ocaml.doc "The code for the service that couldn't be completed due to throttling."]
-  quota_code : string_ option;
-      [@ocaml.doc "The quota identifier of the applied throttling rules for this request."]
-  message : string_; [@ocaml.doc ""]
+type nonrec get_vehicle_response = {
+  last_modification_time : timestamp option;
+      [@ocaml.doc
+        "The time the vehicle was last updated in seconds since epoch (January 1, 1970 at midnight \
+         UTC time)."]
+  creation_time : timestamp option;
+      [@ocaml.doc
+        "The time the vehicle was created in seconds since epoch (January 1, 1970 at midnight UTC \
+         time)."]
+  state_templates : state_template_associations option;
+      [@ocaml.doc "State templates associated with the vehicle."]
+  attributes : attributes_map option;
+      [@ocaml.doc
+        "Static information about a vehicle in a key-value pair. For example:\n\n\
+        \  [\"engineType\"] : [\"1.3 L R2\"]"]
+  decoder_manifest_arn : arn option;
+      [@ocaml.doc "The ARN of a decoder manifest associated with the vehicle."]
+  model_manifest_arn : arn option;
+      [@ocaml.doc "The ARN of a vehicle model (model manifest) associated with the vehicle."]
+  arn : arn option;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the vehicle to retrieve information about."]
+  vehicle_name : vehicle_name option; [@ocaml.doc "The ID of the vehicle."]
 }
-[@@ocaml.doc "The request couldn't be completed due to throttling."]
+[@@ocaml.doc ""]
 
-type nonrec resource_not_found_exception = {
-  resource_type : string_; [@ocaml.doc "The type of resource that wasn't found."]
-  resource_id : string_; [@ocaml.doc "The identifier of the resource that wasn't found."]
-  message : string_; [@ocaml.doc ""]
+type nonrec get_vehicle_request = {
+  vehicle_name : vehicle_name; [@ocaml.doc "The ID of the vehicle to retrieve information about."]
 }
-[@@ocaml.doc "The resource wasn't found."]
+[@@ocaml.doc ""]
 
-type nonrec limit_exceeded_exception = {
-  resource_type : string_; [@ocaml.doc "The type of resource that was exceeded."]
-  resource_id : string_; [@ocaml.doc "The identifier of the resource that was exceeded."]
-  message : string_; [@ocaml.doc ""]
+type nonrec create_vehicle_response = {
+  thing_arn : arn option;
+      [@ocaml.doc "The ARN of a created or validated Amazon Web Services IoT thing."]
+  arn : arn option; [@ocaml.doc "The ARN of the created vehicle."]
+  vehicle_name : vehicle_name option; [@ocaml.doc "The unique ID of the created vehicle."]
 }
-[@@ocaml.doc "A service quota was exceeded."]
+[@@ocaml.doc ""]
 
-type nonrec internal_server_exception = {
-  retry_after_seconds : retry_after_seconds option;
-      [@ocaml.doc "The number of seconds to wait before retrying the command."]
-  message : string_; [@ocaml.doc ""]
+type nonrec create_vehicle_request = {
+  state_templates : state_template_associations option;
+      [@ocaml.doc
+        "Associate state templates with the vehicle. You can monitor the last known state of the \
+         vehicle in near real time."]
+  tags : tag_list option; [@ocaml.doc "Metadata that can be used to manage the vehicle."]
+  association_behavior : vehicle_association_behavior option;
+      [@ocaml.doc
+        "An option to create a new Amazon Web Services IoT thing when creating a vehicle, or to \
+         validate an existing Amazon Web Services IoT thing as a vehicle. \n\n\
+        \ Default:"]
+  attributes : attributes_map option;
+      [@ocaml.doc
+        "Static information about a vehicle in a key-value pair. For example: [\"engineType\"] : \
+         [\"1.3 L R2\"] \n\n\
+        \ To use attributes with Campaigns or State Templates, you must include them using the \
+         request parameters [dataExtraDimensions] and/or [metadataExtraDimensions] (for state \
+         templates only) when creating your campaign/state template."]
+  decoder_manifest_arn : arn; [@ocaml.doc "The ARN of a decoder manifest."]
+  model_manifest_arn : arn; [@ocaml.doc "The Amazon Resource Name ARN of a vehicle model."]
+  vehicle_name : vehicle_name; [@ocaml.doc "The unique ID of the vehicle to create."]
 }
-[@@ocaml.doc "The request couldn't be completed because the server temporarily failed."]
+[@@ocaml.doc ""]
 
-type nonrec conflict_exception = {
-  resource_type : string_;
-      [@ocaml.doc "The type of resource on which there are conflicting operations.."]
-  resource : string_; [@ocaml.doc "The resource on which there are conflicting operations."]
-  message : string_; [@ocaml.doc ""]
+type nonrec vehicle_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec vehicle_middleware_protocol =
+  | ROS_2 [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec vehicle_middleware_name = string [@@ocaml.doc ""]
+
+type nonrec vehicle_middleware = {
+  protocol_name : vehicle_middleware_protocol;
+      [@ocaml.doc "The protocol name of the vehicle middleware."]
+  name : vehicle_middleware_name; [@ocaml.doc "The name of the vehicle middleware."]
 }
 [@@ocaml.doc
-  "The request has conflicting operations. This can occur if you're trying to perform more than \
-   one operation on the same resource at the same time."]
+  "The vehicle middleware defined as a type of network interface. Examples of vehicle middleware \
+   include [ROS2] and [SOME/IP]."]
 
-type nonrec access_denied_exception = { message : string_ [@ocaml.doc ""] }
-[@@ocaml.doc "You don't have sufficient permission to perform this action."]
+type nonrec list_vehicles_in_fleet_response = {
+  next_token : next_token option;
+      [@ocaml.doc
+        "The token to retrieve the next set of results, or [null] if there are no more results."]
+  vehicles : vehicles option; [@ocaml.doc "A list of vehicles associated with the fleet."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_vehicles_in_fleet_request = {
+  max_results : max_results option;
+      [@ocaml.doc "The maximum number of items to return, between 1 and 100, inclusive."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "A pagination token for the next set of results.\n\n\
+        \ If the results of a search are large, only a portion of the results are returned, and a \
+         {!type-list_vehicles_in_fleet_request.next_token} pagination token is returned in the \
+         response. To retrieve the next set of results, reissue the search request and include the \
+         returned token. When all results have been returned, the response does not contain a \
+         pagination token value."]
+  fleet_id : fleet_id; [@ocaml.doc "The ID of a fleet."]
+}
+[@@ocaml.doc ""]
+
+type nonrec vehicle_association_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec resource_unique_id = string [@@ocaml.doc ""]
 
@@ -1559,6 +1761,117 @@ type nonrec state_template_summary = {
 
 type nonrec state_template_summaries = state_template_summary list [@@ocaml.doc ""]
 
+type nonrec list_state_templates_response = {
+  next_token : next_token option;
+      [@ocaml.doc
+        "The token to retrieve the next set of results, or [null] if there are no more results."]
+  summaries : state_template_summaries option;
+      [@ocaml.doc "A list of information about each state template."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_state_templates_request = {
+  list_response_scope : list_response_scope option;
+      [@ocaml.doc
+        "When you set the {!type-list_state_templates_request.list_response_scope} parameter to \
+         [METADATA_ONLY], the list response includes: state template ID, Amazon Resource Name \
+         (ARN), creation time, and last modification time."]
+  max_results : max_results option;
+      [@ocaml.doc "The maximum number of items to return, between 1 and 100, inclusive."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "The token to retrieve the next set of results, or [null] if there are no more results."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_state_template_response = {
+  id : resource_unique_id option; [@ocaml.doc "The unique ID of the state template."]
+  arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the state template."]
+  name : resource_name option; [@ocaml.doc "The name of the state template."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_state_template_request = {
+  identifier : resource_identifier; [@ocaml.doc "The unique ID of the state template."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_state_template_response = {
+  id : resource_unique_id option; [@ocaml.doc "The unique ID of the state template."]
+  last_modification_time : timestamp option;
+      [@ocaml.doc
+        "The time the state template was last updated in seconds since epoch (January 1, 1970 at \
+         midnight UTC time)."]
+  creation_time : timestamp option;
+      [@ocaml.doc
+        "The time the state template was created in seconds since epoch (January 1, 1970 at \
+         midnight UTC time)."]
+  metadata_extra_dimensions : state_template_metadata_extra_dimension_node_path_list option;
+      [@ocaml.doc
+        "A list of vehicle attributes to associate with user properties of the messages published \
+         on the state template's MQTT topic.\n\n\
+        \ Default: An empty array"]
+  data_extra_dimensions : state_template_data_extra_dimension_node_path_list option;
+      [@ocaml.doc
+        "A list of vehicle attributes associated with the payload published on the state \
+         template's MQTT topic. \n\n\
+        \ Default: An empty array"]
+  state_template_properties : state_template_properties option;
+      [@ocaml.doc
+        "A list of signals from which data is collected. The state template properties contain the \
+         fully qualified names of the signals."]
+  signal_catalog_arn : arn option;
+      [@ocaml.doc "The ARN of the signal catalog associated with the state template."]
+  description : description option; [@ocaml.doc "A brief description of the state template."]
+  arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the state template."]
+  name : resource_name option; [@ocaml.doc "The name of the state template."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_state_template_request = {
+  identifier : resource_identifier; [@ocaml.doc "The unique ID of the state template."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_state_template_response = {
+  id : resource_unique_id option; [@ocaml.doc "The unique ID of the state template."]
+  arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the state template."]
+  name : resource_name option; [@ocaml.doc "The name of the state template."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_state_template_request = {
+  tags : tag_list option; [@ocaml.doc "Metadata that can be used to manage the state template."]
+  metadata_extra_dimensions : state_template_metadata_extra_dimension_node_path_list option;
+      [@ocaml.doc
+        "A list of vehicle attributes to associate with user properties of the messages published \
+         on the state template's MQTT topic. (See {{: \
+         https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/process-visualize-data.html#process-last-known-state-vehicle-data \
+         } Processing last known state vehicle data using MQTT messaging}). For example, if you \
+         add [Vehicle.Attributes.Make] and [Vehicle.Attributes.Model] attributes, Amazon Web \
+         Services IoT FleetWise will include these attributes as User Properties with the MQTT \
+         message.\n\n\
+        \ Default: An empty array"]
+  data_extra_dimensions : state_template_data_extra_dimension_node_path_list option;
+      [@ocaml.doc
+        "A list of vehicle attributes to associate with the payload published on the state \
+         template's MQTT topic. (See {{: \
+         https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/process-visualize-data.html#process-last-known-state-vehicle-data \
+         } Processing last known state vehicle data using MQTT messaging}). For example, if you \
+         add [Vehicle.Attributes.Make] and [Vehicle.Attributes.Model] attributes, Amazon Web \
+         Services IoT FleetWise will enrich the protobuf encoded payload with those attributes in \
+         the [extraDimensions] field."]
+  state_template_properties : state_template_properties;
+      [@ocaml.doc
+        "A list of signals from which data is collected. The state template properties contain the \
+         fully qualified names of the signals."]
+  signal_catalog_arn : arn;
+      [@ocaml.doc "The ARN of the signal catalog associated with the state template."]
+  description : description option; [@ocaml.doc "A brief description of the state template."]
+  name : resource_name; [@ocaml.doc "The name of the state template."]
+}
+[@@ocaml.doc ""]
+
 type nonrec state_template_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec spooling_mode =
@@ -1650,6 +1963,141 @@ type nonrec signal_fetch_information = {
    Developer Guide}."]
 
 type nonrec signal_fetch_information_list = signal_fetch_information list [@@ocaml.doc ""]
+
+type nonrec list_signal_catalog_nodes_response = {
+  next_token : next_token option;
+      [@ocaml.doc
+        "The token to retrieve the next set of results, or [null] if there are no more results."]
+  nodes : nodes option; [@ocaml.doc "A list of information about nodes."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_signal_catalog_nodes_request = {
+  signal_node_type : signal_node_type option; [@ocaml.doc "The type of node in the signal catalog."]
+  max_results : max_results option;
+      [@ocaml.doc "The maximum number of items to return, between 1 and 100, inclusive."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "A pagination token for the next set of results.\n\n\
+        \ If the results of a search are large, only a portion of the results are returned, and a \
+         {!type-list_signal_catalog_nodes_request.next_token} pagination token is returned in the \
+         response. To retrieve the next set of results, reissue the search request and include the \
+         returned token. When all results have been returned, the response does not contain a \
+         pagination token value."]
+  name : resource_name; [@ocaml.doc "The name of the signal catalog to list information about."]
+}
+[@@ocaml.doc ""]
+
+type nonrec import_signal_catalog_response = {
+  arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the imported signal catalog."]
+  name : resource_name; [@ocaml.doc "The name of the imported signal catalog."]
+}
+[@@ocaml.doc ""]
+
+type nonrec formatted_vss =
+  | VssJson of Smaws_Lib.Smithy_api.Types.string_ [@ocaml.doc "Provides the VSS in JSON format."]
+  | Unknown_value of string
+      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
+[@@ocaml.doc
+  "{{: https://www.w3.org/auto/wg/wiki/Vehicle_Signal_Specification_(VSS)/Vehicle_Data_Spec \
+   }Vehicle Signal Specification (VSS)} is a precise language used to describe and model signals \
+   in vehicle networks. The JSON file collects signal specificiations in a VSS format."]
+
+type nonrec import_signal_catalog_request = {
+  tags : tag_list option; [@ocaml.doc "Metadata that can be used to manage the signal catalog."]
+  vss : formatted_vss option;
+      [@ocaml.doc
+        "The contents of the Vehicle Signal Specification (VSS) configuration. VSS is a precise \
+         language used to describe and model signals in vehicle networks."]
+  description : description option; [@ocaml.doc "A brief description of the signal catalog."]
+  name : resource_name; [@ocaml.doc "The name of the signal catalog to import."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_signal_catalogs_response = {
+  next_token : next_token option;
+      [@ocaml.doc
+        "The token to retrieve the next set of results, or [null] if there are no more results."]
+  summaries : signal_catalog_summaries option;
+      [@ocaml.doc "A list of information about each signal catalog."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_signal_catalogs_request = {
+  max_results : max_results option;
+      [@ocaml.doc "The maximum number of items to return, between 1 and 100, inclusive."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "A pagination token for the next set of results.\n\n\
+        \ If the results of a search are large, only a portion of the results are returned, and a \
+         {!type-list_signal_catalogs_request.next_token} pagination token is returned in the \
+         response. To retrieve the next set of results, reissue the search request and include the \
+         returned token. When all results have been returned, the response does not contain a \
+         pagination token value."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_signal_catalog_response = {
+  arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the deleted signal catalog."]
+  name : resource_name; [@ocaml.doc "The name of the deleted signal catalog."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_signal_catalog_request = {
+  name : resource_name; [@ocaml.doc "The name of the signal catalog to delete."]
+}
+[@@ocaml.doc ""]
+
+type nonrec node_counts = {
+  total_properties : number option; [@ocaml.doc "The total properties for the node."]
+  total_structs : number option; [@ocaml.doc "The total structure for the node."]
+  total_actuators : number option;
+      [@ocaml.doc "The total number of nodes in a vehicle network that represent actuators."]
+  total_attributes : number option;
+      [@ocaml.doc "The total number of nodes in a vehicle network that represent attributes."]
+  total_sensors : number option;
+      [@ocaml.doc "The total number of nodes in a vehicle network that represent sensors."]
+  total_branches : number option;
+      [@ocaml.doc "The total number of nodes in a vehicle network that represent branches."]
+  total_nodes : number option; [@ocaml.doc "The total number of nodes in a vehicle network."]
+}
+[@@ocaml.doc "Information about the number of nodes and node types in a vehicle network."]
+
+type nonrec get_signal_catalog_response = {
+  last_modification_time : timestamp; [@ocaml.doc "The last time the signal catalog was modified."]
+  creation_time : timestamp;
+      [@ocaml.doc
+        "The time the signal catalog was created in seconds since epoch (January 1, 1970 at \
+         midnight UTC time)."]
+  node_counts : node_counts option;
+      [@ocaml.doc "The total number of network nodes specified in a signal catalog."]
+  description : description option; [@ocaml.doc "A brief description of the signal catalog."]
+  arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the signal catalog."]
+  name : resource_name; [@ocaml.doc "The name of the signal catalog."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_signal_catalog_request = {
+  name : resource_name; [@ocaml.doc "The name of the signal catalog to retrieve information about."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_signal_catalog_response = {
+  arn : arn; [@ocaml.doc "The ARN of the created signal catalog."]
+  name : resource_name; [@ocaml.doc "The name of the created signal catalog."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_signal_catalog_request = {
+  tags : tag_list option; [@ocaml.doc "Metadata that can be used to manage the signal catalog."]
+  nodes : nodes option;
+      [@ocaml.doc
+        "A list of information about nodes, which are a general abstraction of signals. For more \
+         information, see the API data type."]
+  description : description option; [@ocaml.doc "A brief description of the signal catalog."]
+  name : resource_name; [@ocaml.doc "The name of the signal catalog to create."]
+}
+[@@ocaml.doc ""]
 
 type nonrec signal_catalog_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
@@ -1798,21 +2246,6 @@ type nonrec put_encryption_configuration_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec node_counts = {
-  total_properties : number option; [@ocaml.doc "The total properties for the node."]
-  total_structs : number option; [@ocaml.doc "The total structure for the node."]
-  total_actuators : number option;
-      [@ocaml.doc "The total number of nodes in a vehicle network that represent actuators."]
-  total_attributes : number option;
-      [@ocaml.doc "The total number of nodes in a vehicle network that represent attributes."]
-  total_sensors : number option;
-      [@ocaml.doc "The total number of nodes in a vehicle network that represent sensors."]
-  total_branches : number option;
-      [@ocaml.doc "The total number of nodes in a vehicle network that represent branches."]
-  total_nodes : number option; [@ocaml.doc "The total number of nodes in a vehicle network."]
-}
-[@@ocaml.doc "Information about the number of nodes and node types in a vehicle network."]
-
 type nonrec network_file_blob = bytes [@@ocaml.doc ""]
 
 type nonrec network_files_list = network_file_blob list [@@ocaml.doc ""]
@@ -1861,151 +2294,7 @@ type nonrec mqtt_topic_config = {
    Web Services Region and feature availability} in the {i Amazon Web Services IoT FleetWise \
    Developer Guide}."]
 
-type nonrec model_manifest_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec list_vehicles_response = {
-  next_token : next_token option;
-      [@ocaml.doc
-        "The token to retrieve the next set of results, or [null] if there are no more results."]
-  vehicle_summaries : vehicle_summaries option;
-      [@ocaml.doc "A list of vehicles and information about them."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_response_scope =
-  | METADATA_ONLY [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec list_vehicles_request = {
-  list_response_scope : list_response_scope option;
-      [@ocaml.doc
-        "When you set the {!type-list_vehicles_request.list_response_scope} parameter to \
-         [METADATA_ONLY], the list response includes: vehicle name, Amazon Resource Name (ARN), \
-         creation time, and last modification time."]
-  max_results : list_vehicles_max_results option;
-      [@ocaml.doc "The maximum number of items to return, between 1 and 100, inclusive."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "A pagination token for the next set of results.\n\n\
-        \ If the results of a search are large, only a portion of the results are returned, and a \
-         {!type-list_vehicles_request.next_token} pagination token is returned in the response. To \
-         retrieve the next set of results, reissue the search request and include the returned \
-         token. When all results have been returned, the response does not contain a pagination \
-         token value."]
-  attribute_values : attribute_values_list option;
-      [@ocaml.doc
-        "Static information about a vehicle attribute value in string format. You can use this \
-         optional parameter in conjunction with {!type-list_vehicles_request.attribute_names} to \
-         list the vehicles containing all the {!type-list_vehicles_request.attribute_values} \
-         corresponding to the {!type-list_vehicles_request.attribute_names} filter. For example, \
-         {!type-list_vehicles_request.attribute_values} could be \"[1.3 L R2, Blue]\" and the \
-         corresponding {!type-list_vehicles_request.attribute_names} filter could be \
-         \"[Vehicle.Body.Engine.Type, Vehicle.Color]\". In this case, the API will filter vehicles \
-         with attribute name [Vehicle.Body.Engine.Type] that contains a value of [1.3 L R2] AND an \
-         attribute name [Vehicle.Color] that contains a value of \"[Blue]\". A request must \
-         contain unique values for the {!type-list_vehicles_request.attribute_names} filter and \
-         the matching number of {!type-list_vehicles_request.attribute_values} filter to return \
-         the subset of vehicles that match the attributes filter condition."]
-  attribute_names : attribute_names_list option;
-      [@ocaml.doc
-        "The fully qualified names of the attributes. You can use this optional parameter to list \
-         the vehicles containing all the attributes in the request. For example, \
-         {!type-list_vehicles_request.attribute_names} could be \"[Vehicle.Body.Engine.Type, \
-         Vehicle.Color]\" and the corresponding {!type-list_vehicles_request.attribute_values} \
-         could be \"[1.3 L R2, Blue]\" . In this case, the API will filter vehicles with an \
-         attribute name [Vehicle.Body.Engine.Type] that contains a value of [1.3 L R2] AND an \
-         attribute name [Vehicle.Color] that contains a value of \"[Blue]\". A request must \
-         contain unique values for the {!type-list_vehicles_request.attribute_names} filter and \
-         the matching number of {!type-list_vehicles_request.attribute_values} filters to return \
-         the subset of vehicles that match the attributes filter condition."]
-  model_manifest_arn : arn option;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of a vehicle model (model manifest). You can use this \
-         optional parameter to list only the vehicles created from a certain vehicle model."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_vehicles_in_fleet_response = {
-  next_token : next_token option;
-      [@ocaml.doc
-        "The token to retrieve the next set of results, or [null] if there are no more results."]
-  vehicles : vehicles option; [@ocaml.doc "A list of vehicles associated with the fleet."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_vehicles_in_fleet_request = {
-  max_results : max_results option;
-      [@ocaml.doc "The maximum number of items to return, between 1 and 100, inclusive."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "A pagination token for the next set of results.\n\n\
-        \ If the results of a search are large, only a portion of the results are returned, and a \
-         {!type-list_vehicles_in_fleet_request.next_token} pagination token is returned in the \
-         response. To retrieve the next set of results, reissue the search request and include the \
-         returned token. When all results have been returned, the response does not contain a \
-         pagination token value."]
-  fleet_id : fleet_id; [@ocaml.doc "The ID of a fleet."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_tags_for_resource_response = {
-  tags : tag_list option; [@ocaml.doc "The list of tags assigned to the resource."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_tags_for_resource_request = {
-  resource_ar_n : amazon_resource_name; [@ocaml.doc "The ARN of the resource."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_state_templates_response = {
-  next_token : next_token option;
-      [@ocaml.doc
-        "The token to retrieve the next set of results, or [null] if there are no more results."]
-  summaries : state_template_summaries option;
-      [@ocaml.doc "A list of information about each state template."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_state_templates_request = {
-  list_response_scope : list_response_scope option;
-      [@ocaml.doc
-        "When you set the {!type-list_state_templates_request.list_response_scope} parameter to \
-         [METADATA_ONLY], the list response includes: state template ID, Amazon Resource Name \
-         (ARN), creation time, and last modification time."]
-  max_results : max_results option;
-      [@ocaml.doc "The maximum number of items to return, between 1 and 100, inclusive."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "The token to retrieve the next set of results, or [null] if there are no more results."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_signal_catalogs_response = {
-  next_token : next_token option;
-      [@ocaml.doc
-        "The token to retrieve the next set of results, or [null] if there are no more results."]
-  summaries : signal_catalog_summaries option;
-      [@ocaml.doc "A list of information about each signal catalog."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_signal_catalogs_request = {
-  max_results : max_results option;
-      [@ocaml.doc "The maximum number of items to return, between 1 and 100, inclusive."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "A pagination token for the next set of results.\n\n\
-        \ If the results of a search are large, only a portion of the results are returned, and a \
-         {!type-list_signal_catalogs_request.next_token} pagination token is returned in the \
-         response. To retrieve the next set of results, reissue the search request and include the \
-         returned token. When all results have been returned, the response does not contain a \
-         pagination token value."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_signal_catalog_nodes_response = {
+type nonrec list_model_manifest_nodes_response = {
   next_token : next_token option;
       [@ocaml.doc
         "The token to retrieve the next set of results, or [null] if there are no more results."]
@@ -2013,19 +2302,18 @@ type nonrec list_signal_catalog_nodes_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec list_signal_catalog_nodes_request = {
-  signal_node_type : signal_node_type option; [@ocaml.doc "The type of node in the signal catalog."]
+type nonrec list_model_manifest_nodes_request = {
   max_results : max_results option;
       [@ocaml.doc "The maximum number of items to return, between 1 and 100, inclusive."]
   next_token : next_token option;
       [@ocaml.doc
         "A pagination token for the next set of results.\n\n\
         \ If the results of a search are large, only a portion of the results are returned, and a \
-         {!type-list_signal_catalog_nodes_request.next_token} pagination token is returned in the \
+         {!type-list_model_manifest_nodes_request.next_token} pagination token is returned in the \
          response. To retrieve the next set of results, reissue the search request and include the \
          returned token. When all results have been returned, the response does not contain a \
          pagination token value."]
-  name : resource_name; [@ocaml.doc "The name of the signal catalog to list information about."]
+  name : resource_name; [@ocaml.doc "The name of the vehicle model to list information about."]
 }
 [@@ocaml.doc ""]
 
@@ -2061,26 +2349,65 @@ type nonrec list_model_manifests_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec list_model_manifest_nodes_response = {
-  next_token : next_token option;
-      [@ocaml.doc
-        "The token to retrieve the next set of results, or [null] if there are no more results."]
-  nodes : nodes option; [@ocaml.doc "A list of information about nodes."]
+type nonrec delete_model_manifest_response = {
+  arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the deleted model manifest."]
+  name : resource_name; [@ocaml.doc "The name of the deleted model manifest."]
 }
 [@@ocaml.doc ""]
 
-type nonrec list_model_manifest_nodes_request = {
-  max_results : max_results option;
-      [@ocaml.doc "The maximum number of items to return, between 1 and 100, inclusive."]
-  next_token : next_token option;
+type nonrec delete_model_manifest_request = {
+  name : resource_name; [@ocaml.doc "The name of the model manifest to delete."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_model_manifest_response = {
+  last_modification_time : timestamp; [@ocaml.doc "The last time the vehicle model was modified."]
+  creation_time : timestamp;
       [@ocaml.doc
-        "A pagination token for the next set of results.\n\n\
-        \ If the results of a search are large, only a portion of the results are returned, and a \
-         {!type-list_model_manifest_nodes_request.next_token} pagination token is returned in the \
-         response. To retrieve the next set of results, reissue the search request and include the \
-         returned token. When all results have been returned, the response does not contain a \
-         pagination token value."]
-  name : resource_name; [@ocaml.doc "The name of the vehicle model to list information about."]
+        "The time the vehicle model was created, in seconds since epoch (January 1, 1970 at \
+         midnight UTC time)."]
+  status : manifest_status option;
+      [@ocaml.doc
+        "The state of the vehicle model. If the status is [ACTIVE], the vehicle model can't be \
+         edited. You can edit the vehicle model if the status is marked [DRAFT]."]
+  signal_catalog_arn : arn option;
+      [@ocaml.doc "The ARN of the signal catalog associated with the vehicle model."]
+  description : description option; [@ocaml.doc "A brief description of the vehicle model."]
+  arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the vehicle model."]
+  name : resource_name; [@ocaml.doc "The name of the vehicle model."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_model_manifest_request = {
+  name : resource_name; [@ocaml.doc "The name of the vehicle model to retrieve information about."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_model_manifest_response = {
+  arn : arn; [@ocaml.doc "The ARN of the created vehicle model."]
+  name : resource_name; [@ocaml.doc "The name of the created vehicle model."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_model_manifest_request = {
+  tags : tag_list option; [@ocaml.doc "Metadata that can be used to manage the vehicle model."]
+  signal_catalog_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of a signal catalog."]
+  nodes : list_of_strings;
+      [@ocaml.doc "A list of nodes, which are a general abstraction of signals."]
+  description : description option; [@ocaml.doc "A brief description of the vehicle model."]
+  name : resource_name; [@ocaml.doc "The name of the vehicle model to create."]
+}
+[@@ocaml.doc ""]
+
+type nonrec model_manifest_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec list_tags_for_resource_response = {
+  tags : tag_list option; [@ocaml.doc "The list of tags assigned to the resource."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_tags_for_resource_request = {
+  resource_ar_n : amazon_resource_name; [@ocaml.doc "The ARN of the resource."]
 }
 [@@ocaml.doc ""]
 
@@ -2108,29 +2435,6 @@ type nonrec list_fleets_request = {
          retrieve the next set of results, reissue the search request and include the returned \
          token. When all results have been returned, the response does not contain a pagination \
          token value."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_fleets_for_vehicle_response = {
-  next_token : next_token option;
-      [@ocaml.doc
-        "The token to retrieve the next set of results, or [null] if there are no more results."]
-  fleets : fleets option; [@ocaml.doc "A list of fleet IDs that the vehicle is associated with."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_fleets_for_vehicle_request = {
-  max_results : max_results option;
-      [@ocaml.doc "The maximum number of items to return, between 1 and 100, inclusive."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "A pagination token for the next set of results.\n\n\
-        \ If the results of a search are large, only a portion of the results are returned, and a \
-         {!type-list_fleets_for_vehicle_request.next_token} pagination token is returned in the \
-         response. To retrieve the next set of results, reissue the search request and include the \
-         returned token. When all results have been returned, the response does not contain a \
-         pagination token value."]
-  vehicle_name : vehicle_name; [@ocaml.doc "The ID of the vehicle to retrieve information about."]
 }
 [@@ocaml.doc ""]
 
@@ -2247,294 +2551,14 @@ type nonrec list_campaigns_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec get_vehicle_status_response = {
-  next_token : next_token option;
-      [@ocaml.doc
-        "The token to retrieve the next set of results, or [null] if there are no more results."]
-  campaigns : vehicle_status_list option;
-      [@ocaml.doc "Lists information about the state of the vehicle with deployed campaigns."]
+type nonrec delete_fleet_response = {
+  arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the deleted fleet."]
+  id : fleet_id option; [@ocaml.doc "The ID of the deleted fleet."]
 }
 [@@ocaml.doc ""]
 
-type nonrec get_vehicle_status_request = {
-  vehicle_name : vehicle_name; [@ocaml.doc "The ID of the vehicle to retrieve information about."]
-  max_results : max_results option;
-      [@ocaml.doc
-        "The maximum number of items to return, between 1 and 100, inclusive. This parameter is \
-         only supported for resources of type [CAMPAIGN]."]
-  next_token : next_token option;
-      [@ocaml.doc
-        "A pagination token for the next set of results.\n\n\
-        \ If the results of a search are large, only a portion of the results are returned, and a \
-         {!type-get_vehicle_status_request.next_token} pagination token is returned in the \
-         response. To retrieve the next set of results, reissue the search request and include the \
-         returned token. When all results have been returned, the response does not contain a \
-         pagination token value. This parameter is only supported for resources of type \
-         [CAMPAIGN]."]
-}
-[@@ocaml.doc ""]
-
-type nonrec iam_registration_response = {
-  error_message : error_message option;
-      [@ocaml.doc "A message associated with a registration error."]
-  registration_status : registration_status;
-      [@ocaml.doc
-        "The status of registering your IAM resource. The status can be one of \
-         [REGISTRATION_SUCCESS], [REGISTRATION_PENDING], [REGISTRATION_FAILURE]."]
-  role_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the IAM role to register."]
-}
-[@@ocaml.doc
-  "Information about registering an Identity and Access Management (IAM) resource so Amazon Web \
-   Services IoT FleetWise edge agent software can transfer your vehicle data to Amazon Timestream."]
-
-type nonrec get_register_account_status_response = {
-  last_modification_time : timestamp;
-      [@ocaml.doc
-        "The time this registration was last updated, in seconds since epoch (January 1, 1970 at \
-         midnight UTC time)."]
-  creation_time : timestamp;
-      [@ocaml.doc
-        "The time the account was registered, in seconds since epoch (January 1, 1970 at midnight \
-         UTC time)."]
-  iam_registration_response : iam_registration_response;
-      [@ocaml.doc "Information about the registered IAM resources or errors, if any."]
-  timestream_registration_response : timestream_registration_response option;
-      [@ocaml.doc "Information about the registered Amazon Timestream resources or errors, if any."]
-  account_status : registration_status;
-      [@ocaml.doc
-        "The status of registering your account and resources. The status can be one of:\n\n\
-        \ \n\
-         {ul {- [REGISTRATION_SUCCESS] - The Amazon Web Services resource is successfully \
-         registered.} {- [REGISTRATION_PENDING] - Amazon Web Services IoT FleetWise is processing \
-         the registration request. This process takes approximately five minutes to complete.} {- \
-         [REGISTRATION_FAILURE] - Amazon Web Services IoT FleetWise can't register the AWS \
-         resource. Try again later.}}"]
-  customer_account_id : customer_account_id;
-      [@ocaml.doc "The unique ID of the Amazon Web Services account, provided at account creation."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_register_account_status_request = unit [@@ocaml.doc ""]
-
-type nonrec get_logging_options_response = {
-  cloud_watch_log_delivery : cloud_watch_log_delivery_options;
-      [@ocaml.doc "Returns information about log delivery to Amazon CloudWatch Logs."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_logging_options_request = unit [@@ocaml.doc ""]
-
-type nonrec get_encryption_configuration_response = {
-  last_modification_time : timestamp option;
-      [@ocaml.doc
-        "The time when encryption was last updated in seconds since epoch (January 1, 1970 at \
-         midnight UTC time)."]
-  creation_time : timestamp option;
-      [@ocaml.doc
-        "The time when encryption was configured in seconds since epoch (January 1, 1970 at \
-         midnight UTC time)."]
-  error_message : error_message option;
-      [@ocaml.doc
-        "The error message that describes why encryption settings couldn't be configured, if \
-         applicable."]
-  encryption_type : encryption_type;
-      [@ocaml.doc
-        "The type of encryption. Set to [KMS_BASED_ENCRYPTION] to use a KMS key that you own and \
-         manage. Set to [FLEETWISE_DEFAULT_ENCRYPTION] to use an Amazon Web Services managed key \
-         that is owned by the Amazon Web Services IoT FleetWise service account."]
-  encryption_status : encryption_status; [@ocaml.doc "The encryption status."]
-  kms_key_id : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc "The ID of the KMS key that is used for encryption."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_encryption_configuration_request = unit [@@ocaml.doc ""]
-
-type nonrec batch_update_vehicle_response = {
-  errors : update_vehicle_errors option;
-      [@ocaml.doc
-        "A list of information about errors returned while updating a batch of vehicles, or, if \
-         there aren't any errors, an empty list."]
-  vehicles : update_vehicle_response_items option;
-      [@ocaml.doc
-        "A list of information about the batch of updated vehicles. \n\n\
-        \  This list contains only unique IDs for the vehicles that were updated."]
-}
-[@@ocaml.doc ""]
-
-type nonrec batch_update_vehicle_request = {
-  vehicles : update_vehicle_request_items;
-      [@ocaml.doc
-        "A list of information about the vehicles to update. For more information, see the API \
-         data type."]
-}
-[@@ocaml.doc ""]
-
-type nonrec batch_create_vehicle_response = {
-  errors : create_vehicle_errors option;
-      [@ocaml.doc
-        "A list of information about creation errors, or an empty list if there aren't any errors."]
-  vehicles : create_vehicle_responses option;
-      [@ocaml.doc
-        "A list of information about a batch of created vehicles. For more information, see the \
-         API data type."]
-}
-[@@ocaml.doc ""]
-
-type nonrec batch_create_vehicle_request = {
-  vehicles : create_vehicle_request_items;
-      [@ocaml.doc
-        "A list of information about each vehicle to create. For more information, see the API \
-         data type."]
-}
-[@@ocaml.doc ""]
-
-type nonrec import_signal_catalog_response = {
-  arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the imported signal catalog."]
-  name : resource_name; [@ocaml.doc "The name of the imported signal catalog."]
-}
-[@@ocaml.doc ""]
-
-type nonrec formatted_vss =
-  | VssJson of Smaws_Lib.Smithy_api.Types.string_ [@ocaml.doc "Provides the VSS in JSON format."]
-  | Unknown_value of string
-      [@ocaml.doc "A member this version of the SDK doesn't know: its name (the value is skipped)."]
-[@@ocaml.doc
-  "{{: https://www.w3.org/auto/wg/wiki/Vehicle_Signal_Specification_(VSS)/Vehicle_Data_Spec \
-   }Vehicle Signal Specification (VSS)} is a precise language used to describe and model signals \
-   in vehicle networks. The JSON file collects signal specificiations in a VSS format."]
-
-type nonrec import_signal_catalog_request = {
-  tags : tag_list option; [@ocaml.doc "Metadata that can be used to manage the signal catalog."]
-  vss : formatted_vss option;
-      [@ocaml.doc
-        "The contents of the Vehicle Signal Specification (VSS) configuration. VSS is a precise \
-         language used to describe and model signals in vehicle networks."]
-  description : description option; [@ocaml.doc "A brief description of the signal catalog."]
-  name : resource_name; [@ocaml.doc "The name of the signal catalog to import."]
-}
-[@@ocaml.doc ""]
-
-type nonrec import_decoder_manifest_response = {
-  arn : arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the decoder manifest that was imported."]
-  name : resource_name; [@ocaml.doc "The name of the imported decoder manifest."]
-}
-[@@ocaml.doc ""]
-
-type nonrec import_decoder_manifest_request = {
-  network_file_definitions : network_file_definitions;
-      [@ocaml.doc "The file to load into an Amazon Web Services account."]
-  name : resource_name; [@ocaml.doc "The name of the decoder manifest to import."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_vehicle_response = {
-  last_modification_time : timestamp option;
-      [@ocaml.doc
-        "The time the vehicle was last updated in seconds since epoch (January 1, 1970 at midnight \
-         UTC time)."]
-  creation_time : timestamp option;
-      [@ocaml.doc
-        "The time the vehicle was created in seconds since epoch (January 1, 1970 at midnight UTC \
-         time)."]
-  state_templates : state_template_associations option;
-      [@ocaml.doc "State templates associated with the vehicle."]
-  attributes : attributes_map option;
-      [@ocaml.doc
-        "Static information about a vehicle in a key-value pair. For example:\n\n\
-        \  [\"engineType\"] : [\"1.3 L R2\"]"]
-  decoder_manifest_arn : arn option;
-      [@ocaml.doc "The ARN of a decoder manifest associated with the vehicle."]
-  model_manifest_arn : arn option;
-      [@ocaml.doc "The ARN of a vehicle model (model manifest) associated with the vehicle."]
-  arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the vehicle to retrieve information about."]
-  vehicle_name : vehicle_name option; [@ocaml.doc "The ID of the vehicle."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_vehicle_request = {
-  vehicle_name : vehicle_name; [@ocaml.doc "The ID of the vehicle to retrieve information about."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_state_template_response = {
-  id : resource_unique_id option; [@ocaml.doc "The unique ID of the state template."]
-  last_modification_time : timestamp option;
-      [@ocaml.doc
-        "The time the state template was last updated in seconds since epoch (January 1, 1970 at \
-         midnight UTC time)."]
-  creation_time : timestamp option;
-      [@ocaml.doc
-        "The time the state template was created in seconds since epoch (January 1, 1970 at \
-         midnight UTC time)."]
-  metadata_extra_dimensions : state_template_metadata_extra_dimension_node_path_list option;
-      [@ocaml.doc
-        "A list of vehicle attributes to associate with user properties of the messages published \
-         on the state template's MQTT topic.\n\n\
-        \ Default: An empty array"]
-  data_extra_dimensions : state_template_data_extra_dimension_node_path_list option;
-      [@ocaml.doc
-        "A list of vehicle attributes associated with the payload published on the state \
-         template's MQTT topic. \n\n\
-        \ Default: An empty array"]
-  state_template_properties : state_template_properties option;
-      [@ocaml.doc
-        "A list of signals from which data is collected. The state template properties contain the \
-         fully qualified names of the signals."]
-  signal_catalog_arn : arn option;
-      [@ocaml.doc "The ARN of the signal catalog associated with the state template."]
-  description : description option; [@ocaml.doc "A brief description of the state template."]
-  arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the state template."]
-  name : resource_name option; [@ocaml.doc "The name of the state template."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_state_template_request = {
-  identifier : resource_identifier; [@ocaml.doc "The unique ID of the state template."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_signal_catalog_response = {
-  last_modification_time : timestamp; [@ocaml.doc "The last time the signal catalog was modified."]
-  creation_time : timestamp;
-      [@ocaml.doc
-        "The time the signal catalog was created in seconds since epoch (January 1, 1970 at \
-         midnight UTC time)."]
-  node_counts : node_counts option;
-      [@ocaml.doc "The total number of network nodes specified in a signal catalog."]
-  description : description option; [@ocaml.doc "A brief description of the signal catalog."]
-  arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the signal catalog."]
-  name : resource_name; [@ocaml.doc "The name of the signal catalog."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_signal_catalog_request = {
-  name : resource_name; [@ocaml.doc "The name of the signal catalog to retrieve information about."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_model_manifest_response = {
-  last_modification_time : timestamp; [@ocaml.doc "The last time the vehicle model was modified."]
-  creation_time : timestamp;
-      [@ocaml.doc
-        "The time the vehicle model was created, in seconds since epoch (January 1, 1970 at \
-         midnight UTC time)."]
-  status : manifest_status option;
-      [@ocaml.doc
-        "The state of the vehicle model. If the status is [ACTIVE], the vehicle model can't be \
-         edited. You can edit the vehicle model if the status is marked [DRAFT]."]
-  signal_catalog_arn : arn option;
-      [@ocaml.doc "The ARN of the signal catalog associated with the vehicle model."]
-  description : description option; [@ocaml.doc "A brief description of the vehicle model."]
-  arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the vehicle model."]
-  name : resource_name; [@ocaml.doc "The name of the vehicle model."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_model_manifest_request = {
-  name : resource_name; [@ocaml.doc "The name of the vehicle model to retrieve information about."]
+type nonrec delete_fleet_request = {
+  fleet_id : fleet_id; [@ocaml.doc "The ID of the fleet to delete."]
 }
 [@@ocaml.doc ""]
 
@@ -2556,6 +2580,47 @@ type nonrec get_fleet_response = {
 
 type nonrec get_fleet_request = {
   fleet_id : fleet_id; [@ocaml.doc "The ID of the fleet to retrieve information about."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_fleet_response = {
+  arn : arn; [@ocaml.doc "The ARN of the created fleet."]
+  id : fleet_id; [@ocaml.doc "The ID of the created fleet."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_fleet_request = {
+  tags : tag_list option; [@ocaml.doc "Metadata that can be used to manage the fleet."]
+  signal_catalog_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of a signal catalog."]
+  description : description option; [@ocaml.doc "A brief description of the fleet to create."]
+  fleet_id : fleet_id; [@ocaml.doc "The unique ID of the fleet to create."]
+}
+[@@ocaml.doc ""]
+
+type nonrec fleet_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec import_decoder_manifest_response = {
+  arn : arn;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the decoder manifest that was imported."]
+  name : resource_name; [@ocaml.doc "The name of the imported decoder manifest."]
+}
+[@@ocaml.doc ""]
+
+type nonrec import_decoder_manifest_request = {
+  network_file_definitions : network_file_definitions;
+      [@ocaml.doc "The file to load into an Amazon Web Services account."]
+  name : resource_name; [@ocaml.doc "The name of the decoder manifest to import."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_decoder_manifest_response = {
+  arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the deleted decoder manifest."]
+  name : resource_name; [@ocaml.doc "The name of the deleted decoder manifest."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_decoder_manifest_request = {
+  name : resource_name; [@ocaml.doc "The name of the decoder manifest to delete."]
 }
 [@@ocaml.doc ""]
 
@@ -2588,6 +2653,50 @@ type nonrec get_decoder_manifest_response = {
 type nonrec get_decoder_manifest_request = {
   name : resource_name;
       [@ocaml.doc "The name of the decoder manifest to retrieve information about."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_decoder_manifest_response = {
+  arn : arn; [@ocaml.doc "The ARN of the created decoder manifest."]
+  name : resource_name; [@ocaml.doc "The name of the created decoder manifest."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_decoder_manifest_request = {
+  tags : tag_list option; [@ocaml.doc "Metadata that can be used to manage the decoder manifest."]
+  default_for_unmapped_signals : default_for_unmapped_signals_type option;
+      [@ocaml.doc
+        "Use default decoders for all unmapped signals in the model. You don't need to provide any \
+         detailed decoding information.\n\n\
+        \  Access to certain Amazon Web Services IoT FleetWise features is currently gated. For \
+         more information, see {{: \
+         https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html \
+         }Amazon Web Services Region and feature availability} in the {i Amazon Web Services IoT \
+         FleetWise Developer Guide}."]
+  network_interfaces : network_interfaces option;
+      [@ocaml.doc "A list of information about available network interfaces."]
+  signal_decoders : signal_decoders option;
+      [@ocaml.doc "A list of information about signal decoders."]
+  model_manifest_arn : arn;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the vehicle model (model manifest)."]
+  description : description option; [@ocaml.doc "A brief description of the decoder manifest."]
+  name : resource_name; [@ocaml.doc "The unique name of the decoder manifest to create."]
+}
+[@@ocaml.doc ""]
+
+type nonrec decoder_manifest_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec delete_campaign_response = {
+  arn : campaign_arn option;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the deleted campaign.\n\n\
+        \  The ARN isn\226\128\153t returned if a campaign doesn\226\128\153t exist."]
+  name : campaign_name option; [@ocaml.doc "The name of the deleted campaign."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_campaign_request = {
+  name : campaign_name; [@ocaml.doc "The name of the campaign to delete."]
 }
 [@@ocaml.doc ""]
 
@@ -2796,248 +2905,6 @@ type nonrec get_campaign_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec fleet_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec fleet_association_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec disassociate_vehicle_fleet_response = unit [@@ocaml.doc ""]
-
-type nonrec disassociate_vehicle_fleet_request = {
-  fleet_id : fleet_id; [@ocaml.doc "The unique ID of a fleet."]
-  vehicle_name : vehicle_name;
-      [@ocaml.doc "The unique ID of the vehicle to disassociate from the fleet."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_vehicle_response = {
-  arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the deleted vehicle."]
-  vehicle_name : vehicle_name; [@ocaml.doc "The ID of the deleted vehicle."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_vehicle_request = {
-  vehicle_name : vehicle_name; [@ocaml.doc "The ID of the vehicle to delete."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_state_template_response = {
-  id : resource_unique_id option; [@ocaml.doc "The unique ID of the state template."]
-  arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the state template."]
-  name : resource_name option; [@ocaml.doc "The name of the state template."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_state_template_request = {
-  identifier : resource_identifier; [@ocaml.doc "The unique ID of the state template."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_signal_catalog_response = {
-  arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the deleted signal catalog."]
-  name : resource_name; [@ocaml.doc "The name of the deleted signal catalog."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_signal_catalog_request = {
-  name : resource_name; [@ocaml.doc "The name of the signal catalog to delete."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_model_manifest_response = {
-  arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the deleted model manifest."]
-  name : resource_name; [@ocaml.doc "The name of the deleted model manifest."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_model_manifest_request = {
-  name : resource_name; [@ocaml.doc "The name of the model manifest to delete."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_fleet_response = {
-  arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the deleted fleet."]
-  id : fleet_id option; [@ocaml.doc "The ID of the deleted fleet."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_fleet_request = {
-  fleet_id : fleet_id; [@ocaml.doc "The ID of the fleet to delete."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_decoder_manifest_response = {
-  arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the deleted decoder manifest."]
-  name : resource_name; [@ocaml.doc "The name of the deleted decoder manifest."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_decoder_manifest_request = {
-  name : resource_name; [@ocaml.doc "The name of the decoder manifest to delete."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_campaign_response = {
-  arn : campaign_arn option;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the deleted campaign.\n\n\
-        \  The ARN isn\226\128\153t returned if a campaign doesn\226\128\153t exist."]
-  name : campaign_name option; [@ocaml.doc "The name of the deleted campaign."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_campaign_request = {
-  name : campaign_name; [@ocaml.doc "The name of the campaign to delete."]
-}
-[@@ocaml.doc ""]
-
-type nonrec decoder_manifest_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec create_vehicle_response = {
-  thing_arn : arn option;
-      [@ocaml.doc "The ARN of a created or validated Amazon Web Services IoT thing."]
-  arn : arn option; [@ocaml.doc "The ARN of the created vehicle."]
-  vehicle_name : vehicle_name option; [@ocaml.doc "The unique ID of the created vehicle."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_vehicle_request = {
-  state_templates : state_template_associations option;
-      [@ocaml.doc
-        "Associate state templates with the vehicle. You can monitor the last known state of the \
-         vehicle in near real time."]
-  tags : tag_list option; [@ocaml.doc "Metadata that can be used to manage the vehicle."]
-  association_behavior : vehicle_association_behavior option;
-      [@ocaml.doc
-        "An option to create a new Amazon Web Services IoT thing when creating a vehicle, or to \
-         validate an existing Amazon Web Services IoT thing as a vehicle. \n\n\
-        \ Default:"]
-  attributes : attributes_map option;
-      [@ocaml.doc
-        "Static information about a vehicle in a key-value pair. For example: [\"engineType\"] : \
-         [\"1.3 L R2\"] \n\n\
-        \ To use attributes with Campaigns or State Templates, you must include them using the \
-         request parameters [dataExtraDimensions] and/or [metadataExtraDimensions] (for state \
-         templates only) when creating your campaign/state template."]
-  decoder_manifest_arn : arn; [@ocaml.doc "The ARN of a decoder manifest."]
-  model_manifest_arn : arn; [@ocaml.doc "The Amazon Resource Name ARN of a vehicle model."]
-  vehicle_name : vehicle_name; [@ocaml.doc "The unique ID of the vehicle to create."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_state_template_response = {
-  id : resource_unique_id option; [@ocaml.doc "The unique ID of the state template."]
-  arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the state template."]
-  name : resource_name option; [@ocaml.doc "The name of the state template."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_state_template_request = {
-  tags : tag_list option; [@ocaml.doc "Metadata that can be used to manage the state template."]
-  metadata_extra_dimensions : state_template_metadata_extra_dimension_node_path_list option;
-      [@ocaml.doc
-        "A list of vehicle attributes to associate with user properties of the messages published \
-         on the state template's MQTT topic. (See {{: \
-         https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/process-visualize-data.html#process-last-known-state-vehicle-data \
-         } Processing last known state vehicle data using MQTT messaging}). For example, if you \
-         add [Vehicle.Attributes.Make] and [Vehicle.Attributes.Model] attributes, Amazon Web \
-         Services IoT FleetWise will include these attributes as User Properties with the MQTT \
-         message.\n\n\
-        \ Default: An empty array"]
-  data_extra_dimensions : state_template_data_extra_dimension_node_path_list option;
-      [@ocaml.doc
-        "A list of vehicle attributes to associate with the payload published on the state \
-         template's MQTT topic. (See {{: \
-         https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/process-visualize-data.html#process-last-known-state-vehicle-data \
-         } Processing last known state vehicle data using MQTT messaging}). For example, if you \
-         add [Vehicle.Attributes.Make] and [Vehicle.Attributes.Model] attributes, Amazon Web \
-         Services IoT FleetWise will enrich the protobuf encoded payload with those attributes in \
-         the [extraDimensions] field."]
-  state_template_properties : state_template_properties;
-      [@ocaml.doc
-        "A list of signals from which data is collected. The state template properties contain the \
-         fully qualified names of the signals."]
-  signal_catalog_arn : arn;
-      [@ocaml.doc "The ARN of the signal catalog associated with the state template."]
-  description : description option; [@ocaml.doc "A brief description of the state template."]
-  name : resource_name; [@ocaml.doc "The name of the state template."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_signal_catalog_response = {
-  arn : arn; [@ocaml.doc "The ARN of the created signal catalog."]
-  name : resource_name; [@ocaml.doc "The name of the created signal catalog."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_signal_catalog_request = {
-  tags : tag_list option; [@ocaml.doc "Metadata that can be used to manage the signal catalog."]
-  nodes : nodes option;
-      [@ocaml.doc
-        "A list of information about nodes, which are a general abstraction of signals. For more \
-         information, see the API data type."]
-  description : description option; [@ocaml.doc "A brief description of the signal catalog."]
-  name : resource_name; [@ocaml.doc "The name of the signal catalog to create."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_model_manifest_response = {
-  arn : arn; [@ocaml.doc "The ARN of the created vehicle model."]
-  name : resource_name; [@ocaml.doc "The name of the created vehicle model."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_model_manifest_request = {
-  tags : tag_list option; [@ocaml.doc "Metadata that can be used to manage the vehicle model."]
-  signal_catalog_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of a signal catalog."]
-  nodes : list_of_strings;
-      [@ocaml.doc "A list of nodes, which are a general abstraction of signals."]
-  description : description option; [@ocaml.doc "A brief description of the vehicle model."]
-  name : resource_name; [@ocaml.doc "The name of the vehicle model to create."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_fleet_response = {
-  arn : arn; [@ocaml.doc "The ARN of the created fleet."]
-  id : fleet_id; [@ocaml.doc "The ID of the created fleet."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_fleet_request = {
-  tags : tag_list option; [@ocaml.doc "Metadata that can be used to manage the fleet."]
-  signal_catalog_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of a signal catalog."]
-  description : description option; [@ocaml.doc "A brief description of the fleet to create."]
-  fleet_id : fleet_id; [@ocaml.doc "The unique ID of the fleet to create."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_decoder_manifest_response = {
-  arn : arn; [@ocaml.doc "The ARN of the created decoder manifest."]
-  name : resource_name; [@ocaml.doc "The name of the created decoder manifest."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_decoder_manifest_request = {
-  tags : tag_list option; [@ocaml.doc "Metadata that can be used to manage the decoder manifest."]
-  default_for_unmapped_signals : default_for_unmapped_signals_type option;
-      [@ocaml.doc
-        "Use default decoders for all unmapped signals in the model. You don't need to provide any \
-         detailed decoding information.\n\n\
-        \  Access to certain Amazon Web Services IoT FleetWise features is currently gated. For \
-         more information, see {{: \
-         https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html \
-         }Amazon Web Services Region and feature availability} in the {i Amazon Web Services IoT \
-         FleetWise Developer Guide}."]
-  network_interfaces : network_interfaces option;
-      [@ocaml.doc "A list of information about available network interfaces."]
-  signal_decoders : signal_decoders option;
-      [@ocaml.doc "A list of information about signal decoders."]
-  model_manifest_arn : arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the vehicle model (model manifest)."]
-  description : description option; [@ocaml.doc "A brief description of the decoder manifest."]
-  name : resource_name; [@ocaml.doc "The unique name of the decoder manifest to create."]
-}
-[@@ocaml.doc ""]
-
 type nonrec create_campaign_response = {
   arn : campaign_arn option; [@ocaml.doc "The ARN of the created campaign."]
   name : campaign_name option; [@ocaml.doc "The name of the created campaign."]
@@ -3132,11 +2999,144 @@ type nonrec create_campaign_request = {
 
 type nonrec campaign_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
-type nonrec associate_vehicle_fleet_response = unit [@@ocaml.doc ""]
+type nonrec get_vehicle_status_response = {
+  next_token : next_token option;
+      [@ocaml.doc
+        "The token to retrieve the next set of results, or [null] if there are no more results."]
+  campaigns : vehicle_status_list option;
+      [@ocaml.doc "Lists information about the state of the vehicle with deployed campaigns."]
+}
+[@@ocaml.doc ""]
 
-type nonrec associate_vehicle_fleet_request = {
-  fleet_id : fleet_id; [@ocaml.doc "The ID of a fleet."]
-  vehicle_name : vehicle_name;
-      [@ocaml.doc "The unique ID of the vehicle to associate with the fleet."]
+type nonrec get_vehicle_status_request = {
+  vehicle_name : vehicle_name; [@ocaml.doc "The ID of the vehicle to retrieve information about."]
+  max_results : max_results option;
+      [@ocaml.doc
+        "The maximum number of items to return, between 1 and 100, inclusive. This parameter is \
+         only supported for resources of type [CAMPAIGN]."]
+  next_token : next_token option;
+      [@ocaml.doc
+        "A pagination token for the next set of results.\n\n\
+        \ If the results of a search are large, only a portion of the results are returned, and a \
+         {!type-get_vehicle_status_request.next_token} pagination token is returned in the \
+         response. To retrieve the next set of results, reissue the search request and include the \
+         returned token. When all results have been returned, the response does not contain a \
+         pagination token value. This parameter is only supported for resources of type \
+         [CAMPAIGN]."]
+}
+[@@ocaml.doc ""]
+
+type nonrec iam_registration_response = {
+  error_message : error_message option;
+      [@ocaml.doc "A message associated with a registration error."]
+  registration_status : registration_status;
+      [@ocaml.doc
+        "The status of registering your IAM resource. The status can be one of \
+         [REGISTRATION_SUCCESS], [REGISTRATION_PENDING], [REGISTRATION_FAILURE]."]
+  role_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the IAM role to register."]
+}
+[@@ocaml.doc
+  "Information about registering an Identity and Access Management (IAM) resource so Amazon Web \
+   Services IoT FleetWise edge agent software can transfer your vehicle data to Amazon Timestream."]
+
+type nonrec get_register_account_status_response = {
+  last_modification_time : timestamp;
+      [@ocaml.doc
+        "The time this registration was last updated, in seconds since epoch (January 1, 1970 at \
+         midnight UTC time)."]
+  creation_time : timestamp;
+      [@ocaml.doc
+        "The time the account was registered, in seconds since epoch (January 1, 1970 at midnight \
+         UTC time)."]
+  iam_registration_response : iam_registration_response;
+      [@ocaml.doc "Information about the registered IAM resources or errors, if any."]
+  timestream_registration_response : timestream_registration_response option;
+      [@ocaml.doc "Information about the registered Amazon Timestream resources or errors, if any."]
+  account_status : registration_status;
+      [@ocaml.doc
+        "The status of registering your account and resources. The status can be one of:\n\n\
+        \ \n\
+         {ul {- [REGISTRATION_SUCCESS] - The Amazon Web Services resource is successfully \
+         registered.} {- [REGISTRATION_PENDING] - Amazon Web Services IoT FleetWise is processing \
+         the registration request. This process takes approximately five minutes to complete.} {- \
+         [REGISTRATION_FAILURE] - Amazon Web Services IoT FleetWise can't register the AWS \
+         resource. Try again later.}}"]
+  customer_account_id : customer_account_id;
+      [@ocaml.doc "The unique ID of the Amazon Web Services account, provided at account creation."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_register_account_status_request = unit [@@ocaml.doc ""]
+
+type nonrec get_logging_options_response = {
+  cloud_watch_log_delivery : cloud_watch_log_delivery_options;
+      [@ocaml.doc "Returns information about log delivery to Amazon CloudWatch Logs."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_logging_options_request = unit [@@ocaml.doc ""]
+
+type nonrec get_encryption_configuration_response = {
+  last_modification_time : timestamp option;
+      [@ocaml.doc
+        "The time when encryption was last updated in seconds since epoch (January 1, 1970 at \
+         midnight UTC time)."]
+  creation_time : timestamp option;
+      [@ocaml.doc
+        "The time when encryption was configured in seconds since epoch (January 1, 1970 at \
+         midnight UTC time)."]
+  error_message : error_message option;
+      [@ocaml.doc
+        "The error message that describes why encryption settings couldn't be configured, if \
+         applicable."]
+  encryption_type : encryption_type;
+      [@ocaml.doc
+        "The type of encryption. Set to [KMS_BASED_ENCRYPTION] to use a KMS key that you own and \
+         manage. Set to [FLEETWISE_DEFAULT_ENCRYPTION] to use an Amazon Web Services managed key \
+         that is owned by the Amazon Web Services IoT FleetWise service account."]
+  encryption_status : encryption_status; [@ocaml.doc "The encryption status."]
+  kms_key_id : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc "The ID of the KMS key that is used for encryption."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_encryption_configuration_request = unit [@@ocaml.doc ""]
+
+type nonrec batch_update_vehicle_response = {
+  errors : update_vehicle_errors option;
+      [@ocaml.doc
+        "A list of information about errors returned while updating a batch of vehicles, or, if \
+         there aren't any errors, an empty list."]
+  vehicles : update_vehicle_response_items option;
+      [@ocaml.doc
+        "A list of information about the batch of updated vehicles. \n\n\
+        \  This list contains only unique IDs for the vehicles that were updated."]
+}
+[@@ocaml.doc ""]
+
+type nonrec batch_update_vehicle_request = {
+  vehicles : update_vehicle_request_items;
+      [@ocaml.doc
+        "A list of information about the vehicles to update. For more information, see the API \
+         data type."]
+}
+[@@ocaml.doc ""]
+
+type nonrec batch_create_vehicle_response = {
+  errors : create_vehicle_errors option;
+      [@ocaml.doc
+        "A list of information about creation errors, or an empty list if there aren't any errors."]
+  vehicles : create_vehicle_responses option;
+      [@ocaml.doc
+        "A list of information about a batch of created vehicles. For more information, see the \
+         API data type."]
+}
+[@@ocaml.doc ""]
+
+type nonrec batch_create_vehicle_request = {
+  vehicles : create_vehicle_request_items;
+      [@ocaml.doc
+        "A list of information about each vehicle to create. For more information, see the API \
+         data type."]
 }
 [@@ocaml.doc ""]

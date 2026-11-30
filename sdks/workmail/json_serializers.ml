@@ -311,7 +311,7 @@ let register_mail_domain_request_to_yojson (x : register_mail_domain_request) =
       ( "ClientToken",
         Some
           (idempotency_client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]
 
 let short_string_to_yojson = string_to_yojson
@@ -873,7 +873,7 @@ let delete_organization_request_to_yojson (x : delete_organization_request) =
       ( "ClientToken",
         Some
           (idempotency_client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]
 
 let delete_mobile_device_access_rule_request_to_yojson
@@ -999,7 +999,7 @@ let create_organization_request_to_yojson (x : create_organization_request) =
       ( "ClientToken",
         Some
           (idempotency_client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Alias", Some (organization_name_to_yojson x.alias));
       ("DirectoryId", option_to_yojson directory_id_to_yojson x.directory_id);
     ]
@@ -1025,7 +1025,7 @@ let create_mobile_device_access_rule_request_to_yojson
       ( "ClientToken",
         Some
           (idempotency_client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("OrganizationId", Some (organization_id_to_yojson x.organization_id));
     ]
 
@@ -1040,7 +1040,7 @@ let create_impersonation_role_request_to_yojson (x : create_impersonation_role_r
       ( "ClientToken",
         Some
           (idempotency_client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]
 
 let identity_center_application_name_to_yojson = string_to_yojson
@@ -1052,7 +1052,7 @@ let create_identity_center_application_request_to_yojson
       ( "ClientToken",
         Some
           (idempotency_client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("InstanceArn", Some (instance_arn_to_yojson x.instance_arn));
       ("Name", Some (identity_center_application_name_to_yojson x.name));
     ]
@@ -1077,7 +1077,7 @@ let create_availability_configuration_request_to_yojson
       ( "ClientToken",
         Some
           (idempotency_client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]
 
 let create_alias_request_to_yojson (x : create_alias_request) =

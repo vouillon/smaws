@@ -2300,86 +2300,76 @@ end
 
 module Waiters = struct
   let rec jmespath_of_describe_load_balancers_output (x : describe_load_balancers_output) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "NextMarker",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.next_marker );
-        ( "LoadBalancers",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_load_balancers v)
-            x.load_balancers );
+        Smaws_Lib.Waiter.Convert.optional "NextMarker"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.next_marker;
+        Smaws_Lib.Waiter.Convert.optional "LoadBalancers"
+          (fun v -> jmespath_of_load_balancers v)
+          x.load_balancers;
       ]
 
   and jmespath_of_load_balancers (x : load_balancers) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_load_balancer v) x)
 
   and jmespath_of_load_balancer (x : load_balancer) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "IpamPools",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_ipam_pools v) x.ipam_pools );
-        ( "EnablePrefixForIpv6SourceNat",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_enable_prefix_for_ipv6_source_nat_enum v)
-            x.enable_prefix_for_ipv6_source_nat );
-        ( "EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.enforce_security_group_inbound_rules_on_private_link_traffic );
-        ( "CustomerOwnedIpv4Pool",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.customer_owned_ipv4_pool );
-        ( "IpAddressType",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_ip_address_type v)
-            x.ip_address_type );
-        ( "SecurityGroups",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_security_groups v)
-            x.security_groups );
-        ( "AvailabilityZones",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_availability_zones v)
-            x.availability_zones );
-        ( "Type",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_load_balancer_type_enum v)
-            x.type_ );
-        ( "State",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_load_balancer_state v) x.state );
-        ("VpcId", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.vpc_id);
-        ( "Scheme",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_load_balancer_scheme_enum v)
-            x.scheme );
-        ( "LoadBalancerName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.load_balancer_name );
-        ( "CreatedTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.created_time );
-        ( "CanonicalHostedZoneId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.canonical_hosted_zone_id );
-        ( "DNSName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.dns_name );
-        ( "LoadBalancerArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.load_balancer_arn );
+        Smaws_Lib.Waiter.Convert.optional "IpamPools"
+          (fun v -> jmespath_of_ipam_pools v)
+          x.ipam_pools;
+        Smaws_Lib.Waiter.Convert.optional "EnablePrefixForIpv6SourceNat"
+          (fun v -> jmespath_of_enable_prefix_for_ipv6_source_nat_enum v)
+          x.enable_prefix_for_ipv6_source_nat;
+        Smaws_Lib.Waiter.Convert.optional "EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.enforce_security_group_inbound_rules_on_private_link_traffic;
+        Smaws_Lib.Waiter.Convert.optional "CustomerOwnedIpv4Pool"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.customer_owned_ipv4_pool;
+        Smaws_Lib.Waiter.Convert.optional "IpAddressType"
+          (fun v -> jmespath_of_ip_address_type v)
+          x.ip_address_type;
+        Smaws_Lib.Waiter.Convert.optional "SecurityGroups"
+          (fun v -> jmespath_of_security_groups v)
+          x.security_groups;
+        Smaws_Lib.Waiter.Convert.optional "AvailabilityZones"
+          (fun v -> jmespath_of_availability_zones v)
+          x.availability_zones;
+        Smaws_Lib.Waiter.Convert.optional "Type"
+          (fun v -> jmespath_of_load_balancer_type_enum v)
+          x.type_;
+        Smaws_Lib.Waiter.Convert.optional "State"
+          (fun v -> jmespath_of_load_balancer_state v)
+          x.state;
+        Smaws_Lib.Waiter.Convert.optional "VpcId" (fun v -> Smaws_Lib.Jmespath.String v) x.vpc_id;
+        Smaws_Lib.Waiter.Convert.optional "Scheme"
+          (fun v -> jmespath_of_load_balancer_scheme_enum v)
+          x.scheme;
+        Smaws_Lib.Waiter.Convert.optional "LoadBalancerName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.load_balancer_name;
+        Smaws_Lib.Waiter.Convert.optional "CreatedTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.created_time;
+        Smaws_Lib.Waiter.Convert.optional "CanonicalHostedZoneId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.canonical_hosted_zone_id;
+        Smaws_Lib.Waiter.Convert.optional "DNSName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.dns_name;
+        Smaws_Lib.Waiter.Convert.optional "LoadBalancerArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.load_balancer_arn;
       ]
 
   and jmespath_of_ipam_pools (x : ipam_pools) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Ipv4IpamPoolId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.ipv4_ipam_pool_id );
+        Smaws_Lib.Waiter.Convert.optional "Ipv4IpamPoolId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.ipv4_ipam_pool_id;
       ]
 
   and jmespath_of_enable_prefix_for_ipv6_source_nat_enum
@@ -2401,22 +2391,23 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_availability_zone v) x)
 
   and jmespath_of_availability_zone (x : availability_zone) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "SourceNatIpv6Prefixes",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_source_nat_ipv6_prefixes v)
-            x.source_nat_ipv6_prefixes );
-        ( "LoadBalancerAddresses",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_load_balancer_addresses v)
-            x.load_balancer_addresses );
-        ( "OutpostId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.outpost_id );
-        ( "SubnetId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.subnet_id );
-        ( "ZoneName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.zone_name );
+        Smaws_Lib.Waiter.Convert.optional "SourceNatIpv6Prefixes"
+          (fun v -> jmespath_of_source_nat_ipv6_prefixes v)
+          x.source_nat_ipv6_prefixes;
+        Smaws_Lib.Waiter.Convert.optional "LoadBalancerAddresses"
+          (fun v -> jmespath_of_load_balancer_addresses v)
+          x.load_balancer_addresses;
+        Smaws_Lib.Waiter.Convert.optional "OutpostId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.outpost_id;
+        Smaws_Lib.Waiter.Convert.optional "SubnetId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.subnet_id;
+        Smaws_Lib.Waiter.Convert.optional "ZoneName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.zone_name;
       ]
 
   and jmespath_of_source_nat_ipv6_prefixes (x : source_nat_ipv6_prefixes) =
@@ -2426,20 +2417,20 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_load_balancer_address v) x)
 
   and jmespath_of_load_balancer_address (x : load_balancer_address) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "IPv6Address",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.i_pv6_address
-        );
-        ( "PrivateIPv4Address",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.private_i_pv4_address );
-        ( "AllocationId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.allocation_id
-        );
-        ( "IpAddress",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.ip_address );
+        Smaws_Lib.Waiter.Convert.optional "IPv6Address"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.i_pv6_address;
+        Smaws_Lib.Waiter.Convert.optional "PrivateIPv4Address"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.private_i_pv4_address;
+        Smaws_Lib.Waiter.Convert.optional "AllocationId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.allocation_id;
+        Smaws_Lib.Waiter.Convert.optional "IpAddress"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.ip_address;
       ]
 
   and jmespath_of_load_balancer_type_enum (x : load_balancer_type_enum) =
@@ -2451,14 +2442,12 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_load_balancer_state (x : load_balancer_state) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Reason",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.reason );
-        ( "Code",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_load_balancer_state_enum v)
-            x.code );
+        Smaws_Lib.Waiter.Convert.optional "Reason" (fun v -> Smaws_Lib.Jmespath.String v) x.reason;
+        Smaws_Lib.Waiter.Convert.optional "Code"
+          (fun v -> jmespath_of_load_balancer_state_enum v)
+          x.code;
       ]
 
   and jmespath_of_load_balancer_state_enum (x : load_balancer_state_enum) =
@@ -2478,52 +2467,48 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_describe_target_health_output (x : describe_target_health_output) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "TargetHealthDescriptions",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_target_health_descriptions v)
-            x.target_health_descriptions );
+        Smaws_Lib.Waiter.Convert.optional "TargetHealthDescriptions"
+          (fun v -> jmespath_of_target_health_descriptions v)
+          x.target_health_descriptions;
       ]
 
   and jmespath_of_target_health_descriptions (x : target_health_descriptions) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_target_health_description v) x)
 
   and jmespath_of_target_health_description (x : target_health_description) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "AdministrativeOverride",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_administrative_override v)
-            x.administrative_override );
-        ( "AnomalyDetection",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_anomaly_detection v)
-            x.anomaly_detection );
-        ( "TargetHealth",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_target_health v) x.target_health
-        );
-        ( "HealthCheckPort",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.health_check_port );
-        ( "Target",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_target_description v) x.target );
+        Smaws_Lib.Waiter.Convert.optional "AdministrativeOverride"
+          (fun v -> jmespath_of_administrative_override v)
+          x.administrative_override;
+        Smaws_Lib.Waiter.Convert.optional "AnomalyDetection"
+          (fun v -> jmespath_of_anomaly_detection v)
+          x.anomaly_detection;
+        Smaws_Lib.Waiter.Convert.optional "TargetHealth"
+          (fun v -> jmespath_of_target_health v)
+          x.target_health;
+        Smaws_Lib.Waiter.Convert.optional "HealthCheckPort"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.health_check_port;
+        Smaws_Lib.Waiter.Convert.optional "Target"
+          (fun v -> jmespath_of_target_description v)
+          x.target;
       ]
 
   and jmespath_of_administrative_override (x : administrative_override) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Description",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.description );
-        ( "Reason",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_target_administrative_override_reason_enum v)
-            x.reason );
-        ( "State",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_target_administrative_override_state_enum v)
-            x.state );
+        Smaws_Lib.Waiter.Convert.optional "Description"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.description;
+        Smaws_Lib.Waiter.Convert.optional "Reason"
+          (fun v -> jmespath_of_target_administrative_override_reason_enum v)
+          x.reason;
+        Smaws_Lib.Waiter.Convert.optional "State"
+          (fun v -> jmespath_of_target_administrative_override_state_enum v)
+          x.state;
       ]
 
   and jmespath_of_target_administrative_override_reason_enum
@@ -2547,15 +2532,14 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_anomaly_detection (x : anomaly_detection) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "MitigationInEffect",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_mitigation_in_effect_enum v)
-            x.mitigation_in_effect );
-        ( "Result",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_anomaly_result_enum v) x.result_
-        );
+        Smaws_Lib.Waiter.Convert.optional "MitigationInEffect"
+          (fun v -> jmespath_of_mitigation_in_effect_enum v)
+          x.mitigation_in_effect;
+        Smaws_Lib.Waiter.Convert.optional "Result"
+          (fun v -> jmespath_of_anomaly_result_enum v)
+          x.result_;
       ]
 
   and jmespath_of_mitigation_in_effect_enum (x : mitigation_in_effect_enum) =
@@ -2566,18 +2550,17 @@ module Waiters = struct
       (match x with NORMAL -> "normal" | ANOMALOUS -> "anomalous" | Unknown_value v -> v)
 
   and jmespath_of_target_health (x : target_health) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Description",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.description );
-        ( "Reason",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_target_health_reason_enum v)
-            x.reason );
-        ( "State",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_target_health_state_enum v)
-            x.state );
+        Smaws_Lib.Waiter.Convert.optional "Description"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.description;
+        Smaws_Lib.Waiter.Convert.optional "Reason"
+          (fun v -> jmespath_of_target_health_reason_enum v)
+          x.reason;
+        Smaws_Lib.Waiter.Convert.optional "State"
+          (fun v -> jmespath_of_target_health_state_enum v)
+          x.state;
       ]
 
   and jmespath_of_target_health_reason_enum (x : target_health_reason_enum) =
@@ -2610,18 +2593,16 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_target_description (x : target_description) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "QuicServerId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.quic_server_id
-        );
-        ( "AvailabilityZone",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.availability_zone );
-        ( "Port",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.port );
-        ("Id", Smaws_Lib.Jmespath.String x.id);
+        Smaws_Lib.Waiter.Convert.optional "QuicServerId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.quic_server_id;
+        Smaws_Lib.Waiter.Convert.optional "AvailabilityZone"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.availability_zone;
+        Smaws_Lib.Waiter.Convert.optional "Port" (fun v -> Smaws_Lib.Waiter.Convert.of_int v) x.port;
+        Smaws_Lib.Waiter.Convert.required "Id" (Smaws_Lib.Jmespath.String x.id);
       ]
 
   let load_balancer_available =

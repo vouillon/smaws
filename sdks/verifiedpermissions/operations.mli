@@ -3,14 +3,14 @@ open Types
 module Errors : sig
   type t =
     [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ConflictException of conflict_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `InvalidStateException of invalid_state_exception
     | `AccessDeniedException of access_denied_exception
     | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
     | `ThrottlingException of throttling_exception
-    | `TooManyTagsException of too_many_tags_exception ]
+    | `TooManyTagsException of too_many_tags_exception
+    | `ConflictException of conflict_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `InvalidStateException of invalid_state_exception ]
 
   val error_to_string : t -> string
 end
@@ -117,31 +117,162 @@ end
 
 [@@@ocaml.text "{2:resource-policystore PolicyStore}"]
 
-module BatchGetPolicy : sig
+module CreatePolicyStore : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (create_policy_store_input, create_policy_store_output, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    create_policy_store_input ->
+    (create_policy_store_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    create_policy_store_input ->
+    ( create_policy_store_output Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Creates a policy store. A policy store is a container for policy resources.\n\n\
+  \  As of May 2026, Verified Permissions has aligned with Cedar and now supports multiple \
+   namespaces.\n\n\
+  \   Verified Permissions is {i  {{: https://wikipedia.org/wiki/Eventual_consistency }eventually \
+   consistent} }. It can take a few seconds for a new or changed element to propagate through the \
+   service and be visible in the results of other Verified Permissions operations."]
+
+module GetPolicyStore : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (get_policy_store_input, get_policy_store_output, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_policy_store_input ->
+    (get_policy_store_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_policy_store_input ->
+    (get_policy_store_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc "Retrieves details about a policy store."]
+
+module UpdatePolicyStore : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (update_policy_store_input, update_policy_store_output, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    update_policy_store_input ->
+    (update_policy_store_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    update_policy_store_input ->
+    ( update_policy_store_output Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Modifies the validation setting for a policy store.\n\n\
+  \  Verified Permissions is {i  {{: https://wikipedia.org/wiki/Eventual_consistency }eventually \
+   consistent} }. It can take a few seconds for a new or changed element to propagate through the \
+   service and be visible in the results of other Verified Permissions operations."]
+
+module DeletePolicyStore : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error | `InvalidStateException of invalid_state_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (delete_policy_store_input, delete_policy_store_output, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_policy_store_input ->
+    (delete_policy_store_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_policy_store_input ->
+    ( delete_policy_store_output Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Deletes the specified policy store.\n\n\
+  \ This operation is idempotent. If you specify a policy store that does not exist, the request \
+   response will still return a successful HTTP 200 status code."]
+
+module ListPolicyStores : sig
   type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
   [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
   val error_to_string : errors -> string
 
   val operation :
-    (batch_get_policy_input, batch_get_policy_output, [> errors ]) Smaws_Lib.Operation.t
+    (list_policy_stores_input, list_policy_stores_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
-    batch_get_policy_input ->
-    (batch_get_policy_output, [> errors ]) result
+    list_policy_stores_input ->
+    (list_policy_stores_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
-    batch_get_policy_input ->
-    (batch_get_policy_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+    list_policy_stores_input ->
+    ( list_policy_stores_output Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+
+  val paginator :
+    (list_policy_stores_input, list_policy_stores_output, [> errors ]) Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_policy_stores_input ->
+    (list_policy_stores_output, [> errors ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_policy_stores_output -> policy_store_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc
-  "Retrieves information about a group (batch) of policies.\n\n\
-  \  The {!module-BatchGetPolicy} operation doesn't have its own IAM permission. To authorize this \
-   operation for Amazon Web Services principals, include the permission \
-   [verifiedpermissions:GetPolicy] in their IAM policies."]
+  "Returns a paginated list of all policy stores in the calling Amazon Web Services account."]
 
 module BatchIsAuthorized : sig
   type errors =
@@ -229,91 +360,6 @@ end
   \  The {!module-BatchIsAuthorizedWithToken} operation doesn't have its own IAM permission. To \
    authorize this operation for Amazon Web Services principals, include the permission \
    [verifiedpermissions:IsAuthorizedWithToken] in their IAM policies."]
-
-module CreatePolicyStore : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (create_policy_store_input, create_policy_store_output, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    create_policy_store_input ->
-    (create_policy_store_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    create_policy_store_input ->
-    ( create_policy_store_output Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Creates a policy store. A policy store is a container for policy resources.\n\n\
-  \  As of May 2026, Verified Permissions has aligned with Cedar and now supports multiple \
-   namespaces.\n\n\
-  \   Verified Permissions is {i  {{: https://wikipedia.org/wiki/Eventual_consistency }eventually \
-   consistent} }. It can take a few seconds for a new or changed element to propagate through the \
-   service and be visible in the results of other Verified Permissions operations."]
-
-module DeletePolicyStore : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error | `InvalidStateException of invalid_state_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (delete_policy_store_input, delete_policy_store_output, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_policy_store_input ->
-    (delete_policy_store_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_policy_store_input ->
-    ( delete_policy_store_output Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Deletes the specified policy store.\n\n\
-  \ This operation is idempotent. If you specify a policy store that does not exist, the request \
-   response will still return a successful HTTP 200 status code."]
-
-module GetPolicyStore : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (get_policy_store_input, get_policy_store_output, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_policy_store_input ->
-    (get_policy_store_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_policy_store_input ->
-    (get_policy_store_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc "Retrieves details about a policy store."]
 
 module GetSchema : sig
   type errors =
@@ -404,47 +450,6 @@ end
   \  Tokens from an identity source user continue to be usable until they expire. Token revocation \
    and resource deletion have no effect on the validity of a token in your policy store"]
 
-module ListPolicyStores : sig
-  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (list_policy_stores_input, list_policy_stores_output, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_policy_stores_input ->
-    (list_policy_stores_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    list_policy_stores_input ->
-    ( list_policy_stores_output Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-
-  val paginator :
-    (list_policy_stores_input, list_policy_stores_output, [> errors ]) Smaws_Lib.Paginator.t
-  [@@ocaml.doc
-    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
-
-  val pages :
-    'http_type Smaws_Lib.Context.t ->
-    list_policy_stores_input ->
-    (list_policy_stores_output, [> errors ]) result Seq.t
-  [@@ocaml.doc
-    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
-    \        element "]
-
-  val items : list_policy_stores_output -> policy_store_list
-  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
-end
-[@@ocaml.doc
-  "Returns a paginated list of all policy stores in the calling Amazon Web Services account."]
-
 module PutSchema : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -476,36 +481,31 @@ end
    consistent} }. It can take a few seconds for a new or changed element to propagate through the \
    service and be visible in the results of other Verified Permissions operations."]
 
-module UpdatePolicyStore : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ResourceNotFoundException of resource_not_found_exception ]
+module BatchGetPolicy : sig
+  type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]
   [@@ocaml.doc " The protocol's errors and those the operation declares "]
 
   val error_to_string : errors -> string
 
   val operation :
-    (update_policy_store_input, update_policy_store_output, [> errors ]) Smaws_Lib.Operation.t
+    (batch_get_policy_input, batch_get_policy_output, [> errors ]) Smaws_Lib.Operation.t
   [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
 
   val request :
     'http_type Smaws_Lib.Context.t ->
-    update_policy_store_input ->
-    (update_policy_store_output, [> errors ]) result
+    batch_get_policy_input ->
+    (batch_get_policy_output, [> errors ]) result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
-    update_policy_store_input ->
-    ( update_policy_store_output Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
+    batch_get_policy_input ->
+    (batch_get_policy_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc
-  "Modifies the validation setting for a policy store.\n\n\
-  \  Verified Permissions is {i  {{: https://wikipedia.org/wiki/Eventual_consistency }eventually \
-   consistent} }. It can take a few seconds for a new or changed element to propagate through the \
-   service and be visible in the results of other Verified Permissions operations."]
+  "Retrieves information about a group (batch) of policies.\n\n\
+  \  The {!module-BatchGetPolicy} operation doesn't have its own IAM permission. To authorize this \
+   operation for Amazon Web Services principals, include the permission \
+   [verifiedpermissions:GetPolicy] in their IAM policies."]
 
 [@@@ocaml.text "{2:resource-identitysource IdentitySource}"]
 
@@ -563,6 +563,64 @@ end
    consistent} }. It can take a few seconds for a new or changed element to propagate through the \
    service and be visible in the results of other Verified Permissions operations."]
 
+module GetIdentitySource : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (get_identity_source_input, get_identity_source_output, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_identity_source_input ->
+    (get_identity_source_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_identity_source_input ->
+    ( get_identity_source_output Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Retrieves the details about the specified identity source."]
+
+module UpdateIdentitySource : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (update_identity_source_input, update_identity_source_output, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    update_identity_source_input ->
+    (update_identity_source_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    update_identity_source_input ->
+    ( update_identity_source_output Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Updates the specified identity source to use a new identity provider (IdP), or to change the \
+   mapping of identities from the IdP to a different principal entity type.\n\n\
+  \  Verified Permissions is {i  {{: https://wikipedia.org/wiki/Eventual_consistency }eventually \
+   consistent} }. It can take a few seconds for a new or changed element to propagate through the \
+   service and be visible in the results of other Verified Permissions operations."]
+
 module DeleteIdentitySource : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -594,32 +652,6 @@ end
    identity source to represent principals in authorization queries made using {{: \
    https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_IsAuthorizedWithToken.html \
    }IsAuthorizedWithToken}. operations."]
-
-module GetIdentitySource : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (get_identity_source_input, get_identity_source_output, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_identity_source_input ->
-    (get_identity_source_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_identity_source_input ->
-    ( get_identity_source_output Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Retrieves the details about the specified identity source."]
 
 module ListIdentitySources : sig
   type errors =
@@ -664,38 +696,6 @@ end
 [@@ocaml.doc
   "Returns a paginated list of all of the identity sources defined in the specified policy store."]
 
-module UpdateIdentitySource : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ResourceNotFoundException of resource_not_found_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (update_identity_source_input, update_identity_source_output, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    update_identity_source_input ->
-    (update_identity_source_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    update_identity_source_input ->
-    ( update_identity_source_output Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Updates the specified identity source to use a new identity provider (IdP), or to change the \
-   mapping of identities from the IdP to a different principal entity type.\n\n\
-  \  Verified Permissions is {i  {{: https://wikipedia.org/wiki/Eventual_consistency }eventually \
-   consistent} }. It can take a few seconds for a new or changed element to propagate through the \
-   service and be visible in the results of other Verified Permissions operations."]
-
 [@@@ocaml.text "{2:resource-policy Policy}"]
 
 module CreatePolicy : sig
@@ -737,33 +737,6 @@ end
    consistent} }. It can take a few seconds for a new or changed element to propagate through the \
    service and be visible in the results of other Verified Permissions operations."]
 
-module DeletePolicy : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ResourceNotFoundException of resource_not_found_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation : (delete_policy_input, delete_policy_output, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_policy_input ->
-    (delete_policy_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_policy_input ->
-    (delete_policy_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc
-  "Deletes the specified policy from the policy store.\n\n\
-  \ This operation is idempotent; if you specify a policy that doesn't exist, the request response \
-   returns a successful [HTTP 200] status code."]
-
 module GetPolicy : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -784,44 +757,6 @@ module GetPolicy : sig
     (get_policy_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
 end
 [@@ocaml.doc "Retrieves information about the specified policy."]
-
-module ListPolicies : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation : (list_policies_input, list_policies_output, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_policies_input ->
-    (list_policies_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    list_policies_input ->
-    (list_policies_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-
-  val paginator : (list_policies_input, list_policies_output, [> errors ]) Smaws_Lib.Paginator.t
-  [@@ocaml.doc
-    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
-
-  val pages :
-    'http_type Smaws_Lib.Context.t ->
-    list_policies_input ->
-    (list_policies_output, [> errors ]) result Seq.t
-  [@@ocaml.doc
-    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
-    \        element "]
-
-  val items : list_policies_output -> policy_list
-  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
-end
-[@@ocaml.doc "Returns a paginated list of all policies stored in the specified policy store."]
 
 module UpdatePolicy : sig
   type errors =
@@ -872,6 +807,71 @@ end
    consistent} }. It can take a few seconds for a new or changed element to propagate through the \
    service and be visible in the results of other Verified Permissions operations."]
 
+module DeletePolicy : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (delete_policy_input, delete_policy_output, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_policy_input ->
+    (delete_policy_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_policy_input ->
+    (delete_policy_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc
+  "Deletes the specified policy from the policy store.\n\n\
+  \ This operation is idempotent; if you specify a policy that doesn't exist, the request response \
+   returns a successful [HTTP 200] status code."]
+
+module ListPolicies : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (list_policies_input, list_policies_output, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    list_policies_input ->
+    (list_policies_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    list_policies_input ->
+    (list_policies_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+
+  val paginator : (list_policies_input, list_policies_output, [> errors ]) Smaws_Lib.Paginator.t
+  [@@ocaml.doc
+    " The operation's pages, for any backend's [pages] function (see [Smaws_Lib.Paginator]) "]
+
+  val pages :
+    'http_type Smaws_Lib.Context.t ->
+    list_policies_input ->
+    (list_policies_output, [> errors ]) result Seq.t
+  [@@ocaml.doc
+    " The pages from [input] on, fetched as the sequence is read; a failed page is the last\n\
+    \        element "]
+
+  val items : list_policies_output -> policy_list
+  [@@ocaml.doc " The items of a page ([[]] when it has none) "]
+end
+[@@ocaml.doc "Returns a paginated list of all policies stored in the specified policy store."]
+
 [@@@ocaml.text "{2:resource-policytemplate PolicyTemplate}"]
 
 module CreatePolicyTemplate : sig
@@ -911,6 +911,70 @@ end
    consistent} }. It can take a few seconds for a new or changed element to propagate through the \
    service and be visible in the results of other Verified Permissions operations."]
 
+module GetPolicyTemplate : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (get_policy_template_input, get_policy_template_output, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_policy_template_input ->
+    (get_policy_template_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_policy_template_input ->
+    ( get_policy_template_output Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Retrieve the details for the specified policy template in the specified policy store."]
+
+module UpdatePolicyTemplate : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ConflictException of conflict_exception
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (update_policy_template_input, update_policy_template_output, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    update_policy_template_input ->
+    (update_policy_template_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    update_policy_template_input ->
+    ( update_policy_template_output Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Updates the specified policy template. You can update only the description and the some \
+   elements of the {{: \
+   https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_UpdatePolicyTemplate.html#amazonverifiedpermissions-UpdatePolicyTemplate-request-policyBody \
+   }policyBody}. \n\n\
+  \  Changes you make to the policy template content are immediately (within the constraints of \
+   eventual consistency) reflected in authorization decisions that involve all template-linked \
+   policies instantiated from this template.\n\n\
+  \   Verified Permissions is {i  {{: https://wikipedia.org/wiki/Eventual_consistency }eventually \
+   consistent} }. It can take a few seconds for a new or changed element to propagate through the \
+   service and be visible in the results of other Verified Permissions operations."]
+
 module DeletePolicyTemplate : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -941,33 +1005,6 @@ end
   \  This operation also deletes any policies that were created from the specified policy \
    template. Those policies are immediately removed from all future API responses, and are \
    asynchronously deleted from the policy store."]
-
-module GetPolicyTemplate : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (get_policy_template_input, get_policy_template_output, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_policy_template_input ->
-    (get_policy_template_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_policy_template_input ->
-    ( get_policy_template_output Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Retrieve the details for the specified policy template in the specified policy store."]
 
 module ListPolicyTemplates : sig
   type errors =
@@ -1010,43 +1047,6 @@ module ListPolicyTemplates : sig
   [@@ocaml.doc " The items of a page ([[]] when it has none) "]
 end
 [@@ocaml.doc "Returns a paginated list of all policy templates in the specified policy store."]
-
-module UpdatePolicyTemplate : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ConflictException of conflict_exception
-    | `ResourceNotFoundException of resource_not_found_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (update_policy_template_input, update_policy_template_output, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    update_policy_template_input ->
-    (update_policy_template_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    update_policy_template_input ->
-    ( update_policy_template_output Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Updates the specified policy template. You can update only the description and the some \
-   elements of the {{: \
-   https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_UpdatePolicyTemplate.html#amazonverifiedpermissions-UpdatePolicyTemplate-request-policyBody \
-   }policyBody}. \n\n\
-  \  Changes you make to the policy template content are immediately (within the constraints of \
-   eventual consistency) reflected in authorization decisions that involve all template-linked \
-   policies instantiated from this template.\n\n\
-  \   Verified Permissions is {i  {{: https://wikipedia.org/wiki/Eventual_consistency }eventually \
-   consistent} }. It can take a few seconds for a new or changed element to propagate through the \
-   service and be visible in the results of other Verified Permissions operations."]
 
 [@@@ocaml.text "{2:resource-policystorealias PolicyStoreAlias}"]
 
@@ -1091,6 +1091,32 @@ end
    consistent} }. It can take a few seconds for a new or changed element to propagate through the \
    service and be visible in the results of other Verified Permissions operations."]
 
+module GetPolicyStoreAlias : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (get_policy_store_alias_input, get_policy_store_alias_output, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_policy_store_alias_input ->
+    (get_policy_store_alias_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_policy_store_alias_input ->
+    ( get_policy_store_alias_output Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Retrieves details about the specified policy store alias."]
+
 module DeletePolicyStoreAlias : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error | `InvalidStateException of invalid_state_exception ]
@@ -1131,32 +1157,6 @@ end
    then immediately recreate it to be associated with a different policy store, requests that \
    reference this alias may continue to be evaluated against the previously associated policy \
    store for a short period of time."]
-
-module GetPolicyStoreAlias : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (get_policy_store_alias_input, get_policy_store_alias_output, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_policy_store_alias_input ->
-    (get_policy_store_alias_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_policy_store_alias_input ->
-    ( get_policy_store_alias_output Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Retrieves details about the specified policy store alias."]
 
 module ListPolicyStoreAliases : sig
   type errors = [ | Smaws_Lib.Protocols.AwsJson.error ]

@@ -506,7 +506,8 @@ let start_query_execution_input_to_yojson (x : start_query_execution_input) =
       ( "ClientRequestToken",
         Some
           (idempotency_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("QueryString", Some (query_string_to_yojson x.query_string));
     ]
 
@@ -898,7 +899,8 @@ let create_named_query_input_to_yojson (x : create_named_query_input) =
       ( "ClientRequestToken",
         Some
           (idempotency_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("QueryString", Some (query_string_to_yojson x.query_string));
       ("Database", Some (database_string_to_yojson x.database));
       ("Description", option_to_yojson description_string_to_yojson x.description);

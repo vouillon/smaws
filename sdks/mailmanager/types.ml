@@ -1120,8 +1120,6 @@ type nonrec trust_store_response_option =
   | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
 [@@ocaml.doc "Specifies whether to include trust store contents in the GetIngressPoint response."]
 
-type nonrec traffic_policy_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
 type nonrec traffic_policy = {
   default_action : accept_action;
       [@ocaml.doc
@@ -1138,11 +1136,78 @@ type nonrec traffic_policy = {
 
 type nonrec traffic_policy_list = traffic_policy list [@@ocaml.doc ""]
 
+type nonrec pagination_token = string [@@ocaml.doc ""]
+
+type nonrec list_traffic_policies_response = {
+  next_token : pagination_token option;
+      [@ocaml.doc
+        "If NextToken is returned, there are more results available. The value of NextToken is a \
+         unique pagination token for each page. Make the call again using the returned token to \
+         retrieve the next page."]
+  traffic_policies : traffic_policy_list option; [@ocaml.doc "The list of traffic policies."]
+}
+[@@ocaml.doc ""]
+
+type nonrec page_size = int [@@ocaml.doc ""]
+
+type nonrec list_traffic_policies_request = {
+  next_token : pagination_token option;
+      [@ocaml.doc
+        "If you received a pagination token from a previous call to this API, you can provide it \
+         here to continue paginating through the next page of results."]
+  page_size : page_size option;
+      [@ocaml.doc
+        "The maximum number of traffic policy resources that are returned per call. You can use \
+         NextToken to obtain further traffic policies."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_traffic_policy_response = unit [@@ocaml.doc ""]
+
+type nonrec delete_traffic_policy_request = {
+  traffic_policy_id : traffic_policy_id;
+      [@ocaml.doc "The identifier of the traffic policy that you want to delete."]
+}
+[@@ocaml.doc ""]
+
 type nonrec traffic_policy_arn = string [@@ocaml.doc ""]
 
-type nonrec tag_value = string [@@ocaml.doc ""]
+type nonrec get_traffic_policy_response = {
+  last_updated_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
+      [@ocaml.doc "The timestamp of when the traffic policy was last updated."]
+  created_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
+      [@ocaml.doc "The timestamp of when the traffic policy was created."]
+  default_action : accept_action option; [@ocaml.doc "The default action of the traffic policy."]
+  max_message_size_bytes : max_message_size_bytes option;
+      [@ocaml.doc
+        "The maximum message size in bytes of email which is allowed in by this traffic \
+         policy\226\128\148anything larger will be blocked."]
+  policy_statements : policy_statement_list option;
+      [@ocaml.doc "The list of conditions which are in the traffic policy resource."]
+  traffic_policy_arn : traffic_policy_arn option;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the traffic policy resource."]
+  traffic_policy_id : traffic_policy_id;
+      [@ocaml.doc "The identifier of the traffic policy resource."]
+  traffic_policy_name : traffic_policy_name;
+      [@ocaml.doc "A user-friendly name for the traffic policy resource."]
+}
+[@@ocaml.doc ""]
 
-type nonrec tag_resource_response = unit [@@ocaml.doc ""]
+type nonrec get_traffic_policy_request = {
+  traffic_policy_id : traffic_policy_id;
+      [@ocaml.doc "The identifier of the traffic policy resource."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_traffic_policy_response = {
+  traffic_policy_id : traffic_policy_id;
+      [@ocaml.doc "The identifier of the traffic policy resource."]
+}
+[@@ocaml.doc ""]
+
+type nonrec idempotency_token = string [@@ocaml.doc ""]
+
+type nonrec tag_value = string [@@ocaml.doc ""]
 
 type nonrec tag = {
   value : tag_value; [@ocaml.doc "The value of the key-value tag."]
@@ -1153,6 +1218,34 @@ type nonrec tag = {
    resources."]
 
 type nonrec tag_list = tag list [@@ocaml.doc ""]
+
+type nonrec create_traffic_policy_request = {
+  tags : tag_list option;
+      [@ocaml.doc
+        "The tags used to organize, track, or control access for the resource. For example, \\{ \
+         \"tags\": \\{\"key1\":\"value1\", \"key2\":\"value2\"\\} \\}."]
+  max_message_size_bytes : max_message_size_bytes option;
+      [@ocaml.doc
+        "The maximum message size in bytes of email which is allowed in by this traffic \
+         policy\226\128\148anything larger will be blocked."]
+  default_action : accept_action;
+      [@ocaml.doc
+        "Default action instructs the tra\239\172\131c policy to either Allow or Deny (block) \
+         messages that fall outside of (or not addressed by) the conditions of your policy \
+         statements"]
+  policy_statements : policy_statement_list;
+      [@ocaml.doc "Conditional statements for filtering email traffic."]
+  traffic_policy_name : traffic_policy_name;
+      [@ocaml.doc "A user-friendly name for the traffic policy resource."]
+  client_token : idempotency_token option;
+      [@ocaml.doc
+        "A unique token that Amazon SES uses to recognize subsequent retries of the same request."]
+}
+[@@ocaml.doc ""]
+
+type nonrec traffic_policy_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec tag_resource_response = unit [@@ocaml.doc ""]
 
 type nonrec tag_resource_request = {
   tags : tag_list;
@@ -1393,9 +1486,76 @@ type nonrec rule_set = {
 
 type nonrec rule_sets = rule_set list [@@ocaml.doc ""]
 
-type nonrec rule_set_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+type nonrec list_rule_sets_response = {
+  next_token : pagination_token option;
+      [@ocaml.doc
+        "If NextToken is returned, there are more results available. The value of NextToken is a \
+         unique pagination token for each page. Make the call again using the returned token to \
+         retrieve the next page."]
+  rule_sets : rule_sets; [@ocaml.doc "The list of rule sets."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_rule_sets_request = {
+  page_size : page_size option;
+      [@ocaml.doc
+        "The maximum number of rule set resources that are returned per call. You can use \
+         NextToken to obtain further rule sets."]
+  next_token : pagination_token option;
+      [@ocaml.doc
+        "If you received a pagination token from a previous call to this API, you can provide it \
+         here to continue paginating through the next page of results."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_rule_set_response = unit [@@ocaml.doc ""]
+
+type nonrec delete_rule_set_request = {
+  rule_set_id : rule_set_id;
+      [@ocaml.doc "The identifier of an existing rule set resource to delete."]
+}
+[@@ocaml.doc ""]
 
 type nonrec rule_set_arn = string [@@ocaml.doc ""]
+
+type nonrec get_rule_set_response = {
+  rules : rules; [@ocaml.doc "The rules contained in the rule set."]
+  last_modification_date : Smaws_Lib.Smithy_api.Types.timestamp;
+      [@ocaml.doc "The date of when the rule set was last modified."]
+  created_date : Smaws_Lib.Smithy_api.Types.timestamp;
+      [@ocaml.doc "The date of when then rule set was created."]
+  rule_set_name : rule_set_name; [@ocaml.doc "A user-friendly name for the rule set resource."]
+  rule_set_arn : rule_set_arn;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the rule set resource."]
+  rule_set_id : rule_set_id; [@ocaml.doc "The identifier of the rule set resource."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_rule_set_request = {
+  rule_set_id : rule_set_id; [@ocaml.doc "The identifier of an existing rule set to be retrieved."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_rule_set_response = {
+  rule_set_id : rule_set_id; [@ocaml.doc "The identifier of the created rule set."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_rule_set_request = {
+  tags : tag_list option;
+      [@ocaml.doc
+        "The tags used to organize, track, or control access for the resource. For example, \\{ \
+         \"tags\": \\{\"key1\":\"value1\", \"key2\":\"value2\"\\} \\}."]
+  rules : rules;
+      [@ocaml.doc "Conditional rules that are evaluated for determining actions on email."]
+  rule_set_name : rule_set_name; [@ocaml.doc "A user-friendly name for the rule set."]
+  client_token : idempotency_token option;
+      [@ocaml.doc
+        "A unique token that Amazon SES uses to recognize subsequent retries of the same request."]
+}
+[@@ocaml.doc ""]
+
+type nonrec rule_set_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec archived_message_id = string [@@ocaml.doc ""]
 
@@ -1469,9 +1629,79 @@ type nonrec relay = {
 
 type nonrec relays = relay list [@@ocaml.doc ""]
 
-type nonrec relay_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+type nonrec list_relays_response = {
+  next_token : pagination_token option;
+      [@ocaml.doc
+        "If NextToken is returned, there are more results available. The value of NextToken is a \
+         unique pagination token for each page. Make the call again using the returned token to \
+         retrieve the next page."]
+  relays : relays; [@ocaml.doc "The list of returned relays."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_relays_request = {
+  next_token : pagination_token option;
+      [@ocaml.doc
+        "If you received a pagination token from a previous call to this API, you can provide it \
+         here to continue paginating through the next page of results."]
+  page_size : Smaws_Lib.Smithy_api.Types.integer option;
+      [@ocaml.doc "The number of relays to be returned in one request."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_relay_response = unit [@@ocaml.doc ""]
+
+type nonrec delete_relay_request = {
+  relay_id : relay_id; [@ocaml.doc "The unique relay identifier."]
+}
+[@@ocaml.doc ""]
 
 type nonrec relay_arn = string [@@ocaml.doc ""]
+
+type nonrec get_relay_response = {
+  last_modified_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
+      [@ocaml.doc "The timestamp of when relay was last updated."]
+  created_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
+      [@ocaml.doc "The timestamp of when the relay was created."]
+  authentication : relay_authentication option;
+      [@ocaml.doc
+        "The authentication attribute\226\128\148contains the secret ARN where the customer relay \
+         server credentials are stored."]
+  server_port : relay_server_port option; [@ocaml.doc "The destination relay server port."]
+  server_name : relay_server_name option; [@ocaml.doc "The destination relay server address."]
+  relay_name : relay_name option; [@ocaml.doc "The unique name of the relay."]
+  relay_arn : relay_arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the relay."]
+  relay_id : relay_id; [@ocaml.doc "The unique relay identifier."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_relay_request = { relay_id : relay_id [@ocaml.doc "A unique relay identifier."] }
+[@@ocaml.doc ""]
+
+type nonrec create_relay_response = {
+  relay_id : relay_id; [@ocaml.doc "A unique identifier of the created relay resource."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_relay_request = {
+  tags : tag_list option;
+      [@ocaml.doc
+        "The tags used to organize, track, or control access for the resource. For example, \\{ \
+         \"tags\": \\{\"key1\":\"value1\", \"key2\":\"value2\"\\} \\}."]
+  authentication : relay_authentication;
+      [@ocaml.doc
+        "Authentication for the relay destination server\226\128\148specify the secretARN where \
+         the SMTP credentials are stored."]
+  server_port : relay_server_port; [@ocaml.doc "The destination relay server port."]
+  server_name : relay_server_name; [@ocaml.doc "The destination relay server address."]
+  relay_name : relay_name; [@ocaml.doc "The unique name of the relay resource."]
+  client_token : idempotency_token option;
+      [@ocaml.doc
+        "A unique token that Amazon SES uses to recognize subsequent retries of the same request."]
+}
+[@@ocaml.doc ""]
+
+type nonrec relay_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec register_member_to_address_list_response = unit [@@ocaml.doc ""]
 
@@ -1505,10 +1735,6 @@ type nonrec private_network_configuration = {
 [@@ocaml.doc "Specifies the network configuration for the private ingress point."]
 
 type nonrec pre_signed_url = string [@@ocaml.doc ""]
-
-type nonrec pagination_token = string [@@ocaml.doc ""]
-
-type nonrec page_size = int [@@ocaml.doc ""]
 
 type nonrec network_configuration =
   | PrivateNetworkConfiguration of private_network_configuration
@@ -1570,6 +1796,540 @@ type nonrec message_body = {
       [@ocaml.doc "The plain text body content of the message."]
 }
 [@@ocaml.doc "The textual body content of an email message."]
+
+type nonrec ingress_point_status =
+  | ASSOCIATED_VPC_ENDPOINT_DOES_NOT_EXIST [@ocaml.doc ""]
+  | FAILED [@ocaml.doc ""]
+  | CLOSED [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | UPDATING [@ocaml.doc ""]
+  | DEPROVISIONING [@ocaml.doc ""]
+  | PROVISIONING [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec ingress_point_type =
+  | MTLS [@ocaml.doc ""]
+  | AUTH [@ocaml.doc ""]
+  | OPEN [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec ingress_point_a_record = string [@@ocaml.doc ""]
+
+type nonrec ingress_point = {
+  a_record : ingress_point_a_record option;
+      [@ocaml.doc
+        "The DNS A Record that identifies your ingress endpoint. Configure your DNS Mail Exchange \
+         (MX) record with this value to route emails to Mail Manager."]
+  type_ : ingress_point_type; [@ocaml.doc "The type of ingress endpoint resource."]
+  status : ingress_point_status; [@ocaml.doc "The status of the ingress endpoint resource."]
+  ingress_point_id : ingress_point_id;
+      [@ocaml.doc "The identifier of the ingress endpoint resource."]
+  ingress_point_name : ingress_point_name;
+      [@ocaml.doc "A user friendly name for the ingress endpoint resource."]
+}
+[@@ocaml.doc "The structure of an ingress endpoint resource."]
+
+type nonrec ingress_points_list = ingress_point list [@@ocaml.doc ""]
+
+type nonrec list_ingress_points_response = {
+  next_token : pagination_token option;
+      [@ocaml.doc
+        "If NextToken is returned, there are more results available. The value of NextToken is a \
+         unique pagination token for each page. Make the call again using the returned token to \
+         retrieve the next page."]
+  ingress_points : ingress_points_list option; [@ocaml.doc "The list of ingress endpoints."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_ingress_points_request = {
+  next_token : pagination_token option;
+      [@ocaml.doc
+        "If you received a pagination token from a previous call to this API, you can provide it \
+         here to continue paginating through the next page of results."]
+  page_size : page_size option;
+      [@ocaml.doc
+        "The maximum number of ingress endpoint resources that are returned per call. You can use \
+         NextToken to obtain further ingress endpoints."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_ingress_point_response = unit [@@ocaml.doc ""]
+
+type nonrec delete_ingress_point_request = {
+  ingress_point_id : ingress_point_id;
+      [@ocaml.doc "The identifier of the ingress endpoint resource that you want to delete."]
+}
+[@@ocaml.doc ""]
+
+type nonrec ingress_point_arn = string [@@ocaml.doc ""]
+
+type nonrec ingress_point_password_configuration = {
+  previous_smtp_password_expiry_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
+      [@ocaml.doc "The previous password expiry timestamp of the ingress endpoint resource."]
+  previous_smtp_password_version : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc "The previous password version of the ingress endpoint resource."]
+  smtp_password_version : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc "The current password expiry timestamp of the ingress endpoint resource."]
+}
+[@@ocaml.doc "The password configuration of the ingress endpoint resource."]
+
+type nonrec ingress_point_auth_configuration = {
+  tls_auth_configuration : tls_auth_configuration option;
+      [@ocaml.doc "The mutual TLS authentication configuration for the ingress endpoint resource."]
+  secret_arn : secret_arn option;
+      [@ocaml.doc
+        "The ingress endpoint SecretsManager::Secret ARN configuration for the ingress endpoint \
+         resource."]
+  ingress_point_password_configuration : ingress_point_password_configuration option;
+      [@ocaml.doc "The ingress endpoint password configuration for the ingress endpoint resource."]
+}
+[@@ocaml.doc "The authentication configuration for the ingress endpoint resource."]
+
+type nonrec get_ingress_point_response = {
+  last_updated_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
+      [@ocaml.doc "The timestamp of when the ingress endpoint was last updated."]
+  created_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
+      [@ocaml.doc "The timestamp of when the ingress endpoint was created."]
+  tls_policy : tls_policy option;
+      [@ocaml.doc "The selected Transport Layer Security (TLS) policy of the ingress point."]
+  network_configuration : network_configuration option;
+      [@ocaml.doc "The network configuration for the ingress point."]
+  ingress_point_auth_configuration : ingress_point_auth_configuration option;
+      [@ocaml.doc "The authentication configuration of the ingress endpoint resource."]
+  traffic_policy_id : traffic_policy_id option;
+      [@ocaml.doc
+        "The identifier of the traffic policy resource associated with the ingress endpoint."]
+  rule_set_id : rule_set_id option;
+      [@ocaml.doc "The identifier of a rule set resource associated with the ingress endpoint."]
+  a_record : ingress_point_a_record option;
+      [@ocaml.doc
+        "The DNS A Record that identifies your ingress endpoint. Configure your DNS Mail Exchange \
+         (MX) record with this value to route emails to Mail Manager."]
+  type_ : ingress_point_type option; [@ocaml.doc "The type of ingress endpoint."]
+  status : ingress_point_status option; [@ocaml.doc "The status of the ingress endpoint resource."]
+  ingress_point_arn : ingress_point_arn option;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the ingress endpoint resource."]
+  ingress_point_name : ingress_point_name;
+      [@ocaml.doc "A user friendly name for the ingress endpoint."]
+  ingress_point_id : ingress_point_id; [@ocaml.doc "The identifier of an ingress endpoint resource."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_ingress_point_request = {
+  include_trust_store_contents : trust_store_response_option option;
+      [@ocaml.doc
+        "Whether to include the trust store contents in the response. Use INCLUDE to retrieve \
+         trust store certificate and CRL contents."]
+  ingress_point_id : ingress_point_id; [@ocaml.doc "The identifier of an ingress endpoint."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_ingress_point_response = {
+  ingress_point_id : ingress_point_id;
+      [@ocaml.doc "The unique identifier for a previously created ingress endpoint."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_ingress_point_request = {
+  tags : tag_list option;
+      [@ocaml.doc
+        "The tags used to organize, track, or control access for the resource. For example, \\{ \
+         \"tags\": \\{\"key1\":\"value1\", \"key2\":\"value2\"\\} \\}."]
+  tls_policy : tls_policy option;
+      [@ocaml.doc
+        "The Transport Layer Security (TLS) policy for the ingress point. The FIPS value is only \
+         valid in US and Canada regions."]
+  network_configuration : network_configuration option;
+      [@ocaml.doc
+        "Specifies the network configuration for the ingress point. This allows you to create an \
+         IPv4-only, Dual-Stack, or PrivateLink type of ingress point. If not specified, the \
+         default network type is IPv4-only."]
+  ingress_point_configuration : ingress_point_configuration option;
+      [@ocaml.doc
+        "If you choose an Authenticated ingress endpoint, you must configure either an SMTP \
+         password or a secret ARN."]
+  traffic_policy_id : traffic_policy_id;
+      [@ocaml.doc
+        "The identifier of an existing traffic policy that you attach to an ingress endpoint \
+         resource."]
+  rule_set_id : rule_set_id;
+      [@ocaml.doc
+        "The identifier of an existing rule set that you attach to an ingress endpoint resource."]
+  type_ : ingress_point_type; [@ocaml.doc "The type of the ingress endpoint to create."]
+  ingress_point_name : ingress_point_name;
+      [@ocaml.doc "A user friendly name for an ingress endpoint resource."]
+  client_token : idempotency_token option;
+      [@ocaml.doc
+        "A unique token that Amazon SES uses to recognize subsequent retries of the same request."]
+}
+[@@ocaml.doc ""]
+
+type nonrec ingress_point_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec archive_state =
+  | PENDING_DELETION [@ocaml.doc ""]
+  | ACTIVE [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec archive = {
+  last_updated_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
+      [@ocaml.doc "The timestamp of when the archive was last updated."]
+  archive_state : archive_state option;
+      [@ocaml.doc
+        "The current state of the archive:\n\n\
+        \ \n\
+         {ul {- [ACTIVE] \226\128\147 The archive is ready and available for use.} {- \
+         [PENDING_DELETION] \226\128\147 The archive has been marked for deletion and will be \
+         permanently deleted in 30 days. No further modifications can be made in this state.}}"]
+  archive_name : archive_name_string option; [@ocaml.doc "The unique name assigned to the archive."]
+  archive_id : archive_id_string; [@ocaml.doc "The unique identifier of the archive."]
+}
+[@@ocaml.doc "An archive resource for storing and retaining emails."]
+
+type nonrec archives_list = archive list [@@ocaml.doc ""]
+
+type nonrec list_archives_response = {
+  next_token : pagination_token option;
+      [@ocaml.doc "If present, use to retrieve the next page of results."]
+  archives : archives_list; [@ocaml.doc "The list of archive details."]
+}
+[@@ocaml.doc "The response containing a list of your email archives."]
+
+type nonrec list_archives_request = {
+  page_size : page_size option;
+      [@ocaml.doc
+        "The maximum number of archives that are returned per call. You can use NextToken to \
+         obtain further pages of archives."]
+  next_token : pagination_token option;
+      [@ocaml.doc
+        "If NextToken is returned, there are more results available. The value of NextToken is a \
+         unique pagination token for each page. Make the call again using the returned token to \
+         retrieve the next page."]
+}
+[@@ocaml.doc "The request to list email archives in your account."]
+
+type nonrec delete_archive_response = unit [@@ocaml.doc ""]
+
+type nonrec delete_archive_request = {
+  archive_id : archive_id_string; [@ocaml.doc "The identifier of the archive to delete."]
+}
+[@@ocaml.doc "The request to initiate deletion of an email archive."]
+
+type nonrec archive_arn = string [@@ocaml.doc ""]
+
+type nonrec get_archive_response = {
+  kms_key_arn : kms_key_arn option;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the KMS key used to encrypt the archive."]
+  last_updated_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
+      [@ocaml.doc "The timestamp of when the archive was modified."]
+  created_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
+      [@ocaml.doc "The timestamp of when the archive was created."]
+  retention : archive_retention; [@ocaml.doc "The retention period for emails in this archive."]
+  archive_state : archive_state;
+      [@ocaml.doc
+        "The current state of the archive:\n\n\
+        \ \n\
+         {ul {- [ACTIVE] \226\128\147 The archive is ready and available for use.} {- \
+         [PENDING_DELETION] \226\128\147 The archive has been marked for deletion and will be \
+         permanently deleted in 30 days. No further modifications can be made in this state.}}"]
+  archive_arn : archive_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the archive."]
+  archive_name : archive_name_string; [@ocaml.doc "The unique name assigned to the archive."]
+  archive_id : archive_id_string; [@ocaml.doc "The unique identifier of the archive."]
+}
+[@@ocaml.doc "The response containing details of the requested archive."]
+
+type nonrec get_archive_request = {
+  archive_id : archive_id_string; [@ocaml.doc "The identifier of the archive to retrieve."]
+}
+[@@ocaml.doc "The request to retrieve details of an email archive."]
+
+type nonrec create_archive_response = {
+  archive_id : archive_id_string; [@ocaml.doc "The unique identifier for the newly created archive."]
+}
+[@@ocaml.doc "The response from creating a new email archive."]
+
+type nonrec create_archive_request = {
+  tags : tag_list option;
+      [@ocaml.doc
+        "The tags used to organize, track, or control access for the resource. For example, \\{ \
+         \"tags\": \\{\"key1\":\"value1\", \"key2\":\"value2\"\\} \\}."]
+  kms_key_arn : kms_key_arn option;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the KMS key for encrypting emails in the archive."]
+  retention : archive_retention option;
+      [@ocaml.doc "The period for retaining emails in the archive before automatic deletion."]
+  archive_name : archive_name_string; [@ocaml.doc "A unique name for the new archive."]
+  client_token : idempotency_token option;
+      [@ocaml.doc "A unique token Amazon SES uses to recognize retries of this request."]
+}
+[@@ocaml.doc "The request to create a new email archive."]
+
+type nonrec archive_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec address_list_name = string [@@ocaml.doc ""]
+
+type nonrec address_list = {
+  last_updated_timestamp : Smaws_Lib.Smithy_api.Types.timestamp;
+      [@ocaml.doc "The timestamp of when the address list was last updated."]
+  created_timestamp : Smaws_Lib.Smithy_api.Types.timestamp;
+      [@ocaml.doc "The timestamp of when the address list was created."]
+  address_list_name : address_list_name; [@ocaml.doc "The user-friendly name of the address list."]
+  address_list_arn : address_list_arn;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the address list."]
+  address_list_id : address_list_id; [@ocaml.doc "The identifier of the address list."]
+}
+[@@ocaml.doc
+  "An address list contains a list of emails and domains that are used in MailManager Ingress \
+   endpoints and Rules for email management."]
+
+type nonrec address_lists = address_list list [@@ocaml.doc ""]
+
+type nonrec list_address_lists_response = {
+  next_token : pagination_token option;
+      [@ocaml.doc
+        "If NextToken is returned, there are more results available. The value of NextToken is a \
+         unique pagination token for each page. Make the call again using the returned token to \
+         retrieve the next page."]
+  address_lists : address_lists; [@ocaml.doc "The list of address lists."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_address_lists_request = {
+  page_size : page_size option;
+      [@ocaml.doc
+        "The maximum number of address list resources that are returned per call. You can use \
+         NextToken to retrieve the next page of address lists."]
+  next_token : pagination_token option;
+      [@ocaml.doc
+        "If you received a pagination token from a previous call to this API, you can provide it \
+         here to continue paginating through the next page of results."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_address_list_response = unit [@@ocaml.doc ""]
+
+type nonrec delete_address_list_request = {
+  address_list_id : address_list_id;
+      [@ocaml.doc "The identifier of an existing address list resource to delete."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_address_list_response = {
+  last_updated_timestamp : Smaws_Lib.Smithy_api.Types.timestamp;
+      [@ocaml.doc "The date of when the address list was last updated."]
+  created_timestamp : Smaws_Lib.Smithy_api.Types.timestamp;
+      [@ocaml.doc "The date of when then address list was created."]
+  address_list_name : address_list_name;
+      [@ocaml.doc "A user-friendly name for the address list resource."]
+  address_list_arn : address_list_arn;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the address list resource."]
+  address_list_id : address_list_id; [@ocaml.doc "The identifier of the address list resource."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_address_list_request = {
+  address_list_id : address_list_id;
+      [@ocaml.doc "The identifier of an existing address list resource to be retrieved."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_address_list_response = {
+  address_list_id : address_list_id; [@ocaml.doc "The identifier of the created address list."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_address_list_request = {
+  tags : tag_list option;
+      [@ocaml.doc
+        "The tags used to organize, track, or control access for the resource. For example, \\{ \
+         \"tags\": \\{\"key1\":\"value1\", \"key2\":\"value2\"\\} \\}."]
+  address_list_name : address_list_name; [@ocaml.doc "A user-friendly name for the address list."]
+  client_token : idempotency_token option;
+      [@ocaml.doc
+        "A unique token that Amazon SES uses to recognize subsequent retries of the same request."]
+}
+[@@ocaml.doc ""]
+
+type nonrec address_list_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec addon_subscription_id = string [@@ocaml.doc ""]
+
+type nonrec addon_name = string [@@ocaml.doc ""]
+
+type nonrec addon_subscription_arn = string [@@ocaml.doc ""]
+
+type nonrec addon_subscription = {
+  created_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
+      [@ocaml.doc "The timestamp of when the Add On subscription was created."]
+  addon_subscription_arn : addon_subscription_arn option;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the Add On subscription."]
+  addon_name : addon_name option; [@ocaml.doc "The name of the Add On."]
+  addon_subscription_id : addon_subscription_id option;
+      [@ocaml.doc "The unique ID of the Add On subscription."]
+}
+[@@ocaml.doc
+  "A subscription for an Add On representing the acceptance of its terms of use and additional \
+   pricing."]
+
+type nonrec addon_subscriptions = addon_subscription list [@@ocaml.doc ""]
+
+type nonrec list_addon_subscriptions_response = {
+  next_token : pagination_token option;
+      [@ocaml.doc
+        "If NextToken is returned, there are more results available. The value of NextToken is a \
+         unique pagination token for each page. Make the call again using the returned token to \
+         retrieve the next page."]
+  addon_subscriptions : addon_subscriptions option; [@ocaml.doc "The list of ingress endpoints."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_addon_subscriptions_request = {
+  page_size : page_size option;
+      [@ocaml.doc
+        "The maximum number of ingress endpoint resources that are returned per call. You can use \
+         NextToken to obtain further ingress endpoints."]
+  next_token : pagination_token option;
+      [@ocaml.doc
+        "If you received a pagination token from a previous call to this API, you can provide it \
+         here to continue paginating through the next page of results."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_addon_subscription_response = unit [@@ocaml.doc ""]
+
+type nonrec delete_addon_subscription_request = {
+  addon_subscription_id : addon_subscription_id; [@ocaml.doc "The Add On subscription ID to delete."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_addon_subscription_response = {
+  created_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
+      [@ocaml.doc "The timestamp of when the Add On subscription was created."]
+  addon_subscription_arn : addon_subscription_arn option;
+      [@ocaml.doc "Amazon Resource Name (ARN) for the subscription."]
+  addon_name : addon_name option; [@ocaml.doc "The name of the Add On for the subscription."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_addon_subscription_request = {
+  addon_subscription_id : addon_subscription_id;
+      [@ocaml.doc "The Add On subscription ID to retrieve information for."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_addon_subscription_response = {
+  addon_subscription_id : addon_subscription_id;
+      [@ocaml.doc "The unique ID of the Add On subscription created by this API."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_addon_subscription_request = {
+  tags : tag_list option;
+      [@ocaml.doc
+        "The tags used to organize, track, or control access for the resource. For example, \\{ \
+         \"tags\": \\{\"key1\":\"value1\", \"key2\":\"value2\"\\} \\}."]
+  addon_name : addon_name;
+      [@ocaml.doc
+        "The name of the Add On to subscribe to. You can only have one subscription for each Add \
+         On name."]
+  client_token : idempotency_token option;
+      [@ocaml.doc
+        "A unique token that Amazon SES uses to recognize subsequent retries of the same request."]
+}
+[@@ocaml.doc ""]
+
+type nonrec addon_subscription_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec addon_instance_id = string [@@ocaml.doc ""]
+
+type nonrec addon_instance_arn = string [@@ocaml.doc ""]
+
+type nonrec addon_instance = {
+  created_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
+      [@ocaml.doc "The timestamp of when the Add On instance was created."]
+  addon_instance_arn : addon_instance_arn option;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the Add On instance."]
+  addon_name : addon_name option; [@ocaml.doc "The name of the Add On for the instance."]
+  addon_subscription_id : addon_subscription_id option;
+      [@ocaml.doc "The subscription ID for the instance."]
+  addon_instance_id : addon_instance_id option; [@ocaml.doc "The unique ID of the Add On instance."]
+}
+[@@ocaml.doc "An Add On instance represents a specific configuration of an Add On."]
+
+type nonrec addon_instances = addon_instance list [@@ocaml.doc ""]
+
+type nonrec list_addon_instances_response = {
+  next_token : pagination_token option;
+      [@ocaml.doc
+        "If NextToken is returned, there are more results available. The value of NextToken is a \
+         unique pagination token for each page. Make the call again using the returned token to \
+         retrieve the next page."]
+  addon_instances : addon_instances option; [@ocaml.doc "The list of ingress endpoints."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_addon_instances_request = {
+  page_size : page_size option;
+      [@ocaml.doc
+        "The maximum number of ingress endpoint resources that are returned per call. You can use \
+         NextToken to obtain further ingress endpoints."]
+  next_token : pagination_token option;
+      [@ocaml.doc
+        "If you received a pagination token from a previous call to this API, you can provide it \
+         here to continue paginating through the next page of results."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_addon_instance_response = unit [@@ocaml.doc ""]
+
+type nonrec delete_addon_instance_request = {
+  addon_instance_id : addon_instance_id; [@ocaml.doc "The Add On instance ID to delete."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_addon_instance_response = {
+  created_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
+      [@ocaml.doc "The timestamp of when the Add On instance was created."]
+  addon_instance_arn : addon_instance_arn option;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the Add On instance."]
+  addon_name : addon_name option;
+      [@ocaml.doc "The name of the Add On provider associated to the subscription of the instance."]
+  addon_subscription_id : addon_subscription_id option;
+      [@ocaml.doc "The subscription ID associated to the instance."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_addon_instance_request = {
+  addon_instance_id : addon_instance_id;
+      [@ocaml.doc "The Add On instance ID to retrieve information for."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_addon_instance_response = {
+  addon_instance_id : addon_instance_id;
+      [@ocaml.doc "The unique ID of the Add On instance created by this API."]
+}
+[@@ocaml.doc ""]
+
+type nonrec create_addon_instance_request = {
+  tags : tag_list option;
+      [@ocaml.doc
+        "The tags used to organize, track, or control access for the resource. For example, \\{ \
+         \"tags\": \\{\"key1\":\"value1\", \"key2\":\"value2\"\\} \\}."]
+  addon_subscription_id : addon_subscription_id;
+      [@ocaml.doc
+        "The unique ID of a previously created subscription that an Add On instance is created \
+         for. You can only have one instance per subscription."]
+  client_token : idempotency_token option;
+      [@ocaml.doc
+        "A unique token that Amazon SES uses to recognize subsequent retries of the same request."]
+}
+[@@ocaml.doc ""]
+
+type nonrec addon_instance_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec list_tags_for_resource_response = {
   tags : tag_list;
@@ -1910,8 +2670,6 @@ type nonrec create_address_list_import_job_response = {
 }
 [@@ocaml.doc ""]
 
-type nonrec idempotency_token = string [@@ocaml.doc ""]
-
 type nonrec create_address_list_import_job_request = {
   import_data_format : import_data_format; [@ocaml.doc "The format of the input for an import job."]
   name : job_name; [@ocaml.doc "A user-friendly name for the import job."]
@@ -1922,761 +2680,3 @@ type nonrec create_address_list_import_job_request = {
         "A unique token that Amazon SES uses to recognize subsequent retries of the same request."]
 }
 [@@ocaml.doc ""]
-
-type nonrec list_traffic_policies_response = {
-  next_token : pagination_token option;
-      [@ocaml.doc
-        "If NextToken is returned, there are more results available. The value of NextToken is a \
-         unique pagination token for each page. Make the call again using the returned token to \
-         retrieve the next page."]
-  traffic_policies : traffic_policy_list option; [@ocaml.doc "The list of traffic policies."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_traffic_policies_request = {
-  next_token : pagination_token option;
-      [@ocaml.doc
-        "If you received a pagination token from a previous call to this API, you can provide it \
-         here to continue paginating through the next page of results."]
-  page_size : page_size option;
-      [@ocaml.doc
-        "The maximum number of traffic policy resources that are returned per call. You can use \
-         NextToken to obtain further traffic policies."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_rule_sets_response = {
-  next_token : pagination_token option;
-      [@ocaml.doc
-        "If NextToken is returned, there are more results available. The value of NextToken is a \
-         unique pagination token for each page. Make the call again using the returned token to \
-         retrieve the next page."]
-  rule_sets : rule_sets; [@ocaml.doc "The list of rule sets."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_rule_sets_request = {
-  page_size : page_size option;
-      [@ocaml.doc
-        "The maximum number of rule set resources that are returned per call. You can use \
-         NextToken to obtain further rule sets."]
-  next_token : pagination_token option;
-      [@ocaml.doc
-        "If you received a pagination token from a previous call to this API, you can provide it \
-         here to continue paginating through the next page of results."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_relays_response = {
-  next_token : pagination_token option;
-      [@ocaml.doc
-        "If NextToken is returned, there are more results available. The value of NextToken is a \
-         unique pagination token for each page. Make the call again using the returned token to \
-         retrieve the next page."]
-  relays : relays; [@ocaml.doc "The list of returned relays."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_relays_request = {
-  next_token : pagination_token option;
-      [@ocaml.doc
-        "If you received a pagination token from a previous call to this API, you can provide it \
-         here to continue paginating through the next page of results."]
-  page_size : Smaws_Lib.Smithy_api.Types.integer option;
-      [@ocaml.doc "The number of relays to be returned in one request."]
-}
-[@@ocaml.doc ""]
-
-type nonrec ingress_point_status =
-  | ASSOCIATED_VPC_ENDPOINT_DOES_NOT_EXIST [@ocaml.doc ""]
-  | FAILED [@ocaml.doc ""]
-  | CLOSED [@ocaml.doc ""]
-  | ACTIVE [@ocaml.doc ""]
-  | UPDATING [@ocaml.doc ""]
-  | DEPROVISIONING [@ocaml.doc ""]
-  | PROVISIONING [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec ingress_point_type =
-  | MTLS [@ocaml.doc ""]
-  | AUTH [@ocaml.doc ""]
-  | OPEN [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec ingress_point_a_record = string [@@ocaml.doc ""]
-
-type nonrec ingress_point = {
-  a_record : ingress_point_a_record option;
-      [@ocaml.doc
-        "The DNS A Record that identifies your ingress endpoint. Configure your DNS Mail Exchange \
-         (MX) record with this value to route emails to Mail Manager."]
-  type_ : ingress_point_type; [@ocaml.doc "The type of ingress endpoint resource."]
-  status : ingress_point_status; [@ocaml.doc "The status of the ingress endpoint resource."]
-  ingress_point_id : ingress_point_id;
-      [@ocaml.doc "The identifier of the ingress endpoint resource."]
-  ingress_point_name : ingress_point_name;
-      [@ocaml.doc "A user friendly name for the ingress endpoint resource."]
-}
-[@@ocaml.doc "The structure of an ingress endpoint resource."]
-
-type nonrec ingress_points_list = ingress_point list [@@ocaml.doc ""]
-
-type nonrec list_ingress_points_response = {
-  next_token : pagination_token option;
-      [@ocaml.doc
-        "If NextToken is returned, there are more results available. The value of NextToken is a \
-         unique pagination token for each page. Make the call again using the returned token to \
-         retrieve the next page."]
-  ingress_points : ingress_points_list option; [@ocaml.doc "The list of ingress endpoints."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_ingress_points_request = {
-  next_token : pagination_token option;
-      [@ocaml.doc
-        "If you received a pagination token from a previous call to this API, you can provide it \
-         here to continue paginating through the next page of results."]
-  page_size : page_size option;
-      [@ocaml.doc
-        "The maximum number of ingress endpoint resources that are returned per call. You can use \
-         NextToken to obtain further ingress endpoints."]
-}
-[@@ocaml.doc ""]
-
-type nonrec archive_state =
-  | PENDING_DELETION [@ocaml.doc ""]
-  | ACTIVE [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec archive = {
-  last_updated_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc "The timestamp of when the archive was last updated."]
-  archive_state : archive_state option;
-      [@ocaml.doc
-        "The current state of the archive:\n\n\
-        \ \n\
-         {ul {- [ACTIVE] \226\128\147 The archive is ready and available for use.} {- \
-         [PENDING_DELETION] \226\128\147 The archive has been marked for deletion and will be \
-         permanently deleted in 30 days. No further modifications can be made in this state.}}"]
-  archive_name : archive_name_string option; [@ocaml.doc "The unique name assigned to the archive."]
-  archive_id : archive_id_string; [@ocaml.doc "The unique identifier of the archive."]
-}
-[@@ocaml.doc "An archive resource for storing and retaining emails."]
-
-type nonrec archives_list = archive list [@@ocaml.doc ""]
-
-type nonrec list_archives_response = {
-  next_token : pagination_token option;
-      [@ocaml.doc "If present, use to retrieve the next page of results."]
-  archives : archives_list; [@ocaml.doc "The list of archive details."]
-}
-[@@ocaml.doc "The response containing a list of your email archives."]
-
-type nonrec list_archives_request = {
-  page_size : page_size option;
-      [@ocaml.doc
-        "The maximum number of archives that are returned per call. You can use NextToken to \
-         obtain further pages of archives."]
-  next_token : pagination_token option;
-      [@ocaml.doc
-        "If NextToken is returned, there are more results available. The value of NextToken is a \
-         unique pagination token for each page. Make the call again using the returned token to \
-         retrieve the next page."]
-}
-[@@ocaml.doc "The request to list email archives in your account."]
-
-type nonrec address_list_name = string [@@ocaml.doc ""]
-
-type nonrec address_list = {
-  last_updated_timestamp : Smaws_Lib.Smithy_api.Types.timestamp;
-      [@ocaml.doc "The timestamp of when the address list was last updated."]
-  created_timestamp : Smaws_Lib.Smithy_api.Types.timestamp;
-      [@ocaml.doc "The timestamp of when the address list was created."]
-  address_list_name : address_list_name; [@ocaml.doc "The user-friendly name of the address list."]
-  address_list_arn : address_list_arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the address list."]
-  address_list_id : address_list_id; [@ocaml.doc "The identifier of the address list."]
-}
-[@@ocaml.doc
-  "An address list contains a list of emails and domains that are used in MailManager Ingress \
-   endpoints and Rules for email management."]
-
-type nonrec address_lists = address_list list [@@ocaml.doc ""]
-
-type nonrec list_address_lists_response = {
-  next_token : pagination_token option;
-      [@ocaml.doc
-        "If NextToken is returned, there are more results available. The value of NextToken is a \
-         unique pagination token for each page. Make the call again using the returned token to \
-         retrieve the next page."]
-  address_lists : address_lists; [@ocaml.doc "The list of address lists."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_address_lists_request = {
-  page_size : page_size option;
-      [@ocaml.doc
-        "The maximum number of address list resources that are returned per call. You can use \
-         NextToken to retrieve the next page of address lists."]
-  next_token : pagination_token option;
-      [@ocaml.doc
-        "If you received a pagination token from a previous call to this API, you can provide it \
-         here to continue paginating through the next page of results."]
-}
-[@@ocaml.doc ""]
-
-type nonrec addon_subscription_id = string [@@ocaml.doc ""]
-
-type nonrec addon_name = string [@@ocaml.doc ""]
-
-type nonrec addon_subscription_arn = string [@@ocaml.doc ""]
-
-type nonrec addon_subscription = {
-  created_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc "The timestamp of when the Add On subscription was created."]
-  addon_subscription_arn : addon_subscription_arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the Add On subscription."]
-  addon_name : addon_name option; [@ocaml.doc "The name of the Add On."]
-  addon_subscription_id : addon_subscription_id option;
-      [@ocaml.doc "The unique ID of the Add On subscription."]
-}
-[@@ocaml.doc
-  "A subscription for an Add On representing the acceptance of its terms of use and additional \
-   pricing."]
-
-type nonrec addon_subscriptions = addon_subscription list [@@ocaml.doc ""]
-
-type nonrec list_addon_subscriptions_response = {
-  next_token : pagination_token option;
-      [@ocaml.doc
-        "If NextToken is returned, there are more results available. The value of NextToken is a \
-         unique pagination token for each page. Make the call again using the returned token to \
-         retrieve the next page."]
-  addon_subscriptions : addon_subscriptions option; [@ocaml.doc "The list of ingress endpoints."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_addon_subscriptions_request = {
-  page_size : page_size option;
-      [@ocaml.doc
-        "The maximum number of ingress endpoint resources that are returned per call. You can use \
-         NextToken to obtain further ingress endpoints."]
-  next_token : pagination_token option;
-      [@ocaml.doc
-        "If you received a pagination token from a previous call to this API, you can provide it \
-         here to continue paginating through the next page of results."]
-}
-[@@ocaml.doc ""]
-
-type nonrec addon_instance_id = string [@@ocaml.doc ""]
-
-type nonrec addon_instance_arn = string [@@ocaml.doc ""]
-
-type nonrec addon_instance = {
-  created_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc "The timestamp of when the Add On instance was created."]
-  addon_instance_arn : addon_instance_arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the Add On instance."]
-  addon_name : addon_name option; [@ocaml.doc "The name of the Add On for the instance."]
-  addon_subscription_id : addon_subscription_id option;
-      [@ocaml.doc "The subscription ID for the instance."]
-  addon_instance_id : addon_instance_id option; [@ocaml.doc "The unique ID of the Add On instance."]
-}
-[@@ocaml.doc "An Add On instance represents a specific configuration of an Add On."]
-
-type nonrec addon_instances = addon_instance list [@@ocaml.doc ""]
-
-type nonrec list_addon_instances_response = {
-  next_token : pagination_token option;
-      [@ocaml.doc
-        "If NextToken is returned, there are more results available. The value of NextToken is a \
-         unique pagination token for each page. Make the call again using the returned token to \
-         retrieve the next page."]
-  addon_instances : addon_instances option; [@ocaml.doc "The list of ingress endpoints."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_addon_instances_request = {
-  page_size : page_size option;
-      [@ocaml.doc
-        "The maximum number of ingress endpoint resources that are returned per call. You can use \
-         NextToken to obtain further ingress endpoints."]
-  next_token : pagination_token option;
-      [@ocaml.doc
-        "If you received a pagination token from a previous call to this API, you can provide it \
-         here to continue paginating through the next page of results."]
-}
-[@@ocaml.doc ""]
-
-type nonrec ingress_point_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec ingress_point_password_configuration = {
-  previous_smtp_password_expiry_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc "The previous password expiry timestamp of the ingress endpoint resource."]
-  previous_smtp_password_version : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc "The previous password version of the ingress endpoint resource."]
-  smtp_password_version : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc "The current password expiry timestamp of the ingress endpoint resource."]
-}
-[@@ocaml.doc "The password configuration of the ingress endpoint resource."]
-
-type nonrec ingress_point_auth_configuration = {
-  tls_auth_configuration : tls_auth_configuration option;
-      [@ocaml.doc "The mutual TLS authentication configuration for the ingress endpoint resource."]
-  secret_arn : secret_arn option;
-      [@ocaml.doc
-        "The ingress endpoint SecretsManager::Secret ARN configuration for the ingress endpoint \
-         resource."]
-  ingress_point_password_configuration : ingress_point_password_configuration option;
-      [@ocaml.doc "The ingress endpoint password configuration for the ingress endpoint resource."]
-}
-[@@ocaml.doc "The authentication configuration for the ingress endpoint resource."]
-
-type nonrec ingress_point_arn = string [@@ocaml.doc ""]
-
-type nonrec get_traffic_policy_response = {
-  last_updated_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc "The timestamp of when the traffic policy was last updated."]
-  created_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc "The timestamp of when the traffic policy was created."]
-  default_action : accept_action option; [@ocaml.doc "The default action of the traffic policy."]
-  max_message_size_bytes : max_message_size_bytes option;
-      [@ocaml.doc
-        "The maximum message size in bytes of email which is allowed in by this traffic \
-         policy\226\128\148anything larger will be blocked."]
-  policy_statements : policy_statement_list option;
-      [@ocaml.doc "The list of conditions which are in the traffic policy resource."]
-  traffic_policy_arn : traffic_policy_arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the traffic policy resource."]
-  traffic_policy_id : traffic_policy_id;
-      [@ocaml.doc "The identifier of the traffic policy resource."]
-  traffic_policy_name : traffic_policy_name;
-      [@ocaml.doc "A user-friendly name for the traffic policy resource."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_traffic_policy_request = {
-  traffic_policy_id : traffic_policy_id;
-      [@ocaml.doc "The identifier of the traffic policy resource."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_rule_set_response = {
-  rules : rules; [@ocaml.doc "The rules contained in the rule set."]
-  last_modification_date : Smaws_Lib.Smithy_api.Types.timestamp;
-      [@ocaml.doc "The date of when the rule set was last modified."]
-  created_date : Smaws_Lib.Smithy_api.Types.timestamp;
-      [@ocaml.doc "The date of when then rule set was created."]
-  rule_set_name : rule_set_name; [@ocaml.doc "A user-friendly name for the rule set resource."]
-  rule_set_arn : rule_set_arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the rule set resource."]
-  rule_set_id : rule_set_id; [@ocaml.doc "The identifier of the rule set resource."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_rule_set_request = {
-  rule_set_id : rule_set_id; [@ocaml.doc "The identifier of an existing rule set to be retrieved."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_relay_response = {
-  last_modified_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc "The timestamp of when relay was last updated."]
-  created_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc "The timestamp of when the relay was created."]
-  authentication : relay_authentication option;
-      [@ocaml.doc
-        "The authentication attribute\226\128\148contains the secret ARN where the customer relay \
-         server credentials are stored."]
-  server_port : relay_server_port option; [@ocaml.doc "The destination relay server port."]
-  server_name : relay_server_name option; [@ocaml.doc "The destination relay server address."]
-  relay_name : relay_name option; [@ocaml.doc "The unique name of the relay."]
-  relay_arn : relay_arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the relay."]
-  relay_id : relay_id; [@ocaml.doc "The unique relay identifier."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_relay_request = { relay_id : relay_id [@ocaml.doc "A unique relay identifier."] }
-[@@ocaml.doc ""]
-
-type nonrec get_ingress_point_response = {
-  last_updated_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc "The timestamp of when the ingress endpoint was last updated."]
-  created_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc "The timestamp of when the ingress endpoint was created."]
-  tls_policy : tls_policy option;
-      [@ocaml.doc "The selected Transport Layer Security (TLS) policy of the ingress point."]
-  network_configuration : network_configuration option;
-      [@ocaml.doc "The network configuration for the ingress point."]
-  ingress_point_auth_configuration : ingress_point_auth_configuration option;
-      [@ocaml.doc "The authentication configuration of the ingress endpoint resource."]
-  traffic_policy_id : traffic_policy_id option;
-      [@ocaml.doc
-        "The identifier of the traffic policy resource associated with the ingress endpoint."]
-  rule_set_id : rule_set_id option;
-      [@ocaml.doc "The identifier of a rule set resource associated with the ingress endpoint."]
-  a_record : ingress_point_a_record option;
-      [@ocaml.doc
-        "The DNS A Record that identifies your ingress endpoint. Configure your DNS Mail Exchange \
-         (MX) record with this value to route emails to Mail Manager."]
-  type_ : ingress_point_type option; [@ocaml.doc "The type of ingress endpoint."]
-  status : ingress_point_status option; [@ocaml.doc "The status of the ingress endpoint resource."]
-  ingress_point_arn : ingress_point_arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the ingress endpoint resource."]
-  ingress_point_name : ingress_point_name;
-      [@ocaml.doc "A user friendly name for the ingress endpoint."]
-  ingress_point_id : ingress_point_id; [@ocaml.doc "The identifier of an ingress endpoint resource."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_ingress_point_request = {
-  include_trust_store_contents : trust_store_response_option option;
-      [@ocaml.doc
-        "Whether to include the trust store contents in the response. Use INCLUDE to retrieve \
-         trust store certificate and CRL contents."]
-  ingress_point_id : ingress_point_id; [@ocaml.doc "The identifier of an ingress endpoint."]
-}
-[@@ocaml.doc ""]
-
-type nonrec archive_arn = string [@@ocaml.doc ""]
-
-type nonrec get_archive_response = {
-  kms_key_arn : kms_key_arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the KMS key used to encrypt the archive."]
-  last_updated_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc "The timestamp of when the archive was modified."]
-  created_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc "The timestamp of when the archive was created."]
-  retention : archive_retention; [@ocaml.doc "The retention period for emails in this archive."]
-  archive_state : archive_state;
-      [@ocaml.doc
-        "The current state of the archive:\n\n\
-        \ \n\
-         {ul {- [ACTIVE] \226\128\147 The archive is ready and available for use.} {- \
-         [PENDING_DELETION] \226\128\147 The archive has been marked for deletion and will be \
-         permanently deleted in 30 days. No further modifications can be made in this state.}}"]
-  archive_arn : archive_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the archive."]
-  archive_name : archive_name_string; [@ocaml.doc "The unique name assigned to the archive."]
-  archive_id : archive_id_string; [@ocaml.doc "The unique identifier of the archive."]
-}
-[@@ocaml.doc "The response containing details of the requested archive."]
-
-type nonrec get_archive_request = {
-  archive_id : archive_id_string; [@ocaml.doc "The identifier of the archive to retrieve."]
-}
-[@@ocaml.doc "The request to retrieve details of an email archive."]
-
-type nonrec get_address_list_response = {
-  last_updated_timestamp : Smaws_Lib.Smithy_api.Types.timestamp;
-      [@ocaml.doc "The date of when the address list was last updated."]
-  created_timestamp : Smaws_Lib.Smithy_api.Types.timestamp;
-      [@ocaml.doc "The date of when then address list was created."]
-  address_list_name : address_list_name;
-      [@ocaml.doc "A user-friendly name for the address list resource."]
-  address_list_arn : address_list_arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the address list resource."]
-  address_list_id : address_list_id; [@ocaml.doc "The identifier of the address list resource."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_address_list_request = {
-  address_list_id : address_list_id;
-      [@ocaml.doc "The identifier of an existing address list resource to be retrieved."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_addon_subscription_response = {
-  created_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc "The timestamp of when the Add On subscription was created."]
-  addon_subscription_arn : addon_subscription_arn option;
-      [@ocaml.doc "Amazon Resource Name (ARN) for the subscription."]
-  addon_name : addon_name option; [@ocaml.doc "The name of the Add On for the subscription."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_addon_subscription_request = {
-  addon_subscription_id : addon_subscription_id;
-      [@ocaml.doc "The Add On subscription ID to retrieve information for."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_addon_instance_response = {
-  created_timestamp : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc "The timestamp of when the Add On instance was created."]
-  addon_instance_arn : addon_instance_arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the Add On instance."]
-  addon_name : addon_name option;
-      [@ocaml.doc "The name of the Add On provider associated to the subscription of the instance."]
-  addon_subscription_id : addon_subscription_id option;
-      [@ocaml.doc "The subscription ID associated to the instance."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_addon_instance_request = {
-  addon_instance_id : addon_instance_id;
-      [@ocaml.doc "The Add On instance ID to retrieve information for."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_traffic_policy_response = unit [@@ocaml.doc ""]
-
-type nonrec delete_traffic_policy_request = {
-  traffic_policy_id : traffic_policy_id;
-      [@ocaml.doc "The identifier of the traffic policy that you want to delete."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_rule_set_response = unit [@@ocaml.doc ""]
-
-type nonrec delete_rule_set_request = {
-  rule_set_id : rule_set_id;
-      [@ocaml.doc "The identifier of an existing rule set resource to delete."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_relay_response = unit [@@ocaml.doc ""]
-
-type nonrec delete_relay_request = {
-  relay_id : relay_id; [@ocaml.doc "The unique relay identifier."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_ingress_point_response = unit [@@ocaml.doc ""]
-
-type nonrec delete_ingress_point_request = {
-  ingress_point_id : ingress_point_id;
-      [@ocaml.doc "The identifier of the ingress endpoint resource that you want to delete."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_archive_response = unit [@@ocaml.doc ""]
-
-type nonrec delete_archive_request = {
-  archive_id : archive_id_string; [@ocaml.doc "The identifier of the archive to delete."]
-}
-[@@ocaml.doc "The request to initiate deletion of an email archive."]
-
-type nonrec delete_address_list_response = unit [@@ocaml.doc ""]
-
-type nonrec delete_address_list_request = {
-  address_list_id : address_list_id;
-      [@ocaml.doc "The identifier of an existing address list resource to delete."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_addon_subscription_response = unit [@@ocaml.doc ""]
-
-type nonrec delete_addon_subscription_request = {
-  addon_subscription_id : addon_subscription_id; [@ocaml.doc "The Add On subscription ID to delete."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_addon_instance_response = unit [@@ocaml.doc ""]
-
-type nonrec delete_addon_instance_request = {
-  addon_instance_id : addon_instance_id; [@ocaml.doc "The Add On instance ID to delete."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_traffic_policy_response = {
-  traffic_policy_id : traffic_policy_id;
-      [@ocaml.doc "The identifier of the traffic policy resource."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_traffic_policy_request = {
-  tags : tag_list option;
-      [@ocaml.doc
-        "The tags used to organize, track, or control access for the resource. For example, \\{ \
-         \"tags\": \\{\"key1\":\"value1\", \"key2\":\"value2\"\\} \\}."]
-  max_message_size_bytes : max_message_size_bytes option;
-      [@ocaml.doc
-        "The maximum message size in bytes of email which is allowed in by this traffic \
-         policy\226\128\148anything larger will be blocked."]
-  default_action : accept_action;
-      [@ocaml.doc
-        "Default action instructs the tra\239\172\131c policy to either Allow or Deny (block) \
-         messages that fall outside of (or not addressed by) the conditions of your policy \
-         statements"]
-  policy_statements : policy_statement_list;
-      [@ocaml.doc "Conditional statements for filtering email traffic."]
-  traffic_policy_name : traffic_policy_name;
-      [@ocaml.doc "A user-friendly name for the traffic policy resource."]
-  client_token : idempotency_token option;
-      [@ocaml.doc
-        "A unique token that Amazon SES uses to recognize subsequent retries of the same request."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_rule_set_response = {
-  rule_set_id : rule_set_id; [@ocaml.doc "The identifier of the created rule set."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_rule_set_request = {
-  tags : tag_list option;
-      [@ocaml.doc
-        "The tags used to organize, track, or control access for the resource. For example, \\{ \
-         \"tags\": \\{\"key1\":\"value1\", \"key2\":\"value2\"\\} \\}."]
-  rules : rules;
-      [@ocaml.doc "Conditional rules that are evaluated for determining actions on email."]
-  rule_set_name : rule_set_name; [@ocaml.doc "A user-friendly name for the rule set."]
-  client_token : idempotency_token option;
-      [@ocaml.doc
-        "A unique token that Amazon SES uses to recognize subsequent retries of the same request."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_relay_response = {
-  relay_id : relay_id; [@ocaml.doc "A unique identifier of the created relay resource."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_relay_request = {
-  tags : tag_list option;
-      [@ocaml.doc
-        "The tags used to organize, track, or control access for the resource. For example, \\{ \
-         \"tags\": \\{\"key1\":\"value1\", \"key2\":\"value2\"\\} \\}."]
-  authentication : relay_authentication;
-      [@ocaml.doc
-        "Authentication for the relay destination server\226\128\148specify the secretARN where \
-         the SMTP credentials are stored."]
-  server_port : relay_server_port; [@ocaml.doc "The destination relay server port."]
-  server_name : relay_server_name; [@ocaml.doc "The destination relay server address."]
-  relay_name : relay_name; [@ocaml.doc "The unique name of the relay resource."]
-  client_token : idempotency_token option;
-      [@ocaml.doc
-        "A unique token that Amazon SES uses to recognize subsequent retries of the same request."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_ingress_point_response = {
-  ingress_point_id : ingress_point_id;
-      [@ocaml.doc "The unique identifier for a previously created ingress endpoint."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_ingress_point_request = {
-  tags : tag_list option;
-      [@ocaml.doc
-        "The tags used to organize, track, or control access for the resource. For example, \\{ \
-         \"tags\": \\{\"key1\":\"value1\", \"key2\":\"value2\"\\} \\}."]
-  tls_policy : tls_policy option;
-      [@ocaml.doc
-        "The Transport Layer Security (TLS) policy for the ingress point. The FIPS value is only \
-         valid in US and Canada regions."]
-  network_configuration : network_configuration option;
-      [@ocaml.doc
-        "Specifies the network configuration for the ingress point. This allows you to create an \
-         IPv4-only, Dual-Stack, or PrivateLink type of ingress point. If not specified, the \
-         default network type is IPv4-only."]
-  ingress_point_configuration : ingress_point_configuration option;
-      [@ocaml.doc
-        "If you choose an Authenticated ingress endpoint, you must configure either an SMTP \
-         password or a secret ARN."]
-  traffic_policy_id : traffic_policy_id;
-      [@ocaml.doc
-        "The identifier of an existing traffic policy that you attach to an ingress endpoint \
-         resource."]
-  rule_set_id : rule_set_id;
-      [@ocaml.doc
-        "The identifier of an existing rule set that you attach to an ingress endpoint resource."]
-  type_ : ingress_point_type; [@ocaml.doc "The type of the ingress endpoint to create."]
-  ingress_point_name : ingress_point_name;
-      [@ocaml.doc "A user friendly name for an ingress endpoint resource."]
-  client_token : idempotency_token option;
-      [@ocaml.doc
-        "A unique token that Amazon SES uses to recognize subsequent retries of the same request."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_archive_response = {
-  archive_id : archive_id_string; [@ocaml.doc "The unique identifier for the newly created archive."]
-}
-[@@ocaml.doc "The response from creating a new email archive."]
-
-type nonrec create_archive_request = {
-  tags : tag_list option;
-      [@ocaml.doc
-        "The tags used to organize, track, or control access for the resource. For example, \\{ \
-         \"tags\": \\{\"key1\":\"value1\", \"key2\":\"value2\"\\} \\}."]
-  kms_key_arn : kms_key_arn option;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the KMS key for encrypting emails in the archive."]
-  retention : archive_retention option;
-      [@ocaml.doc "The period for retaining emails in the archive before automatic deletion."]
-  archive_name : archive_name_string; [@ocaml.doc "A unique name for the new archive."]
-  client_token : idempotency_token option;
-      [@ocaml.doc "A unique token Amazon SES uses to recognize retries of this request."]
-}
-[@@ocaml.doc "The request to create a new email archive."]
-
-type nonrec create_address_list_response = {
-  address_list_id : address_list_id; [@ocaml.doc "The identifier of the created address list."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_address_list_request = {
-  tags : tag_list option;
-      [@ocaml.doc
-        "The tags used to organize, track, or control access for the resource. For example, \\{ \
-         \"tags\": \\{\"key1\":\"value1\", \"key2\":\"value2\"\\} \\}."]
-  address_list_name : address_list_name; [@ocaml.doc "A user-friendly name for the address list."]
-  client_token : idempotency_token option;
-      [@ocaml.doc
-        "A unique token that Amazon SES uses to recognize subsequent retries of the same request."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_addon_subscription_response = {
-  addon_subscription_id : addon_subscription_id;
-      [@ocaml.doc "The unique ID of the Add On subscription created by this API."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_addon_subscription_request = {
-  tags : tag_list option;
-      [@ocaml.doc
-        "The tags used to organize, track, or control access for the resource. For example, \\{ \
-         \"tags\": \\{\"key1\":\"value1\", \"key2\":\"value2\"\\} \\}."]
-  addon_name : addon_name;
-      [@ocaml.doc
-        "The name of the Add On to subscribe to. You can only have one subscription for each Add \
-         On name."]
-  client_token : idempotency_token option;
-      [@ocaml.doc
-        "A unique token that Amazon SES uses to recognize subsequent retries of the same request."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_addon_instance_response = {
-  addon_instance_id : addon_instance_id;
-      [@ocaml.doc "The unique ID of the Add On instance created by this API."]
-}
-[@@ocaml.doc ""]
-
-type nonrec create_addon_instance_request = {
-  tags : tag_list option;
-      [@ocaml.doc
-        "The tags used to organize, track, or control access for the resource. For example, \\{ \
-         \"tags\": \\{\"key1\":\"value1\", \"key2\":\"value2\"\\} \\}."]
-  addon_subscription_id : addon_subscription_id;
-      [@ocaml.doc
-        "The unique ID of a previously created subscription that an Add On instance is created \
-         for. You can only have one instance per subscription."]
-  client_token : idempotency_token option;
-      [@ocaml.doc
-        "A unique token that Amazon SES uses to recognize subsequent retries of the same request."]
-}
-[@@ocaml.doc ""]
-
-type nonrec archive_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec address_list_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec addon_subscription_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec addon_instance_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]

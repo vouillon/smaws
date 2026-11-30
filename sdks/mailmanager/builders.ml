@@ -272,10 +272,69 @@ let make_traffic_policy ~default_action:(default_action_ : accept_action)
    }
     : traffic_policy)
 
-let make_tag_resource_response () = (() : unit)
+let make_list_traffic_policies_response ?next_token:(next_token_ : pagination_token option)
+    ?traffic_policies:(traffic_policies_ : traffic_policy_list option) () =
+  ({ next_token = next_token_; traffic_policies = traffic_policies_ }
+    : list_traffic_policies_response)
+
+let make_list_traffic_policies_request ?next_token:(next_token_ : pagination_token option)
+    ?page_size:(page_size_ : page_size option) () =
+  ({ next_token = next_token_; page_size = page_size_ } : list_traffic_policies_request)
+
+let make_delete_traffic_policy_response () = (() : unit)
+
+let make_delete_traffic_policy_request ~traffic_policy_id:(traffic_policy_id_ : traffic_policy_id)
+    () =
+  ({ traffic_policy_id = traffic_policy_id_ } : delete_traffic_policy_request)
+
+let make_get_traffic_policy_response
+    ?last_updated_timestamp:(last_updated_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?created_timestamp:(created_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?default_action:(default_action_ : accept_action option)
+    ?max_message_size_bytes:(max_message_size_bytes_ : max_message_size_bytes option)
+    ?policy_statements:(policy_statements_ : policy_statement_list option)
+    ?traffic_policy_arn:(traffic_policy_arn_ : traffic_policy_arn option)
+    ~traffic_policy_id:(traffic_policy_id_ : traffic_policy_id)
+    ~traffic_policy_name:(traffic_policy_name_ : traffic_policy_name) () =
+  ({
+     last_updated_timestamp = last_updated_timestamp_;
+     created_timestamp = created_timestamp_;
+     default_action = default_action_;
+     max_message_size_bytes = max_message_size_bytes_;
+     policy_statements = policy_statements_;
+     traffic_policy_arn = traffic_policy_arn_;
+     traffic_policy_id = traffic_policy_id_;
+     traffic_policy_name = traffic_policy_name_;
+   }
+    : get_traffic_policy_response)
+
+let make_get_traffic_policy_request ~traffic_policy_id:(traffic_policy_id_ : traffic_policy_id) () =
+  ({ traffic_policy_id = traffic_policy_id_ } : get_traffic_policy_request)
+
+let make_create_traffic_policy_response ~traffic_policy_id:(traffic_policy_id_ : traffic_policy_id)
+    () =
+  ({ traffic_policy_id = traffic_policy_id_ } : create_traffic_policy_response)
 
 let make_tag ~value:(value_ : tag_value) ~key:(key_ : tag_key) () =
   ({ value = value_; key = key_ } : tag)
+
+let make_create_traffic_policy_request ?tags:(tags_ : tag_list option)
+    ?max_message_size_bytes:(max_message_size_bytes_ : max_message_size_bytes option)
+    ?client_token:(client_token_ : idempotency_token option)
+    ~default_action:(default_action_ : accept_action)
+    ~policy_statements:(policy_statements_ : policy_statement_list)
+    ~traffic_policy_name:(traffic_policy_name_ : traffic_policy_name) () =
+  ({
+     tags = tags_;
+     max_message_size_bytes = max_message_size_bytes_;
+     default_action = default_action_;
+     policy_statements = policy_statements_;
+     traffic_policy_name = traffic_policy_name_;
+     client_token = client_token_;
+   }
+    : create_traffic_policy_request)
+
+let make_tag_resource_response () = (() : unit)
 
 let make_tag_resource_request ~tags:(tags_ : tag_list)
     ~resource_arn:(resource_arn_ : taggable_resource_arn) () =
@@ -389,6 +448,46 @@ let make_rule_set
    }
     : rule_set)
 
+let make_list_rule_sets_response ?next_token:(next_token_ : pagination_token option)
+    ~rule_sets:(rule_sets_ : rule_sets) () =
+  ({ next_token = next_token_; rule_sets = rule_sets_ } : list_rule_sets_response)
+
+let make_list_rule_sets_request ?page_size:(page_size_ : page_size option)
+    ?next_token:(next_token_ : pagination_token option) () =
+  ({ page_size = page_size_; next_token = next_token_ } : list_rule_sets_request)
+
+let make_delete_rule_set_response () = (() : unit)
+
+let make_delete_rule_set_request ~rule_set_id:(rule_set_id_ : rule_set_id) () =
+  ({ rule_set_id = rule_set_id_ } : delete_rule_set_request)
+
+let make_get_rule_set_response ~rules:(rules_ : rules)
+    ~last_modification_date:(last_modification_date_ : Smaws_Lib.Smithy_api.Types.timestamp)
+    ~created_date:(created_date_ : Smaws_Lib.Smithy_api.Types.timestamp)
+    ~rule_set_name:(rule_set_name_ : rule_set_name) ~rule_set_arn:(rule_set_arn_ : rule_set_arn)
+    ~rule_set_id:(rule_set_id_ : rule_set_id) () =
+  ({
+     rules = rules_;
+     last_modification_date = last_modification_date_;
+     created_date = created_date_;
+     rule_set_name = rule_set_name_;
+     rule_set_arn = rule_set_arn_;
+     rule_set_id = rule_set_id_;
+   }
+    : get_rule_set_response)
+
+let make_get_rule_set_request ~rule_set_id:(rule_set_id_ : rule_set_id) () =
+  ({ rule_set_id = rule_set_id_ } : get_rule_set_request)
+
+let make_create_rule_set_response ~rule_set_id:(rule_set_id_ : rule_set_id) () =
+  ({ rule_set_id = rule_set_id_ } : create_rule_set_response)
+
+let make_create_rule_set_request ?tags:(tags_ : tag_list option)
+    ?client_token:(client_token_ : idempotency_token option) ~rules:(rules_ : rules)
+    ~rule_set_name:(rule_set_name_ : rule_set_name) () =
+  ({ tags = tags_; rules = rules_; rule_set_name = rule_set_name_; client_token = client_token_ }
+    : create_rule_set_request)
+
 let make_envelope ?to_:(to__ : string_list option)
     ?from_:(from__ : Smaws_Lib.Smithy_api.Types.string_ option)
     ?helo:(helo_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
@@ -447,6 +546,61 @@ let make_relay
    }
     : relay)
 
+let make_list_relays_response ?next_token:(next_token_ : pagination_token option)
+    ~relays:(relays_ : relays) () =
+  ({ next_token = next_token_; relays = relays_ } : list_relays_response)
+
+let make_list_relays_request ?next_token:(next_token_ : pagination_token option)
+    ?page_size:(page_size_ : Smaws_Lib.Smithy_api.Types.integer option) () =
+  ({ next_token = next_token_; page_size = page_size_ } : list_relays_request)
+
+let make_delete_relay_response () = (() : unit)
+
+let make_delete_relay_request ~relay_id:(relay_id_ : relay_id) () =
+  ({ relay_id = relay_id_ } : delete_relay_request)
+
+let make_get_relay_response
+    ?last_modified_timestamp:
+      (last_modified_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?created_timestamp:(created_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?authentication:(authentication_ : relay_authentication option)
+    ?server_port:(server_port_ : relay_server_port option)
+    ?server_name:(server_name_ : relay_server_name option)
+    ?relay_name:(relay_name_ : relay_name option) ?relay_arn:(relay_arn_ : relay_arn option)
+    ~relay_id:(relay_id_ : relay_id) () =
+  ({
+     last_modified_timestamp = last_modified_timestamp_;
+     created_timestamp = created_timestamp_;
+     authentication = authentication_;
+     server_port = server_port_;
+     server_name = server_name_;
+     relay_name = relay_name_;
+     relay_arn = relay_arn_;
+     relay_id = relay_id_;
+   }
+    : get_relay_response)
+
+let make_get_relay_request ~relay_id:(relay_id_ : relay_id) () =
+  ({ relay_id = relay_id_ } : get_relay_request)
+
+let make_create_relay_response ~relay_id:(relay_id_ : relay_id) () =
+  ({ relay_id = relay_id_ } : create_relay_response)
+
+let make_create_relay_request ?tags:(tags_ : tag_list option)
+    ?client_token:(client_token_ : idempotency_token option)
+    ~authentication:(authentication_ : relay_authentication)
+    ~server_port:(server_port_ : relay_server_port) ~server_name:(server_name_ : relay_server_name)
+    ~relay_name:(relay_name_ : relay_name) () =
+  ({
+     tags = tags_;
+     authentication = authentication_;
+     server_port = server_port_;
+     server_name = server_name_;
+     relay_name = relay_name_;
+     client_token = client_token_;
+   }
+    : create_relay_request)
+
 let make_register_member_to_address_list_response () = (() : unit)
 
 let make_register_member_to_address_list_request ~address:(address_ : address)
@@ -495,6 +649,349 @@ let make_message_body
     ?html:(html_ : Smaws_Lib.Smithy_api.Types.string_ option)
     ?text:(text_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
   ({ message_malformed = message_malformed_; html = html_; text = text_ } : message_body)
+
+let make_ingress_point ?a_record:(a_record_ : ingress_point_a_record option)
+    ~type_:(type__ : ingress_point_type) ~status:(status_ : ingress_point_status)
+    ~ingress_point_id:(ingress_point_id_ : ingress_point_id)
+    ~ingress_point_name:(ingress_point_name_ : ingress_point_name) () =
+  ({
+     a_record = a_record_;
+     type_ = type__;
+     status = status_;
+     ingress_point_id = ingress_point_id_;
+     ingress_point_name = ingress_point_name_;
+   }
+    : ingress_point)
+
+let make_list_ingress_points_response ?next_token:(next_token_ : pagination_token option)
+    ?ingress_points:(ingress_points_ : ingress_points_list option) () =
+  ({ next_token = next_token_; ingress_points = ingress_points_ } : list_ingress_points_response)
+
+let make_list_ingress_points_request ?next_token:(next_token_ : pagination_token option)
+    ?page_size:(page_size_ : page_size option) () =
+  ({ next_token = next_token_; page_size = page_size_ } : list_ingress_points_request)
+
+let make_delete_ingress_point_response () = (() : unit)
+
+let make_delete_ingress_point_request ~ingress_point_id:(ingress_point_id_ : ingress_point_id) () =
+  ({ ingress_point_id = ingress_point_id_ } : delete_ingress_point_request)
+
+let make_ingress_point_password_configuration
+    ?previous_smtp_password_expiry_timestamp:
+      (previous_smtp_password_expiry_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?previous_smtp_password_version:
+      (previous_smtp_password_version_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?smtp_password_version:(smtp_password_version_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
+  ({
+     previous_smtp_password_expiry_timestamp = previous_smtp_password_expiry_timestamp_;
+     previous_smtp_password_version = previous_smtp_password_version_;
+     smtp_password_version = smtp_password_version_;
+   }
+    : ingress_point_password_configuration)
+
+let make_ingress_point_auth_configuration
+    ?tls_auth_configuration:(tls_auth_configuration_ : tls_auth_configuration option)
+    ?secret_arn:(secret_arn_ : secret_arn option)
+    ?ingress_point_password_configuration:
+      (ingress_point_password_configuration_ : ingress_point_password_configuration option) () =
+  ({
+     tls_auth_configuration = tls_auth_configuration_;
+     secret_arn = secret_arn_;
+     ingress_point_password_configuration = ingress_point_password_configuration_;
+   }
+    : ingress_point_auth_configuration)
+
+let make_get_ingress_point_response
+    ?last_updated_timestamp:(last_updated_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?created_timestamp:(created_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?tls_policy:(tls_policy_ : tls_policy option)
+    ?network_configuration:(network_configuration_ : network_configuration option)
+    ?ingress_point_auth_configuration:
+      (ingress_point_auth_configuration_ : ingress_point_auth_configuration option)
+    ?traffic_policy_id:(traffic_policy_id_ : traffic_policy_id option)
+    ?rule_set_id:(rule_set_id_ : rule_set_id option)
+    ?a_record:(a_record_ : ingress_point_a_record option)
+    ?type_:(type__ : ingress_point_type option) ?status:(status_ : ingress_point_status option)
+    ?ingress_point_arn:(ingress_point_arn_ : ingress_point_arn option)
+    ~ingress_point_name:(ingress_point_name_ : ingress_point_name)
+    ~ingress_point_id:(ingress_point_id_ : ingress_point_id) () =
+  ({
+     last_updated_timestamp = last_updated_timestamp_;
+     created_timestamp = created_timestamp_;
+     tls_policy = tls_policy_;
+     network_configuration = network_configuration_;
+     ingress_point_auth_configuration = ingress_point_auth_configuration_;
+     traffic_policy_id = traffic_policy_id_;
+     rule_set_id = rule_set_id_;
+     a_record = a_record_;
+     type_ = type__;
+     status = status_;
+     ingress_point_arn = ingress_point_arn_;
+     ingress_point_name = ingress_point_name_;
+     ingress_point_id = ingress_point_id_;
+   }
+    : get_ingress_point_response)
+
+let make_get_ingress_point_request
+    ?include_trust_store_contents:
+      (include_trust_store_contents_ : trust_store_response_option option)
+    ~ingress_point_id:(ingress_point_id_ : ingress_point_id) () =
+  ({
+     include_trust_store_contents = include_trust_store_contents_;
+     ingress_point_id = ingress_point_id_;
+   }
+    : get_ingress_point_request)
+
+let make_create_ingress_point_response ~ingress_point_id:(ingress_point_id_ : ingress_point_id) () =
+  ({ ingress_point_id = ingress_point_id_ } : create_ingress_point_response)
+
+let make_create_ingress_point_request ?tags:(tags_ : tag_list option)
+    ?tls_policy:(tls_policy_ : tls_policy option)
+    ?network_configuration:(network_configuration_ : network_configuration option)
+    ?ingress_point_configuration:(ingress_point_configuration_ : ingress_point_configuration option)
+    ?client_token:(client_token_ : idempotency_token option)
+    ~traffic_policy_id:(traffic_policy_id_ : traffic_policy_id)
+    ~rule_set_id:(rule_set_id_ : rule_set_id) ~type_:(type__ : ingress_point_type)
+    ~ingress_point_name:(ingress_point_name_ : ingress_point_name) () =
+  ({
+     tags = tags_;
+     tls_policy = tls_policy_;
+     network_configuration = network_configuration_;
+     ingress_point_configuration = ingress_point_configuration_;
+     traffic_policy_id = traffic_policy_id_;
+     rule_set_id = rule_set_id_;
+     type_ = type__;
+     ingress_point_name = ingress_point_name_;
+     client_token = client_token_;
+   }
+    : create_ingress_point_request)
+
+let make_archive
+    ?last_updated_timestamp:(last_updated_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?archive_state:(archive_state_ : archive_state option)
+    ?archive_name:(archive_name_ : archive_name_string option)
+    ~archive_id:(archive_id_ : archive_id_string) () =
+  ({
+     last_updated_timestamp = last_updated_timestamp_;
+     archive_state = archive_state_;
+     archive_name = archive_name_;
+     archive_id = archive_id_;
+   }
+    : archive)
+
+let make_list_archives_response ?next_token:(next_token_ : pagination_token option)
+    ~archives:(archives_ : archives_list) () =
+  ({ next_token = next_token_; archives = archives_ } : list_archives_response)
+
+let make_list_archives_request ?page_size:(page_size_ : page_size option)
+    ?next_token:(next_token_ : pagination_token option) () =
+  ({ page_size = page_size_; next_token = next_token_ } : list_archives_request)
+
+let make_delete_archive_response () = (() : unit)
+
+let make_delete_archive_request ~archive_id:(archive_id_ : archive_id_string) () =
+  ({ archive_id = archive_id_ } : delete_archive_request)
+
+let make_get_archive_response ?kms_key_arn:(kms_key_arn_ : kms_key_arn option)
+    ?last_updated_timestamp:(last_updated_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?created_timestamp:(created_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ~retention:(retention_ : archive_retention) ~archive_state:(archive_state_ : archive_state)
+    ~archive_arn:(archive_arn_ : archive_arn) ~archive_name:(archive_name_ : archive_name_string)
+    ~archive_id:(archive_id_ : archive_id_string) () =
+  ({
+     kms_key_arn = kms_key_arn_;
+     last_updated_timestamp = last_updated_timestamp_;
+     created_timestamp = created_timestamp_;
+     retention = retention_;
+     archive_state = archive_state_;
+     archive_arn = archive_arn_;
+     archive_name = archive_name_;
+     archive_id = archive_id_;
+   }
+    : get_archive_response)
+
+let make_get_archive_request ~archive_id:(archive_id_ : archive_id_string) () =
+  ({ archive_id = archive_id_ } : get_archive_request)
+
+let make_create_archive_response ~archive_id:(archive_id_ : archive_id_string) () =
+  ({ archive_id = archive_id_ } : create_archive_response)
+
+let make_create_archive_request ?tags:(tags_ : tag_list option)
+    ?kms_key_arn:(kms_key_arn_ : kms_key_arn option)
+    ?retention:(retention_ : archive_retention option)
+    ?client_token:(client_token_ : idempotency_token option)
+    ~archive_name:(archive_name_ : archive_name_string) () =
+  ({
+     tags = tags_;
+     kms_key_arn = kms_key_arn_;
+     retention = retention_;
+     archive_name = archive_name_;
+     client_token = client_token_;
+   }
+    : create_archive_request)
+
+let make_address_list
+    ~last_updated_timestamp:(last_updated_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp)
+    ~created_timestamp:(created_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp)
+    ~address_list_name:(address_list_name_ : address_list_name)
+    ~address_list_arn:(address_list_arn_ : address_list_arn)
+    ~address_list_id:(address_list_id_ : address_list_id) () =
+  ({
+     last_updated_timestamp = last_updated_timestamp_;
+     created_timestamp = created_timestamp_;
+     address_list_name = address_list_name_;
+     address_list_arn = address_list_arn_;
+     address_list_id = address_list_id_;
+   }
+    : address_list)
+
+let make_list_address_lists_response ?next_token:(next_token_ : pagination_token option)
+    ~address_lists:(address_lists_ : address_lists) () =
+  ({ next_token = next_token_; address_lists = address_lists_ } : list_address_lists_response)
+
+let make_list_address_lists_request ?page_size:(page_size_ : page_size option)
+    ?next_token:(next_token_ : pagination_token option) () =
+  ({ page_size = page_size_; next_token = next_token_ } : list_address_lists_request)
+
+let make_delete_address_list_response () = (() : unit)
+
+let make_delete_address_list_request ~address_list_id:(address_list_id_ : address_list_id) () =
+  ({ address_list_id = address_list_id_ } : delete_address_list_request)
+
+let make_get_address_list_response
+    ~last_updated_timestamp:(last_updated_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp)
+    ~created_timestamp:(created_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp)
+    ~address_list_name:(address_list_name_ : address_list_name)
+    ~address_list_arn:(address_list_arn_ : address_list_arn)
+    ~address_list_id:(address_list_id_ : address_list_id) () =
+  ({
+     last_updated_timestamp = last_updated_timestamp_;
+     created_timestamp = created_timestamp_;
+     address_list_name = address_list_name_;
+     address_list_arn = address_list_arn_;
+     address_list_id = address_list_id_;
+   }
+    : get_address_list_response)
+
+let make_get_address_list_request ~address_list_id:(address_list_id_ : address_list_id) () =
+  ({ address_list_id = address_list_id_ } : get_address_list_request)
+
+let make_create_address_list_response ~address_list_id:(address_list_id_ : address_list_id) () =
+  ({ address_list_id = address_list_id_ } : create_address_list_response)
+
+let make_create_address_list_request ?tags:(tags_ : tag_list option)
+    ?client_token:(client_token_ : idempotency_token option)
+    ~address_list_name:(address_list_name_ : address_list_name) () =
+  ({ tags = tags_; address_list_name = address_list_name_; client_token = client_token_ }
+    : create_address_list_request)
+
+let make_addon_subscription
+    ?created_timestamp:(created_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?addon_subscription_arn:(addon_subscription_arn_ : addon_subscription_arn option)
+    ?addon_name:(addon_name_ : addon_name option)
+    ?addon_subscription_id:(addon_subscription_id_ : addon_subscription_id option) () =
+  ({
+     created_timestamp = created_timestamp_;
+     addon_subscription_arn = addon_subscription_arn_;
+     addon_name = addon_name_;
+     addon_subscription_id = addon_subscription_id_;
+   }
+    : addon_subscription)
+
+let make_list_addon_subscriptions_response ?next_token:(next_token_ : pagination_token option)
+    ?addon_subscriptions:(addon_subscriptions_ : addon_subscriptions option) () =
+  ({ next_token = next_token_; addon_subscriptions = addon_subscriptions_ }
+    : list_addon_subscriptions_response)
+
+let make_list_addon_subscriptions_request ?page_size:(page_size_ : page_size option)
+    ?next_token:(next_token_ : pagination_token option) () =
+  ({ page_size = page_size_; next_token = next_token_ } : list_addon_subscriptions_request)
+
+let make_delete_addon_subscription_response () = (() : unit)
+
+let make_delete_addon_subscription_request
+    ~addon_subscription_id:(addon_subscription_id_ : addon_subscription_id) () =
+  ({ addon_subscription_id = addon_subscription_id_ } : delete_addon_subscription_request)
+
+let make_get_addon_subscription_response
+    ?created_timestamp:(created_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?addon_subscription_arn:(addon_subscription_arn_ : addon_subscription_arn option)
+    ?addon_name:(addon_name_ : addon_name option) () =
+  ({
+     created_timestamp = created_timestamp_;
+     addon_subscription_arn = addon_subscription_arn_;
+     addon_name = addon_name_;
+   }
+    : get_addon_subscription_response)
+
+let make_get_addon_subscription_request
+    ~addon_subscription_id:(addon_subscription_id_ : addon_subscription_id) () =
+  ({ addon_subscription_id = addon_subscription_id_ } : get_addon_subscription_request)
+
+let make_create_addon_subscription_response
+    ~addon_subscription_id:(addon_subscription_id_ : addon_subscription_id) () =
+  ({ addon_subscription_id = addon_subscription_id_ } : create_addon_subscription_response)
+
+let make_create_addon_subscription_request ?tags:(tags_ : tag_list option)
+    ?client_token:(client_token_ : idempotency_token option) ~addon_name:(addon_name_ : addon_name)
+    () =
+  ({ tags = tags_; addon_name = addon_name_; client_token = client_token_ }
+    : create_addon_subscription_request)
+
+let make_addon_instance
+    ?created_timestamp:(created_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?addon_instance_arn:(addon_instance_arn_ : addon_instance_arn option)
+    ?addon_name:(addon_name_ : addon_name option)
+    ?addon_subscription_id:(addon_subscription_id_ : addon_subscription_id option)
+    ?addon_instance_id:(addon_instance_id_ : addon_instance_id option) () =
+  ({
+     created_timestamp = created_timestamp_;
+     addon_instance_arn = addon_instance_arn_;
+     addon_name = addon_name_;
+     addon_subscription_id = addon_subscription_id_;
+     addon_instance_id = addon_instance_id_;
+   }
+    : addon_instance)
+
+let make_list_addon_instances_response ?next_token:(next_token_ : pagination_token option)
+    ?addon_instances:(addon_instances_ : addon_instances option) () =
+  ({ next_token = next_token_; addon_instances = addon_instances_ } : list_addon_instances_response)
+
+let make_list_addon_instances_request ?page_size:(page_size_ : page_size option)
+    ?next_token:(next_token_ : pagination_token option) () =
+  ({ page_size = page_size_; next_token = next_token_ } : list_addon_instances_request)
+
+let make_delete_addon_instance_response () = (() : unit)
+
+let make_delete_addon_instance_request ~addon_instance_id:(addon_instance_id_ : addon_instance_id)
+    () =
+  ({ addon_instance_id = addon_instance_id_ } : delete_addon_instance_request)
+
+let make_get_addon_instance_response
+    ?created_timestamp:(created_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?addon_instance_arn:(addon_instance_arn_ : addon_instance_arn option)
+    ?addon_name:(addon_name_ : addon_name option)
+    ?addon_subscription_id:(addon_subscription_id_ : addon_subscription_id option) () =
+  ({
+     created_timestamp = created_timestamp_;
+     addon_instance_arn = addon_instance_arn_;
+     addon_name = addon_name_;
+     addon_subscription_id = addon_subscription_id_;
+   }
+    : get_addon_instance_response)
+
+let make_get_addon_instance_request ~addon_instance_id:(addon_instance_id_ : addon_instance_id) () =
+  ({ addon_instance_id = addon_instance_id_ } : get_addon_instance_request)
+
+let make_create_addon_instance_response ~addon_instance_id:(addon_instance_id_ : addon_instance_id)
+    () =
+  ({ addon_instance_id = addon_instance_id_ } : create_addon_instance_response)
+
+let make_create_addon_instance_request ?tags:(tags_ : tag_list option)
+    ?client_token:(client_token_ : idempotency_token option)
+    ~addon_subscription_id:(addon_subscription_id_ : addon_subscription_id) () =
+  ({ tags = tags_; addon_subscription_id = addon_subscription_id_; client_token = client_token_ }
+    : create_addon_instance_request)
 
 let make_list_tags_for_resource_response ~tags:(tags_ : tag_list) () =
   ({ tags = tags_ } : list_tags_for_resource_response)
@@ -717,500 +1214,3 @@ let make_create_address_list_import_job_request
      client_token = client_token_;
    }
     : create_address_list_import_job_request)
-
-let make_list_traffic_policies_response ?next_token:(next_token_ : pagination_token option)
-    ?traffic_policies:(traffic_policies_ : traffic_policy_list option) () =
-  ({ next_token = next_token_; traffic_policies = traffic_policies_ }
-    : list_traffic_policies_response)
-
-let make_list_traffic_policies_request ?next_token:(next_token_ : pagination_token option)
-    ?page_size:(page_size_ : page_size option) () =
-  ({ next_token = next_token_; page_size = page_size_ } : list_traffic_policies_request)
-
-let make_list_rule_sets_response ?next_token:(next_token_ : pagination_token option)
-    ~rule_sets:(rule_sets_ : rule_sets) () =
-  ({ next_token = next_token_; rule_sets = rule_sets_ } : list_rule_sets_response)
-
-let make_list_rule_sets_request ?page_size:(page_size_ : page_size option)
-    ?next_token:(next_token_ : pagination_token option) () =
-  ({ page_size = page_size_; next_token = next_token_ } : list_rule_sets_request)
-
-let make_list_relays_response ?next_token:(next_token_ : pagination_token option)
-    ~relays:(relays_ : relays) () =
-  ({ next_token = next_token_; relays = relays_ } : list_relays_response)
-
-let make_list_relays_request ?next_token:(next_token_ : pagination_token option)
-    ?page_size:(page_size_ : Smaws_Lib.Smithy_api.Types.integer option) () =
-  ({ next_token = next_token_; page_size = page_size_ } : list_relays_request)
-
-let make_ingress_point ?a_record:(a_record_ : ingress_point_a_record option)
-    ~type_:(type__ : ingress_point_type) ~status:(status_ : ingress_point_status)
-    ~ingress_point_id:(ingress_point_id_ : ingress_point_id)
-    ~ingress_point_name:(ingress_point_name_ : ingress_point_name) () =
-  ({
-     a_record = a_record_;
-     type_ = type__;
-     status = status_;
-     ingress_point_id = ingress_point_id_;
-     ingress_point_name = ingress_point_name_;
-   }
-    : ingress_point)
-
-let make_list_ingress_points_response ?next_token:(next_token_ : pagination_token option)
-    ?ingress_points:(ingress_points_ : ingress_points_list option) () =
-  ({ next_token = next_token_; ingress_points = ingress_points_ } : list_ingress_points_response)
-
-let make_list_ingress_points_request ?next_token:(next_token_ : pagination_token option)
-    ?page_size:(page_size_ : page_size option) () =
-  ({ next_token = next_token_; page_size = page_size_ } : list_ingress_points_request)
-
-let make_archive
-    ?last_updated_timestamp:(last_updated_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?archive_state:(archive_state_ : archive_state option)
-    ?archive_name:(archive_name_ : archive_name_string option)
-    ~archive_id:(archive_id_ : archive_id_string) () =
-  ({
-     last_updated_timestamp = last_updated_timestamp_;
-     archive_state = archive_state_;
-     archive_name = archive_name_;
-     archive_id = archive_id_;
-   }
-    : archive)
-
-let make_list_archives_response ?next_token:(next_token_ : pagination_token option)
-    ~archives:(archives_ : archives_list) () =
-  ({ next_token = next_token_; archives = archives_ } : list_archives_response)
-
-let make_list_archives_request ?page_size:(page_size_ : page_size option)
-    ?next_token:(next_token_ : pagination_token option) () =
-  ({ page_size = page_size_; next_token = next_token_ } : list_archives_request)
-
-let make_address_list
-    ~last_updated_timestamp:(last_updated_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp)
-    ~created_timestamp:(created_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp)
-    ~address_list_name:(address_list_name_ : address_list_name)
-    ~address_list_arn:(address_list_arn_ : address_list_arn)
-    ~address_list_id:(address_list_id_ : address_list_id) () =
-  ({
-     last_updated_timestamp = last_updated_timestamp_;
-     created_timestamp = created_timestamp_;
-     address_list_name = address_list_name_;
-     address_list_arn = address_list_arn_;
-     address_list_id = address_list_id_;
-   }
-    : address_list)
-
-let make_list_address_lists_response ?next_token:(next_token_ : pagination_token option)
-    ~address_lists:(address_lists_ : address_lists) () =
-  ({ next_token = next_token_; address_lists = address_lists_ } : list_address_lists_response)
-
-let make_list_address_lists_request ?page_size:(page_size_ : page_size option)
-    ?next_token:(next_token_ : pagination_token option) () =
-  ({ page_size = page_size_; next_token = next_token_ } : list_address_lists_request)
-
-let make_addon_subscription
-    ?created_timestamp:(created_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?addon_subscription_arn:(addon_subscription_arn_ : addon_subscription_arn option)
-    ?addon_name:(addon_name_ : addon_name option)
-    ?addon_subscription_id:(addon_subscription_id_ : addon_subscription_id option) () =
-  ({
-     created_timestamp = created_timestamp_;
-     addon_subscription_arn = addon_subscription_arn_;
-     addon_name = addon_name_;
-     addon_subscription_id = addon_subscription_id_;
-   }
-    : addon_subscription)
-
-let make_list_addon_subscriptions_response ?next_token:(next_token_ : pagination_token option)
-    ?addon_subscriptions:(addon_subscriptions_ : addon_subscriptions option) () =
-  ({ next_token = next_token_; addon_subscriptions = addon_subscriptions_ }
-    : list_addon_subscriptions_response)
-
-let make_list_addon_subscriptions_request ?page_size:(page_size_ : page_size option)
-    ?next_token:(next_token_ : pagination_token option) () =
-  ({ page_size = page_size_; next_token = next_token_ } : list_addon_subscriptions_request)
-
-let make_addon_instance
-    ?created_timestamp:(created_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?addon_instance_arn:(addon_instance_arn_ : addon_instance_arn option)
-    ?addon_name:(addon_name_ : addon_name option)
-    ?addon_subscription_id:(addon_subscription_id_ : addon_subscription_id option)
-    ?addon_instance_id:(addon_instance_id_ : addon_instance_id option) () =
-  ({
-     created_timestamp = created_timestamp_;
-     addon_instance_arn = addon_instance_arn_;
-     addon_name = addon_name_;
-     addon_subscription_id = addon_subscription_id_;
-     addon_instance_id = addon_instance_id_;
-   }
-    : addon_instance)
-
-let make_list_addon_instances_response ?next_token:(next_token_ : pagination_token option)
-    ?addon_instances:(addon_instances_ : addon_instances option) () =
-  ({ next_token = next_token_; addon_instances = addon_instances_ } : list_addon_instances_response)
-
-let make_list_addon_instances_request ?page_size:(page_size_ : page_size option)
-    ?next_token:(next_token_ : pagination_token option) () =
-  ({ page_size = page_size_; next_token = next_token_ } : list_addon_instances_request)
-
-let make_ingress_point_password_configuration
-    ?previous_smtp_password_expiry_timestamp:
-      (previous_smtp_password_expiry_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?previous_smtp_password_version:
-      (previous_smtp_password_version_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?smtp_password_version:(smtp_password_version_ : Smaws_Lib.Smithy_api.Types.string_ option) () =
-  ({
-     previous_smtp_password_expiry_timestamp = previous_smtp_password_expiry_timestamp_;
-     previous_smtp_password_version = previous_smtp_password_version_;
-     smtp_password_version = smtp_password_version_;
-   }
-    : ingress_point_password_configuration)
-
-let make_ingress_point_auth_configuration
-    ?tls_auth_configuration:(tls_auth_configuration_ : tls_auth_configuration option)
-    ?secret_arn:(secret_arn_ : secret_arn option)
-    ?ingress_point_password_configuration:
-      (ingress_point_password_configuration_ : ingress_point_password_configuration option) () =
-  ({
-     tls_auth_configuration = tls_auth_configuration_;
-     secret_arn = secret_arn_;
-     ingress_point_password_configuration = ingress_point_password_configuration_;
-   }
-    : ingress_point_auth_configuration)
-
-let make_get_traffic_policy_response
-    ?last_updated_timestamp:(last_updated_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?created_timestamp:(created_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?default_action:(default_action_ : accept_action option)
-    ?max_message_size_bytes:(max_message_size_bytes_ : max_message_size_bytes option)
-    ?policy_statements:(policy_statements_ : policy_statement_list option)
-    ?traffic_policy_arn:(traffic_policy_arn_ : traffic_policy_arn option)
-    ~traffic_policy_id:(traffic_policy_id_ : traffic_policy_id)
-    ~traffic_policy_name:(traffic_policy_name_ : traffic_policy_name) () =
-  ({
-     last_updated_timestamp = last_updated_timestamp_;
-     created_timestamp = created_timestamp_;
-     default_action = default_action_;
-     max_message_size_bytes = max_message_size_bytes_;
-     policy_statements = policy_statements_;
-     traffic_policy_arn = traffic_policy_arn_;
-     traffic_policy_id = traffic_policy_id_;
-     traffic_policy_name = traffic_policy_name_;
-   }
-    : get_traffic_policy_response)
-
-let make_get_traffic_policy_request ~traffic_policy_id:(traffic_policy_id_ : traffic_policy_id) () =
-  ({ traffic_policy_id = traffic_policy_id_ } : get_traffic_policy_request)
-
-let make_get_rule_set_response ~rules:(rules_ : rules)
-    ~last_modification_date:(last_modification_date_ : Smaws_Lib.Smithy_api.Types.timestamp)
-    ~created_date:(created_date_ : Smaws_Lib.Smithy_api.Types.timestamp)
-    ~rule_set_name:(rule_set_name_ : rule_set_name) ~rule_set_arn:(rule_set_arn_ : rule_set_arn)
-    ~rule_set_id:(rule_set_id_ : rule_set_id) () =
-  ({
-     rules = rules_;
-     last_modification_date = last_modification_date_;
-     created_date = created_date_;
-     rule_set_name = rule_set_name_;
-     rule_set_arn = rule_set_arn_;
-     rule_set_id = rule_set_id_;
-   }
-    : get_rule_set_response)
-
-let make_get_rule_set_request ~rule_set_id:(rule_set_id_ : rule_set_id) () =
-  ({ rule_set_id = rule_set_id_ } : get_rule_set_request)
-
-let make_get_relay_response
-    ?last_modified_timestamp:
-      (last_modified_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?created_timestamp:(created_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?authentication:(authentication_ : relay_authentication option)
-    ?server_port:(server_port_ : relay_server_port option)
-    ?server_name:(server_name_ : relay_server_name option)
-    ?relay_name:(relay_name_ : relay_name option) ?relay_arn:(relay_arn_ : relay_arn option)
-    ~relay_id:(relay_id_ : relay_id) () =
-  ({
-     last_modified_timestamp = last_modified_timestamp_;
-     created_timestamp = created_timestamp_;
-     authentication = authentication_;
-     server_port = server_port_;
-     server_name = server_name_;
-     relay_name = relay_name_;
-     relay_arn = relay_arn_;
-     relay_id = relay_id_;
-   }
-    : get_relay_response)
-
-let make_get_relay_request ~relay_id:(relay_id_ : relay_id) () =
-  ({ relay_id = relay_id_ } : get_relay_request)
-
-let make_get_ingress_point_response
-    ?last_updated_timestamp:(last_updated_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?created_timestamp:(created_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?tls_policy:(tls_policy_ : tls_policy option)
-    ?network_configuration:(network_configuration_ : network_configuration option)
-    ?ingress_point_auth_configuration:
-      (ingress_point_auth_configuration_ : ingress_point_auth_configuration option)
-    ?traffic_policy_id:(traffic_policy_id_ : traffic_policy_id option)
-    ?rule_set_id:(rule_set_id_ : rule_set_id option)
-    ?a_record:(a_record_ : ingress_point_a_record option)
-    ?type_:(type__ : ingress_point_type option) ?status:(status_ : ingress_point_status option)
-    ?ingress_point_arn:(ingress_point_arn_ : ingress_point_arn option)
-    ~ingress_point_name:(ingress_point_name_ : ingress_point_name)
-    ~ingress_point_id:(ingress_point_id_ : ingress_point_id) () =
-  ({
-     last_updated_timestamp = last_updated_timestamp_;
-     created_timestamp = created_timestamp_;
-     tls_policy = tls_policy_;
-     network_configuration = network_configuration_;
-     ingress_point_auth_configuration = ingress_point_auth_configuration_;
-     traffic_policy_id = traffic_policy_id_;
-     rule_set_id = rule_set_id_;
-     a_record = a_record_;
-     type_ = type__;
-     status = status_;
-     ingress_point_arn = ingress_point_arn_;
-     ingress_point_name = ingress_point_name_;
-     ingress_point_id = ingress_point_id_;
-   }
-    : get_ingress_point_response)
-
-let make_get_ingress_point_request
-    ?include_trust_store_contents:
-      (include_trust_store_contents_ : trust_store_response_option option)
-    ~ingress_point_id:(ingress_point_id_ : ingress_point_id) () =
-  ({
-     include_trust_store_contents = include_trust_store_contents_;
-     ingress_point_id = ingress_point_id_;
-   }
-    : get_ingress_point_request)
-
-let make_get_archive_response ?kms_key_arn:(kms_key_arn_ : kms_key_arn option)
-    ?last_updated_timestamp:(last_updated_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?created_timestamp:(created_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ~retention:(retention_ : archive_retention) ~archive_state:(archive_state_ : archive_state)
-    ~archive_arn:(archive_arn_ : archive_arn) ~archive_name:(archive_name_ : archive_name_string)
-    ~archive_id:(archive_id_ : archive_id_string) () =
-  ({
-     kms_key_arn = kms_key_arn_;
-     last_updated_timestamp = last_updated_timestamp_;
-     created_timestamp = created_timestamp_;
-     retention = retention_;
-     archive_state = archive_state_;
-     archive_arn = archive_arn_;
-     archive_name = archive_name_;
-     archive_id = archive_id_;
-   }
-    : get_archive_response)
-
-let make_get_archive_request ~archive_id:(archive_id_ : archive_id_string) () =
-  ({ archive_id = archive_id_ } : get_archive_request)
-
-let make_get_address_list_response
-    ~last_updated_timestamp:(last_updated_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp)
-    ~created_timestamp:(created_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp)
-    ~address_list_name:(address_list_name_ : address_list_name)
-    ~address_list_arn:(address_list_arn_ : address_list_arn)
-    ~address_list_id:(address_list_id_ : address_list_id) () =
-  ({
-     last_updated_timestamp = last_updated_timestamp_;
-     created_timestamp = created_timestamp_;
-     address_list_name = address_list_name_;
-     address_list_arn = address_list_arn_;
-     address_list_id = address_list_id_;
-   }
-    : get_address_list_response)
-
-let make_get_address_list_request ~address_list_id:(address_list_id_ : address_list_id) () =
-  ({ address_list_id = address_list_id_ } : get_address_list_request)
-
-let make_get_addon_subscription_response
-    ?created_timestamp:(created_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?addon_subscription_arn:(addon_subscription_arn_ : addon_subscription_arn option)
-    ?addon_name:(addon_name_ : addon_name option) () =
-  ({
-     created_timestamp = created_timestamp_;
-     addon_subscription_arn = addon_subscription_arn_;
-     addon_name = addon_name_;
-   }
-    : get_addon_subscription_response)
-
-let make_get_addon_subscription_request
-    ~addon_subscription_id:(addon_subscription_id_ : addon_subscription_id) () =
-  ({ addon_subscription_id = addon_subscription_id_ } : get_addon_subscription_request)
-
-let make_get_addon_instance_response
-    ?created_timestamp:(created_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?addon_instance_arn:(addon_instance_arn_ : addon_instance_arn option)
-    ?addon_name:(addon_name_ : addon_name option)
-    ?addon_subscription_id:(addon_subscription_id_ : addon_subscription_id option) () =
-  ({
-     created_timestamp = created_timestamp_;
-     addon_instance_arn = addon_instance_arn_;
-     addon_name = addon_name_;
-     addon_subscription_id = addon_subscription_id_;
-   }
-    : get_addon_instance_response)
-
-let make_get_addon_instance_request ~addon_instance_id:(addon_instance_id_ : addon_instance_id) () =
-  ({ addon_instance_id = addon_instance_id_ } : get_addon_instance_request)
-
-let make_delete_traffic_policy_response () = (() : unit)
-
-let make_delete_traffic_policy_request ~traffic_policy_id:(traffic_policy_id_ : traffic_policy_id)
-    () =
-  ({ traffic_policy_id = traffic_policy_id_ } : delete_traffic_policy_request)
-
-let make_delete_rule_set_response () = (() : unit)
-
-let make_delete_rule_set_request ~rule_set_id:(rule_set_id_ : rule_set_id) () =
-  ({ rule_set_id = rule_set_id_ } : delete_rule_set_request)
-
-let make_delete_relay_response () = (() : unit)
-
-let make_delete_relay_request ~relay_id:(relay_id_ : relay_id) () =
-  ({ relay_id = relay_id_ } : delete_relay_request)
-
-let make_delete_ingress_point_response () = (() : unit)
-
-let make_delete_ingress_point_request ~ingress_point_id:(ingress_point_id_ : ingress_point_id) () =
-  ({ ingress_point_id = ingress_point_id_ } : delete_ingress_point_request)
-
-let make_delete_archive_response () = (() : unit)
-
-let make_delete_archive_request ~archive_id:(archive_id_ : archive_id_string) () =
-  ({ archive_id = archive_id_ } : delete_archive_request)
-
-let make_delete_address_list_response () = (() : unit)
-
-let make_delete_address_list_request ~address_list_id:(address_list_id_ : address_list_id) () =
-  ({ address_list_id = address_list_id_ } : delete_address_list_request)
-
-let make_delete_addon_subscription_response () = (() : unit)
-
-let make_delete_addon_subscription_request
-    ~addon_subscription_id:(addon_subscription_id_ : addon_subscription_id) () =
-  ({ addon_subscription_id = addon_subscription_id_ } : delete_addon_subscription_request)
-
-let make_delete_addon_instance_response () = (() : unit)
-
-let make_delete_addon_instance_request ~addon_instance_id:(addon_instance_id_ : addon_instance_id)
-    () =
-  ({ addon_instance_id = addon_instance_id_ } : delete_addon_instance_request)
-
-let make_create_traffic_policy_response ~traffic_policy_id:(traffic_policy_id_ : traffic_policy_id)
-    () =
-  ({ traffic_policy_id = traffic_policy_id_ } : create_traffic_policy_response)
-
-let make_create_traffic_policy_request ?tags:(tags_ : tag_list option)
-    ?max_message_size_bytes:(max_message_size_bytes_ : max_message_size_bytes option)
-    ?client_token:(client_token_ : idempotency_token option)
-    ~default_action:(default_action_ : accept_action)
-    ~policy_statements:(policy_statements_ : policy_statement_list)
-    ~traffic_policy_name:(traffic_policy_name_ : traffic_policy_name) () =
-  ({
-     tags = tags_;
-     max_message_size_bytes = max_message_size_bytes_;
-     default_action = default_action_;
-     policy_statements = policy_statements_;
-     traffic_policy_name = traffic_policy_name_;
-     client_token = client_token_;
-   }
-    : create_traffic_policy_request)
-
-let make_create_rule_set_response ~rule_set_id:(rule_set_id_ : rule_set_id) () =
-  ({ rule_set_id = rule_set_id_ } : create_rule_set_response)
-
-let make_create_rule_set_request ?tags:(tags_ : tag_list option)
-    ?client_token:(client_token_ : idempotency_token option) ~rules:(rules_ : rules)
-    ~rule_set_name:(rule_set_name_ : rule_set_name) () =
-  ({ tags = tags_; rules = rules_; rule_set_name = rule_set_name_; client_token = client_token_ }
-    : create_rule_set_request)
-
-let make_create_relay_response ~relay_id:(relay_id_ : relay_id) () =
-  ({ relay_id = relay_id_ } : create_relay_response)
-
-let make_create_relay_request ?tags:(tags_ : tag_list option)
-    ?client_token:(client_token_ : idempotency_token option)
-    ~authentication:(authentication_ : relay_authentication)
-    ~server_port:(server_port_ : relay_server_port) ~server_name:(server_name_ : relay_server_name)
-    ~relay_name:(relay_name_ : relay_name) () =
-  ({
-     tags = tags_;
-     authentication = authentication_;
-     server_port = server_port_;
-     server_name = server_name_;
-     relay_name = relay_name_;
-     client_token = client_token_;
-   }
-    : create_relay_request)
-
-let make_create_ingress_point_response ~ingress_point_id:(ingress_point_id_ : ingress_point_id) () =
-  ({ ingress_point_id = ingress_point_id_ } : create_ingress_point_response)
-
-let make_create_ingress_point_request ?tags:(tags_ : tag_list option)
-    ?tls_policy:(tls_policy_ : tls_policy option)
-    ?network_configuration:(network_configuration_ : network_configuration option)
-    ?ingress_point_configuration:(ingress_point_configuration_ : ingress_point_configuration option)
-    ?client_token:(client_token_ : idempotency_token option)
-    ~traffic_policy_id:(traffic_policy_id_ : traffic_policy_id)
-    ~rule_set_id:(rule_set_id_ : rule_set_id) ~type_:(type__ : ingress_point_type)
-    ~ingress_point_name:(ingress_point_name_ : ingress_point_name) () =
-  ({
-     tags = tags_;
-     tls_policy = tls_policy_;
-     network_configuration = network_configuration_;
-     ingress_point_configuration = ingress_point_configuration_;
-     traffic_policy_id = traffic_policy_id_;
-     rule_set_id = rule_set_id_;
-     type_ = type__;
-     ingress_point_name = ingress_point_name_;
-     client_token = client_token_;
-   }
-    : create_ingress_point_request)
-
-let make_create_archive_response ~archive_id:(archive_id_ : archive_id_string) () =
-  ({ archive_id = archive_id_ } : create_archive_response)
-
-let make_create_archive_request ?tags:(tags_ : tag_list option)
-    ?kms_key_arn:(kms_key_arn_ : kms_key_arn option)
-    ?retention:(retention_ : archive_retention option)
-    ?client_token:(client_token_ : idempotency_token option)
-    ~archive_name:(archive_name_ : archive_name_string) () =
-  ({
-     tags = tags_;
-     kms_key_arn = kms_key_arn_;
-     retention = retention_;
-     archive_name = archive_name_;
-     client_token = client_token_;
-   }
-    : create_archive_request)
-
-let make_create_address_list_response ~address_list_id:(address_list_id_ : address_list_id) () =
-  ({ address_list_id = address_list_id_ } : create_address_list_response)
-
-let make_create_address_list_request ?tags:(tags_ : tag_list option)
-    ?client_token:(client_token_ : idempotency_token option)
-    ~address_list_name:(address_list_name_ : address_list_name) () =
-  ({ tags = tags_; address_list_name = address_list_name_; client_token = client_token_ }
-    : create_address_list_request)
-
-let make_create_addon_subscription_response
-    ~addon_subscription_id:(addon_subscription_id_ : addon_subscription_id) () =
-  ({ addon_subscription_id = addon_subscription_id_ } : create_addon_subscription_response)
-
-let make_create_addon_subscription_request ?tags:(tags_ : tag_list option)
-    ?client_token:(client_token_ : idempotency_token option) ~addon_name:(addon_name_ : addon_name)
-    () =
-  ({ tags = tags_; addon_name = addon_name_; client_token = client_token_ }
-    : create_addon_subscription_request)
-
-let make_create_addon_instance_response ~addon_instance_id:(addon_instance_id_ : addon_instance_id)
-    () =
-  ({ addon_instance_id = addon_instance_id_ } : create_addon_instance_response)
-
-let make_create_addon_instance_request ?tags:(tags_ : tag_list option)
-    ?client_token:(client_token_ : idempotency_token option)
-    ~addon_subscription_id:(addon_subscription_id_ : addon_subscription_id) () =
-  ({ tags = tags_; addon_subscription_id = addon_subscription_id_; client_token = client_token_ }
-    : create_addon_instance_request)

@@ -94,7 +94,8 @@ let start_import_task_request_to_yojson (x : start_import_task_request) =
       ( "clientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
     ]
 
 let export_data_format_to_yojson (x : export_data_format) =

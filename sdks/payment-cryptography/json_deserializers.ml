@@ -735,7 +735,301 @@ let public_policy_exception_of_yojson tree path =
    }
     : public_policy_exception)
 
+let add_key_replication_regions_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     key =
+       value_for_key_or
+         ~default:
+           ({
+              mpa_status = None;
+              using_default_replication_regions = None;
+              replication_status = None;
+              primary_region = None;
+              multi_region_key_type = None;
+              derive_key_usage = None;
+              delete_timestamp = None;
+              delete_pending_timestamp = None;
+              usage_stop_timestamp = None;
+              usage_start_timestamp = None;
+              create_timestamp = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              key_origin = (Unknown_value "" : key_origin);
+              key_state = (Unknown_value "" : key_state);
+              exportable = false;
+              enabled = false;
+              key_check_value_algorithm = (Unknown_value "" : key_check_value_algorithm);
+              key_check_value = "";
+              key_attributes =
+                ({
+                   key_modes_of_use =
+                     ({
+                        no_restrictions = Some false;
+                        derive_key = Some false;
+                        verify = Some false;
+                        sign = Some false;
+                        generate = Some false;
+                        unwrap = Some false;
+                        wrap = Some false;
+                        decrypt = Some false;
+                        encrypt = Some false;
+                      }
+                       : key_modes_of_use);
+                   key_algorithm = (Unknown_value "" : key_algorithm);
+                   key_class = (Unknown_value "" : key_class);
+                   key_usage = (Unknown_value "" : key_usage);
+                 }
+                  : key_attributes);
+              key_arn = "";
+            }
+             : key)
+         key_of_yojson "Key" _list path;
+   }
+    : add_key_replication_regions_output)
+
+let key_summary_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     primary_region = option_of_yojson (value_for_key region_of_yojson "PrimaryRegion") _list path;
+     multi_region_key_type =
+       option_of_yojson
+         (value_for_key multi_region_key_type_of_yojson "MultiRegionKeyType")
+         _list path;
+     enabled =
+       value_for_key_or ~default:false Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
+         "Enabled" _list path;
+     exportable =
+       value_for_key_or ~default:false Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
+         "Exportable" _list path;
+     key_check_value =
+       value_for_key_or ~default:"" key_check_value_of_yojson "KeyCheckValue" _list path;
+     key_attributes =
+       value_for_key_or
+         ~default:
+           ({
+              key_modes_of_use =
+                ({
+                   no_restrictions = Some false;
+                   derive_key = Some false;
+                   verify = Some false;
+                   sign = Some false;
+                   generate = Some false;
+                   unwrap = Some false;
+                   wrap = Some false;
+                   decrypt = Some false;
+                   encrypt = Some false;
+                 }
+                  : key_modes_of_use);
+              key_algorithm = (Unknown_value "" : key_algorithm);
+              key_class = (Unknown_value "" : key_class);
+              key_usage = (Unknown_value "" : key_usage);
+            }
+             : key_attributes)
+         key_attributes_of_yojson "KeyAttributes" _list path;
+     key_state =
+       value_for_key_or
+         ~default:(Unknown_value "" : key_state)
+         key_state_of_yojson "KeyState" _list path;
+     key_arn = value_for_key_or ~default:"" key_arn_of_yojson "KeyArn" _list path;
+   }
+    : key_summary)
+
+let key_summary_list_of_yojson tree path = list_of_yojson key_summary_of_yojson tree path
 let next_token_of_yojson = string_of_yojson
+
+let list_keys_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
+     keys = value_for_key_or ~default:[] key_summary_list_of_yojson "Keys" _list path;
+   }
+    : list_keys_output)
+
+let delete_key_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     key =
+       value_for_key_or
+         ~default:
+           ({
+              mpa_status = None;
+              using_default_replication_regions = None;
+              replication_status = None;
+              primary_region = None;
+              multi_region_key_type = None;
+              derive_key_usage = None;
+              delete_timestamp = None;
+              delete_pending_timestamp = None;
+              usage_stop_timestamp = None;
+              usage_start_timestamp = None;
+              create_timestamp = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              key_origin = (Unknown_value "" : key_origin);
+              key_state = (Unknown_value "" : key_state);
+              exportable = false;
+              enabled = false;
+              key_check_value_algorithm = (Unknown_value "" : key_check_value_algorithm);
+              key_check_value = "";
+              key_attributes =
+                ({
+                   key_modes_of_use =
+                     ({
+                        no_restrictions = Some false;
+                        derive_key = Some false;
+                        verify = Some false;
+                        sign = Some false;
+                        generate = Some false;
+                        unwrap = Some false;
+                        wrap = Some false;
+                        decrypt = Some false;
+                        encrypt = Some false;
+                      }
+                       : key_modes_of_use);
+                   key_algorithm = (Unknown_value "" : key_algorithm);
+                   key_class = (Unknown_value "" : key_class);
+                   key_usage = (Unknown_value "" : key_usage);
+                 }
+                  : key_attributes);
+              key_arn = "";
+            }
+             : key)
+         key_of_yojson "Key" _list path;
+   }
+    : delete_key_output)
+
+let get_key_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     key =
+       value_for_key_or
+         ~default:
+           ({
+              mpa_status = None;
+              using_default_replication_regions = None;
+              replication_status = None;
+              primary_region = None;
+              multi_region_key_type = None;
+              derive_key_usage = None;
+              delete_timestamp = None;
+              delete_pending_timestamp = None;
+              usage_stop_timestamp = None;
+              usage_start_timestamp = None;
+              create_timestamp = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              key_origin = (Unknown_value "" : key_origin);
+              key_state = (Unknown_value "" : key_state);
+              exportable = false;
+              enabled = false;
+              key_check_value_algorithm = (Unknown_value "" : key_check_value_algorithm);
+              key_check_value = "";
+              key_attributes =
+                ({
+                   key_modes_of_use =
+                     ({
+                        no_restrictions = Some false;
+                        derive_key = Some false;
+                        verify = Some false;
+                        sign = Some false;
+                        generate = Some false;
+                        unwrap = Some false;
+                        wrap = Some false;
+                        decrypt = Some false;
+                        encrypt = Some false;
+                      }
+                       : key_modes_of_use);
+                   key_algorithm = (Unknown_value "" : key_algorithm);
+                   key_class = (Unknown_value "" : key_class);
+                   key_usage = (Unknown_value "" : key_usage);
+                 }
+                  : key_attributes);
+              key_arn = "";
+            }
+             : key)
+         key_of_yojson "Key" _list path;
+   }
+    : get_key_output)
+
+let create_key_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     key =
+       value_for_key_or
+         ~default:
+           ({
+              mpa_status = None;
+              using_default_replication_regions = None;
+              replication_status = None;
+              primary_region = None;
+              multi_region_key_type = None;
+              derive_key_usage = None;
+              delete_timestamp = None;
+              delete_pending_timestamp = None;
+              usage_stop_timestamp = None;
+              usage_start_timestamp = None;
+              create_timestamp = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              key_origin = (Unknown_value "" : key_origin);
+              key_state = (Unknown_value "" : key_state);
+              exportable = false;
+              enabled = false;
+              key_check_value_algorithm = (Unknown_value "" : key_check_value_algorithm);
+              key_check_value = "";
+              key_attributes =
+                ({
+                   key_modes_of_use =
+                     ({
+                        no_restrictions = Some false;
+                        derive_key = Some false;
+                        verify = Some false;
+                        sign = Some false;
+                        generate = Some false;
+                        unwrap = Some false;
+                        wrap = Some false;
+                        decrypt = Some false;
+                        encrypt = Some false;
+                      }
+                       : key_modes_of_use);
+                   key_algorithm = (Unknown_value "" : key_algorithm);
+                   key_class = (Unknown_value "" : key_class);
+                   key_usage = (Unknown_value "" : key_usage);
+                 }
+                  : key_attributes);
+              key_arn = "";
+            }
+             : key)
+         key_of_yojson "Key" _list path;
+   }
+    : create_key_output)
+
+let aliases_of_yojson tree path = list_of_yojson alias_of_yojson tree path
+
+let list_aliases_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
+     aliases = value_for_key_or ~default:[] aliases_of_yojson "Aliases" _list path;
+   }
+    : list_aliases_output)
+
+let delete_alias_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let get_alias_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     alias =
+       value_for_key_or
+         ~default:({ key_arn = None; alias_name = "" } : alias)
+         alias_of_yojson "Alias" _list path;
+   }
+    : get_alias_output)
+
+let create_alias_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     alias =
+       value_for_key_or
+         ~default:({ key_arn = None; alias_name = "" } : alias)
+         alias_of_yojson "Alias" _list path;
+   }
+    : create_alias_output)
 
 let list_tags_for_resource_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -988,298 +1282,3 @@ let associate_mpa_team_output_of_yojson tree path =
          mpa_team_association_of_yojson "MpaTeamAssociation" _list path;
    }
     : associate_mpa_team_output)
-
-let key_summary_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     primary_region = option_of_yojson (value_for_key region_of_yojson "PrimaryRegion") _list path;
-     multi_region_key_type =
-       option_of_yojson
-         (value_for_key multi_region_key_type_of_yojson "MultiRegionKeyType")
-         _list path;
-     enabled =
-       value_for_key_or ~default:false Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-         "Enabled" _list path;
-     exportable =
-       value_for_key_or ~default:false Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-         "Exportable" _list path;
-     key_check_value =
-       value_for_key_or ~default:"" key_check_value_of_yojson "KeyCheckValue" _list path;
-     key_attributes =
-       value_for_key_or
-         ~default:
-           ({
-              key_modes_of_use =
-                ({
-                   no_restrictions = Some false;
-                   derive_key = Some false;
-                   verify = Some false;
-                   sign = Some false;
-                   generate = Some false;
-                   unwrap = Some false;
-                   wrap = Some false;
-                   decrypt = Some false;
-                   encrypt = Some false;
-                 }
-                  : key_modes_of_use);
-              key_algorithm = (Unknown_value "" : key_algorithm);
-              key_class = (Unknown_value "" : key_class);
-              key_usage = (Unknown_value "" : key_usage);
-            }
-             : key_attributes)
-         key_attributes_of_yojson "KeyAttributes" _list path;
-     key_state =
-       value_for_key_or
-         ~default:(Unknown_value "" : key_state)
-         key_state_of_yojson "KeyState" _list path;
-     key_arn = value_for_key_or ~default:"" key_arn_of_yojson "KeyArn" _list path;
-   }
-    : key_summary)
-
-let key_summary_list_of_yojson tree path = list_of_yojson key_summary_of_yojson tree path
-
-let list_keys_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     keys = value_for_key_or ~default:[] key_summary_list_of_yojson "Keys" _list path;
-   }
-    : list_keys_output)
-
-let aliases_of_yojson tree path = list_of_yojson alias_of_yojson tree path
-
-let list_aliases_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     aliases = value_for_key_or ~default:[] aliases_of_yojson "Aliases" _list path;
-   }
-    : list_aliases_output)
-
-let get_key_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     key =
-       value_for_key_or
-         ~default:
-           ({
-              mpa_status = None;
-              using_default_replication_regions = None;
-              replication_status = None;
-              primary_region = None;
-              multi_region_key_type = None;
-              derive_key_usage = None;
-              delete_timestamp = None;
-              delete_pending_timestamp = None;
-              usage_stop_timestamp = None;
-              usage_start_timestamp = None;
-              create_timestamp = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              key_origin = (Unknown_value "" : key_origin);
-              key_state = (Unknown_value "" : key_state);
-              exportable = false;
-              enabled = false;
-              key_check_value_algorithm = (Unknown_value "" : key_check_value_algorithm);
-              key_check_value = "";
-              key_attributes =
-                ({
-                   key_modes_of_use =
-                     ({
-                        no_restrictions = Some false;
-                        derive_key = Some false;
-                        verify = Some false;
-                        sign = Some false;
-                        generate = Some false;
-                        unwrap = Some false;
-                        wrap = Some false;
-                        decrypt = Some false;
-                        encrypt = Some false;
-                      }
-                       : key_modes_of_use);
-                   key_algorithm = (Unknown_value "" : key_algorithm);
-                   key_class = (Unknown_value "" : key_class);
-                   key_usage = (Unknown_value "" : key_usage);
-                 }
-                  : key_attributes);
-              key_arn = "";
-            }
-             : key)
-         key_of_yojson "Key" _list path;
-   }
-    : get_key_output)
-
-let get_alias_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     alias =
-       value_for_key_or
-         ~default:({ key_arn = None; alias_name = "" } : alias)
-         alias_of_yojson "Alias" _list path;
-   }
-    : get_alias_output)
-
-let delete_key_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     key =
-       value_for_key_or
-         ~default:
-           ({
-              mpa_status = None;
-              using_default_replication_regions = None;
-              replication_status = None;
-              primary_region = None;
-              multi_region_key_type = None;
-              derive_key_usage = None;
-              delete_timestamp = None;
-              delete_pending_timestamp = None;
-              usage_stop_timestamp = None;
-              usage_start_timestamp = None;
-              create_timestamp = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              key_origin = (Unknown_value "" : key_origin);
-              key_state = (Unknown_value "" : key_state);
-              exportable = false;
-              enabled = false;
-              key_check_value_algorithm = (Unknown_value "" : key_check_value_algorithm);
-              key_check_value = "";
-              key_attributes =
-                ({
-                   key_modes_of_use =
-                     ({
-                        no_restrictions = Some false;
-                        derive_key = Some false;
-                        verify = Some false;
-                        sign = Some false;
-                        generate = Some false;
-                        unwrap = Some false;
-                        wrap = Some false;
-                        decrypt = Some false;
-                        encrypt = Some false;
-                      }
-                       : key_modes_of_use);
-                   key_algorithm = (Unknown_value "" : key_algorithm);
-                   key_class = (Unknown_value "" : key_class);
-                   key_usage = (Unknown_value "" : key_usage);
-                 }
-                  : key_attributes);
-              key_arn = "";
-            }
-             : key)
-         key_of_yojson "Key" _list path;
-   }
-    : delete_key_output)
-
-let delete_alias_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
-let create_key_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     key =
-       value_for_key_or
-         ~default:
-           ({
-              mpa_status = None;
-              using_default_replication_regions = None;
-              replication_status = None;
-              primary_region = None;
-              multi_region_key_type = None;
-              derive_key_usage = None;
-              delete_timestamp = None;
-              delete_pending_timestamp = None;
-              usage_stop_timestamp = None;
-              usage_start_timestamp = None;
-              create_timestamp = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              key_origin = (Unknown_value "" : key_origin);
-              key_state = (Unknown_value "" : key_state);
-              exportable = false;
-              enabled = false;
-              key_check_value_algorithm = (Unknown_value "" : key_check_value_algorithm);
-              key_check_value = "";
-              key_attributes =
-                ({
-                   key_modes_of_use =
-                     ({
-                        no_restrictions = Some false;
-                        derive_key = Some false;
-                        verify = Some false;
-                        sign = Some false;
-                        generate = Some false;
-                        unwrap = Some false;
-                        wrap = Some false;
-                        decrypt = Some false;
-                        encrypt = Some false;
-                      }
-                       : key_modes_of_use);
-                   key_algorithm = (Unknown_value "" : key_algorithm);
-                   key_class = (Unknown_value "" : key_class);
-                   key_usage = (Unknown_value "" : key_usage);
-                 }
-                  : key_attributes);
-              key_arn = "";
-            }
-             : key)
-         key_of_yojson "Key" _list path;
-   }
-    : create_key_output)
-
-let create_alias_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     alias =
-       value_for_key_or
-         ~default:({ key_arn = None; alias_name = "" } : alias)
-         alias_of_yojson "Alias" _list path;
-   }
-    : create_alias_output)
-
-let add_key_replication_regions_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     key =
-       value_for_key_or
-         ~default:
-           ({
-              mpa_status = None;
-              using_default_replication_regions = None;
-              replication_status = None;
-              primary_region = None;
-              multi_region_key_type = None;
-              derive_key_usage = None;
-              delete_timestamp = None;
-              delete_pending_timestamp = None;
-              usage_stop_timestamp = None;
-              usage_start_timestamp = None;
-              create_timestamp = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              key_origin = (Unknown_value "" : key_origin);
-              key_state = (Unknown_value "" : key_state);
-              exportable = false;
-              enabled = false;
-              key_check_value_algorithm = (Unknown_value "" : key_check_value_algorithm);
-              key_check_value = "";
-              key_attributes =
-                ({
-                   key_modes_of_use =
-                     ({
-                        no_restrictions = Some false;
-                        derive_key = Some false;
-                        verify = Some false;
-                        sign = Some false;
-                        generate = Some false;
-                        unwrap = Some false;
-                        wrap = Some false;
-                        decrypt = Some false;
-                        encrypt = Some false;
-                      }
-                       : key_modes_of_use);
-                   key_algorithm = (Unknown_value "" : key_algorithm);
-                   key_class = (Unknown_value "" : key_class);
-                   key_usage = (Unknown_value "" : key_usage);
-                 }
-                  : key_attributes);
-              key_arn = "";
-            }
-             : key)
-         key_of_yojson "Key" _list path;
-   }
-    : add_key_replication_regions_output)

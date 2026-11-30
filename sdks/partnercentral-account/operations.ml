@@ -5,6 +5,126 @@ module Errors = struct
   type t =
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception
+    | `ConflictException of conflict_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+
+  let error_to_string = function
+    | `AccessDeniedException _ -> "com.amazonaws.partnercentralaccount#AccessDeniedException"
+    | `InternalServerException _ -> "com.amazonaws.partnercentralaccount#InternalServerException"
+    | `ResourceNotFoundException _ ->
+        "com.amazonaws.partnercentralaccount#ResourceNotFoundException"
+    | `ThrottlingException _ -> "com.amazonaws.partnercentralaccount#ThrottlingException"
+    | `ValidationException _ -> "com.amazonaws.partnercentralaccount#ValidationException"
+    | `ConflictException _ -> "com.amazonaws.partnercentralaccount#ConflictException"
+    | `ServiceQuotaExceededException _ ->
+        "com.amazonaws.partnercentralaccount#ServiceQuotaExceededException"
+    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+
+  let error_deserializer tree path =
+    let handler handler tree path = function
+      | _, "AccessDeniedException" ->
+          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
+      | _, "InternalServerException" ->
+          `InternalServerException
+            (Json_deserializers.internal_server_exception_of_yojson tree path)
+      | _, "ResourceNotFoundException" ->
+          `ResourceNotFoundException
+            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
+      | _, "ThrottlingException" ->
+          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
+      | _, "ValidationException" ->
+          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
+      | _, "ConflictException" ->
+          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
+      | _, "ServiceQuotaExceededException" ->
+          `ServiceQuotaExceededException
+            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
+      | _type -> handler tree path _type
+    in
+    Smaws_Lib.Protocols.AwsJson.(
+      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module GetVerification = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_verification_request) -> [])
+         ~input_serializer:(fun (request : get_verification_request) ->
+           Json_serializers.get_verification_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.GetVerification" ~service
+         ~output_deserializer:Json_deserializers.get_verification_response_of_yojson
+         ~error_deserializer)
+
+  let request context (request : get_verification_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_verification_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListTagsForResource = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+         ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+           Json_serializers.list_tags_for_resource_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.ListTagsForResource" ~service
+         ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
+         ~error_deserializer)
+
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateConnectionInvitation = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
     | `ConflictException of conflict_exception
     | `InternalServerException of internal_server_exception
     | `ResourceNotFoundException of resource_not_found_exception
@@ -12,41 +132,116 @@ module Errors = struct
     | `ThrottlingException of throttling_exception
     | `ValidationException of validation_exception ]
 
-  let error_to_string = function
-    | `AccessDeniedException _ -> "com.amazonaws.partnercentralaccount#AccessDeniedException"
-    | `ConflictException _ -> "com.amazonaws.partnercentralaccount#ConflictException"
-    | `InternalServerException _ -> "com.amazonaws.partnercentralaccount#InternalServerException"
-    | `ResourceNotFoundException _ ->
-        "com.amazonaws.partnercentralaccount#ResourceNotFoundException"
-    | `ServiceQuotaExceededException _ ->
-        "com.amazonaws.partnercentralaccount#ServiceQuotaExceededException"
-    | `ThrottlingException _ -> "com.amazonaws.partnercentralaccount#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.partnercentralaccount#ValidationException"
-    | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
+
+  let operation =
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_connection_invitation_request) -> [])
+         ~input_serializer:(fun (request : create_connection_invitation_request) ->
+           Json_serializers.create_connection_invitation_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.CreateConnectionInvitation" ~service
+         ~output_deserializer:Json_deserializers.create_connection_invitation_response_of_yojson
+         ~error_deserializer)
+
+  let request context (request : create_connection_invitation_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_connection_invitation_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetConnectionInvitation = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
 
   let error_deserializer tree path =
-    let handler handler tree path = function
-      | _, "AccessDeniedException" ->
-          `AccessDeniedException (Json_deserializers.access_denied_exception_of_yojson tree path)
-      | _, "ConflictException" ->
-          `ConflictException (Json_deserializers.conflict_exception_of_yojson tree path)
-      | _, "InternalServerException" ->
-          `InternalServerException
-            (Json_deserializers.internal_server_exception_of_yojson tree path)
-      | _, "ResourceNotFoundException" ->
-          `ResourceNotFoundException
-            (Json_deserializers.resource_not_found_exception_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
-      | _, "ThrottlingException" ->
-          `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
-      | _, "ValidationException" ->
-          `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _type -> handler tree path _type
-    in
-    Smaws_Lib.Protocols.AwsJson.(
-      error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_connection_invitation_request) -> [])
+         ~input_serializer:(fun (request : get_connection_invitation_request) ->
+           Json_serializers.get_connection_invitation_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.GetConnectionInvitation" ~service
+         ~output_deserializer:Json_deserializers.get_connection_invitation_response_of_yojson
+         ~error_deserializer)
+
+  let request context (request : get_connection_invitation_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_connection_invitation_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListConnectionInvitations = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_connection_invitations_request) -> [])
+         ~input_serializer:(fun (request : list_connection_invitations_request) ->
+           Json_serializers.list_connection_invitations_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.ListConnectionInvitations" ~service
+         ~output_deserializer:Json_deserializers.list_connection_invitations_response_of_yojson
+         ~error_deserializer)
+
+  let request context (request : list_connection_invitations_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_connection_invitations_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_connection_invitations_request)
+          (output : list_connection_invitations_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_connection_invitations_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_connection_invitations_response) =
+    match Some output.connection_invitation_summaries with Some items -> items | None -> []
 end
 
 module AcceptConnectionInvitation = struct
@@ -79,6 +274,327 @@ module AcceptConnectionInvitation = struct
 
   let request_with_metadata context (request : accept_connection_invitation_request) =
     Smaws_Lib.Direct.call context operation request
+end
+
+module CancelConnectionInvitation = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : cancel_connection_invitation_request) -> [])
+         ~input_serializer:(fun (request : cancel_connection_invitation_request) ->
+           Json_serializers.cancel_connection_invitation_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.CancelConnectionInvitation" ~service
+         ~output_deserializer:Json_deserializers.cancel_connection_invitation_response_of_yojson
+         ~error_deserializer)
+
+  let request context (request : cancel_connection_invitation_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : cancel_connection_invitation_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetConnectionPreferences = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_connection_preferences_request) -> [])
+         ~input_serializer:(fun (request : get_connection_preferences_request) ->
+           Json_serializers.get_connection_preferences_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.GetConnectionPreferences" ~service
+         ~output_deserializer:Json_deserializers.get_connection_preferences_response_of_yojson
+         ~error_deserializer)
+
+  let request context (request : get_connection_preferences_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_connection_preferences_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetConnection = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_connection_request) -> [])
+         ~input_serializer:(fun (request : get_connection_request) ->
+           Json_serializers.get_connection_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.GetConnection" ~service
+         ~output_deserializer:Json_deserializers.get_connection_response_of_yojson
+         ~error_deserializer)
+
+  let request context (request : get_connection_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_connection_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListConnections = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_connections_request) -> [])
+         ~input_serializer:(fun (request : list_connections_request) ->
+           Json_serializers.list_connections_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.ListConnections" ~service
+         ~output_deserializer:Json_deserializers.list_connections_response_of_yojson
+         ~error_deserializer)
+
+  let request context (request : list_connections_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_connections_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_connections_request) (output : list_connections_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_connections_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_connections_response) =
+    match Some output.connection_summaries with Some items -> items | None -> []
+end
+
+module CancelConnection = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : cancel_connection_request) -> [])
+         ~input_serializer:(fun (request : cancel_connection_request) ->
+           Json_serializers.cancel_connection_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.CancelConnection" ~service
+         ~output_deserializer:Json_deserializers.cancel_connection_response_of_yojson
+         ~error_deserializer)
+
+  let request context (request : cancel_connection_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : cancel_connection_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreatePartner = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : create_partner_request) -> [])
+         ~input_serializer:(fun (request : create_partner_request) ->
+           Json_serializers.create_partner_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.CreatePartner" ~service
+         ~output_deserializer:Json_deserializers.create_partner_response_of_yojson
+         ~error_deserializer)
+
+  let request context (request : create_partner_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_partner_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetPartner = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : get_partner_request) -> [])
+         ~input_serializer:(fun (request : get_partner_request) ->
+           Json_serializers.get_partner_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.GetPartner" ~service
+         ~output_deserializer:Json_deserializers.get_partner_response_of_yojson ~error_deserializer)
+
+  let request context (request : get_partner_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_partner_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListPartners = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Operation.with_retryable_errors
+      [ ("InternalServerException", false); ("ThrottlingException", false) ]
+      (Smaws_Lib.Protocols.AwsJson.operation
+         ~endpoint_params:(fun (_ : list_partners_request) -> [])
+         ~input_serializer:(fun (request : list_partners_request) ->
+           Json_serializers.list_partners_request_to_yojson request)
+         ~shape_name:"PartnerCentralAccount.ListPartners" ~service
+         ~output_deserializer:Json_deserializers.list_partners_response_of_yojson
+         ~error_deserializer)
+
+  let request context (request : list_partners_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_partners_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_partners_request) (output : list_partners_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_partners_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_partners_response) =
+    match Some output.partner_summary_list with Some items -> items | None -> []
 end
 
 module AssociateAwsTrainingCertificationEmailDomain = struct
@@ -123,80 +639,6 @@ module AssociateAwsTrainingCertificationEmailDomain = struct
     Smaws_Lib.Direct.call context operation request
 end
 
-module CancelConnection = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Operation.with_retryable_errors
-      [ ("InternalServerException", false); ("ThrottlingException", false) ]
-      (Smaws_Lib.Protocols.AwsJson.operation
-         ~endpoint_params:(fun (_ : cancel_connection_request) -> [])
-         ~input_serializer:(fun (request : cancel_connection_request) ->
-           Json_serializers.cancel_connection_request_to_yojson request)
-         ~shape_name:"PartnerCentralAccount.CancelConnection" ~service
-         ~output_deserializer:Json_deserializers.cancel_connection_response_of_yojson
-         ~error_deserializer)
-
-  let request context (request : cancel_connection_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : cancel_connection_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CancelConnectionInvitation = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Operation.with_retryable_errors
-      [ ("InternalServerException", false); ("ThrottlingException", false) ]
-      (Smaws_Lib.Protocols.AwsJson.operation
-         ~endpoint_params:(fun (_ : cancel_connection_invitation_request) -> [])
-         ~input_serializer:(fun (request : cancel_connection_invitation_request) ->
-           Json_serializers.cancel_connection_invitation_request_to_yojson request)
-         ~shape_name:"PartnerCentralAccount.CancelConnectionInvitation" ~service
-         ~output_deserializer:Json_deserializers.cancel_connection_invitation_response_of_yojson
-         ~error_deserializer)
-
-  let request context (request : cancel_connection_invitation_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : cancel_connection_invitation_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
 module CancelProfileUpdateTask = struct
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -231,74 +673,6 @@ module CancelProfileUpdateTask = struct
     Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : cancel_profile_update_task_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateConnectionInvitation = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-  let error_deserializer tree path = Errors.error_deserializer tree path
-
-  let operation =
-    Smaws_Lib.Operation.with_retryable_errors
-      [ ("InternalServerException", false); ("ThrottlingException", false) ]
-      (Smaws_Lib.Protocols.AwsJson.operation
-         ~endpoint_params:(fun (_ : create_connection_invitation_request) -> [])
-         ~input_serializer:(fun (request : create_connection_invitation_request) ->
-           Json_serializers.create_connection_invitation_request_to_yojson request)
-         ~shape_name:"PartnerCentralAccount.CreateConnectionInvitation" ~service
-         ~output_deserializer:Json_deserializers.create_connection_invitation_response_of_yojson
-         ~error_deserializer)
-
-  let request context (request : create_connection_invitation_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_connection_invitation_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreatePartner = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Operation.with_retryable_errors
-      [ ("InternalServerException", false); ("ThrottlingException", false) ]
-      (Smaws_Lib.Protocols.AwsJson.operation
-         ~endpoint_params:(fun (_ : create_partner_request) -> [])
-         ~input_serializer:(fun (request : create_partner_request) ->
-           Json_serializers.create_partner_request_to_yojson request)
-         ~shape_name:"PartnerCentralAccount.CreatePartner" ~service
-         ~output_deserializer:Json_deserializers.create_partner_response_of_yojson
-         ~error_deserializer)
-
-  let request context (request : create_partner_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_partner_request) =
     Smaws_Lib.Direct.call context operation request
 end
 
@@ -381,148 +755,6 @@ module GetAllianceLeadContact = struct
     Smaws_Lib.Direct.call context operation request
 end
 
-module GetConnection = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Operation.with_retryable_errors
-      [ ("InternalServerException", false); ("ThrottlingException", false) ]
-      (Smaws_Lib.Protocols.AwsJson.operation
-         ~endpoint_params:(fun (_ : get_connection_request) -> [])
-         ~input_serializer:(fun (request : get_connection_request) ->
-           Json_serializers.get_connection_request_to_yojson request)
-         ~shape_name:"PartnerCentralAccount.GetConnection" ~service
-         ~output_deserializer:Json_deserializers.get_connection_response_of_yojson
-         ~error_deserializer)
-
-  let request context (request : get_connection_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_connection_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetConnectionInvitation = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Operation.with_retryable_errors
-      [ ("InternalServerException", false); ("ThrottlingException", false) ]
-      (Smaws_Lib.Protocols.AwsJson.operation
-         ~endpoint_params:(fun (_ : get_connection_invitation_request) -> [])
-         ~input_serializer:(fun (request : get_connection_invitation_request) ->
-           Json_serializers.get_connection_invitation_request_to_yojson request)
-         ~shape_name:"PartnerCentralAccount.GetConnectionInvitation" ~service
-         ~output_deserializer:Json_deserializers.get_connection_invitation_response_of_yojson
-         ~error_deserializer)
-
-  let request context (request : get_connection_invitation_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_connection_invitation_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetConnectionPreferences = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Operation.with_retryable_errors
-      [ ("InternalServerException", false); ("ThrottlingException", false) ]
-      (Smaws_Lib.Protocols.AwsJson.operation
-         ~endpoint_params:(fun (_ : get_connection_preferences_request) -> [])
-         ~input_serializer:(fun (request : get_connection_preferences_request) ->
-           Json_serializers.get_connection_preferences_request_to_yojson request)
-         ~shape_name:"PartnerCentralAccount.GetConnectionPreferences" ~service
-         ~output_deserializer:Json_deserializers.get_connection_preferences_response_of_yojson
-         ~error_deserializer)
-
-  let request context (request : get_connection_preferences_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_connection_preferences_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetPartner = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Operation.with_retryable_errors
-      [ ("InternalServerException", false); ("ThrottlingException", false) ]
-      (Smaws_Lib.Protocols.AwsJson.operation
-         ~endpoint_params:(fun (_ : get_partner_request) -> [])
-         ~input_serializer:(fun (request : get_partner_request) ->
-           Json_serializers.get_partner_request_to_yojson request)
-         ~shape_name:"PartnerCentralAccount.GetPartner" ~service
-         ~output_deserializer:Json_deserializers.get_partner_response_of_yojson ~error_deserializer)
-
-  let request context (request : get_partner_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_partner_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
 module GetProfileUpdateTask = struct
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -592,238 +824,6 @@ module GetProfileVisibility = struct
     Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_profile_visibility_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module ListConnectionInvitations = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Operation.with_retryable_errors
-      [ ("InternalServerException", false); ("ThrottlingException", false) ]
-      (Smaws_Lib.Protocols.AwsJson.operation
-         ~endpoint_params:(fun (_ : list_connection_invitations_request) -> [])
-         ~input_serializer:(fun (request : list_connection_invitations_request) ->
-           Json_serializers.list_connection_invitations_request_to_yojson request)
-         ~shape_name:"PartnerCentralAccount.ListConnectionInvitations" ~service
-         ~output_deserializer:Json_deserializers.list_connection_invitations_response_of_yojson
-         ~error_deserializer)
-
-  let request context (request : list_connection_invitations_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_connection_invitations_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_connection_invitations_request)
-          (output : list_connection_invitations_response)
-        ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_connection_invitations_request) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_connection_invitations_response) =
-    match Some output.connection_invitation_summaries with Some items -> items | None -> []
-end
-
-module ListConnections = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Operation.with_retryable_errors
-      [ ("InternalServerException", false); ("ThrottlingException", false) ]
-      (Smaws_Lib.Protocols.AwsJson.operation
-         ~endpoint_params:(fun (_ : list_connections_request) -> [])
-         ~input_serializer:(fun (request : list_connections_request) ->
-           Json_serializers.list_connections_request_to_yojson request)
-         ~shape_name:"PartnerCentralAccount.ListConnections" ~service
-         ~output_deserializer:Json_deserializers.list_connections_response_of_yojson
-         ~error_deserializer)
-
-  let request context (request : list_connections_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_connections_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_connections_request) (output : list_connections_response) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_connections_request) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_connections_response) =
-    match Some output.connection_summaries with Some items -> items | None -> []
-end
-
-module ListPartners = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Operation.with_retryable_errors
-      [ ("InternalServerException", false); ("ThrottlingException", false) ]
-      (Smaws_Lib.Protocols.AwsJson.operation
-         ~endpoint_params:(fun (_ : list_partners_request) -> [])
-         ~input_serializer:(fun (request : list_partners_request) ->
-           Json_serializers.list_partners_request_to_yojson request)
-         ~shape_name:"PartnerCentralAccount.ListPartners" ~service
-         ~output_deserializer:Json_deserializers.list_partners_response_of_yojson
-         ~error_deserializer)
-
-  let request context (request : list_partners_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_partners_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_partners_request) (output : list_partners_response) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_partners_request) = Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_partners_response) =
-    match Some output.partner_summary_list with Some items -> items | None -> []
-end
-
-module GetVerification = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Operation.with_retryable_errors
-      [ ("InternalServerException", false); ("ThrottlingException", false) ]
-      (Smaws_Lib.Protocols.AwsJson.operation
-         ~endpoint_params:(fun (_ : get_verification_request) -> [])
-         ~input_serializer:(fun (request : get_verification_request) ->
-           Json_serializers.get_verification_request_to_yojson request)
-         ~shape_name:"PartnerCentralAccount.GetVerification" ~service
-         ~output_deserializer:Json_deserializers.get_verification_response_of_yojson
-         ~error_deserializer)
-
-  let request context (request : get_verification_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_verification_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module ListTagsForResource = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Operation.with_retryable_errors
-      [ ("InternalServerException", false); ("ThrottlingException", false) ]
-      (Smaws_Lib.Protocols.AwsJson.operation
-         ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
-         ~input_serializer:(fun (request : list_tags_for_resource_request) ->
-           Json_serializers.list_tags_for_resource_request_to_yojson request)
-         ~shape_name:"PartnerCentralAccount.ListTagsForResource" ~service
-         ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-         ~error_deserializer)
-
-  let request context (request : list_tags_for_resource_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_tags_for_resource_request) =
     Smaws_Lib.Direct.call context operation request
 end
 

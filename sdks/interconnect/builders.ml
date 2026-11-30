@@ -157,6 +157,47 @@ let make_list_attach_points_request ?next_token:(next_token_ : next_token option
   ({ next_token = next_token_; max_results = max_results_; environment_id = environment_id_ }
     : list_attach_points_request)
 
+let make_get_environment_response ~environment:(environment_ : environment) () =
+  ({ environment = environment_ } : get_environment_response)
+
+let make_get_environment_request ~id:(id_ : environment_id) () =
+  ({ id = id_ } : get_environment_request)
+
+let make_delete_connection_response ~connection:(connection_ : connection) () =
+  ({ connection = connection_ } : delete_connection_response)
+
+let make_delete_connection_request
+    ?client_token:(client_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ~identifier:(identifier_ : connection_id) () =
+  ({ client_token = client_token_; identifier = identifier_ } : delete_connection_request)
+
+let make_get_connection_response ?connection:(connection_ : connection option) () =
+  ({ connection = connection_ } : get_connection_response)
+
+let make_get_connection_request ~identifier:(identifier_ : connection_id) () =
+  ({ identifier = identifier_ } : get_connection_request)
+
+let make_create_connection_response ?connection:(connection_ : connection option) () =
+  ({ connection = connection_ } : create_connection_response)
+
+let make_create_connection_request
+    ?client_token:(client_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?tags:(tags_ : tag_map option)
+    ?remote_account:(remote_account_ : remote_account_identifier option)
+    ?description:(description_ : connection_description option)
+    ~environment_id:(environment_id_ : environment_id) ~attach_point:(attach_point_ : attach_point)
+    ~bandwidth:(bandwidth_ : connection_bandwidth) () =
+  ({
+     client_token = client_token_;
+     tags = tags_;
+     remote_account = remote_account_;
+     environment_id = environment_id_;
+     attach_point = attach_point_;
+     bandwidth = bandwidth_;
+     description = description_;
+   }
+    : create_connection_request)
+
 let make_describe_connection_proposal_response ~location:(location_ : location)
     ~provider:(provider_ : provider) ~environment_id:(environment_id_ : environment_id)
     ~bandwidth:(bandwidth_ : connection_bandwidth) () =
@@ -188,44 +229,3 @@ let make_accept_connection_proposal_request
      attach_point = attach_point_;
    }
     : accept_connection_proposal_request)
-
-let make_get_environment_response ~environment:(environment_ : environment) () =
-  ({ environment = environment_ } : get_environment_response)
-
-let make_get_environment_request ~id:(id_ : environment_id) () =
-  ({ id = id_ } : get_environment_request)
-
-let make_get_connection_response ?connection:(connection_ : connection option) () =
-  ({ connection = connection_ } : get_connection_response)
-
-let make_get_connection_request ~identifier:(identifier_ : connection_id) () =
-  ({ identifier = identifier_ } : get_connection_request)
-
-let make_delete_connection_response ~connection:(connection_ : connection) () =
-  ({ connection = connection_ } : delete_connection_response)
-
-let make_delete_connection_request
-    ?client_token:(client_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ~identifier:(identifier_ : connection_id) () =
-  ({ client_token = client_token_; identifier = identifier_ } : delete_connection_request)
-
-let make_create_connection_response ?connection:(connection_ : connection option) () =
-  ({ connection = connection_ } : create_connection_response)
-
-let make_create_connection_request
-    ?client_token:(client_token_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?tags:(tags_ : tag_map option)
-    ?remote_account:(remote_account_ : remote_account_identifier option)
-    ?description:(description_ : connection_description option)
-    ~environment_id:(environment_id_ : environment_id) ~attach_point:(attach_point_ : attach_point)
-    ~bandwidth:(bandwidth_ : connection_bandwidth) () =
-  ({
-     client_token = client_token_;
-     tags = tags_;
-     remote_account = remote_account_;
-     environment_id = environment_id_;
-     attach_point = attach_point_;
-     bandwidth = bandwidth_;
-     description = description_;
-   }
-    : create_connection_request)

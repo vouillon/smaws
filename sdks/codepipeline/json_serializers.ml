@@ -642,7 +642,8 @@ let start_pipeline_execution_input_to_yojson (x : start_pipeline_execution_input
       ( "clientRequestToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("variables", option_to_yojson pipeline_variable_list_to_yojson x.variables);
       ("name", Some (pipeline_name_to_yojson x.name));
     ]

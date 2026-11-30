@@ -14,10 +14,6 @@ module Errors : sig
     | `UpdateInProgressException of update_in_progress_exception
     | `NamespaceNotFoundException of namespace_not_found_exception
     | `PlatformUnknownException of platform_unknown_exception
-    | `PlatformTaskDefinitionIncompatibilityException of
-      platform_task_definition_incompatibility_exception
-    | `ServiceNotActiveException of service_not_active_exception
-    | `ServiceNotFoundException of service_not_found_exception
     | `TargetNotFoundException of target_not_found_exception
     | `ClusterContainsCapacityProviderException of cluster_contains_capacity_provider_exception
     | `ClusterContainsContainerInstancesException of cluster_contains_container_instances_exception
@@ -25,13 +21,17 @@ module Errors : sig
     | `ClusterContainsTasksException of cluster_contains_tasks_exception
     | `DaemonNotActiveException of daemon_not_active_exception
     | `DaemonNotFoundException of daemon_not_found_exception
-    | `TaskSetNotFoundException of task_set_not_found_exception
-    | `ResourceNotFoundException of resource_not_found_exception
     | `TargetNotConnectedException of target_not_connected_exception
+    | `ServiceNotFoundException of service_not_found_exception
     | `AttributeLimitExceededException of attribute_limit_exceeded_exception
     | `ResourceInUseException of resource_in_use_exception
-    | `BlockedException of blocked_exception
+    | `PlatformTaskDefinitionIncompatibilityException of
+      platform_task_definition_incompatibility_exception
+    | `ServiceNotActiveException of service_not_active_exception
+    | `ResourceNotFoundException of resource_not_found_exception
     | `ConflictException of conflict_exception
+    | `BlockedException of blocked_exception
+    | `TaskSetNotFoundException of task_set_not_found_exception
     | `MissingVersionException of missing_version_exception
     | `NoUpdateAvailableException of no_update_available_exception ]
 
@@ -3325,6 +3325,45 @@ end
 
 [@@@ocaml.text "{2:resource-taskset TaskSet}"]
 
+module DeleteTaskSet : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ClientException of client_exception
+    | `ClusterNotFoundException of cluster_not_found_exception
+    | `InvalidParameterException of invalid_parameter_exception
+    | `LimitExceededException of limit_exceeded_exception
+    | `ServerException of server_exception
+    | `ServiceNotActiveException of service_not_active_exception
+    | `ServiceNotFoundException of service_not_found_exception
+    | `TaskSetNotFoundException of task_set_not_found_exception
+    | `UnsupportedFeatureException of unsupported_feature_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (delete_task_set_request, delete_task_set_response, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_task_set_request ->
+    (delete_task_set_response, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_task_set_request ->
+    ( delete_task_set_response Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Deletes a specified task set within a service. This is used when a service uses the [EXTERNAL] \
+   deployment controller type. For more information, see {{: \
+   https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-types.html }Amazon ECS \
+   deployment types} in the {i Amazon Elastic Container Service Developer Guide}."]
+
 module CreateTaskSet : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -3372,45 +3411,6 @@ end
   \  For information about the maximum number of task sets and other quotas, see {{: \
    https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-quotas.html }Amazon ECS \
    service quotas} in the {i Amazon Elastic Container Service Developer Guide}."]
-
-module DeleteTaskSet : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ClientException of client_exception
-    | `ClusterNotFoundException of cluster_not_found_exception
-    | `InvalidParameterException of invalid_parameter_exception
-    | `LimitExceededException of limit_exceeded_exception
-    | `ServerException of server_exception
-    | `ServiceNotActiveException of service_not_active_exception
-    | `ServiceNotFoundException of service_not_found_exception
-    | `TaskSetNotFoundException of task_set_not_found_exception
-    | `UnsupportedFeatureException of unsupported_feature_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (delete_task_set_request, delete_task_set_response, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_task_set_request ->
-    (delete_task_set_response, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_task_set_request ->
-    ( delete_task_set_response Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Deletes a specified task set within a service. This is used when a service uses the [EXTERNAL] \
-   deployment controller type. For more information, see {{: \
-   https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-types.html }Amazon ECS \
-   deployment types} in the {i Amazon Elastic Container Service Developer Guide}."]
 
 module DescribeTaskSets : sig
   type errors =

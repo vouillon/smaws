@@ -54,6 +54,26 @@ let virtual_machine_of_yojson tree path =
     : virtual_machine)
 
 let virtual_machines_of_yojson tree path = list_of_yojson virtual_machine_of_yojson tree path
+let next_token_of_yojson = string_of_yojson
+
+let list_virtual_machines_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
+     virtual_machines =
+       option_of_yojson (value_for_key virtual_machines_of_yojson "VirtualMachines") _list path;
+   }
+    : list_virtual_machines_output)
+
+let server_arn_of_yojson = string_of_yojson
+
+let resource_not_found_exception_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     message = option_of_yojson (value_for_key string__of_yojson "Message") _list path;
+     error_code = option_of_yojson (value_for_key string__of_yojson "ErrorCode") _list path;
+   }
+    : resource_not_found_exception)
 
 let virtual_machine_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -68,7 +88,15 @@ let virtual_machine_details_of_yojson tree path =
    }
     : virtual_machine_details)
 
-let server_arn_of_yojson = string_of_yojson
+let get_virtual_machine_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     virtual_machine =
+       option_of_yojson
+         (value_for_key virtual_machine_details_of_yojson "VirtualMachine")
+         _list path;
+   }
+    : get_virtual_machine_output)
 
 let update_hypervisor_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -80,14 +108,6 @@ let update_hypervisor_output_of_yojson tree path =
 
 let host_of_yojson = string_of_yojson
 let log_group_arn_of_yojson = string_of_yojson
-
-let resource_not_found_exception_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     message = option_of_yojson (value_for_key string__of_yojson "Message") _list path;
-     error_code = option_of_yojson (value_for_key string__of_yojson "ErrorCode") _list path;
-   }
-    : resource_not_found_exception)
 
 let conflict_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -216,8 +236,6 @@ let bandwidth_rate_limit_interval_of_yojson tree path =
 let bandwidth_rate_limit_intervals_of_yojson tree path =
   list_of_yojson bandwidth_rate_limit_interval_of_yojson tree path
 
-let next_token_of_yojson = string_of_yojson
-
 let maintenance_start_time_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -227,15 +245,6 @@ let maintenance_start_time_of_yojson tree path =
      day_of_month = option_of_yojson (value_for_key day_of_month_of_yojson "DayOfMonth") _list path;
    }
     : maintenance_start_time)
-
-let list_virtual_machines_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     virtual_machines =
-       option_of_yojson (value_for_key virtual_machines_of_yojson "VirtualMachines") _list path;
-   }
-    : list_virtual_machines_output)
 
 let list_tags_for_resource_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -321,6 +330,27 @@ let import_hypervisor_configuration_output_of_yojson tree path =
    }
     : import_hypervisor_configuration_output)
 
+let get_hypervisor_property_mappings_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     iam_role_arn = option_of_yojson (value_for_key iam_role_arn_of_yojson "IamRoleArn") _list path;
+     vmware_to_aws_tag_mappings =
+       option_of_yojson
+         (value_for_key vmware_to_aws_tag_mappings_of_yojson "VmwareToAwsTagMappings")
+         _list path;
+     hypervisor_arn =
+       option_of_yojson (value_for_key server_arn_of_yojson "HypervisorArn") _list path;
+   }
+    : get_hypervisor_property_mappings_output)
+
+let delete_hypervisor_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     hypervisor_arn =
+       option_of_yojson (value_for_key server_arn_of_yojson "HypervisorArn") _list path;
+   }
+    : delete_hypervisor_output)
+
 let hypervisor_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -344,29 +374,6 @@ let hypervisor_details_of_yojson tree path =
      host = option_of_yojson (value_for_key host_of_yojson "Host") _list path;
    }
     : hypervisor_details)
-
-let get_virtual_machine_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     virtual_machine =
-       option_of_yojson
-         (value_for_key virtual_machine_details_of_yojson "VirtualMachine")
-         _list path;
-   }
-    : get_virtual_machine_output)
-
-let get_hypervisor_property_mappings_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     iam_role_arn = option_of_yojson (value_for_key iam_role_arn_of_yojson "IamRoleArn") _list path;
-     vmware_to_aws_tag_mappings =
-       option_of_yojson
-         (value_for_key vmware_to_aws_tag_mappings_of_yojson "VmwareToAwsTagMappings")
-         _list path;
-     hypervisor_arn =
-       option_of_yojson (value_for_key server_arn_of_yojson "HypervisorArn") _list path;
-   }
-    : get_hypervisor_property_mappings_output)
 
 let get_hypervisor_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -419,13 +426,10 @@ let disassociate_gateway_from_server_output_of_yojson tree path =
   ({ gateway_arn = option_of_yojson (value_for_key gateway_arn_of_yojson "GatewayArn") _list path }
     : disassociate_gateway_from_server_output)
 
-let delete_hypervisor_output_of_yojson tree path =
+let associate_gateway_to_server_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     hypervisor_arn =
-       option_of_yojson (value_for_key server_arn_of_yojson "HypervisorArn") _list path;
-   }
-    : delete_hypervisor_output)
+  ({ gateway_arn = option_of_yojson (value_for_key gateway_arn_of_yojson "GatewayArn") _list path }
+    : associate_gateway_to_server_output)
 
 let delete_gateway_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -436,8 +440,3 @@ let create_gateway_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ gateway_arn = option_of_yojson (value_for_key gateway_arn_of_yojson "GatewayArn") _list path }
     : create_gateway_output)
-
-let associate_gateway_to_server_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ gateway_arn = option_of_yojson (value_for_key gateway_arn_of_yojson "GatewayArn") _list path }
-    : associate_gateway_to_server_output)

@@ -1565,59 +1565,54 @@ end
 
 module Waiters = struct
   let rec jmespath_of_describe_language_model_response (x : describe_language_model_response) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "LanguageModel",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_language_model v)
-            x.language_model );
+        Smaws_Lib.Waiter.Convert.optional "LanguageModel"
+          (fun v -> jmespath_of_language_model v)
+          x.language_model;
       ]
 
   and jmespath_of_language_model (x : language_model) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "InputDataConfig",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_input_data_config v)
-            x.input_data_config );
-        ( "FailureReason",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.failure_reason
-        );
-        ( "UpgradeAvailability",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.upgrade_availability );
-        ( "ModelStatus",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_model_status v) x.model_status );
-        ( "BaseModelName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_base_model_name v)
-            x.base_model_name );
-        ( "LanguageCode",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_clm_language_code v)
-            x.language_code );
-        ( "LastModifiedTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.last_modified_time );
-        ( "CreateTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.create_time );
-        ( "ModelName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.model_name );
+        Smaws_Lib.Waiter.Convert.optional "InputDataConfig"
+          (fun v -> jmespath_of_input_data_config v)
+          x.input_data_config;
+        Smaws_Lib.Waiter.Convert.optional "FailureReason"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.failure_reason;
+        Smaws_Lib.Waiter.Convert.optional "UpgradeAvailability"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.upgrade_availability;
+        Smaws_Lib.Waiter.Convert.optional "ModelStatus"
+          (fun v -> jmespath_of_model_status v)
+          x.model_status;
+        Smaws_Lib.Waiter.Convert.optional "BaseModelName"
+          (fun v -> jmespath_of_base_model_name v)
+          x.base_model_name;
+        Smaws_Lib.Waiter.Convert.optional "LanguageCode"
+          (fun v -> jmespath_of_clm_language_code v)
+          x.language_code;
+        Smaws_Lib.Waiter.Convert.optional "LastModifiedTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.last_modified_time;
+        Smaws_Lib.Waiter.Convert.optional "CreateTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.create_time;
+        Smaws_Lib.Waiter.Convert.optional "ModelName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.model_name;
       ]
 
   and jmespath_of_input_data_config (x : input_data_config) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("DataAccessRoleArn", Smaws_Lib.Jmespath.String x.data_access_role_arn);
-        ( "TuningDataS3Uri",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.tuning_data_s3_uri );
-        ("S3Uri", Smaws_Lib.Jmespath.String x.s3_uri);
+        Smaws_Lib.Waiter.Convert.required "DataAccessRoleArn"
+          (Smaws_Lib.Jmespath.String x.data_access_role_arn);
+        Smaws_Lib.Waiter.Convert.optional "TuningDataS3Uri"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.tuning_data_s3_uri;
+        Smaws_Lib.Waiter.Convert.required "S3Uri" (Smaws_Lib.Jmespath.String x.s3_uri);
       ]
 
   and jmespath_of_model_status (x : model_status) =
@@ -1645,96 +1640,87 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_get_call_analytics_job_response (x : get_call_analytics_job_response) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "CallAnalyticsJob",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_call_analytics_job v)
-            x.call_analytics_job );
+        Smaws_Lib.Waiter.Convert.optional "CallAnalyticsJob"
+          (fun v -> jmespath_of_call_analytics_job v)
+          x.call_analytics_job;
       ]
 
   and jmespath_of_call_analytics_job (x : call_analytics_job) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("Tags", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_tag_list v) x.tags);
-        ( "ChannelDefinitions",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_channel_definitions v)
-            x.channel_definitions );
-        ( "Settings",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_call_analytics_job_settings v)
-            x.settings );
-        ( "IdentifiedLanguageScore",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Number v)
-            x.identified_language_score );
-        ( "DataAccessRoleArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.data_access_role_arn );
-        ( "FailureReason",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.failure_reason
-        );
-        ( "CompletionTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.completion_time );
-        ( "CreationTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.creation_time );
-        ( "StartTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.start_time );
-        ( "Transcript",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_transcript v) x.transcript );
-        ("Media", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_media v) x.media);
-        ( "MediaFormat",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_media_format v) x.media_format );
-        ( "MediaSampleRateHertz",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.media_sample_rate_hertz );
-        ( "LanguageCode",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_language_code v) x.language_code
-        );
-        ( "CallAnalyticsJobDetails",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_call_analytics_job_details v)
-            x.call_analytics_job_details );
-        ( "CallAnalyticsJobStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_call_analytics_job_status v)
-            x.call_analytics_job_status );
-        ( "CallAnalyticsJobName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.call_analytics_job_name );
+        Smaws_Lib.Waiter.Convert.optional "Tags" (fun v -> jmespath_of_tag_list v) x.tags;
+        Smaws_Lib.Waiter.Convert.optional "ChannelDefinitions"
+          (fun v -> jmespath_of_channel_definitions v)
+          x.channel_definitions;
+        Smaws_Lib.Waiter.Convert.optional "Settings"
+          (fun v -> jmespath_of_call_analytics_job_settings v)
+          x.settings;
+        Smaws_Lib.Waiter.Convert.optional "IdentifiedLanguageScore"
+          (fun v -> Smaws_Lib.Jmespath.Number v)
+          x.identified_language_score;
+        Smaws_Lib.Waiter.Convert.optional "DataAccessRoleArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.data_access_role_arn;
+        Smaws_Lib.Waiter.Convert.optional "FailureReason"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.failure_reason;
+        Smaws_Lib.Waiter.Convert.optional "CompletionTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.completion_time;
+        Smaws_Lib.Waiter.Convert.optional "CreationTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.creation_time;
+        Smaws_Lib.Waiter.Convert.optional "StartTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.start_time;
+        Smaws_Lib.Waiter.Convert.optional "Transcript"
+          (fun v -> jmespath_of_transcript v)
+          x.transcript;
+        Smaws_Lib.Waiter.Convert.optional "Media" (fun v -> jmespath_of_media v) x.media;
+        Smaws_Lib.Waiter.Convert.optional "MediaFormat"
+          (fun v -> jmespath_of_media_format v)
+          x.media_format;
+        Smaws_Lib.Waiter.Convert.optional "MediaSampleRateHertz"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.media_sample_rate_hertz;
+        Smaws_Lib.Waiter.Convert.optional "LanguageCode"
+          (fun v -> jmespath_of_language_code v)
+          x.language_code;
+        Smaws_Lib.Waiter.Convert.optional "CallAnalyticsJobDetails"
+          (fun v -> jmespath_of_call_analytics_job_details v)
+          x.call_analytics_job_details;
+        Smaws_Lib.Waiter.Convert.optional "CallAnalyticsJobStatus"
+          (fun v -> jmespath_of_call_analytics_job_status v)
+          x.call_analytics_job_status;
+        Smaws_Lib.Waiter.Convert.optional "CallAnalyticsJobName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.call_analytics_job_name;
       ]
 
   and jmespath_of_tag_list (x : tag_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_tag v) x)
 
   and jmespath_of_tag (x : tag) =
-    Smaws_Lib.Jmespath.Object
-      [ ("Value", Smaws_Lib.Jmespath.String x.value); ("Key", Smaws_Lib.Jmespath.String x.key) ]
+    Smaws_Lib.Waiter.Convert.object_
+      [
+        Smaws_Lib.Waiter.Convert.required "Value" (Smaws_Lib.Jmespath.String x.value);
+        Smaws_Lib.Waiter.Convert.required "Key" (Smaws_Lib.Jmespath.String x.key);
+      ]
 
   and jmespath_of_channel_definitions (x : channel_definitions) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_channel_definition v) x)
 
   and jmespath_of_channel_definition (x : channel_definition) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "ParticipantRole",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_participant_role v)
-            x.participant_role );
-        ( "ChannelId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.channel_id );
+        Smaws_Lib.Waiter.Convert.optional "ParticipantRole"
+          (fun v -> jmespath_of_participant_role v)
+          x.participant_role;
+        Smaws_Lib.Waiter.Convert.optional "ChannelId"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.channel_id;
       ]
 
   and jmespath_of_participant_role (x : participant_role) =
@@ -1742,44 +1728,40 @@ module Waiters = struct
       (match x with CUSTOMER -> "CUSTOMER" | AGENT -> "AGENT" | Unknown_value v -> v)
 
   and jmespath_of_call_analytics_job_settings (x : call_analytics_job_settings) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Summarization",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_summarization v) x.summarization
-        );
-        ( "LanguageIdSettings",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_language_id_settings_map v)
-            x.language_id_settings );
-        ( "LanguageOptions",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_language_options v)
-            x.language_options );
-        ( "ContentRedaction",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_content_redaction v)
-            x.content_redaction );
-        ( "LanguageModelName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.language_model_name );
-        ( "VocabularyFilterMethod",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_vocabulary_filter_method v)
-            x.vocabulary_filter_method );
-        ( "VocabularyFilterName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.vocabulary_filter_name );
-        ( "VocabularyName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.vocabulary_name );
+        Smaws_Lib.Waiter.Convert.optional "Summarization"
+          (fun v -> jmespath_of_summarization v)
+          x.summarization;
+        Smaws_Lib.Waiter.Convert.optional "LanguageIdSettings"
+          (fun v -> jmespath_of_language_id_settings_map v)
+          x.language_id_settings;
+        Smaws_Lib.Waiter.Convert.optional "LanguageOptions"
+          (fun v -> jmespath_of_language_options v)
+          x.language_options;
+        Smaws_Lib.Waiter.Convert.optional "ContentRedaction"
+          (fun v -> jmespath_of_content_redaction v)
+          x.content_redaction;
+        Smaws_Lib.Waiter.Convert.optional "LanguageModelName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.language_model_name;
+        Smaws_Lib.Waiter.Convert.optional "VocabularyFilterMethod"
+          (fun v -> jmespath_of_vocabulary_filter_method v)
+          x.vocabulary_filter_method;
+        Smaws_Lib.Waiter.Convert.optional "VocabularyFilterName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.vocabulary_filter_name;
+        Smaws_Lib.Waiter.Convert.optional "VocabularyName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.vocabulary_name;
       ]
 
   and jmespath_of_summarization (x : summarization) =
-    Smaws_Lib.Jmespath.Object
-      [ ("GenerateAbstractiveSummary", Smaws_Lib.Jmespath.Bool x.generate_abstractive_summary) ]
+    Smaws_Lib.Waiter.Convert.object_
+      [
+        Smaws_Lib.Waiter.Convert.required "GenerateAbstractiveSummary"
+          (Smaws_Lib.Jmespath.Bool x.generate_abstractive_summary);
+      ]
 
   and jmespath_of_language_id_settings_map (x : language_id_settings_map) =
     Smaws_Lib.Jmespath.Object
@@ -1912,34 +1894,32 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_language_id_settings (x : language_id_settings) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "LanguageModelName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.language_model_name );
-        ( "VocabularyFilterName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.vocabulary_filter_name );
-        ( "VocabularyName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.vocabulary_name );
+        Smaws_Lib.Waiter.Convert.optional "LanguageModelName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.language_model_name;
+        Smaws_Lib.Waiter.Convert.optional "VocabularyFilterName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.vocabulary_filter_name;
+        Smaws_Lib.Waiter.Convert.optional "VocabularyName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.vocabulary_name;
       ]
 
   and jmespath_of_language_options (x : language_options) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_language_code v) x)
 
   and jmespath_of_content_redaction (x : content_redaction) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "PiiEntityTypes",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_pii_entity_types v)
-            x.pii_entity_types );
-        ("RedactionOutput", jmespath_of_redaction_output x.redaction_output);
-        ("RedactionType", jmespath_of_redaction_type x.redaction_type);
+        Smaws_Lib.Waiter.Convert.optional "PiiEntityTypes"
+          (fun v -> jmespath_of_pii_entity_types v)
+          x.pii_entity_types;
+        Smaws_Lib.Waiter.Convert.required "RedactionOutput"
+          (jmespath_of_redaction_output x.redaction_output);
+        Smaws_Lib.Waiter.Convert.required "RedactionType"
+          (jmespath_of_redaction_type x.redaction_type);
       ]
 
   and jmespath_of_pii_entity_types (x : pii_entity_types) =
@@ -1977,28 +1957,25 @@ module Waiters = struct
       (match x with TAG -> "tag" | MASK -> "mask" | REMOVE -> "remove" | Unknown_value v -> v)
 
   and jmespath_of_transcript (x : transcript) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "RedactedTranscriptFileUri",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.redacted_transcript_file_uri );
-        ( "TranscriptFileUri",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.transcript_file_uri );
+        Smaws_Lib.Waiter.Convert.optional "RedactedTranscriptFileUri"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.redacted_transcript_file_uri;
+        Smaws_Lib.Waiter.Convert.optional "TranscriptFileUri"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.transcript_file_uri;
       ]
 
   and jmespath_of_media (x : media) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "RedactedMediaFileUri",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.redacted_media_file_uri );
-        ( "MediaFileUri",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.media_file_uri
-        );
+        Smaws_Lib.Waiter.Convert.optional "RedactedMediaFileUri"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.redacted_media_file_uri;
+        Smaws_Lib.Waiter.Convert.optional "MediaFileUri"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.media_file_uri;
       ]
 
   and jmespath_of_media_format (x : media_format) =
@@ -2015,30 +1992,26 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_call_analytics_job_details (x : call_analytics_job_details) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Skipped",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_call_analytics_skipped_feature_list v)
-            x.skipped );
+        Smaws_Lib.Waiter.Convert.optional "Skipped"
+          (fun v -> jmespath_of_call_analytics_skipped_feature_list v)
+          x.skipped;
       ]
 
   and jmespath_of_call_analytics_skipped_feature_list (x : call_analytics_skipped_feature_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_call_analytics_skipped_feature v) x)
 
   and jmespath_of_call_analytics_skipped_feature (x : call_analytics_skipped_feature) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Message",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.message );
-        ( "ReasonCode",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_call_analytics_skipped_reason_code v)
-            x.reason_code );
-        ( "Feature",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_call_analytics_feature v)
-            x.feature );
+        Smaws_Lib.Waiter.Convert.optional "Message" (fun v -> Smaws_Lib.Jmespath.String v) x.message;
+        Smaws_Lib.Waiter.Convert.optional "ReasonCode"
+          (fun v -> jmespath_of_call_analytics_skipped_reason_code v)
+          x.reason_code;
+        Smaws_Lib.Waiter.Convert.optional "Feature"
+          (fun v -> jmespath_of_call_analytics_feature v)
+          x.feature;
       ]
 
   and jmespath_of_call_analytics_skipped_reason_code (x : call_analytics_skipped_reason_code) =
@@ -2062,76 +2035,65 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_get_medical_scribe_job_response (x : get_medical_scribe_job_response) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "MedicalScribeJob",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_medical_scribe_job v)
-            x.medical_scribe_job );
+        Smaws_Lib.Waiter.Convert.optional "MedicalScribeJob"
+          (fun v -> jmespath_of_medical_scribe_job v)
+          x.medical_scribe_job;
       ]
 
   and jmespath_of_medical_scribe_job (x : medical_scribe_job) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("Tags", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_tag_list v) x.tags);
-        ( "MedicalScribeContextProvided",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.medical_scribe_context_provided );
-        ( "ChannelDefinitions",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_medical_scribe_channel_definitions v)
-            x.channel_definitions );
-        ( "DataAccessRoleArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.data_access_role_arn );
-        ( "Settings",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_medical_scribe_settings v)
-            x.settings );
-        ( "FailureReason",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.failure_reason
-        );
-        ( "CompletionTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.completion_time );
-        ( "CreationTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.creation_time );
-        ( "StartTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.start_time );
-        ( "MedicalScribeOutput",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_medical_scribe_output v)
-            x.medical_scribe_output );
-        ("Media", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_media v) x.media);
-        ( "LanguageCode",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_medical_scribe_language_code v)
-            x.language_code );
-        ( "MedicalScribeJobStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_medical_scribe_job_status v)
-            x.medical_scribe_job_status );
-        ( "MedicalScribeJobName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.medical_scribe_job_name );
+        Smaws_Lib.Waiter.Convert.optional "Tags" (fun v -> jmespath_of_tag_list v) x.tags;
+        Smaws_Lib.Waiter.Convert.optional "MedicalScribeContextProvided"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.medical_scribe_context_provided;
+        Smaws_Lib.Waiter.Convert.optional "ChannelDefinitions"
+          (fun v -> jmespath_of_medical_scribe_channel_definitions v)
+          x.channel_definitions;
+        Smaws_Lib.Waiter.Convert.optional "DataAccessRoleArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.data_access_role_arn;
+        Smaws_Lib.Waiter.Convert.optional "Settings"
+          (fun v -> jmespath_of_medical_scribe_settings v)
+          x.settings;
+        Smaws_Lib.Waiter.Convert.optional "FailureReason"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.failure_reason;
+        Smaws_Lib.Waiter.Convert.optional "CompletionTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.completion_time;
+        Smaws_Lib.Waiter.Convert.optional "CreationTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.creation_time;
+        Smaws_Lib.Waiter.Convert.optional "StartTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.start_time;
+        Smaws_Lib.Waiter.Convert.optional "MedicalScribeOutput"
+          (fun v -> jmespath_of_medical_scribe_output v)
+          x.medical_scribe_output;
+        Smaws_Lib.Waiter.Convert.optional "Media" (fun v -> jmespath_of_media v) x.media;
+        Smaws_Lib.Waiter.Convert.optional "LanguageCode"
+          (fun v -> jmespath_of_medical_scribe_language_code v)
+          x.language_code;
+        Smaws_Lib.Waiter.Convert.optional "MedicalScribeJobStatus"
+          (fun v -> jmespath_of_medical_scribe_job_status v)
+          x.medical_scribe_job_status;
+        Smaws_Lib.Waiter.Convert.optional "MedicalScribeJobName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.medical_scribe_job_name;
       ]
 
   and jmespath_of_medical_scribe_channel_definitions (x : medical_scribe_channel_definitions) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_medical_scribe_channel_definition v) x)
 
   and jmespath_of_medical_scribe_channel_definition (x : medical_scribe_channel_definition) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("ParticipantRole", jmespath_of_medical_scribe_participant_role x.participant_role);
-        ("ChannelId", Smaws_Lib.Waiter.Convert.of_int x.channel_id);
+        Smaws_Lib.Waiter.Convert.required "ParticipantRole"
+          (jmespath_of_medical_scribe_participant_role x.participant_role);
+        Smaws_Lib.Waiter.Convert.required "ChannelId" (Smaws_Lib.Waiter.Convert.of_int x.channel_id);
       ]
 
   and jmespath_of_medical_scribe_participant_role (x : medical_scribe_participant_role) =
@@ -2139,45 +2101,37 @@ module Waiters = struct
       (match x with CLINICIAN -> "CLINICIAN" | PATIENT -> "PATIENT" | Unknown_value v -> v)
 
   and jmespath_of_medical_scribe_settings (x : medical_scribe_settings) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "ClinicalNoteGenerationSettings",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_clinical_note_generation_settings v)
-            x.clinical_note_generation_settings );
-        ( "VocabularyFilterMethod",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_vocabulary_filter_method v)
-            x.vocabulary_filter_method );
-        ( "VocabularyFilterName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.vocabulary_filter_name );
-        ( "VocabularyName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.vocabulary_name );
-        ( "ChannelIdentification",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.channel_identification );
-        ( "MaxSpeakerLabels",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.max_speaker_labels );
-        ( "ShowSpeakerLabels",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.show_speaker_labels );
+        Smaws_Lib.Waiter.Convert.optional "ClinicalNoteGenerationSettings"
+          (fun v -> jmespath_of_clinical_note_generation_settings v)
+          x.clinical_note_generation_settings;
+        Smaws_Lib.Waiter.Convert.optional "VocabularyFilterMethod"
+          (fun v -> jmespath_of_vocabulary_filter_method v)
+          x.vocabulary_filter_method;
+        Smaws_Lib.Waiter.Convert.optional "VocabularyFilterName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.vocabulary_filter_name;
+        Smaws_Lib.Waiter.Convert.optional "VocabularyName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.vocabulary_name;
+        Smaws_Lib.Waiter.Convert.optional "ChannelIdentification"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.channel_identification;
+        Smaws_Lib.Waiter.Convert.optional "MaxSpeakerLabels"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.max_speaker_labels;
+        Smaws_Lib.Waiter.Convert.optional "ShowSpeakerLabels"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.show_speaker_labels;
       ]
 
   and jmespath_of_clinical_note_generation_settings (x : clinical_note_generation_settings) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "NoteTemplate",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_medical_scribe_note_template v)
-            x.note_template );
+        Smaws_Lib.Waiter.Convert.optional "NoteTemplate"
+          (fun v -> jmespath_of_medical_scribe_note_template v)
+          x.note_template;
       ]
 
   and jmespath_of_medical_scribe_note_template (x : medical_scribe_note_template) =
@@ -2193,10 +2147,12 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_medical_scribe_output (x : medical_scribe_output) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("ClinicalDocumentUri", Smaws_Lib.Jmespath.String x.clinical_document_uri);
-        ("TranscriptFileUri", Smaws_Lib.Jmespath.String x.transcript_file_uri);
+        Smaws_Lib.Waiter.Convert.required "ClinicalDocumentUri"
+          (Smaws_Lib.Jmespath.String x.clinical_document_uri);
+        Smaws_Lib.Waiter.Convert.required "TranscriptFileUri"
+          (Smaws_Lib.Jmespath.String x.transcript_file_uri);
       ]
 
   and jmespath_of_medical_scribe_language_code (x : medical_scribe_language_code) =
@@ -2213,66 +2169,56 @@ module Waiters = struct
 
   and jmespath_of_get_medical_transcription_job_response
       (x : get_medical_transcription_job_response) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "MedicalTranscriptionJob",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_medical_transcription_job v)
-            x.medical_transcription_job );
+        Smaws_Lib.Waiter.Convert.optional "MedicalTranscriptionJob"
+          (fun v -> jmespath_of_medical_transcription_job v)
+          x.medical_transcription_job;
       ]
 
   and jmespath_of_medical_transcription_job (x : medical_transcription_job) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("Tags", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_tag_list v) x.tags);
-        ("Type", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_type_ v) x.type_);
-        ( "Specialty",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_specialty v) x.specialty );
-        ( "ContentIdentificationType",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_medical_content_identification_type v)
-            x.content_identification_type );
-        ( "Settings",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_medical_transcription_setting v)
-            x.settings );
-        ( "FailureReason",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.failure_reason
-        );
-        ( "CompletionTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.completion_time );
-        ( "CreationTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.creation_time );
-        ( "StartTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.start_time );
-        ( "Transcript",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_medical_transcript v)
-            x.transcript );
-        ("Media", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_media v) x.media);
-        ( "MediaFormat",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_media_format v) x.media_format );
-        ( "MediaSampleRateHertz",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.media_sample_rate_hertz );
-        ( "LanguageCode",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_language_code v) x.language_code
-        );
-        ( "TranscriptionJobStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_transcription_job_status v)
-            x.transcription_job_status );
-        ( "MedicalTranscriptionJobName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.medical_transcription_job_name );
+        Smaws_Lib.Waiter.Convert.optional "Tags" (fun v -> jmespath_of_tag_list v) x.tags;
+        Smaws_Lib.Waiter.Convert.optional "Type" (fun v -> jmespath_of_type_ v) x.type_;
+        Smaws_Lib.Waiter.Convert.optional "Specialty" (fun v -> jmespath_of_specialty v) x.specialty;
+        Smaws_Lib.Waiter.Convert.optional "ContentIdentificationType"
+          (fun v -> jmespath_of_medical_content_identification_type v)
+          x.content_identification_type;
+        Smaws_Lib.Waiter.Convert.optional "Settings"
+          (fun v -> jmespath_of_medical_transcription_setting v)
+          x.settings;
+        Smaws_Lib.Waiter.Convert.optional "FailureReason"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.failure_reason;
+        Smaws_Lib.Waiter.Convert.optional "CompletionTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.completion_time;
+        Smaws_Lib.Waiter.Convert.optional "CreationTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.creation_time;
+        Smaws_Lib.Waiter.Convert.optional "StartTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.start_time;
+        Smaws_Lib.Waiter.Convert.optional "Transcript"
+          (fun v -> jmespath_of_medical_transcript v)
+          x.transcript;
+        Smaws_Lib.Waiter.Convert.optional "Media" (fun v -> jmespath_of_media v) x.media;
+        Smaws_Lib.Waiter.Convert.optional "MediaFormat"
+          (fun v -> jmespath_of_media_format v)
+          x.media_format;
+        Smaws_Lib.Waiter.Convert.optional "MediaSampleRateHertz"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.media_sample_rate_hertz;
+        Smaws_Lib.Waiter.Convert.optional "LanguageCode"
+          (fun v -> jmespath_of_language_code v)
+          x.language_code;
+        Smaws_Lib.Waiter.Convert.optional "TranscriptionJobStatus"
+          (fun v -> jmespath_of_transcription_job_status v)
+          x.transcription_job_status;
+        Smaws_Lib.Waiter.Convert.optional "MedicalTranscriptionJobName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.medical_transcription_job_name;
       ]
 
   and jmespath_of_type_ (x : type_) =
@@ -2289,41 +2235,34 @@ module Waiters = struct
     Smaws_Lib.Jmespath.String (match x with PHI -> "PHI" | Unknown_value v -> v)
 
   and jmespath_of_medical_transcription_setting (x : medical_transcription_setting) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "VocabularyName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.vocabulary_name );
-        ( "MaxAlternatives",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.max_alternatives );
-        ( "ShowAlternatives",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.show_alternatives );
-        ( "ChannelIdentification",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.channel_identification );
-        ( "MaxSpeakerLabels",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.max_speaker_labels );
-        ( "ShowSpeakerLabels",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.show_speaker_labels );
+        Smaws_Lib.Waiter.Convert.optional "VocabularyName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.vocabulary_name;
+        Smaws_Lib.Waiter.Convert.optional "MaxAlternatives"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.max_alternatives;
+        Smaws_Lib.Waiter.Convert.optional "ShowAlternatives"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.show_alternatives;
+        Smaws_Lib.Waiter.Convert.optional "ChannelIdentification"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.channel_identification;
+        Smaws_Lib.Waiter.Convert.optional "MaxSpeakerLabels"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.max_speaker_labels;
+        Smaws_Lib.Waiter.Convert.optional "ShowSpeakerLabels"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.show_speaker_labels;
       ]
 
   and jmespath_of_medical_transcript (x : medical_transcript) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "TranscriptFileUri",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.transcript_file_uri );
+        Smaws_Lib.Waiter.Convert.optional "TranscriptFileUri"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.transcript_file_uri;
       ]
 
   and jmespath_of_transcription_job_status (x : transcription_job_status) =
@@ -2336,29 +2275,26 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_get_medical_vocabulary_response (x : get_medical_vocabulary_response) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "DownloadUri",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.download_uri
-        );
-        ( "FailureReason",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.failure_reason
-        );
-        ( "LastModifiedTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.last_modified_time );
-        ( "VocabularyState",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_vocabulary_state v)
-            x.vocabulary_state );
-        ( "LanguageCode",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_language_code v) x.language_code
-        );
-        ( "VocabularyName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.vocabulary_name );
+        Smaws_Lib.Waiter.Convert.optional "DownloadUri"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.download_uri;
+        Smaws_Lib.Waiter.Convert.optional "FailureReason"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.failure_reason;
+        Smaws_Lib.Waiter.Convert.optional "LastModifiedTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.last_modified_time;
+        Smaws_Lib.Waiter.Convert.optional "VocabularyState"
+          (fun v -> jmespath_of_vocabulary_state v)
+          x.vocabulary_state;
+        Smaws_Lib.Waiter.Convert.optional "LanguageCode"
+          (fun v -> jmespath_of_language_code v)
+          x.language_code;
+        Smaws_Lib.Waiter.Convert.optional "VocabularyName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.vocabulary_name;
       ]
 
   and jmespath_of_vocabulary_state (x : vocabulary_state) =
@@ -2370,105 +2306,93 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_get_transcription_job_response (x : get_transcription_job_response) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "TranscriptionJob",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_transcription_job v)
-            x.transcription_job );
+        Smaws_Lib.Waiter.Convert.optional "TranscriptionJob"
+          (fun v -> jmespath_of_transcription_job v)
+          x.transcription_job;
       ]
 
   and jmespath_of_transcription_job (x : transcription_job) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "ToxicityDetection",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_toxicity_detection v)
-            x.toxicity_detection );
-        ( "LanguageIdSettings",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_language_id_settings_map v)
-            x.language_id_settings );
-        ( "Subtitles",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_subtitles_output v) x.subtitles
-        );
-        ("Tags", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_tag_list v) x.tags);
-        ( "LanguageCodes",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_language_code_list v)
-            x.language_codes );
-        ( "IdentifiedLanguageScore",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Number v)
-            x.identified_language_score );
-        ( "LanguageOptions",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_language_options v)
-            x.language_options );
-        ( "IdentifyMultipleLanguages",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.identify_multiple_languages );
-        ( "IdentifyLanguage",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.identify_language );
-        ( "ContentRedaction",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_content_redaction v)
-            x.content_redaction );
-        ( "JobExecutionSettings",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_job_execution_settings v)
-            x.job_execution_settings );
-        ( "ModelSettings",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_model_settings v)
-            x.model_settings );
-        ("Settings", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_settings v) x.settings);
-        ( "FailureReason",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.failure_reason
-        );
-        ( "CompletionTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.completion_time );
-        ( "CreationTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.creation_time );
-        ( "StartTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.start_time );
-        ( "Transcript",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_transcript v) x.transcript );
-        ("Media", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_media v) x.media);
-        ( "MediaFormat",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_media_format v) x.media_format );
-        ( "MediaSampleRateHertz",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.media_sample_rate_hertz );
-        ( "LanguageCode",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_language_code v) x.language_code
-        );
-        ( "TranscriptionJobStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_transcription_job_status v)
-            x.transcription_job_status );
-        ( "TranscriptionJobName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.transcription_job_name );
+        Smaws_Lib.Waiter.Convert.optional "ToxicityDetection"
+          (fun v -> jmespath_of_toxicity_detection v)
+          x.toxicity_detection;
+        Smaws_Lib.Waiter.Convert.optional "LanguageIdSettings"
+          (fun v -> jmespath_of_language_id_settings_map v)
+          x.language_id_settings;
+        Smaws_Lib.Waiter.Convert.optional "Subtitles"
+          (fun v -> jmespath_of_subtitles_output v)
+          x.subtitles;
+        Smaws_Lib.Waiter.Convert.optional "Tags" (fun v -> jmespath_of_tag_list v) x.tags;
+        Smaws_Lib.Waiter.Convert.optional "LanguageCodes"
+          (fun v -> jmespath_of_language_code_list v)
+          x.language_codes;
+        Smaws_Lib.Waiter.Convert.optional "IdentifiedLanguageScore"
+          (fun v -> Smaws_Lib.Jmespath.Number v)
+          x.identified_language_score;
+        Smaws_Lib.Waiter.Convert.optional "LanguageOptions"
+          (fun v -> jmespath_of_language_options v)
+          x.language_options;
+        Smaws_Lib.Waiter.Convert.optional "IdentifyMultipleLanguages"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.identify_multiple_languages;
+        Smaws_Lib.Waiter.Convert.optional "IdentifyLanguage"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.identify_language;
+        Smaws_Lib.Waiter.Convert.optional "ContentRedaction"
+          (fun v -> jmespath_of_content_redaction v)
+          x.content_redaction;
+        Smaws_Lib.Waiter.Convert.optional "JobExecutionSettings"
+          (fun v -> jmespath_of_job_execution_settings v)
+          x.job_execution_settings;
+        Smaws_Lib.Waiter.Convert.optional "ModelSettings"
+          (fun v -> jmespath_of_model_settings v)
+          x.model_settings;
+        Smaws_Lib.Waiter.Convert.optional "Settings" (fun v -> jmespath_of_settings v) x.settings;
+        Smaws_Lib.Waiter.Convert.optional "FailureReason"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.failure_reason;
+        Smaws_Lib.Waiter.Convert.optional "CompletionTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.completion_time;
+        Smaws_Lib.Waiter.Convert.optional "CreationTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.creation_time;
+        Smaws_Lib.Waiter.Convert.optional "StartTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.start_time;
+        Smaws_Lib.Waiter.Convert.optional "Transcript"
+          (fun v -> jmespath_of_transcript v)
+          x.transcript;
+        Smaws_Lib.Waiter.Convert.optional "Media" (fun v -> jmespath_of_media v) x.media;
+        Smaws_Lib.Waiter.Convert.optional "MediaFormat"
+          (fun v -> jmespath_of_media_format v)
+          x.media_format;
+        Smaws_Lib.Waiter.Convert.optional "MediaSampleRateHertz"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.media_sample_rate_hertz;
+        Smaws_Lib.Waiter.Convert.optional "LanguageCode"
+          (fun v -> jmespath_of_language_code v)
+          x.language_code;
+        Smaws_Lib.Waiter.Convert.optional "TranscriptionJobStatus"
+          (fun v -> jmespath_of_transcription_job_status v)
+          x.transcription_job_status;
+        Smaws_Lib.Waiter.Convert.optional "TranscriptionJobName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.transcription_job_name;
       ]
 
   and jmespath_of_toxicity_detection (x : toxicity_detection) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_toxicity_detection_settings v) x)
 
   and jmespath_of_toxicity_detection_settings (x : toxicity_detection_settings) =
-    Smaws_Lib.Jmespath.Object
-      [ ("ToxicityCategories", jmespath_of_toxicity_categories x.toxicity_categories) ]
+    Smaws_Lib.Waiter.Convert.object_
+      [
+        Smaws_Lib.Waiter.Convert.required "ToxicityCategories"
+          (jmespath_of_toxicity_categories x.toxicity_categories);
+      ]
 
   and jmespath_of_toxicity_categories (x : toxicity_categories) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_toxicity_category v) x)
@@ -2477,18 +2401,17 @@ module Waiters = struct
     Smaws_Lib.Jmespath.String (match x with ALL -> "ALL" | Unknown_value v -> v)
 
   and jmespath_of_subtitles_output (x : subtitles_output) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "OutputStartIndex",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.output_start_index );
-        ( "SubtitleFileUris",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_subtitle_file_uris v)
-            x.subtitle_file_uris );
-        ( "Formats",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_subtitle_formats v) x.formats );
+        Smaws_Lib.Waiter.Convert.optional "OutputStartIndex"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.output_start_index;
+        Smaws_Lib.Waiter.Convert.optional "SubtitleFileUris"
+          (fun v -> jmespath_of_subtitle_file_uris v)
+          x.subtitle_file_uris;
+        Smaws_Lib.Waiter.Convert.optional "Formats"
+          (fun v -> jmespath_of_subtitle_formats v)
+          x.formats;
       ]
 
   and jmespath_of_subtitle_file_uris (x : subtitle_file_uris) =
@@ -2504,100 +2427,85 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_language_code_item v) x)
 
   and jmespath_of_language_code_item (x : language_code_item) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "DurationInSeconds",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Number v)
-            x.duration_in_seconds );
-        ( "LanguageCode",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_language_code v) x.language_code
-        );
+        Smaws_Lib.Waiter.Convert.optional "DurationInSeconds"
+          (fun v -> Smaws_Lib.Jmespath.Number v)
+          x.duration_in_seconds;
+        Smaws_Lib.Waiter.Convert.optional "LanguageCode"
+          (fun v -> jmespath_of_language_code v)
+          x.language_code;
       ]
 
   and jmespath_of_job_execution_settings (x : job_execution_settings) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "DataAccessRoleArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.data_access_role_arn );
-        ( "AllowDeferredExecution",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.allow_deferred_execution );
+        Smaws_Lib.Waiter.Convert.optional "DataAccessRoleArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.data_access_role_arn;
+        Smaws_Lib.Waiter.Convert.optional "AllowDeferredExecution"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.allow_deferred_execution;
       ]
 
   and jmespath_of_model_settings (x : model_settings) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "LanguageModelName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.language_model_name );
+        Smaws_Lib.Waiter.Convert.optional "LanguageModelName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.language_model_name;
       ]
 
   and jmespath_of_settings (x : settings) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "VocabularyFilterMethod",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_vocabulary_filter_method v)
-            x.vocabulary_filter_method );
-        ( "VocabularyFilterName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.vocabulary_filter_name );
-        ( "MaxAlternatives",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.max_alternatives );
-        ( "ShowAlternatives",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.show_alternatives );
-        ( "ChannelIdentification",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.channel_identification );
-        ( "MaxSpeakerLabels",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
-            x.max_speaker_labels );
-        ( "ShowSpeakerLabels",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.Bool v)
-            x.show_speaker_labels );
-        ( "VocabularyName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.vocabulary_name );
+        Smaws_Lib.Waiter.Convert.optional "VocabularyFilterMethod"
+          (fun v -> jmespath_of_vocabulary_filter_method v)
+          x.vocabulary_filter_method;
+        Smaws_Lib.Waiter.Convert.optional "VocabularyFilterName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.vocabulary_filter_name;
+        Smaws_Lib.Waiter.Convert.optional "MaxAlternatives"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.max_alternatives;
+        Smaws_Lib.Waiter.Convert.optional "ShowAlternatives"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.show_alternatives;
+        Smaws_Lib.Waiter.Convert.optional "ChannelIdentification"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.channel_identification;
+        Smaws_Lib.Waiter.Convert.optional "MaxSpeakerLabels"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_int v)
+          x.max_speaker_labels;
+        Smaws_Lib.Waiter.Convert.optional "ShowSpeakerLabels"
+          (fun v -> Smaws_Lib.Jmespath.Bool v)
+          x.show_speaker_labels;
+        Smaws_Lib.Waiter.Convert.optional "VocabularyName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.vocabulary_name;
       ]
 
   and jmespath_of_get_vocabulary_response (x : get_vocabulary_response) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "DownloadUri",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.download_uri
-        );
-        ( "FailureReason",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.failure_reason
-        );
-        ( "LastModifiedTime",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.last_modified_time );
-        ( "VocabularyState",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_vocabulary_state v)
-            x.vocabulary_state );
-        ( "LanguageCode",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_language_code v) x.language_code
-        );
-        ( "VocabularyName",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.vocabulary_name );
+        Smaws_Lib.Waiter.Convert.optional "DownloadUri"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.download_uri;
+        Smaws_Lib.Waiter.Convert.optional "FailureReason"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.failure_reason;
+        Smaws_Lib.Waiter.Convert.optional "LastModifiedTime"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.last_modified_time;
+        Smaws_Lib.Waiter.Convert.optional "VocabularyState"
+          (fun v -> jmespath_of_vocabulary_state v)
+          x.vocabulary_state;
+        Smaws_Lib.Waiter.Convert.optional "LanguageCode"
+          (fun v -> jmespath_of_language_code v)
+          x.language_code;
+        Smaws_Lib.Waiter.Convert.optional "VocabularyName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.vocabulary_name;
       ]
 
   let language_model_completed =

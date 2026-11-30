@@ -1081,6 +1081,37 @@ let untag_resource_output_of_yojson tree path =
   (() : unit)
 
 let tag_key_of_yojson = string_of_yojson
+
+let delete_template_sync_config_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     template_sync_config =
+       option_of_yojson
+         (value_for_key template_sync_config_of_yojson "templateSyncConfig")
+         _list path;
+   }
+    : delete_template_sync_config_output)
+
+let get_template_sync_config_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     template_sync_config =
+       option_of_yojson
+         (value_for_key template_sync_config_of_yojson "templateSyncConfig")
+         _list path;
+   }
+    : get_template_sync_config_output)
+
+let create_template_sync_config_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     template_sync_config =
+       option_of_yojson
+         (value_for_key template_sync_config_of_yojson "templateSyncConfig")
+         _list path;
+   }
+    : create_template_sync_config_output)
+
 let tag_value_of_yojson = string_of_yojson
 
 let tag_resource_output_of_yojson tree path =
@@ -1133,6 +1164,80 @@ let service_template_version_summary_of_yojson tree path =
 let service_template_version_summary_list_of_yojson tree path =
   list_of_yojson service_template_version_summary_of_yojson tree path
 
+let next_token_of_yojson = string_of_yojson
+
+let list_service_template_versions_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     template_versions =
+       value_for_key_or ~default:[] service_template_version_summary_list_of_yojson
+         "templateVersions" _list path;
+     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
+   }
+    : list_service_template_versions_output)
+
+let delete_service_template_version_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     service_template_version =
+       option_of_yojson
+         (value_for_key service_template_version_of_yojson "serviceTemplateVersion")
+         _list path;
+   }
+    : delete_service_template_version_output)
+
+let get_service_template_version_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     service_template_version =
+       value_for_key_or
+         ~default:
+           ({
+              supported_component_sources = None;
+              schema = None;
+              compatible_environment_templates = [];
+              last_modified_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              created_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              arn = "";
+              description = None;
+              status_message = None;
+              status = (Unknown_value "" : template_version_status);
+              recommended_minor_version = None;
+              minor_version = "";
+              major_version = "";
+              template_name = "";
+            }
+             : service_template_version)
+         service_template_version_of_yojson "serviceTemplateVersion" _list path;
+   }
+    : get_service_template_version_output)
+
+let create_service_template_version_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     service_template_version =
+       value_for_key_or
+         ~default:
+           ({
+              supported_component_sources = None;
+              schema = None;
+              compatible_environment_templates = [];
+              last_modified_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              created_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              arn = "";
+              description = None;
+              status_message = None;
+              status = (Unknown_value "" : template_version_status);
+              recommended_minor_version = None;
+              minor_version = "";
+              major_version = "";
+              template_name = "";
+            }
+             : service_template_version)
+         service_template_version_of_yojson "serviceTemplateVersion" _list path;
+   }
+    : create_service_template_version_output)
+
 let service_template_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1162,6 +1267,91 @@ let service_template_summary_of_yojson tree path =
 let service_template_summary_list_of_yojson tree path =
   list_of_yojson service_template_summary_of_yojson tree path
 
+let list_service_templates_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     templates =
+       value_for_key_or ~default:[] service_template_summary_list_of_yojson "templates" _list path;
+     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
+   }
+    : list_service_templates_output)
+
+let delete_service_template_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     service_template =
+       option_of_yojson (value_for_key service_template_of_yojson "serviceTemplate") _list path;
+   }
+    : delete_service_template_output)
+
+let get_service_template_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     service_template =
+       value_for_key_or
+         ~default:
+           ({
+              pipeline_provisioning = None;
+              encryption_key = None;
+              recommended_version = None;
+              description = None;
+              display_name = None;
+              last_modified_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              created_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              arn = "";
+              name = "";
+            }
+             : service_template)
+         service_template_of_yojson "serviceTemplate" _list path;
+   }
+    : get_service_template_output)
+
+let create_service_template_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     service_template =
+       value_for_key_or
+         ~default:
+           ({
+              pipeline_provisioning = None;
+              encryption_key = None;
+              recommended_version = None;
+              description = None;
+              display_name = None;
+              last_modified_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              created_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              arn = "";
+              name = "";
+            }
+             : service_template)
+         service_template_of_yojson "serviceTemplate" _list path;
+   }
+    : create_service_template_output)
+
+let delete_service_sync_config_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     service_sync_config =
+       option_of_yojson (value_for_key service_sync_config_of_yojson "serviceSyncConfig") _list path;
+   }
+    : delete_service_sync_config_output)
+
+let get_service_sync_config_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     service_sync_config =
+       option_of_yojson (value_for_key service_sync_config_of_yojson "serviceSyncConfig") _list path;
+   }
+    : get_service_sync_config_output)
+
+let create_service_sync_config_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     service_sync_config =
+       option_of_yojson (value_for_key service_sync_config_of_yojson "serviceSyncConfig") _list path;
+   }
+    : create_service_sync_config_output)
+
 let latest_sync_blockers_of_yojson tree path = list_of_yojson sync_blocker_of_yojson tree path
 
 let service_sync_blocker_summary_of_yojson tree path =
@@ -1179,6 +1369,16 @@ let service_sync_blocker_summary_of_yojson tree path =
          "serviceName" _list path;
    }
     : service_sync_blocker_summary)
+
+let get_service_sync_blocker_summary_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     service_sync_blocker_summary =
+       option_of_yojson
+         (value_for_key service_sync_blocker_summary_of_yojson "serviceSyncBlockerSummary")
+         _list path;
+   }
+    : get_service_sync_blocker_summary_output)
 
 let service_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1208,6 +1408,50 @@ let service_summary_of_yojson tree path =
 
 let service_summary_list_of_yojson tree path = list_of_yojson service_summary_of_yojson tree path
 
+let list_services_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     services = value_for_key_or ~default:[] service_summary_list_of_yojson "services" _list path;
+     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
+   }
+    : list_services_output)
+
+let delete_service_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ service = option_of_yojson (value_for_key service_of_yojson "service") _list path }
+    : delete_service_output)
+
+let get_service_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ service = option_of_yojson (value_for_key service_of_yojson "service") _list path }
+    : get_service_output)
+
+let create_service_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     service =
+       value_for_key_or
+         ~default:
+           ({
+              branch_name = None;
+              repository_id = None;
+              repository_connection_arn = None;
+              pipeline = None;
+              spec = "";
+              status_message = None;
+              status = (Unknown_value "" : service_status);
+              last_modified_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              created_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              template_name = "";
+              arn = "";
+              description = None;
+              name = "";
+            }
+             : service)
+         service_of_yojson "service" _list path;
+   }
+    : create_service_output)
+
 let service_pipeline_state_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1221,6 +1465,69 @@ let service_pipeline_state_of_yojson tree path =
      spec = option_of_yojson (value_for_key spec_contents_of_yojson "spec") _list path;
    }
     : service_pipeline_state)
+
+let empty_next_token_of_yojson = string_of_yojson
+let provisioned_resource_name_of_yojson = string_of_yojson
+let provisioned_resource_identifier_of_yojson = string_of_yojson
+
+let provisioned_resource_engine_of_yojson (tree : t) path =
+  ((match tree with
+    | `String "CLOUDFORMATION" -> CLOUDFORMATION
+    | `String "TERRAFORM" -> TERRAFORM
+    | `String value -> Unknown_value value
+    | _ -> raise (deserialize_wrong_type_error path "ProvisionedResourceEngine")
+     : provisioned_resource_engine)
+    : provisioned_resource_engine)
+
+let provisioned_resource_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     provisioning_engine =
+       option_of_yojson
+         (value_for_key provisioned_resource_engine_of_yojson "provisioningEngine")
+         _list path;
+     identifier =
+       option_of_yojson
+         (value_for_key provisioned_resource_identifier_of_yojson "identifier")
+         _list path;
+     name = option_of_yojson (value_for_key provisioned_resource_name_of_yojson "name") _list path;
+   }
+    : provisioned_resource)
+
+let provisioned_resource_list_of_yojson tree path =
+  list_of_yojson provisioned_resource_of_yojson tree path
+
+let list_service_pipeline_provisioned_resources_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     provisioned_resources =
+       value_for_key_or ~default:[] provisioned_resource_list_of_yojson "provisionedResources" _list
+         path;
+     next_token = option_of_yojson (value_for_key empty_next_token_of_yojson "nextToken") _list path;
+   }
+    : list_service_pipeline_provisioned_resources_output)
+
+let output_key_of_yojson = string_of_yojson
+let output_value_string_of_yojson = string_of_yojson
+
+let output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     value_string =
+       option_of_yojson (value_for_key output_value_string_of_yojson "valueString") _list path;
+     key = option_of_yojson (value_for_key output_key_of_yojson "key") _list path;
+   }
+    : output)
+
+let outputs_list_of_yojson tree path = list_of_yojson output_of_yojson tree path
+
+let list_service_pipeline_outputs_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     outputs = value_for_key_or ~default:[] outputs_list_of_yojson "outputs" _list path;
+     next_token = option_of_yojson (value_for_key empty_next_token_of_yojson "nextToken") _list path;
+   }
+    : list_service_pipeline_outputs_output)
 
 let service_instance_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1303,6 +1610,96 @@ let service_instance_state_of_yojson tree path =
      spec = value_for_key_or ~default:"" spec_contents_of_yojson "spec" _list path;
    }
     : service_instance_state)
+
+let list_service_instances_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     service_instances =
+       value_for_key_or ~default:[] service_instance_summary_list_of_yojson "serviceInstances" _list
+         path;
+     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
+   }
+    : list_service_instances_output)
+
+let get_service_instance_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     service_instance =
+       value_for_key_or
+         ~default:
+           ({
+              last_succeeded_deployment_id = None;
+              last_attempted_deployment_id = None;
+              last_client_request_token = None;
+              spec = None;
+              deployment_status_message = None;
+              deployment_status = (Unknown_value "" : deployment_status);
+              template_minor_version = "";
+              template_major_version = "";
+              template_name = "";
+              environment_name = "";
+              service_name = "";
+              last_deployment_succeeded_at =
+                Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              last_deployment_attempted_at =
+                Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              created_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              arn = "";
+              name = "";
+            }
+             : service_instance)
+         service_instance_of_yojson "serviceInstance" _list path;
+   }
+    : get_service_instance_output)
+
+let create_service_instance_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     service_instance =
+       value_for_key_or
+         ~default:
+           ({
+              last_succeeded_deployment_id = None;
+              last_attempted_deployment_id = None;
+              last_client_request_token = None;
+              spec = None;
+              deployment_status_message = None;
+              deployment_status = (Unknown_value "" : deployment_status);
+              template_minor_version = "";
+              template_major_version = "";
+              template_name = "";
+              environment_name = "";
+              service_name = "";
+              last_deployment_succeeded_at =
+                Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              last_deployment_attempted_at =
+                Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              created_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              arn = "";
+              name = "";
+            }
+             : service_instance)
+         service_instance_of_yojson "serviceInstance" _list path;
+   }
+    : create_service_instance_output)
+
+let list_service_instance_provisioned_resources_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     provisioned_resources =
+       value_for_key_or ~default:[] provisioned_resource_list_of_yojson "provisionedResources" _list
+         path;
+     next_token = option_of_yojson (value_for_key empty_next_token_of_yojson "nextToken") _list path;
+   }
+    : list_service_instance_provisioned_resources_output)
+
+let list_service_instance_outputs_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     outputs = value_for_key_or ~default:[] outputs_list_of_yojson "outputs" _list path;
+     next_token = option_of_yojson (value_for_key empty_next_token_of_yojson "nextToken") _list path;
+   }
+    : list_service_instance_outputs_output)
 
 let sh_a_of_yojson = string_of_yojson
 
@@ -1511,6 +1908,15 @@ let repository_summary_of_yojson tree path =
 let repository_summary_list_of_yojson tree path =
   list_of_yojson repository_summary_of_yojson tree path
 
+let list_repositories_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     repositories =
+       value_for_key_or ~default:[] repository_summary_list_of_yojson "repositories" _list path;
+     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
+   }
+    : list_repositories_output)
+
 let repository_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1524,6 +1930,47 @@ let repository_of_yojson tree path =
      arn = value_for_key_or ~default:"" repository_arn_of_yojson "arn" _list path;
    }
     : repository)
+
+let delete_repository_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ repository = option_of_yojson (value_for_key repository_of_yojson "repository") _list path }
+    : delete_repository_output)
+
+let get_repository_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     repository =
+       value_for_key_or
+         ~default:
+           ({
+              encryption_key = None;
+              connection_arn = "";
+              name = "";
+              provider = (Unknown_value "" : repository_provider);
+              arn = "";
+            }
+             : repository)
+         repository_of_yojson "repository" _list path;
+   }
+    : get_repository_output)
+
+let create_repository_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     repository =
+       value_for_key_or
+         ~default:
+           ({
+              encryption_key = None;
+              connection_arn = "";
+              name = "";
+              provider = (Unknown_value "" : repository_provider);
+              arn = "";
+            }
+             : repository)
+         repository_of_yojson "repository" _list path;
+   }
+    : create_repository_output)
 
 let reject_environment_account_connection_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1549,55 +1996,9 @@ let reject_environment_account_connection_output_of_yojson tree path =
    }
     : reject_environment_account_connection_output)
 
-let provisioned_resource_name_of_yojson = string_of_yojson
-let provisioned_resource_identifier_of_yojson = string_of_yojson
-
-let provisioned_resource_engine_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "CLOUDFORMATION" -> CLOUDFORMATION
-    | `String "TERRAFORM" -> TERRAFORM
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ProvisionedResourceEngine")
-     : provisioned_resource_engine)
-    : provisioned_resource_engine)
-
-let provisioned_resource_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     provisioning_engine =
-       option_of_yojson
-         (value_for_key provisioned_resource_engine_of_yojson "provisioningEngine")
-         _list path;
-     identifier =
-       option_of_yojson
-         (value_for_key provisioned_resource_identifier_of_yojson "identifier")
-         _list path;
-     name = option_of_yojson (value_for_key provisioned_resource_name_of_yojson "name") _list path;
-   }
-    : provisioned_resource)
-
-let provisioned_resource_list_of_yojson tree path =
-  list_of_yojson provisioned_resource_of_yojson tree path
-
-let output_key_of_yojson = string_of_yojson
-let output_value_string_of_yojson = string_of_yojson
-
-let output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     value_string =
-       option_of_yojson (value_for_key output_value_string_of_yojson "valueString") _list path;
-     key = option_of_yojson (value_for_key output_key_of_yojson "key") _list path;
-   }
-    : output)
-
-let outputs_list_of_yojson tree path = list_of_yojson output_of_yojson tree path
-
 let notify_resource_deployment_status_change_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   (() : unit)
-
-let next_token_of_yojson = string_of_yojson
 
 let list_tags_for_resource_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1610,81 +2011,6 @@ let list_tags_for_resource_output_of_yojson tree path =
    }
     : list_tags_for_resource_output)
 
-let list_services_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     services = value_for_key_or ~default:[] service_summary_list_of_yojson "services" _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-   }
-    : list_services_output)
-
-let list_service_templates_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     templates =
-       value_for_key_or ~default:[] service_template_summary_list_of_yojson "templates" _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-   }
-    : list_service_templates_output)
-
-let list_service_template_versions_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     template_versions =
-       value_for_key_or ~default:[] service_template_version_summary_list_of_yojson
-         "templateVersions" _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-   }
-    : list_service_template_versions_output)
-
-let empty_next_token_of_yojson = string_of_yojson
-
-let list_service_pipeline_provisioned_resources_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     provisioned_resources =
-       value_for_key_or ~default:[] provisioned_resource_list_of_yojson "provisionedResources" _list
-         path;
-     next_token = option_of_yojson (value_for_key empty_next_token_of_yojson "nextToken") _list path;
-   }
-    : list_service_pipeline_provisioned_resources_output)
-
-let list_service_pipeline_outputs_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     outputs = value_for_key_or ~default:[] outputs_list_of_yojson "outputs" _list path;
-     next_token = option_of_yojson (value_for_key empty_next_token_of_yojson "nextToken") _list path;
-   }
-    : list_service_pipeline_outputs_output)
-
-let list_service_instances_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     service_instances =
-       value_for_key_or ~default:[] service_instance_summary_list_of_yojson "serviceInstances" _list
-         path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-   }
-    : list_service_instances_output)
-
-let list_service_instance_provisioned_resources_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     provisioned_resources =
-       value_for_key_or ~default:[] provisioned_resource_list_of_yojson "provisionedResources" _list
-         path;
-     next_token = option_of_yojson (value_for_key empty_next_token_of_yojson "nextToken") _list path;
-   }
-    : list_service_instance_provisioned_resources_output)
-
-let list_service_instance_outputs_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     outputs = value_for_key_or ~default:[] outputs_list_of_yojson "outputs" _list path;
-     next_token = option_of_yojson (value_for_key empty_next_token_of_yojson "nextToken") _list path;
-   }
-    : list_service_instance_outputs_output)
-
 let list_repository_sync_definitions_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1694,15 +2020,6 @@ let list_repository_sync_definitions_output_of_yojson tree path =
      next_token = option_of_yojson (value_for_key empty_next_token_of_yojson "nextToken") _list path;
    }
     : list_repository_sync_definitions_output)
-
-let list_repositories_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     repositories =
-       value_for_key_or ~default:[] repository_summary_list_of_yojson "repositories" _list path;
-     next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-   }
-    : list_repositories_output)
 
 let environment_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2094,87 +2411,6 @@ let get_template_sync_status_output_of_yojson tree path =
    }
     : get_template_sync_status_output)
 
-let get_template_sync_config_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     template_sync_config =
-       option_of_yojson
-         (value_for_key template_sync_config_of_yojson "templateSyncConfig")
-         _list path;
-   }
-    : get_template_sync_config_output)
-
-let get_service_template_version_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     service_template_version =
-       value_for_key_or
-         ~default:
-           ({
-              supported_component_sources = None;
-              schema = None;
-              compatible_environment_templates = [];
-              last_modified_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              created_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              arn = "";
-              description = None;
-              status_message = None;
-              status = (Unknown_value "" : template_version_status);
-              recommended_minor_version = None;
-              minor_version = "";
-              major_version = "";
-              template_name = "";
-            }
-             : service_template_version)
-         service_template_version_of_yojson "serviceTemplateVersion" _list path;
-   }
-    : get_service_template_version_output)
-
-let get_service_template_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     service_template =
-       value_for_key_or
-         ~default:
-           ({
-              pipeline_provisioning = None;
-              encryption_key = None;
-              recommended_version = None;
-              description = None;
-              display_name = None;
-              last_modified_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              created_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              arn = "";
-              name = "";
-            }
-             : service_template)
-         service_template_of_yojson "serviceTemplate" _list path;
-   }
-    : get_service_template_output)
-
-let get_service_sync_config_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     service_sync_config =
-       option_of_yojson (value_for_key service_sync_config_of_yojson "serviceSyncConfig") _list path;
-   }
-    : get_service_sync_config_output)
-
-let get_service_sync_blocker_summary_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     service_sync_blocker_summary =
-       option_of_yojson
-         (value_for_key service_sync_blocker_summary_of_yojson "serviceSyncBlockerSummary")
-         _list path;
-   }
-    : get_service_sync_blocker_summary_output)
-
-let get_service_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ service = option_of_yojson (value_for_key service_of_yojson "service") _list path }
-    : get_service_output)
-
 let get_service_instance_sync_status_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2187,37 +2423,6 @@ let get_service_instance_sync_status_output_of_yojson tree path =
        option_of_yojson (value_for_key resource_sync_attempt_of_yojson "latestSync") _list path;
    }
     : get_service_instance_sync_status_output)
-
-let get_service_instance_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     service_instance =
-       value_for_key_or
-         ~default:
-           ({
-              last_succeeded_deployment_id = None;
-              last_attempted_deployment_id = None;
-              last_client_request_token = None;
-              spec = None;
-              deployment_status_message = None;
-              deployment_status = (Unknown_value "" : deployment_status);
-              template_minor_version = "";
-              template_major_version = "";
-              template_name = "";
-              environment_name = "";
-              service_name = "";
-              last_deployment_succeeded_at =
-                Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              last_deployment_attempted_at =
-                Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              created_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              arn = "";
-              name = "";
-            }
-             : service_instance)
-         service_instance_of_yojson "serviceInstance" _list path;
-   }
-    : get_service_instance_output)
 
 let counts_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2272,24 +2477,6 @@ let get_repository_sync_status_output_of_yojson tree path =
        option_of_yojson (value_for_key repository_sync_attempt_of_yojson "latestSync") _list path;
    }
     : get_repository_sync_status_output)
-
-let get_repository_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     repository =
-       value_for_key_or
-         ~default:
-           ({
-              encryption_key = None;
-              connection_arn = "";
-              name = "";
-              provider = (Unknown_value "" : repository_provider);
-              arn = "";
-            }
-             : repository)
-         repository_of_yojson "repository" _list path;
-   }
-    : get_repository_output)
 
 let get_environment_template_version_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2516,52 +2703,6 @@ let get_account_settings_output_of_yojson tree path =
    }
     : get_account_settings_output)
 
-let delete_template_sync_config_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     template_sync_config =
-       option_of_yojson
-         (value_for_key template_sync_config_of_yojson "templateSyncConfig")
-         _list path;
-   }
-    : delete_template_sync_config_output)
-
-let delete_service_template_version_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     service_template_version =
-       option_of_yojson
-         (value_for_key service_template_version_of_yojson "serviceTemplateVersion")
-         _list path;
-   }
-    : delete_service_template_version_output)
-
-let delete_service_template_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     service_template =
-       option_of_yojson (value_for_key service_template_of_yojson "serviceTemplate") _list path;
-   }
-    : delete_service_template_output)
-
-let delete_service_sync_config_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     service_sync_config =
-       option_of_yojson (value_for_key service_sync_config_of_yojson "serviceSyncConfig") _list path;
-   }
-    : delete_service_sync_config_output)
-
-let delete_service_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ service = option_of_yojson (value_for_key service_of_yojson "service") _list path }
-    : delete_service_output)
-
-let delete_repository_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ repository = option_of_yojson (value_for_key repository_of_yojson "repository") _list path }
-    : delete_repository_output)
-
 let delete_environment_template_version_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2571,182 +2712,6 @@ let delete_environment_template_version_output_of_yojson tree path =
          _list path;
    }
     : delete_environment_template_version_output)
-
-let delete_environment_template_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     environment_template =
-       option_of_yojson
-         (value_for_key environment_template_of_yojson "environmentTemplate")
-         _list path;
-   }
-    : delete_environment_template_output)
-
-let delete_environment_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ environment = option_of_yojson (value_for_key environment_of_yojson "environment") _list path }
-    : delete_environment_output)
-
-let delete_environment_account_connection_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     environment_account_connection =
-       option_of_yojson
-         (value_for_key environment_account_connection_of_yojson "environmentAccountConnection")
-         _list path;
-   }
-    : delete_environment_account_connection_output)
-
-let delete_deployment_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ deployment = option_of_yojson (value_for_key deployment_of_yojson "deployment") _list path }
-    : delete_deployment_output)
-
-let delete_component_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ component = option_of_yojson (value_for_key component_of_yojson "component") _list path }
-    : delete_component_output)
-
-let create_template_sync_config_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     template_sync_config =
-       option_of_yojson
-         (value_for_key template_sync_config_of_yojson "templateSyncConfig")
-         _list path;
-   }
-    : create_template_sync_config_output)
-
-let create_service_template_version_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     service_template_version =
-       value_for_key_or
-         ~default:
-           ({
-              supported_component_sources = None;
-              schema = None;
-              compatible_environment_templates = [];
-              last_modified_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              created_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              arn = "";
-              description = None;
-              status_message = None;
-              status = (Unknown_value "" : template_version_status);
-              recommended_minor_version = None;
-              minor_version = "";
-              major_version = "";
-              template_name = "";
-            }
-             : service_template_version)
-         service_template_version_of_yojson "serviceTemplateVersion" _list path;
-   }
-    : create_service_template_version_output)
-
-let create_service_template_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     service_template =
-       value_for_key_or
-         ~default:
-           ({
-              pipeline_provisioning = None;
-              encryption_key = None;
-              recommended_version = None;
-              description = None;
-              display_name = None;
-              last_modified_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              created_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              arn = "";
-              name = "";
-            }
-             : service_template)
-         service_template_of_yojson "serviceTemplate" _list path;
-   }
-    : create_service_template_output)
-
-let create_service_sync_config_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     service_sync_config =
-       option_of_yojson (value_for_key service_sync_config_of_yojson "serviceSyncConfig") _list path;
-   }
-    : create_service_sync_config_output)
-
-let create_service_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     service =
-       value_for_key_or
-         ~default:
-           ({
-              branch_name = None;
-              repository_id = None;
-              repository_connection_arn = None;
-              pipeline = None;
-              spec = "";
-              status_message = None;
-              status = (Unknown_value "" : service_status);
-              last_modified_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              created_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              template_name = "";
-              arn = "";
-              description = None;
-              name = "";
-            }
-             : service)
-         service_of_yojson "service" _list path;
-   }
-    : create_service_output)
-
-let create_service_instance_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     service_instance =
-       value_for_key_or
-         ~default:
-           ({
-              last_succeeded_deployment_id = None;
-              last_attempted_deployment_id = None;
-              last_client_request_token = None;
-              spec = None;
-              deployment_status_message = None;
-              deployment_status = (Unknown_value "" : deployment_status);
-              template_minor_version = "";
-              template_major_version = "";
-              template_name = "";
-              environment_name = "";
-              service_name = "";
-              last_deployment_succeeded_at =
-                Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              last_deployment_attempted_at =
-                Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              created_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              arn = "";
-              name = "";
-            }
-             : service_instance)
-         service_instance_of_yojson "serviceInstance" _list path;
-   }
-    : create_service_instance_output)
-
-let create_repository_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     repository =
-       value_for_key_or
-         ~default:
-           ({
-              encryption_key = None;
-              connection_arn = "";
-              name = "";
-              provider = (Unknown_value "" : repository_provider);
-              arn = "";
-            }
-             : repository)
-         repository_of_yojson "repository" _list path;
-   }
-    : create_repository_output)
 
 let create_environment_template_version_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2772,6 +2737,16 @@ let create_environment_template_version_output_of_yojson tree path =
    }
     : create_environment_template_version_output)
 
+let delete_environment_template_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     environment_template =
+       option_of_yojson
+         (value_for_key environment_template_of_yojson "environmentTemplate")
+         _list path;
+   }
+    : delete_environment_template_output)
+
 let create_environment_template_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2793,6 +2768,11 @@ let create_environment_template_output_of_yojson tree path =
          environment_template_of_yojson "environmentTemplate" _list path;
    }
     : create_environment_template_output)
+
+let delete_environment_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ environment = option_of_yojson (value_for_key environment_of_yojson "environment") _list path }
+    : delete_environment_output)
 
 let create_environment_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2830,6 +2810,40 @@ let create_environment_output_of_yojson tree path =
    }
     : create_environment_output)
 
+let accept_environment_account_connection_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     environment_account_connection =
+       value_for_key_or
+         ~default:
+           ({
+              codebuild_role_arn = None;
+              component_role_arn = None;
+              status = (Unknown_value "" : environment_account_connection_status);
+              last_modified_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              requested_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              environment_name = "";
+              role_arn = "";
+              environment_account_id = "";
+              management_account_id = "";
+              arn = "";
+              id = "";
+            }
+             : environment_account_connection)
+         environment_account_connection_of_yojson "environmentAccountConnection" _list path;
+   }
+    : accept_environment_account_connection_output)
+
+let delete_environment_account_connection_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     environment_account_connection =
+       option_of_yojson
+         (value_for_key environment_account_connection_of_yojson "environmentAccountConnection")
+         _list path;
+   }
+    : delete_environment_account_connection_output)
+
 let create_environment_account_connection_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -2853,6 +2867,16 @@ let create_environment_account_connection_output_of_yojson tree path =
          environment_account_connection_of_yojson "environmentAccountConnection" _list path;
    }
     : create_environment_account_connection_output)
+
+let delete_deployment_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ deployment = option_of_yojson (value_for_key deployment_of_yojson "deployment") _list path }
+    : delete_deployment_output)
+
+let delete_component_output_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ component = option_of_yojson (value_for_key component_of_yojson "component") _list path }
+    : delete_component_output)
 
 let create_component_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3005,27 +3029,3 @@ let cancel_component_deployment_output_of_yojson tree path =
          component_of_yojson "component" _list path;
    }
     : cancel_component_deployment_output)
-
-let accept_environment_account_connection_output_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     environment_account_connection =
-       value_for_key_or
-         ~default:
-           ({
-              codebuild_role_arn = None;
-              component_role_arn = None;
-              status = (Unknown_value "" : environment_account_connection_status);
-              last_modified_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              requested_at = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              environment_name = "";
-              role_arn = "";
-              environment_account_id = "";
-              management_account_id = "";
-              arn = "";
-              id = "";
-            }
-             : environment_account_connection)
-         environment_account_connection_of_yojson "environmentAccountConnection" _list path;
-   }
-    : accept_environment_account_connection_output)

@@ -8,9 +8,9 @@ module Errors = struct
     | `ConflictException of conflict_exception
     | `InternalServerException of internal_server_exception
     | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
     | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception ]
+    | `ValidationException of validation_exception ]
 
   let error_to_string = function
     | `AccessDeniedException _ -> "com.amazonaws.partnercentralselling#AccessDeniedException"
@@ -18,10 +18,10 @@ module Errors = struct
     | `InternalServerException _ -> "com.amazonaws.partnercentralselling#InternalServerException"
     | `ResourceNotFoundException _ ->
         "com.amazonaws.partnercentralselling#ResourceNotFoundException"
-    | `ThrottlingException _ -> "com.amazonaws.partnercentralselling#ThrottlingException"
-    | `ValidationException _ -> "com.amazonaws.partnercentralselling#ValidationException"
     | `ServiceQuotaExceededException _ ->
         "com.amazonaws.partnercentralselling#ServiceQuotaExceededException"
+    | `ThrottlingException _ -> "com.amazonaws.partnercentralselling#ThrottlingException"
+    | `ValidationException _ -> "com.amazonaws.partnercentralselling#ValidationException"
     | #Smaws_Lib.Protocols.AwsJson.error as e -> Smaws_Lib.Protocols.AwsJson.error_to_string e
 
   let error_deserializer tree path =
@@ -36,17 +36,107 @@ module Errors = struct
       | _, "ResourceNotFoundException" ->
           `ResourceNotFoundException
             (Json_deserializers.resource_not_found_exception_of_yojson tree path)
+      | _, "ServiceQuotaExceededException" ->
+          `ServiceQuotaExceededException
+            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
       | _, "ThrottlingException" ->
           `ThrottlingException (Json_deserializers.throttling_exception_of_yojson tree path)
       | _, "ValidationException" ->
           `ValidationException (Json_deserializers.validation_exception_of_yojson tree path)
-      | _, "ServiceQuotaExceededException" ->
-          `ServiceQuotaExceededException
-            (Json_deserializers.service_quota_exceeded_exception_of_yojson tree path)
       | _type -> handler tree path _type
     in
     Smaws_Lib.Protocols.AwsJson.(
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
+end
+
+module CreateEngagementContext = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_engagement_context_request) -> [])
+      ~input_serializer:(fun (request : create_engagement_context_request) ->
+        Json_serializers.create_engagement_context_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.CreateEngagementContext" ~service
+      ~output_deserializer:Json_deserializers.create_engagement_context_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : create_engagement_context_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_engagement_context_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateEngagement = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_engagement_request) -> [])
+      ~input_serializer:(fun (request : create_engagement_request) ->
+        Json_serializers.create_engagement_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.CreateEngagement" ~service
+      ~output_deserializer:Json_deserializers.create_engagement_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : create_engagement_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_engagement_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateEngagementInvitation = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_engagement_invitation_request) -> [])
+      ~input_serializer:(fun (request : create_engagement_invitation_request) ->
+        Json_serializers.create_engagement_invitation_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.CreateEngagementInvitation" ~service
+      ~output_deserializer:Json_deserializers.create_engagement_invitation_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : create_engagement_invitation_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_engagement_invitation_request) =
+    Smaws_Lib.Direct.call context operation request
 end
 
 module AcceptEngagementInvitation = struct
@@ -81,362 +171,6 @@ module AcceptEngagementInvitation = struct
     Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : accept_engagement_invitation_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module AssignOpportunity = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : assign_opportunity_request) -> [])
-      ~input_serializer:(fun (request : assign_opportunity_request) ->
-        Json_serializers.assign_opportunity_request_to_yojson request)
-      ~shape_name:"AWSPartnerCentralSelling.AssignOpportunity" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
-
-  let request context (request : assign_opportunity_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : assign_opportunity_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module AssociateOpportunity = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : associate_opportunity_request) -> [])
-      ~input_serializer:(fun (request : associate_opportunity_request) ->
-        Json_serializers.associate_opportunity_request_to_yojson request)
-      ~shape_name:"AWSPartnerCentralSelling.AssociateOpportunity" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
-
-  let request context (request : associate_opportunity_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : associate_opportunity_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateEngagement = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-  let error_deserializer tree path = Errors.error_deserializer tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_engagement_request) -> [])
-      ~input_serializer:(fun (request : create_engagement_request) ->
-        Json_serializers.create_engagement_request_to_yojson request)
-      ~shape_name:"AWSPartnerCentralSelling.CreateEngagement" ~service
-      ~output_deserializer:Json_deserializers.create_engagement_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : create_engagement_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_engagement_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateEngagementContext = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-  let error_deserializer tree path = Errors.error_deserializer tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_engagement_context_request) -> [])
-      ~input_serializer:(fun (request : create_engagement_context_request) ->
-        Json_serializers.create_engagement_context_request_to_yojson request)
-      ~shape_name:"AWSPartnerCentralSelling.CreateEngagementContext" ~service
-      ~output_deserializer:Json_deserializers.create_engagement_context_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : create_engagement_context_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_engagement_context_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateEngagementInvitation = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-  let error_deserializer tree path = Errors.error_deserializer tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_engagement_invitation_request) -> [])
-      ~input_serializer:(fun (request : create_engagement_invitation_request) ->
-        Json_serializers.create_engagement_invitation_request_to_yojson request)
-      ~shape_name:"AWSPartnerCentralSelling.CreateEngagementInvitation" ~service
-      ~output_deserializer:Json_deserializers.create_engagement_invitation_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : create_engagement_invitation_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_engagement_invitation_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateOpportunity = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_opportunity_request) -> [])
-      ~input_serializer:(fun (request : create_opportunity_request) ->
-        Json_serializers.create_opportunity_request_to_yojson request)
-      ~shape_name:"AWSPartnerCentralSelling.CreateOpportunity" ~service
-      ~output_deserializer:Json_deserializers.create_opportunity_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : create_opportunity_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_opportunity_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateResourceSnapshot = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-  let error_deserializer tree path = Errors.error_deserializer tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_resource_snapshot_request) -> [])
-      ~input_serializer:(fun (request : create_resource_snapshot_request) ->
-        Json_serializers.create_resource_snapshot_request_to_yojson request)
-      ~shape_name:"AWSPartnerCentralSelling.CreateResourceSnapshot" ~service
-      ~output_deserializer:Json_deserializers.create_resource_snapshot_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : create_resource_snapshot_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_resource_snapshot_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module CreateResourceSnapshotJob = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-  let error_deserializer tree path = Errors.error_deserializer tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_resource_snapshot_job_request) -> [])
-      ~input_serializer:(fun (request : create_resource_snapshot_job_request) ->
-        Json_serializers.create_resource_snapshot_job_request_to_yojson request)
-      ~shape_name:"AWSPartnerCentralSelling.CreateResourceSnapshotJob" ~service
-      ~output_deserializer:Json_deserializers.create_resource_snapshot_job_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : create_resource_snapshot_job_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_resource_snapshot_job_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteResourceSnapshotJob = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_resource_snapshot_job_request) -> [])
-      ~input_serializer:(fun (request : delete_resource_snapshot_job_request) ->
-        Json_serializers.delete_resource_snapshot_job_request_to_yojson request)
-      ~shape_name:"AWSPartnerCentralSelling.DeleteResourceSnapshotJob" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_resource_snapshot_job_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_resource_snapshot_job_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DisassociateOpportunity = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : disassociate_opportunity_request) -> [])
-      ~input_serializer:(fun (request : disassociate_opportunity_request) ->
-        Json_serializers.disassociate_opportunity_request_to_yojson request)
-      ~shape_name:"AWSPartnerCentralSelling.DisassociateOpportunity" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
-
-  let request context (request : disassociate_opportunity_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : disassociate_opportunity_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetAwsOpportunitySummary = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_aws_opportunity_summary_request) -> [])
-      ~input_serializer:(fun (request : get_aws_opportunity_summary_request) ->
-        Json_serializers.get_aws_opportunity_summary_request_to_yojson request)
-      ~shape_name:"AWSPartnerCentralSelling.GetAwsOpportunitySummary" ~service
-      ~output_deserializer:Json_deserializers.get_aws_opportunity_summary_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : get_aws_opportunity_summary_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_aws_opportunity_summary_request) =
     Smaws_Lib.Direct.call context operation request
 end
 
@@ -504,142 +238,6 @@ module GetEngagementInvitation = struct
     Smaws_Lib.Direct.request context operation request
 
   let request_with_metadata context (request : get_engagement_invitation_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetOpportunity = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_opportunity_request) -> [])
-      ~input_serializer:(fun (request : get_opportunity_request) ->
-        Json_serializers.get_opportunity_request_to_yojson request)
-      ~shape_name:"AWSPartnerCentralSelling.GetOpportunity" ~service
-      ~output_deserializer:Json_deserializers.get_opportunity_response_of_yojson ~error_deserializer
-
-  let request context (request : get_opportunity_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_opportunity_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetProspectingFromEngagementTask = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_prospecting_from_engagement_task_request) -> [])
-      ~input_serializer:(fun (request : get_prospecting_from_engagement_task_request) ->
-        Json_serializers.get_prospecting_from_engagement_task_request_to_yojson request)
-      ~shape_name:"AWSPartnerCentralSelling.GetProspectingFromEngagementTask" ~service
-      ~output_deserializer:
-        Json_deserializers.get_prospecting_from_engagement_task_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : get_prospecting_from_engagement_task_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_prospecting_from_engagement_task_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetResourceSnapshot = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_resource_snapshot_request) -> [])
-      ~input_serializer:(fun (request : get_resource_snapshot_request) ->
-        Json_serializers.get_resource_snapshot_request_to_yojson request)
-      ~shape_name:"AWSPartnerCentralSelling.GetResourceSnapshot" ~service
-      ~output_deserializer:Json_deserializers.get_resource_snapshot_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : get_resource_snapshot_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_resource_snapshot_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module GetResourceSnapshotJob = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : get_resource_snapshot_job_request) -> [])
-      ~input_serializer:(fun (request : get_resource_snapshot_job_request) ->
-        Json_serializers.get_resource_snapshot_job_request_to_yojson request)
-      ~shape_name:"AWSPartnerCentralSelling.GetResourceSnapshotJob" ~service
-      ~output_deserializer:Json_deserializers.get_resource_snapshot_job_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : get_resource_snapshot_job_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : get_resource_snapshot_job_request) =
     Smaws_Lib.Direct.call context operation request
 end
 
@@ -896,63 +494,6 @@ module ListEngagementMembers = struct
     match Some output.engagement_member_list with Some items -> items | None -> []
 end
 
-module ListEngagementResourceAssociations = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_engagement_resource_associations_request) -> [])
-      ~input_serializer:(fun (request : list_engagement_resource_associations_request) ->
-        Json_serializers.list_engagement_resource_associations_request_to_yojson request)
-      ~shape_name:"AWSPartnerCentralSelling.ListEngagementResourceAssociations" ~service
-      ~output_deserializer:
-        Json_deserializers.list_engagement_resource_associations_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : list_engagement_resource_associations_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_engagement_resource_associations_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_engagement_resource_associations_request)
-          (output : list_engagement_resource_associations_response)
-        ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_engagement_resource_associations_request) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_engagement_resource_associations_response) =
-    match Some output.engagement_resource_association_summaries with
-    | Some items -> items
-    | None -> []
-end
-
 module ListEngagements = struct
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1005,6 +546,108 @@ module ListEngagements = struct
     match Some output.engagement_summary_list with Some items -> items | None -> []
 end
 
+module ListTagsForResource = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
+      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
+        Json_serializers.list_tags_for_resource_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.ListTagsForResource" ~service
+      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_tags_for_resource_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module CreateOpportunity = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_opportunity_request) -> [])
+      ~input_serializer:(fun (request : create_opportunity_request) ->
+        Json_serializers.create_opportunity_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.CreateOpportunity" ~service
+      ~output_deserializer:Json_deserializers.create_opportunity_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : create_opportunity_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_opportunity_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetOpportunity = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_opportunity_request) -> [])
+      ~input_serializer:(fun (request : get_opportunity_request) ->
+        Json_serializers.get_opportunity_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.GetOpportunity" ~service
+      ~output_deserializer:Json_deserializers.get_opportunity_response_of_yojson ~error_deserializer
+
+  let request context (request : get_opportunity_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_opportunity_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
 module ListOpportunities = struct
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1055,6 +698,142 @@ module ListOpportunities = struct
 
   let items (output : list_opportunities_response) =
     match Some output.opportunity_summaries with Some items -> items | None -> []
+end
+
+module AssignOpportunity = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : assign_opportunity_request) -> [])
+      ~input_serializer:(fun (request : assign_opportunity_request) ->
+        Json_serializers.assign_opportunity_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.AssignOpportunity" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+      ~error_deserializer
+
+  let request context (request : assign_opportunity_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : assign_opportunity_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module AssociateOpportunity = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : associate_opportunity_request) -> [])
+      ~input_serializer:(fun (request : associate_opportunity_request) ->
+        Json_serializers.associate_opportunity_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.AssociateOpportunity" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+      ~error_deserializer
+
+  let request context (request : associate_opportunity_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : associate_opportunity_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DisassociateOpportunity = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : disassociate_opportunity_request) -> [])
+      ~input_serializer:(fun (request : disassociate_opportunity_request) ->
+        Json_serializers.disassociate_opportunity_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.DisassociateOpportunity" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+      ~error_deserializer
+
+  let request context (request : disassociate_opportunity_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : disassociate_opportunity_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetAwsOpportunitySummary = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_aws_opportunity_summary_request) -> [])
+      ~input_serializer:(fun (request : get_aws_opportunity_summary_request) ->
+        Json_serializers.get_aws_opportunity_summary_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.GetAwsOpportunitySummary" ~service
+      ~output_deserializer:Json_deserializers.get_aws_opportunity_summary_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : get_aws_opportunity_summary_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_aws_opportunity_summary_request) =
+    Smaws_Lib.Direct.call context operation request
 end
 
 module ListOpportunityFromEngagementTasks = struct
@@ -1112,6 +891,41 @@ module ListOpportunityFromEngagementTasks = struct
     match output.task_summaries with Some items -> items | None -> []
 end
 
+module GetProspectingFromEngagementTask = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_prospecting_from_engagement_task_request) -> [])
+      ~input_serializer:(fun (request : get_prospecting_from_engagement_task_request) ->
+        Json_serializers.get_prospecting_from_engagement_task_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.GetProspectingFromEngagementTask" ~service
+      ~output_deserializer:
+        Json_deserializers.get_prospecting_from_engagement_task_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : get_prospecting_from_engagement_task_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_prospecting_from_engagement_task_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
 module ListProspectingFromEngagementTasks = struct
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1164,199 +978,6 @@ module ListProspectingFromEngagementTasks = struct
 
   let items (output : list_prospecting_from_engagement_tasks_response) =
     match Some output.task_summaries with Some items -> items | None -> []
-end
-
-module ListResourceSnapshotJobs = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_resource_snapshot_jobs_request) -> [])
-      ~input_serializer:(fun (request : list_resource_snapshot_jobs_request) ->
-        Json_serializers.list_resource_snapshot_jobs_request_to_yojson request)
-      ~shape_name:"AWSPartnerCentralSelling.ListResourceSnapshotJobs" ~service
-      ~output_deserializer:Json_deserializers.list_resource_snapshot_jobs_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : list_resource_snapshot_jobs_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_resource_snapshot_jobs_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_resource_snapshot_jobs_request)
-          (output : list_resource_snapshot_jobs_response)
-        ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_resource_snapshot_jobs_request) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_resource_snapshot_jobs_response) =
-    match Some output.resource_snapshot_job_summaries with Some items -> items | None -> []
-end
-
-module ListResourceSnapshots = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_resource_snapshots_request) -> [])
-      ~input_serializer:(fun (request : list_resource_snapshots_request) ->
-        Json_serializers.list_resource_snapshots_request_to_yojson request)
-      ~shape_name:"AWSPartnerCentralSelling.ListResourceSnapshots" ~service
-      ~output_deserializer:Json_deserializers.list_resource_snapshots_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : list_resource_snapshots_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_resource_snapshots_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_resource_snapshots_request)
-          (output : list_resource_snapshots_response)
-        ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_resource_snapshots_request) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_resource_snapshots_response) =
-    match Some output.resource_snapshot_summaries with Some items -> items | None -> []
-end
-
-module ListSolutions = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_solutions_request) -> [])
-      ~input_serializer:(fun (request : list_solutions_request) ->
-        Json_serializers.list_solutions_request_to_yojson request)
-      ~shape_name:"AWSPartnerCentralSelling.ListSolutions" ~service
-      ~output_deserializer:Json_deserializers.list_solutions_response_of_yojson ~error_deserializer
-
-  let request context (request : list_solutions_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_solutions_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_solutions_request) (output : list_solutions_response) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_solutions_request) =
-    Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_solutions_response) =
-    match Some output.solution_summaries with Some items -> items | None -> []
-end
-
-module ListTagsForResource = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_tags_for_resource_request) -> [])
-      ~input_serializer:(fun (request : list_tags_for_resource_request) ->
-        Json_serializers.list_tags_for_resource_request_to_yojson request)
-      ~shape_name:"AWSPartnerCentralSelling.ListTagsForResource" ~service
-      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
-      ~error_deserializer
-
-  let request context (request : list_tags_for_resource_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_tags_for_resource_request) =
-    Smaws_Lib.Direct.call context operation request
 end
 
 module PutSellingSystemSettings = struct
@@ -1426,6 +1047,385 @@ module RejectEngagementInvitation = struct
 
   let request_with_metadata context (request : reject_engagement_invitation_request) =
     Smaws_Lib.Direct.call context operation request
+end
+
+module CreateResourceSnapshot = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_resource_snapshot_request) -> [])
+      ~input_serializer:(fun (request : create_resource_snapshot_request) ->
+        Json_serializers.create_resource_snapshot_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.CreateResourceSnapshot" ~service
+      ~output_deserializer:Json_deserializers.create_resource_snapshot_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : create_resource_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_resource_snapshot_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetResourceSnapshot = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_resource_snapshot_request) -> [])
+      ~input_serializer:(fun (request : get_resource_snapshot_request) ->
+        Json_serializers.get_resource_snapshot_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.GetResourceSnapshot" ~service
+      ~output_deserializer:Json_deserializers.get_resource_snapshot_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : get_resource_snapshot_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_resource_snapshot_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListEngagementResourceAssociations = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_engagement_resource_associations_request) -> [])
+      ~input_serializer:(fun (request : list_engagement_resource_associations_request) ->
+        Json_serializers.list_engagement_resource_associations_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.ListEngagementResourceAssociations" ~service
+      ~output_deserializer:
+        Json_deserializers.list_engagement_resource_associations_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : list_engagement_resource_associations_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_engagement_resource_associations_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_engagement_resource_associations_request)
+          (output : list_engagement_resource_associations_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_engagement_resource_associations_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_engagement_resource_associations_response) =
+    match Some output.engagement_resource_association_summaries with
+    | Some items -> items
+    | None -> []
+end
+
+module ListResourceSnapshots = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_resource_snapshots_request) -> [])
+      ~input_serializer:(fun (request : list_resource_snapshots_request) ->
+        Json_serializers.list_resource_snapshots_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.ListResourceSnapshots" ~service
+      ~output_deserializer:Json_deserializers.list_resource_snapshots_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : list_resource_snapshots_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_resource_snapshots_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_resource_snapshots_request)
+          (output : list_resource_snapshots_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_resource_snapshots_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_resource_snapshots_response) =
+    match Some output.resource_snapshot_summaries with Some items -> items | None -> []
+end
+
+module CreateResourceSnapshotJob = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_resource_snapshot_job_request) -> [])
+      ~input_serializer:(fun (request : create_resource_snapshot_job_request) ->
+        Json_serializers.create_resource_snapshot_job_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.CreateResourceSnapshotJob" ~service
+      ~output_deserializer:Json_deserializers.create_resource_snapshot_job_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : create_resource_snapshot_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_resource_snapshot_job_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module GetResourceSnapshotJob = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : get_resource_snapshot_job_request) -> [])
+      ~input_serializer:(fun (request : get_resource_snapshot_job_request) ->
+        Json_serializers.get_resource_snapshot_job_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.GetResourceSnapshotJob" ~service
+      ~output_deserializer:Json_deserializers.get_resource_snapshot_job_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : get_resource_snapshot_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : get_resource_snapshot_job_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteResourceSnapshotJob = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_resource_snapshot_job_request) -> [])
+      ~input_serializer:(fun (request : delete_resource_snapshot_job_request) ->
+        Json_serializers.delete_resource_snapshot_job_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.DeleteResourceSnapshotJob" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_resource_snapshot_job_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_resource_snapshot_job_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListResourceSnapshotJobs = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_resource_snapshot_jobs_request) -> [])
+      ~input_serializer:(fun (request : list_resource_snapshot_jobs_request) ->
+        Json_serializers.list_resource_snapshot_jobs_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.ListResourceSnapshotJobs" ~service
+      ~output_deserializer:Json_deserializers.list_resource_snapshot_jobs_response_of_yojson
+      ~error_deserializer
+
+  let request context (request : list_resource_snapshot_jobs_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_resource_snapshot_jobs_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_resource_snapshot_jobs_request)
+          (output : list_resource_snapshot_jobs_response)
+        ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_resource_snapshot_jobs_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_resource_snapshot_jobs_response) =
+    match Some output.resource_snapshot_job_summaries with Some items -> items | None -> []
+end
+
+module ListSolutions = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_solutions_request) -> [])
+      ~input_serializer:(fun (request : list_solutions_request) ->
+        Json_serializers.list_solutions_request_to_yojson request)
+      ~shape_name:"AWSPartnerCentralSelling.ListSolutions" ~service
+      ~output_deserializer:Json_deserializers.list_solutions_response_of_yojson ~error_deserializer
+
+  let request context (request : list_solutions_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_solutions_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_solutions_request) (output : list_solutions_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_solutions_request) =
+    Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_solutions_response) =
+    match Some output.solution_summaries with Some items -> items | None -> []
 end
 
 module StartEngagementByAcceptingInvitationTask = struct

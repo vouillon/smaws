@@ -1159,6 +1159,93 @@ let transformer_job_status_of_yojson (tree : t) path =
     : transformer_job_status)
 
 let transformer_job_id_of_yojson = string_of_yojson
+let page_token_of_yojson = string_of_yojson
+
+let list_transformers_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token = option_of_yojson (value_for_key page_token_of_yojson "nextToken") _list path;
+     transformers =
+       value_for_key_or ~default:[] transformer_list_of_yojson "transformers" _list path;
+   }
+    : list_transformers_response)
+
+let get_transformer_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     sample_documents =
+       option_of_yojson (value_for_key sample_documents_of_yojson "sampleDocuments") _list path;
+     output_conversion =
+       option_of_yojson (value_for_key output_conversion_of_yojson "outputConversion") _list path;
+     mapping = option_of_yojson (value_for_key mapping_of_yojson "mapping") _list path;
+     input_conversion =
+       option_of_yojson (value_for_key input_conversion_of_yojson "inputConversion") _list path;
+     sample_document =
+       option_of_yojson (value_for_key file_location_of_yojson "sampleDocument") _list path;
+     edi_type = option_of_yojson (value_for_key edi_type_of_yojson "ediType") _list path;
+     mapping_template =
+       option_of_yojson (value_for_key mapping_template_of_yojson "mappingTemplate") _list path;
+     file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
+     modified_at = option_of_yojson (value_for_key modified_date_of_yojson "modifiedAt") _list path;
+     created_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         created_date_of_yojson "createdAt" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : transformer_status)
+         transformer_status_of_yojson "status" _list path;
+     name = value_for_key_or ~default:"" transformer_name_of_yojson "name" _list path;
+     transformer_arn =
+       value_for_key_or ~default:"" resource_arn_of_yojson "transformerArn" _list path;
+     transformer_id =
+       value_for_key_or ~default:"" transformer_id_of_yojson "transformerId" _list path;
+   }
+    : get_transformer_response)
+
+let create_transformer_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     sample_documents =
+       option_of_yojson (value_for_key sample_documents_of_yojson "sampleDocuments") _list path;
+     output_conversion =
+       option_of_yojson (value_for_key output_conversion_of_yojson "outputConversion") _list path;
+     mapping = option_of_yojson (value_for_key mapping_of_yojson "mapping") _list path;
+     input_conversion =
+       option_of_yojson (value_for_key input_conversion_of_yojson "inputConversion") _list path;
+     sample_document =
+       option_of_yojson (value_for_key file_location_of_yojson "sampleDocument") _list path;
+     edi_type = option_of_yojson (value_for_key edi_type_of_yojson "ediType") _list path;
+     mapping_template =
+       option_of_yojson (value_for_key mapping_template_of_yojson "mappingTemplate") _list path;
+     file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
+     created_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         created_date_of_yojson "createdAt" _list path;
+     status =
+       value_for_key_or
+         ~default:(Unknown_value "" : transformer_status)
+         transformer_status_of_yojson "status" _list path;
+     name = value_for_key_or ~default:"" transformer_name_of_yojson "name" _list path;
+     transformer_arn =
+       value_for_key_or ~default:"" resource_arn_of_yojson "transformerArn" _list path;
+     transformer_id =
+       value_for_key_or ~default:"" transformer_id_of_yojson "transformerId" _list path;
+   }
+    : create_transformer_response)
+
+let tag_value_of_yojson = string_of_yojson
+
+let tag_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
+   }
+    : tag)
+
+let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 
 let parsed_split_file_contents_list_of_yojson tree path =
   list_of_yojson Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson tree path
@@ -1202,18 +1289,6 @@ let test_conversion_response_of_yojson tree path =
    }
     : test_conversion_response)
 
-let tag_value_of_yojson = string_of_yojson
-
-let tag_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
-     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
-   }
-    : tag)
-
-let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
-
 let start_transformer_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1243,6 +1318,53 @@ let profile_summary_of_yojson tree path =
 
 let profile_list_of_yojson tree path = list_of_yojson profile_summary_of_yojson tree path
 
+let list_profiles_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token = option_of_yojson (value_for_key page_token_of_yojson "nextToken") _list path;
+     profiles = value_for_key_or ~default:[] profile_list_of_yojson "profiles" _list path;
+   }
+    : list_profiles_response)
+
+let get_profile_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     modified_at = option_of_yojson (value_for_key modified_date_of_yojson "modifiedAt") _list path;
+     created_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         created_date_of_yojson "createdAt" _list path;
+     log_group_name =
+       option_of_yojson (value_for_key log_group_name_of_yojson "logGroupName") _list path;
+     logging = option_of_yojson (value_for_key logging_of_yojson "logging") _list path;
+     business_name = value_for_key_or ~default:"" business_name_of_yojson "businessName" _list path;
+     phone = value_for_key_or ~default:"" phone_of_yojson "phone" _list path;
+     email = option_of_yojson (value_for_key email_of_yojson "email") _list path;
+     name = value_for_key_or ~default:"" profile_name_of_yojson "name" _list path;
+     profile_arn = value_for_key_or ~default:"" resource_arn_of_yojson "profileArn" _list path;
+     profile_id = value_for_key_or ~default:"" profile_id_of_yojson "profileId" _list path;
+   }
+    : get_profile_response)
+
+let create_profile_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     created_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         created_date_of_yojson "createdAt" _list path;
+     log_group_name =
+       option_of_yojson (value_for_key log_group_name_of_yojson "logGroupName") _list path;
+     logging = option_of_yojson (value_for_key logging_of_yojson "logging") _list path;
+     email = option_of_yojson (value_for_key email_of_yojson "email") _list path;
+     phone = value_for_key_or ~default:"" phone_of_yojson "phone" _list path;
+     business_name = value_for_key_or ~default:"" business_name_of_yojson "businessName" _list path;
+     name = value_for_key_or ~default:"" profile_name_of_yojson "name" _list path;
+     profile_arn = value_for_key_or ~default:"" resource_arn_of_yojson "profileArn" _list path;
+     profile_id = value_for_key_or ~default:"" profile_id_of_yojson "profileId" _list path;
+   }
+    : create_profile_response)
+
 let partnership_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1265,29 +1387,6 @@ let partnership_summary_of_yojson tree path =
     : partnership_summary)
 
 let partnership_list_of_yojson tree path = list_of_yojson partnership_summary_of_yojson tree path
-let page_token_of_yojson = string_of_yojson
-
-let list_transformers_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key page_token_of_yojson "nextToken") _list path;
-     transformers =
-       value_for_key_or ~default:[] transformer_list_of_yojson "transformers" _list path;
-   }
-    : list_transformers_response)
-
-let list_tags_for_resource_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path }
-    : list_tags_for_resource_response)
-
-let list_profiles_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key page_token_of_yojson "nextToken") _list path;
-     profiles = value_for_key_or ~default:[] profile_list_of_yojson "profiles" _list path;
-   }
-    : list_profiles_response)
 
 let list_partnerships_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1297,6 +1396,60 @@ let list_partnerships_response_of_yojson tree path =
        value_for_key_or ~default:[] partnership_list_of_yojson "partnerships" _list path;
    }
     : list_partnerships_response)
+
+let get_partnership_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     modified_at = option_of_yojson (value_for_key modified_date_of_yojson "modifiedAt") _list path;
+     created_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         created_date_of_yojson "createdAt" _list path;
+     trading_partner_id =
+       option_of_yojson (value_for_key trading_partner_id_of_yojson "tradingPartnerId") _list path;
+     capability_options =
+       option_of_yojson (value_for_key capability_options_of_yojson "capabilityOptions") _list path;
+     capabilities =
+       option_of_yojson (value_for_key partnership_capabilities_of_yojson "capabilities") _list path;
+     phone = option_of_yojson (value_for_key phone_of_yojson "phone") _list path;
+     email = option_of_yojson (value_for_key email_of_yojson "email") _list path;
+     name = option_of_yojson (value_for_key partner_name_of_yojson "name") _list path;
+     partnership_arn =
+       value_for_key_or ~default:"" resource_arn_of_yojson "partnershipArn" _list path;
+     partnership_id =
+       value_for_key_or ~default:"" partnership_id_of_yojson "partnershipId" _list path;
+     profile_id = value_for_key_or ~default:"" profile_id_of_yojson "profileId" _list path;
+   }
+    : get_partnership_response)
+
+let create_partnership_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     created_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         created_date_of_yojson "createdAt" _list path;
+     trading_partner_id =
+       option_of_yojson (value_for_key trading_partner_id_of_yojson "tradingPartnerId") _list path;
+     capability_options =
+       option_of_yojson (value_for_key capability_options_of_yojson "capabilityOptions") _list path;
+     capabilities =
+       option_of_yojson (value_for_key partnership_capabilities_of_yojson "capabilities") _list path;
+     phone = option_of_yojson (value_for_key phone_of_yojson "phone") _list path;
+     email = option_of_yojson (value_for_key email_of_yojson "email") _list path;
+     name = option_of_yojson (value_for_key partner_name_of_yojson "name") _list path;
+     partnership_arn =
+       value_for_key_or ~default:"" resource_arn_of_yojson "partnershipArn" _list path;
+     partnership_id =
+       value_for_key_or ~default:"" partnership_id_of_yojson "partnershipId" _list path;
+     profile_id = value_for_key_or ~default:"" profile_id_of_yojson "profileId" _list path;
+   }
+    : create_partnership_response)
+
+let list_tags_for_resource_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path }
+    : list_tags_for_resource_response)
 
 let capability_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1325,39 +1478,6 @@ let list_capabilities_response_of_yojson tree path =
    }
     : list_capabilities_response)
 
-let get_transformer_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     sample_documents =
-       option_of_yojson (value_for_key sample_documents_of_yojson "sampleDocuments") _list path;
-     output_conversion =
-       option_of_yojson (value_for_key output_conversion_of_yojson "outputConversion") _list path;
-     mapping = option_of_yojson (value_for_key mapping_of_yojson "mapping") _list path;
-     input_conversion =
-       option_of_yojson (value_for_key input_conversion_of_yojson "inputConversion") _list path;
-     sample_document =
-       option_of_yojson (value_for_key file_location_of_yojson "sampleDocument") _list path;
-     edi_type = option_of_yojson (value_for_key edi_type_of_yojson "ediType") _list path;
-     mapping_template =
-       option_of_yojson (value_for_key mapping_template_of_yojson "mappingTemplate") _list path;
-     file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
-     modified_at = option_of_yojson (value_for_key modified_date_of_yojson "modifiedAt") _list path;
-     created_at =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         created_date_of_yojson "createdAt" _list path;
-     status =
-       value_for_key_or
-         ~default:(Unknown_value "" : transformer_status)
-         transformer_status_of_yojson "status" _list path;
-     name = value_for_key_or ~default:"" transformer_name_of_yojson "name" _list path;
-     transformer_arn =
-       value_for_key_or ~default:"" resource_arn_of_yojson "transformerArn" _list path;
-     transformer_id =
-       value_for_key_or ~default:"" transformer_id_of_yojson "transformerId" _list path;
-   }
-    : get_transformer_response)
-
 let get_transformer_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1373,51 +1493,6 @@ let get_transformer_job_response_of_yojson tree path =
          transformer_job_status_of_yojson "status" _list path;
    }
     : get_transformer_job_response)
-
-let get_profile_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     modified_at = option_of_yojson (value_for_key modified_date_of_yojson "modifiedAt") _list path;
-     created_at =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         created_date_of_yojson "createdAt" _list path;
-     log_group_name =
-       option_of_yojson (value_for_key log_group_name_of_yojson "logGroupName") _list path;
-     logging = option_of_yojson (value_for_key logging_of_yojson "logging") _list path;
-     business_name = value_for_key_or ~default:"" business_name_of_yojson "businessName" _list path;
-     phone = value_for_key_or ~default:"" phone_of_yojson "phone" _list path;
-     email = option_of_yojson (value_for_key email_of_yojson "email") _list path;
-     name = value_for_key_or ~default:"" profile_name_of_yojson "name" _list path;
-     profile_arn = value_for_key_or ~default:"" resource_arn_of_yojson "profileArn" _list path;
-     profile_id = value_for_key_or ~default:"" profile_id_of_yojson "profileId" _list path;
-   }
-    : get_profile_response)
-
-let get_partnership_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     modified_at = option_of_yojson (value_for_key modified_date_of_yojson "modifiedAt") _list path;
-     created_at =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         created_date_of_yojson "createdAt" _list path;
-     trading_partner_id =
-       option_of_yojson (value_for_key trading_partner_id_of_yojson "tradingPartnerId") _list path;
-     capability_options =
-       option_of_yojson (value_for_key capability_options_of_yojson "capabilityOptions") _list path;
-     capabilities =
-       option_of_yojson (value_for_key partnership_capabilities_of_yojson "capabilities") _list path;
-     phone = option_of_yojson (value_for_key phone_of_yojson "phone") _list path;
-     email = option_of_yojson (value_for_key email_of_yojson "email") _list path;
-     name = option_of_yojson (value_for_key partner_name_of_yojson "name") _list path;
-     partnership_arn =
-       value_for_key_or ~default:"" resource_arn_of_yojson "partnershipArn" _list path;
-     partnership_id =
-       value_for_key_or ~default:"" partnership_id_of_yojson "partnershipId" _list path;
-     profile_id = value_for_key_or ~default:"" profile_id_of_yojson "profileId" _list path;
-   }
-    : get_partnership_response)
 
 let get_capability_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1458,38 +1533,6 @@ let generate_mapping_response_of_yojson tree path =
    }
     : generate_mapping_response)
 
-let create_transformer_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     sample_documents =
-       option_of_yojson (value_for_key sample_documents_of_yojson "sampleDocuments") _list path;
-     output_conversion =
-       option_of_yojson (value_for_key output_conversion_of_yojson "outputConversion") _list path;
-     mapping = option_of_yojson (value_for_key mapping_of_yojson "mapping") _list path;
-     input_conversion =
-       option_of_yojson (value_for_key input_conversion_of_yojson "inputConversion") _list path;
-     sample_document =
-       option_of_yojson (value_for_key file_location_of_yojson "sampleDocument") _list path;
-     edi_type = option_of_yojson (value_for_key edi_type_of_yojson "ediType") _list path;
-     mapping_template =
-       option_of_yojson (value_for_key mapping_template_of_yojson "mappingTemplate") _list path;
-     file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
-     created_at =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         created_date_of_yojson "createdAt" _list path;
-     status =
-       value_for_key_or
-         ~default:(Unknown_value "" : transformer_status)
-         transformer_status_of_yojson "status" _list path;
-     name = value_for_key_or ~default:"" transformer_name_of_yojson "name" _list path;
-     transformer_arn =
-       value_for_key_or ~default:"" resource_arn_of_yojson "transformerArn" _list path;
-     transformer_id =
-       value_for_key_or ~default:"" transformer_id_of_yojson "transformerId" _list path;
-   }
-    : create_transformer_response)
-
 let create_starter_mapping_template_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
@@ -1498,49 +1541,6 @@ let create_starter_mapping_template_response_of_yojson tree path =
          "mappingTemplate" _list path;
    }
     : create_starter_mapping_template_response)
-
-let create_profile_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     created_at =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         created_date_of_yojson "createdAt" _list path;
-     log_group_name =
-       option_of_yojson (value_for_key log_group_name_of_yojson "logGroupName") _list path;
-     logging = option_of_yojson (value_for_key logging_of_yojson "logging") _list path;
-     email = option_of_yojson (value_for_key email_of_yojson "email") _list path;
-     phone = value_for_key_or ~default:"" phone_of_yojson "phone" _list path;
-     business_name = value_for_key_or ~default:"" business_name_of_yojson "businessName" _list path;
-     name = value_for_key_or ~default:"" profile_name_of_yojson "name" _list path;
-     profile_arn = value_for_key_or ~default:"" resource_arn_of_yojson "profileArn" _list path;
-     profile_id = value_for_key_or ~default:"" profile_id_of_yojson "profileId" _list path;
-   }
-    : create_profile_response)
-
-let create_partnership_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     created_at =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         created_date_of_yojson "createdAt" _list path;
-     trading_partner_id =
-       option_of_yojson (value_for_key trading_partner_id_of_yojson "tradingPartnerId") _list path;
-     capability_options =
-       option_of_yojson (value_for_key capability_options_of_yojson "capabilityOptions") _list path;
-     capabilities =
-       option_of_yojson (value_for_key partnership_capabilities_of_yojson "capabilities") _list path;
-     phone = option_of_yojson (value_for_key phone_of_yojson "phone") _list path;
-     email = option_of_yojson (value_for_key email_of_yojson "email") _list path;
-     name = option_of_yojson (value_for_key partner_name_of_yojson "name") _list path;
-     partnership_arn =
-       value_for_key_or ~default:"" resource_arn_of_yojson "partnershipArn" _list path;
-     partnership_id =
-       value_for_key_or ~default:"" partnership_id_of_yojson "partnershipId" _list path;
-     profile_id = value_for_key_or ~default:"" profile_id_of_yojson "profileId" _list path;
-   }
-    : create_partnership_response)
 
 let create_capability_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in

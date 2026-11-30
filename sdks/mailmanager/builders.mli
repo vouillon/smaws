@@ -249,8 +249,51 @@ val make_traffic_policy :
   unit ->
   traffic_policy
 
-val make_tag_resource_response : unit -> unit
+val make_list_traffic_policies_response :
+  ?next_token:pagination_token ->
+  ?traffic_policies:traffic_policy_list ->
+  unit ->
+  list_traffic_policies_response
+
+val make_list_traffic_policies_request :
+  ?next_token:pagination_token -> ?page_size:page_size -> unit -> list_traffic_policies_request
+
+val make_delete_traffic_policy_response : unit -> unit
+
+val make_delete_traffic_policy_request :
+  traffic_policy_id:traffic_policy_id -> unit -> delete_traffic_policy_request
+
+val make_get_traffic_policy_response :
+  ?last_updated_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?created_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?default_action:accept_action ->
+  ?max_message_size_bytes:max_message_size_bytes ->
+  ?policy_statements:policy_statement_list ->
+  ?traffic_policy_arn:traffic_policy_arn ->
+  traffic_policy_id:traffic_policy_id ->
+  traffic_policy_name:traffic_policy_name ->
+  unit ->
+  get_traffic_policy_response
+
+val make_get_traffic_policy_request :
+  traffic_policy_id:traffic_policy_id -> unit -> get_traffic_policy_request
+
+val make_create_traffic_policy_response :
+  traffic_policy_id:traffic_policy_id -> unit -> create_traffic_policy_response
+
 val make_tag : value:tag_value -> key:tag_key -> unit -> tag
+
+val make_create_traffic_policy_request :
+  ?tags:tag_list ->
+  ?max_message_size_bytes:max_message_size_bytes ->
+  ?client_token:idempotency_token ->
+  default_action:accept_action ->
+  policy_statements:policy_statement_list ->
+  traffic_policy_name:traffic_policy_name ->
+  unit ->
+  create_traffic_policy_request
+
+val make_tag_resource_response : unit -> unit
 
 val make_tag_resource_request :
   tags:tag_list -> resource_arn:taggable_resource_arn -> unit -> tag_resource_request
@@ -337,6 +380,36 @@ val make_rule_set :
   unit ->
   rule_set
 
+val make_list_rule_sets_response :
+  ?next_token:pagination_token -> rule_sets:rule_sets -> unit -> list_rule_sets_response
+
+val make_list_rule_sets_request :
+  ?page_size:page_size -> ?next_token:pagination_token -> unit -> list_rule_sets_request
+
+val make_delete_rule_set_response : unit -> unit
+val make_delete_rule_set_request : rule_set_id:rule_set_id -> unit -> delete_rule_set_request
+
+val make_get_rule_set_response :
+  rules:rules ->
+  last_modification_date:Smaws_Lib.Smithy_api.Types.timestamp ->
+  created_date:Smaws_Lib.Smithy_api.Types.timestamp ->
+  rule_set_name:rule_set_name ->
+  rule_set_arn:rule_set_arn ->
+  rule_set_id:rule_set_id ->
+  unit ->
+  get_rule_set_response
+
+val make_get_rule_set_request : rule_set_id:rule_set_id -> unit -> get_rule_set_request
+val make_create_rule_set_response : rule_set_id:rule_set_id -> unit -> create_rule_set_response
+
+val make_create_rule_set_request :
+  ?tags:tag_list ->
+  ?client_token:idempotency_token ->
+  rules:rules ->
+  rule_set_name:rule_set_name ->
+  unit ->
+  create_rule_set_request
+
 val make_envelope :
   ?to_:string_list ->
   ?from_:Smaws_Lib.Smithy_api.Types.string_ ->
@@ -374,6 +447,43 @@ val make_relay :
   unit ->
   relay
 
+val make_list_relays_response :
+  ?next_token:pagination_token -> relays:relays -> unit -> list_relays_response
+
+val make_list_relays_request :
+  ?next_token:pagination_token ->
+  ?page_size:Smaws_Lib.Smithy_api.Types.integer ->
+  unit ->
+  list_relays_request
+
+val make_delete_relay_response : unit -> unit
+val make_delete_relay_request : relay_id:relay_id -> unit -> delete_relay_request
+
+val make_get_relay_response :
+  ?last_modified_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?created_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?authentication:relay_authentication ->
+  ?server_port:relay_server_port ->
+  ?server_name:relay_server_name ->
+  ?relay_name:relay_name ->
+  ?relay_arn:relay_arn ->
+  relay_id:relay_id ->
+  unit ->
+  get_relay_response
+
+val make_get_relay_request : relay_id:relay_id -> unit -> get_relay_request
+val make_create_relay_response : relay_id:relay_id -> unit -> create_relay_response
+
+val make_create_relay_request :
+  ?tags:tag_list ->
+  ?client_token:idempotency_token ->
+  authentication:relay_authentication ->
+  server_port:relay_server_port ->
+  server_name:relay_server_name ->
+  relay_name:relay_name ->
+  unit ->
+  create_relay_request
+
 val make_register_member_to_address_list_response : unit -> unit
 
 val make_register_member_to_address_list_request :
@@ -410,6 +520,251 @@ val make_message_body :
   ?text:Smaws_Lib.Smithy_api.Types.string_ ->
   unit ->
   message_body
+
+val make_ingress_point :
+  ?a_record:ingress_point_a_record ->
+  type_:ingress_point_type ->
+  status:ingress_point_status ->
+  ingress_point_id:ingress_point_id ->
+  ingress_point_name:ingress_point_name ->
+  unit ->
+  ingress_point
+
+val make_list_ingress_points_response :
+  ?next_token:pagination_token ->
+  ?ingress_points:ingress_points_list ->
+  unit ->
+  list_ingress_points_response
+
+val make_list_ingress_points_request :
+  ?next_token:pagination_token -> ?page_size:page_size -> unit -> list_ingress_points_request
+
+val make_delete_ingress_point_response : unit -> unit
+
+val make_delete_ingress_point_request :
+  ingress_point_id:ingress_point_id -> unit -> delete_ingress_point_request
+
+val make_ingress_point_password_configuration :
+  ?previous_smtp_password_expiry_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?previous_smtp_password_version:Smaws_Lib.Smithy_api.Types.string_ ->
+  ?smtp_password_version:Smaws_Lib.Smithy_api.Types.string_ ->
+  unit ->
+  ingress_point_password_configuration
+
+val make_ingress_point_auth_configuration :
+  ?tls_auth_configuration:tls_auth_configuration ->
+  ?secret_arn:secret_arn ->
+  ?ingress_point_password_configuration:ingress_point_password_configuration ->
+  unit ->
+  ingress_point_auth_configuration
+
+val make_get_ingress_point_response :
+  ?last_updated_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?created_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?tls_policy:tls_policy ->
+  ?network_configuration:network_configuration ->
+  ?ingress_point_auth_configuration:ingress_point_auth_configuration ->
+  ?traffic_policy_id:traffic_policy_id ->
+  ?rule_set_id:rule_set_id ->
+  ?a_record:ingress_point_a_record ->
+  ?type_:ingress_point_type ->
+  ?status:ingress_point_status ->
+  ?ingress_point_arn:ingress_point_arn ->
+  ingress_point_name:ingress_point_name ->
+  ingress_point_id:ingress_point_id ->
+  unit ->
+  get_ingress_point_response
+
+val make_get_ingress_point_request :
+  ?include_trust_store_contents:trust_store_response_option ->
+  ingress_point_id:ingress_point_id ->
+  unit ->
+  get_ingress_point_request
+
+val make_create_ingress_point_response :
+  ingress_point_id:ingress_point_id -> unit -> create_ingress_point_response
+
+val make_create_ingress_point_request :
+  ?tags:tag_list ->
+  ?tls_policy:tls_policy ->
+  ?network_configuration:network_configuration ->
+  ?ingress_point_configuration:ingress_point_configuration ->
+  ?client_token:idempotency_token ->
+  traffic_policy_id:traffic_policy_id ->
+  rule_set_id:rule_set_id ->
+  type_:ingress_point_type ->
+  ingress_point_name:ingress_point_name ->
+  unit ->
+  create_ingress_point_request
+
+val make_archive :
+  ?last_updated_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?archive_state:archive_state ->
+  ?archive_name:archive_name_string ->
+  archive_id:archive_id_string ->
+  unit ->
+  archive
+
+val make_list_archives_response :
+  ?next_token:pagination_token -> archives:archives_list -> unit -> list_archives_response
+
+val make_list_archives_request :
+  ?page_size:page_size -> ?next_token:pagination_token -> unit -> list_archives_request
+
+val make_delete_archive_response : unit -> unit
+val make_delete_archive_request : archive_id:archive_id_string -> unit -> delete_archive_request
+
+val make_get_archive_response :
+  ?kms_key_arn:kms_key_arn ->
+  ?last_updated_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?created_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
+  retention:archive_retention ->
+  archive_state:archive_state ->
+  archive_arn:archive_arn ->
+  archive_name:archive_name_string ->
+  archive_id:archive_id_string ->
+  unit ->
+  get_archive_response
+
+val make_get_archive_request : archive_id:archive_id_string -> unit -> get_archive_request
+val make_create_archive_response : archive_id:archive_id_string -> unit -> create_archive_response
+
+val make_create_archive_request :
+  ?tags:tag_list ->
+  ?kms_key_arn:kms_key_arn ->
+  ?retention:archive_retention ->
+  ?client_token:idempotency_token ->
+  archive_name:archive_name_string ->
+  unit ->
+  create_archive_request
+
+val make_address_list :
+  last_updated_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
+  created_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
+  address_list_name:address_list_name ->
+  address_list_arn:address_list_arn ->
+  address_list_id:address_list_id ->
+  unit ->
+  address_list
+
+val make_list_address_lists_response :
+  ?next_token:pagination_token -> address_lists:address_lists -> unit -> list_address_lists_response
+
+val make_list_address_lists_request :
+  ?page_size:page_size -> ?next_token:pagination_token -> unit -> list_address_lists_request
+
+val make_delete_address_list_response : unit -> unit
+
+val make_delete_address_list_request :
+  address_list_id:address_list_id -> unit -> delete_address_list_request
+
+val make_get_address_list_response :
+  last_updated_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
+  created_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
+  address_list_name:address_list_name ->
+  address_list_arn:address_list_arn ->
+  address_list_id:address_list_id ->
+  unit ->
+  get_address_list_response
+
+val make_get_address_list_request :
+  address_list_id:address_list_id -> unit -> get_address_list_request
+
+val make_create_address_list_response :
+  address_list_id:address_list_id -> unit -> create_address_list_response
+
+val make_create_address_list_request :
+  ?tags:tag_list ->
+  ?client_token:idempotency_token ->
+  address_list_name:address_list_name ->
+  unit ->
+  create_address_list_request
+
+val make_addon_subscription :
+  ?created_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?addon_subscription_arn:addon_subscription_arn ->
+  ?addon_name:addon_name ->
+  ?addon_subscription_id:addon_subscription_id ->
+  unit ->
+  addon_subscription
+
+val make_list_addon_subscriptions_response :
+  ?next_token:pagination_token ->
+  ?addon_subscriptions:addon_subscriptions ->
+  unit ->
+  list_addon_subscriptions_response
+
+val make_list_addon_subscriptions_request :
+  ?page_size:page_size -> ?next_token:pagination_token -> unit -> list_addon_subscriptions_request
+
+val make_delete_addon_subscription_response : unit -> unit
+
+val make_delete_addon_subscription_request :
+  addon_subscription_id:addon_subscription_id -> unit -> delete_addon_subscription_request
+
+val make_get_addon_subscription_response :
+  ?created_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?addon_subscription_arn:addon_subscription_arn ->
+  ?addon_name:addon_name ->
+  unit ->
+  get_addon_subscription_response
+
+val make_get_addon_subscription_request :
+  addon_subscription_id:addon_subscription_id -> unit -> get_addon_subscription_request
+
+val make_create_addon_subscription_response :
+  addon_subscription_id:addon_subscription_id -> unit -> create_addon_subscription_response
+
+val make_create_addon_subscription_request :
+  ?tags:tag_list ->
+  ?client_token:idempotency_token ->
+  addon_name:addon_name ->
+  unit ->
+  create_addon_subscription_request
+
+val make_addon_instance :
+  ?created_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?addon_instance_arn:addon_instance_arn ->
+  ?addon_name:addon_name ->
+  ?addon_subscription_id:addon_subscription_id ->
+  ?addon_instance_id:addon_instance_id ->
+  unit ->
+  addon_instance
+
+val make_list_addon_instances_response :
+  ?next_token:pagination_token ->
+  ?addon_instances:addon_instances ->
+  unit ->
+  list_addon_instances_response
+
+val make_list_addon_instances_request :
+  ?page_size:page_size -> ?next_token:pagination_token -> unit -> list_addon_instances_request
+
+val make_delete_addon_instance_response : unit -> unit
+
+val make_delete_addon_instance_request :
+  addon_instance_id:addon_instance_id -> unit -> delete_addon_instance_request
+
+val make_get_addon_instance_response :
+  ?created_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
+  ?addon_instance_arn:addon_instance_arn ->
+  ?addon_name:addon_name ->
+  ?addon_subscription_id:addon_subscription_id ->
+  unit ->
+  get_addon_instance_response
+
+val make_get_addon_instance_request :
+  addon_instance_id:addon_instance_id -> unit -> get_addon_instance_request
+
+val make_create_addon_instance_response :
+  addon_instance_id:addon_instance_id -> unit -> create_addon_instance_response
+
+val make_create_addon_instance_request :
+  ?tags:tag_list ->
+  ?client_token:idempotency_token ->
+  addon_subscription_id:addon_subscription_id ->
+  unit ->
+  create_addon_instance_request
 
 val make_list_tags_for_resource_response : tags:tag_list -> unit -> list_tags_for_resource_response
 
@@ -592,357 +947,3 @@ val make_create_address_list_import_job_request :
   address_list_id:address_list_id ->
   unit ->
   create_address_list_import_job_request
-
-val make_list_traffic_policies_response :
-  ?next_token:pagination_token ->
-  ?traffic_policies:traffic_policy_list ->
-  unit ->
-  list_traffic_policies_response
-
-val make_list_traffic_policies_request :
-  ?next_token:pagination_token -> ?page_size:page_size -> unit -> list_traffic_policies_request
-
-val make_list_rule_sets_response :
-  ?next_token:pagination_token -> rule_sets:rule_sets -> unit -> list_rule_sets_response
-
-val make_list_rule_sets_request :
-  ?page_size:page_size -> ?next_token:pagination_token -> unit -> list_rule_sets_request
-
-val make_list_relays_response :
-  ?next_token:pagination_token -> relays:relays -> unit -> list_relays_response
-
-val make_list_relays_request :
-  ?next_token:pagination_token ->
-  ?page_size:Smaws_Lib.Smithy_api.Types.integer ->
-  unit ->
-  list_relays_request
-
-val make_ingress_point :
-  ?a_record:ingress_point_a_record ->
-  type_:ingress_point_type ->
-  status:ingress_point_status ->
-  ingress_point_id:ingress_point_id ->
-  ingress_point_name:ingress_point_name ->
-  unit ->
-  ingress_point
-
-val make_list_ingress_points_response :
-  ?next_token:pagination_token ->
-  ?ingress_points:ingress_points_list ->
-  unit ->
-  list_ingress_points_response
-
-val make_list_ingress_points_request :
-  ?next_token:pagination_token -> ?page_size:page_size -> unit -> list_ingress_points_request
-
-val make_archive :
-  ?last_updated_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?archive_state:archive_state ->
-  ?archive_name:archive_name_string ->
-  archive_id:archive_id_string ->
-  unit ->
-  archive
-
-val make_list_archives_response :
-  ?next_token:pagination_token -> archives:archives_list -> unit -> list_archives_response
-
-val make_list_archives_request :
-  ?page_size:page_size -> ?next_token:pagination_token -> unit -> list_archives_request
-
-val make_address_list :
-  last_updated_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
-  created_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
-  address_list_name:address_list_name ->
-  address_list_arn:address_list_arn ->
-  address_list_id:address_list_id ->
-  unit ->
-  address_list
-
-val make_list_address_lists_response :
-  ?next_token:pagination_token -> address_lists:address_lists -> unit -> list_address_lists_response
-
-val make_list_address_lists_request :
-  ?page_size:page_size -> ?next_token:pagination_token -> unit -> list_address_lists_request
-
-val make_addon_subscription :
-  ?created_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?addon_subscription_arn:addon_subscription_arn ->
-  ?addon_name:addon_name ->
-  ?addon_subscription_id:addon_subscription_id ->
-  unit ->
-  addon_subscription
-
-val make_list_addon_subscriptions_response :
-  ?next_token:pagination_token ->
-  ?addon_subscriptions:addon_subscriptions ->
-  unit ->
-  list_addon_subscriptions_response
-
-val make_list_addon_subscriptions_request :
-  ?page_size:page_size -> ?next_token:pagination_token -> unit -> list_addon_subscriptions_request
-
-val make_addon_instance :
-  ?created_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?addon_instance_arn:addon_instance_arn ->
-  ?addon_name:addon_name ->
-  ?addon_subscription_id:addon_subscription_id ->
-  ?addon_instance_id:addon_instance_id ->
-  unit ->
-  addon_instance
-
-val make_list_addon_instances_response :
-  ?next_token:pagination_token ->
-  ?addon_instances:addon_instances ->
-  unit ->
-  list_addon_instances_response
-
-val make_list_addon_instances_request :
-  ?page_size:page_size -> ?next_token:pagination_token -> unit -> list_addon_instances_request
-
-val make_ingress_point_password_configuration :
-  ?previous_smtp_password_expiry_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?previous_smtp_password_version:Smaws_Lib.Smithy_api.Types.string_ ->
-  ?smtp_password_version:Smaws_Lib.Smithy_api.Types.string_ ->
-  unit ->
-  ingress_point_password_configuration
-
-val make_ingress_point_auth_configuration :
-  ?tls_auth_configuration:tls_auth_configuration ->
-  ?secret_arn:secret_arn ->
-  ?ingress_point_password_configuration:ingress_point_password_configuration ->
-  unit ->
-  ingress_point_auth_configuration
-
-val make_get_traffic_policy_response :
-  ?last_updated_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?created_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?default_action:accept_action ->
-  ?max_message_size_bytes:max_message_size_bytes ->
-  ?policy_statements:policy_statement_list ->
-  ?traffic_policy_arn:traffic_policy_arn ->
-  traffic_policy_id:traffic_policy_id ->
-  traffic_policy_name:traffic_policy_name ->
-  unit ->
-  get_traffic_policy_response
-
-val make_get_traffic_policy_request :
-  traffic_policy_id:traffic_policy_id -> unit -> get_traffic_policy_request
-
-val make_get_rule_set_response :
-  rules:rules ->
-  last_modification_date:Smaws_Lib.Smithy_api.Types.timestamp ->
-  created_date:Smaws_Lib.Smithy_api.Types.timestamp ->
-  rule_set_name:rule_set_name ->
-  rule_set_arn:rule_set_arn ->
-  rule_set_id:rule_set_id ->
-  unit ->
-  get_rule_set_response
-
-val make_get_rule_set_request : rule_set_id:rule_set_id -> unit -> get_rule_set_request
-
-val make_get_relay_response :
-  ?last_modified_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?created_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?authentication:relay_authentication ->
-  ?server_port:relay_server_port ->
-  ?server_name:relay_server_name ->
-  ?relay_name:relay_name ->
-  ?relay_arn:relay_arn ->
-  relay_id:relay_id ->
-  unit ->
-  get_relay_response
-
-val make_get_relay_request : relay_id:relay_id -> unit -> get_relay_request
-
-val make_get_ingress_point_response :
-  ?last_updated_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?created_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?tls_policy:tls_policy ->
-  ?network_configuration:network_configuration ->
-  ?ingress_point_auth_configuration:ingress_point_auth_configuration ->
-  ?traffic_policy_id:traffic_policy_id ->
-  ?rule_set_id:rule_set_id ->
-  ?a_record:ingress_point_a_record ->
-  ?type_:ingress_point_type ->
-  ?status:ingress_point_status ->
-  ?ingress_point_arn:ingress_point_arn ->
-  ingress_point_name:ingress_point_name ->
-  ingress_point_id:ingress_point_id ->
-  unit ->
-  get_ingress_point_response
-
-val make_get_ingress_point_request :
-  ?include_trust_store_contents:trust_store_response_option ->
-  ingress_point_id:ingress_point_id ->
-  unit ->
-  get_ingress_point_request
-
-val make_get_archive_response :
-  ?kms_key_arn:kms_key_arn ->
-  ?last_updated_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?created_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
-  retention:archive_retention ->
-  archive_state:archive_state ->
-  archive_arn:archive_arn ->
-  archive_name:archive_name_string ->
-  archive_id:archive_id_string ->
-  unit ->
-  get_archive_response
-
-val make_get_archive_request : archive_id:archive_id_string -> unit -> get_archive_request
-
-val make_get_address_list_response :
-  last_updated_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
-  created_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
-  address_list_name:address_list_name ->
-  address_list_arn:address_list_arn ->
-  address_list_id:address_list_id ->
-  unit ->
-  get_address_list_response
-
-val make_get_address_list_request :
-  address_list_id:address_list_id -> unit -> get_address_list_request
-
-val make_get_addon_subscription_response :
-  ?created_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?addon_subscription_arn:addon_subscription_arn ->
-  ?addon_name:addon_name ->
-  unit ->
-  get_addon_subscription_response
-
-val make_get_addon_subscription_request :
-  addon_subscription_id:addon_subscription_id -> unit -> get_addon_subscription_request
-
-val make_get_addon_instance_response :
-  ?created_timestamp:Smaws_Lib.Smithy_api.Types.timestamp ->
-  ?addon_instance_arn:addon_instance_arn ->
-  ?addon_name:addon_name ->
-  ?addon_subscription_id:addon_subscription_id ->
-  unit ->
-  get_addon_instance_response
-
-val make_get_addon_instance_request :
-  addon_instance_id:addon_instance_id -> unit -> get_addon_instance_request
-
-val make_delete_traffic_policy_response : unit -> unit
-
-val make_delete_traffic_policy_request :
-  traffic_policy_id:traffic_policy_id -> unit -> delete_traffic_policy_request
-
-val make_delete_rule_set_response : unit -> unit
-val make_delete_rule_set_request : rule_set_id:rule_set_id -> unit -> delete_rule_set_request
-val make_delete_relay_response : unit -> unit
-val make_delete_relay_request : relay_id:relay_id -> unit -> delete_relay_request
-val make_delete_ingress_point_response : unit -> unit
-
-val make_delete_ingress_point_request :
-  ingress_point_id:ingress_point_id -> unit -> delete_ingress_point_request
-
-val make_delete_archive_response : unit -> unit
-val make_delete_archive_request : archive_id:archive_id_string -> unit -> delete_archive_request
-val make_delete_address_list_response : unit -> unit
-
-val make_delete_address_list_request :
-  address_list_id:address_list_id -> unit -> delete_address_list_request
-
-val make_delete_addon_subscription_response : unit -> unit
-
-val make_delete_addon_subscription_request :
-  addon_subscription_id:addon_subscription_id -> unit -> delete_addon_subscription_request
-
-val make_delete_addon_instance_response : unit -> unit
-
-val make_delete_addon_instance_request :
-  addon_instance_id:addon_instance_id -> unit -> delete_addon_instance_request
-
-val make_create_traffic_policy_response :
-  traffic_policy_id:traffic_policy_id -> unit -> create_traffic_policy_response
-
-val make_create_traffic_policy_request :
-  ?tags:tag_list ->
-  ?max_message_size_bytes:max_message_size_bytes ->
-  ?client_token:idempotency_token ->
-  default_action:accept_action ->
-  policy_statements:policy_statement_list ->
-  traffic_policy_name:traffic_policy_name ->
-  unit ->
-  create_traffic_policy_request
-
-val make_create_rule_set_response : rule_set_id:rule_set_id -> unit -> create_rule_set_response
-
-val make_create_rule_set_request :
-  ?tags:tag_list ->
-  ?client_token:idempotency_token ->
-  rules:rules ->
-  rule_set_name:rule_set_name ->
-  unit ->
-  create_rule_set_request
-
-val make_create_relay_response : relay_id:relay_id -> unit -> create_relay_response
-
-val make_create_relay_request :
-  ?tags:tag_list ->
-  ?client_token:idempotency_token ->
-  authentication:relay_authentication ->
-  server_port:relay_server_port ->
-  server_name:relay_server_name ->
-  relay_name:relay_name ->
-  unit ->
-  create_relay_request
-
-val make_create_ingress_point_response :
-  ingress_point_id:ingress_point_id -> unit -> create_ingress_point_response
-
-val make_create_ingress_point_request :
-  ?tags:tag_list ->
-  ?tls_policy:tls_policy ->
-  ?network_configuration:network_configuration ->
-  ?ingress_point_configuration:ingress_point_configuration ->
-  ?client_token:idempotency_token ->
-  traffic_policy_id:traffic_policy_id ->
-  rule_set_id:rule_set_id ->
-  type_:ingress_point_type ->
-  ingress_point_name:ingress_point_name ->
-  unit ->
-  create_ingress_point_request
-
-val make_create_archive_response : archive_id:archive_id_string -> unit -> create_archive_response
-
-val make_create_archive_request :
-  ?tags:tag_list ->
-  ?kms_key_arn:kms_key_arn ->
-  ?retention:archive_retention ->
-  ?client_token:idempotency_token ->
-  archive_name:archive_name_string ->
-  unit ->
-  create_archive_request
-
-val make_create_address_list_response :
-  address_list_id:address_list_id -> unit -> create_address_list_response
-
-val make_create_address_list_request :
-  ?tags:tag_list ->
-  ?client_token:idempotency_token ->
-  address_list_name:address_list_name ->
-  unit ->
-  create_address_list_request
-
-val make_create_addon_subscription_response :
-  addon_subscription_id:addon_subscription_id -> unit -> create_addon_subscription_response
-
-val make_create_addon_subscription_request :
-  ?tags:tag_list ->
-  ?client_token:idempotency_token ->
-  addon_name:addon_name ->
-  unit ->
-  create_addon_subscription_request
-
-val make_create_addon_instance_response :
-  addon_instance_id:addon_instance_id -> unit -> create_addon_instance_response
-
-val make_create_addon_instance_request :
-  ?tags:tag_list ->
-  ?client_token:idempotency_token ->
-  addon_subscription_id:addon_subscription_id ->
-  unit ->
-  create_addon_instance_request

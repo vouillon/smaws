@@ -6,6 +6,64 @@ let watchlist_id_to_yojson = string_to_yojson
 let watchlist_name_to_yojson = string_to_yojson
 let watchlist_description_to_yojson = string_to_yojson
 let score_to_yojson = int_to_yojson
+let domain_name_to_yojson = string_to_yojson
+let description_to_yojson = string_to_yojson
+let kms_key_id_to_yojson = string_to_yojson
+
+let server_side_encryption_configuration_to_yojson (x : server_side_encryption_configuration) =
+  assoc_to_yojson [ ("KmsKeyId", Some (kms_key_id_to_yojson x.kms_key_id)) ]
+
+let max_results_for_list_domain_fe_to_yojson = int_to_yojson
+let next_token_to_yojson = string_to_yojson
+
+let list_domains_request_to_yojson (x : list_domains_request) =
+  assoc_to_yojson
+    [
+      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
+      ("MaxResults", option_to_yojson max_results_for_list_domain_fe_to_yojson x.max_results);
+    ]
+
+let delete_domain_request_to_yojson (x : delete_domain_request) =
+  assoc_to_yojson [ ("DomainId", Some (domain_id_to_yojson x.domain_id)) ]
+
+let update_domain_request_to_yojson (x : update_domain_request) =
+  assoc_to_yojson
+    [
+      ( "ServerSideEncryptionConfiguration",
+        Some (server_side_encryption_configuration_to_yojson x.server_side_encryption_configuration)
+      );
+      ("Description", option_to_yojson description_to_yojson x.description);
+      ("Name", Some (domain_name_to_yojson x.name));
+      ("DomainId", Some (domain_id_to_yojson x.domain_id));
+    ]
+
+let describe_domain_request_to_yojson (x : describe_domain_request) =
+  assoc_to_yojson [ ("DomainId", Some (domain_id_to_yojson x.domain_id)) ]
+
+let client_token_string_to_yojson = string_to_yojson
+let tag_key_to_yojson = string_to_yojson
+let tag_value_to_yojson = string_to_yojson
+
+let tag_to_yojson (x : tag) =
+  assoc_to_yojson
+    [ ("Value", Some (tag_value_to_yojson x.value)); ("Key", Some (tag_key_to_yojson x.key)) ]
+
+let tag_list_to_yojson tree = list_to_yojson tag_to_yojson tree
+
+let create_domain_request_to_yojson (x : create_domain_request) =
+  assoc_to_yojson
+    [
+      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
+      ( "ClientToken",
+        Some
+          (client_token_string_to_yojson
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
+      ( "ServerSideEncryptionConfiguration",
+        Some (server_side_encryption_configuration_to_yojson x.server_side_encryption_configuration)
+      );
+      ("Description", option_to_yojson description_to_yojson x.description);
+      ("Name", Some (domain_name_to_yojson x.name));
+    ]
 
 let update_watchlist_request_to_yojson (x : update_watchlist_request) =
   assoc_to_yojson
@@ -17,7 +75,6 @@ let update_watchlist_request_to_yojson (x : update_watchlist_request) =
     ]
 
 let amazon_resource_name_to_yojson = string_to_yojson
-let tag_key_to_yojson = string_to_yojson
 let tag_key_list_to_yojson tree = list_to_yojson tag_key_to_yojson tree
 
 let untag_resource_request_to_yojson (x : untag_resource_request) =
@@ -26,14 +83,6 @@ let untag_resource_request_to_yojson (x : untag_resource_request) =
       ("TagKeys", Some (tag_key_list_to_yojson x.tag_keys));
       ("ResourceArn", Some (amazon_resource_name_to_yojson x.resource_arn));
     ]
-
-let tag_value_to_yojson = string_to_yojson
-
-let tag_to_yojson (x : tag) =
-  assoc_to_yojson
-    [ ("Value", Some (tag_value_to_yojson x.value)); ("Key", Some (tag_key_to_yojson x.key)) ]
-
-let tag_list_to_yojson tree = list_to_yojson tag_to_yojson tree
 
 let tag_resource_request_to_yojson (x : tag_resource_request) =
   assoc_to_yojson
@@ -93,16 +142,12 @@ let s3_uri_to_yojson = string_to_yojson
 let input_data_config_to_yojson (x : input_data_config) =
   assoc_to_yojson [ ("S3Uri", Some (s3_uri_to_yojson x.s3_uri)) ]
 
-let kms_key_id_to_yojson = string_to_yojson
-
 let output_data_config_to_yojson (x : output_data_config) =
   assoc_to_yojson
     [
       ("KmsKeyId", option_to_yojson kms_key_id_to_yojson x.kms_key_id);
       ("S3Uri", Some (s3_uri_to_yojson x.s3_uri));
     ]
-
-let client_token_string_to_yojson = string_to_yojson
 
 let start_speaker_enrollment_job_request_to_yojson (x : start_speaker_enrollment_job_request) =
   assoc_to_yojson
@@ -116,7 +161,7 @@ let start_speaker_enrollment_job_request_to_yojson (x : start_speaker_enrollment
       ( "ClientToken",
         Some
           (client_token_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]
 
 let fraudster_registration_job_status_to_yojson (x : fraudster_registration_job_status) =
@@ -159,7 +204,7 @@ let start_fraudster_registration_job_request_to_yojson
       ( "ClientToken",
         Some
           (client_token_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]
 
 let speaker_id_to_yojson = string_to_yojson
@@ -172,7 +217,6 @@ let opt_out_speaker_request_to_yojson (x : opt_out_speaker_request) =
     ]
 
 let max_results_for_list_to_yojson = int_to_yojson
-let next_token_to_yojson = string_to_yojson
 
 let list_watchlists_request_to_yojson (x : list_watchlists_request) =
   assoc_to_yojson
@@ -304,7 +348,7 @@ let create_watchlist_request_to_yojson (x : create_watchlist_request) =
       ( "ClientToken",
         Some
           (client_token_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Description", option_to_yojson watchlist_description_to_yojson x.description);
       ("Name", Some (watchlist_name_to_yojson x.name));
       ("DomainId", Some (domain_id_to_yojson x.domain_id));
@@ -316,51 +360,4 @@ let associate_fraudster_request_to_yojson (x : associate_fraudster_request) =
       ("FraudsterId", Some (fraudster_id_to_yojson x.fraudster_id));
       ("WatchlistId", Some (watchlist_id_to_yojson x.watchlist_id));
       ("DomainId", Some (domain_id_to_yojson x.domain_id));
-    ]
-
-let domain_name_to_yojson = string_to_yojson
-let description_to_yojson = string_to_yojson
-
-let server_side_encryption_configuration_to_yojson (x : server_side_encryption_configuration) =
-  assoc_to_yojson [ ("KmsKeyId", Some (kms_key_id_to_yojson x.kms_key_id)) ]
-
-let update_domain_request_to_yojson (x : update_domain_request) =
-  assoc_to_yojson
-    [
-      ( "ServerSideEncryptionConfiguration",
-        Some (server_side_encryption_configuration_to_yojson x.server_side_encryption_configuration)
-      );
-      ("Description", option_to_yojson description_to_yojson x.description);
-      ("Name", Some (domain_name_to_yojson x.name));
-      ("DomainId", Some (domain_id_to_yojson x.domain_id));
-    ]
-
-let max_results_for_list_domain_fe_to_yojson = int_to_yojson
-
-let list_domains_request_to_yojson (x : list_domains_request) =
-  assoc_to_yojson
-    [
-      ("NextToken", option_to_yojson next_token_to_yojson x.next_token);
-      ("MaxResults", option_to_yojson max_results_for_list_domain_fe_to_yojson x.max_results);
-    ]
-
-let describe_domain_request_to_yojson (x : describe_domain_request) =
-  assoc_to_yojson [ ("DomainId", Some (domain_id_to_yojson x.domain_id)) ]
-
-let delete_domain_request_to_yojson (x : delete_domain_request) =
-  assoc_to_yojson [ ("DomainId", Some (domain_id_to_yojson x.domain_id)) ]
-
-let create_domain_request_to_yojson (x : create_domain_request) =
-  assoc_to_yojson
-    [
-      ("Tags", option_to_yojson tag_list_to_yojson x.tags);
-      ( "ClientToken",
-        Some
-          (client_token_string_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
-      ( "ServerSideEncryptionConfiguration",
-        Some (server_side_encryption_configuration_to_yojson x.server_side_encryption_configuration)
-      );
-      ("Description", option_to_yojson description_to_yojson x.description);
-      ("Name", Some (domain_name_to_yojson x.name));
     ]

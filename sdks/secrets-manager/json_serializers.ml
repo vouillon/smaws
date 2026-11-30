@@ -44,7 +44,8 @@ let update_secret_request_to_yojson (x : update_secret_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_type_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("SecretId", Some (secret_id_type_to_yojson x.secret_id));
     ]
 
@@ -125,7 +126,8 @@ let rotate_secret_request_to_yojson (x : rotate_secret_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_type_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("SecretId", Some (secret_id_type_to_yojson x.secret_id));
     ]
 
@@ -178,7 +180,8 @@ let put_secret_value_request_to_yojson (x : put_secret_value_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_type_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("SecretId", Some (secret_id_type_to_yojson x.secret_id));
     ]
 
@@ -318,7 +321,8 @@ let create_secret_request_to_yojson (x : create_secret_request) =
       ( "ClientRequestToken",
         Some
           (client_request_token_type_to_yojson
-             (Option.value x.client_request_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_request_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ()))
+      );
       ("Name", Some (name_type_to_yojson x.name));
     ]
 

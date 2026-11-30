@@ -35,6 +35,17 @@ let make_virtual_machine ?last_backup_date:(last_backup_date_ : time option)
    }
     : virtual_machine)
 
+let make_list_virtual_machines_output ?next_token:(next_token_ : next_token option)
+    ?virtual_machines:(virtual_machines_ : virtual_machines option) () =
+  ({ next_token = next_token_; virtual_machines = virtual_machines_ }
+    : list_virtual_machines_output)
+
+let make_list_virtual_machines_input ?next_token:(next_token_ : next_token option)
+    ?max_results:(max_results_ : max_results option)
+    ?hypervisor_arn:(hypervisor_arn_ : server_arn option) () =
+  ({ next_token = next_token_; max_results = max_results_; hypervisor_arn = hypervisor_arn_ }
+    : list_virtual_machines_input)
+
 let make_virtual_machine_details ?vmware_tags:(vmware_tags_ : vmware_tags option)
     ?last_backup_date:(last_backup_date_ : time option)
     ?resource_arn:(resource_arn_ : resource_arn option) ?path:(path_ : path option)
@@ -50,6 +61,13 @@ let make_virtual_machine_details ?vmware_tags:(vmware_tags_ : vmware_tags option
      host_name = host_name_;
    }
     : virtual_machine_details)
+
+let make_get_virtual_machine_output
+    ?virtual_machine:(virtual_machine_ : virtual_machine_details option) () =
+  ({ virtual_machine = virtual_machine_ } : get_virtual_machine_output)
+
+let make_get_virtual_machine_input ~resource_arn:(resource_arn_ : resource_arn) () =
+  ({ resource_arn = resource_arn_ } : get_virtual_machine_input)
 
 let make_update_hypervisor_output ?hypervisor_arn:(hypervisor_arn_ : server_arn option) () =
   ({ hypervisor_arn = hypervisor_arn_ } : update_hypervisor_output)
@@ -186,17 +204,6 @@ let make_maintenance_start_time ?day_of_week:(day_of_week_ : day_of_week option)
    }
     : maintenance_start_time)
 
-let make_list_virtual_machines_output ?next_token:(next_token_ : next_token option)
-    ?virtual_machines:(virtual_machines_ : virtual_machines option) () =
-  ({ next_token = next_token_; virtual_machines = virtual_machines_ }
-    : list_virtual_machines_output)
-
-let make_list_virtual_machines_input ?next_token:(next_token_ : next_token option)
-    ?max_results:(max_results_ : max_results option)
-    ?hypervisor_arn:(hypervisor_arn_ : server_arn option) () =
-  ({ next_token = next_token_; max_results = max_results_; hypervisor_arn = hypervisor_arn_ }
-    : list_virtual_machines_input)
-
 let make_list_tags_for_resource_output ?tags:(tags_ : tags option)
     ?resource_arn:(resource_arn_ : resource_arn option) () =
   ({ tags = tags_; resource_arn = resource_arn_ } : list_tags_for_resource_output)
@@ -263,6 +270,25 @@ let make_import_hypervisor_configuration_input ?tags:(tags_ : tags option)
    }
     : import_hypervisor_configuration_input)
 
+let make_get_hypervisor_property_mappings_output ?iam_role_arn:(iam_role_arn_ : iam_role_arn option)
+    ?vmware_to_aws_tag_mappings:(vmware_to_aws_tag_mappings_ : vmware_to_aws_tag_mappings option)
+    ?hypervisor_arn:(hypervisor_arn_ : server_arn option) () =
+  ({
+     iam_role_arn = iam_role_arn_;
+     vmware_to_aws_tag_mappings = vmware_to_aws_tag_mappings_;
+     hypervisor_arn = hypervisor_arn_;
+   }
+    : get_hypervisor_property_mappings_output)
+
+let make_get_hypervisor_property_mappings_input ~hypervisor_arn:(hypervisor_arn_ : server_arn) () =
+  ({ hypervisor_arn = hypervisor_arn_ } : get_hypervisor_property_mappings_input)
+
+let make_delete_hypervisor_output ?hypervisor_arn:(hypervisor_arn_ : server_arn option) () =
+  ({ hypervisor_arn = hypervisor_arn_ } : delete_hypervisor_output)
+
+let make_delete_hypervisor_input ~hypervisor_arn:(hypervisor_arn_ : server_arn) () =
+  ({ hypervisor_arn = hypervisor_arn_ } : delete_hypervisor_input)
+
 let make_hypervisor_details
     ?latest_metadata_sync_status:(latest_metadata_sync_status_ : sync_metadata_status option)
     ?latest_metadata_sync_status_message:(latest_metadata_sync_status_message_ : string_ option)
@@ -282,26 +308,6 @@ let make_hypervisor_details
      host = host_;
    }
     : hypervisor_details)
-
-let make_get_virtual_machine_output
-    ?virtual_machine:(virtual_machine_ : virtual_machine_details option) () =
-  ({ virtual_machine = virtual_machine_ } : get_virtual_machine_output)
-
-let make_get_virtual_machine_input ~resource_arn:(resource_arn_ : resource_arn) () =
-  ({ resource_arn = resource_arn_ } : get_virtual_machine_input)
-
-let make_get_hypervisor_property_mappings_output ?iam_role_arn:(iam_role_arn_ : iam_role_arn option)
-    ?vmware_to_aws_tag_mappings:(vmware_to_aws_tag_mappings_ : vmware_to_aws_tag_mappings option)
-    ?hypervisor_arn:(hypervisor_arn_ : server_arn option) () =
-  ({
-     iam_role_arn = iam_role_arn_;
-     vmware_to_aws_tag_mappings = vmware_to_aws_tag_mappings_;
-     hypervisor_arn = hypervisor_arn_;
-   }
-    : get_hypervisor_property_mappings_output)
-
-let make_get_hypervisor_property_mappings_input ~hypervisor_arn:(hypervisor_arn_ : server_arn) () =
-  ({ hypervisor_arn = hypervisor_arn_ } : get_hypervisor_property_mappings_input)
 
 let make_get_hypervisor_output ?hypervisor:(hypervisor_ : hypervisor_details option) () =
   ({ hypervisor = hypervisor_ } : get_hypervisor_output)
@@ -356,11 +362,12 @@ let make_disassociate_gateway_from_server_output ?gateway_arn:(gateway_arn_ : ga
 let make_disassociate_gateway_from_server_input ~gateway_arn:(gateway_arn_ : gateway_arn) () =
   ({ gateway_arn = gateway_arn_ } : disassociate_gateway_from_server_input)
 
-let make_delete_hypervisor_output ?hypervisor_arn:(hypervisor_arn_ : server_arn option) () =
-  ({ hypervisor_arn = hypervisor_arn_ } : delete_hypervisor_output)
+let make_associate_gateway_to_server_output ?gateway_arn:(gateway_arn_ : gateway_arn option) () =
+  ({ gateway_arn = gateway_arn_ } : associate_gateway_to_server_output)
 
-let make_delete_hypervisor_input ~hypervisor_arn:(hypervisor_arn_ : server_arn) () =
-  ({ hypervisor_arn = hypervisor_arn_ } : delete_hypervisor_input)
+let make_associate_gateway_to_server_input ~server_arn:(server_arn_ : server_arn)
+    ~gateway_arn:(gateway_arn_ : gateway_arn) () =
+  ({ server_arn = server_arn_; gateway_arn = gateway_arn_ } : associate_gateway_to_server_input)
 
 let make_delete_gateway_output ?gateway_arn:(gateway_arn_ : gateway_arn option) () =
   ({ gateway_arn = gateway_arn_ } : delete_gateway_output)
@@ -382,10 +389,3 @@ let make_create_gateway_input ?tags:(tags_ : tags option)
      activation_key = activation_key_;
    }
     : create_gateway_input)
-
-let make_associate_gateway_to_server_output ?gateway_arn:(gateway_arn_ : gateway_arn option) () =
-  ({ gateway_arn = gateway_arn_ } : associate_gateway_to_server_output)
-
-let make_associate_gateway_to_server_input ~server_arn:(server_arn_ : server_arn)
-    ~gateway_arn:(gateway_arn_ : gateway_arn) () =
-  ({ server_arn = server_arn_; gateway_arn = gateway_arn_ } : associate_gateway_to_server_input)

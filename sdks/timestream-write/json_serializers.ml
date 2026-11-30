@@ -437,5 +437,5 @@ let create_batch_load_task_request_to_yojson (x : create_batch_load_task_request
       ( "ClientToken",
         Some
           (client_request_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]

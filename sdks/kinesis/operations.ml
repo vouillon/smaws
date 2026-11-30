@@ -1657,30 +1657,34 @@ end
 
 module Waiters = struct
   let rec jmespath_of_describe_stream_output (x : describe_stream_output) =
-    Smaws_Lib.Jmespath.Object
-      [ ("StreamDescription", jmespath_of_stream_description x.stream_description) ]
+    Smaws_Lib.Waiter.Convert.object_
+      [
+        Smaws_Lib.Waiter.Convert.required "StreamDescription"
+          (jmespath_of_stream_description x.stream_description);
+      ]
 
   and jmespath_of_stream_description (x : stream_description) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("KeyId", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.key_id);
-        ( "EncryptionType",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_encryption_type v)
-            x.encryption_type );
-        ("EnhancedMonitoring", jmespath_of_enhanced_monitoring_list x.enhanced_monitoring);
-        ( "StreamCreationTimestamp",
-          Smaws_Lib.Waiter.Convert.of_timestamp x.stream_creation_timestamp );
-        ("RetentionPeriodHours", Smaws_Lib.Waiter.Convert.of_int x.retention_period_hours);
-        ("HasMoreShards", Smaws_Lib.Jmespath.Bool x.has_more_shards);
-        ("Shards", jmespath_of_shard_list x.shards);
-        ( "StreamModeDetails",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_stream_mode_details v)
-            x.stream_mode_details );
-        ("StreamStatus", jmespath_of_stream_status x.stream_status);
-        ("StreamARN", Smaws_Lib.Jmespath.String x.stream_ar_n);
-        ("StreamName", Smaws_Lib.Jmespath.String x.stream_name);
+        Smaws_Lib.Waiter.Convert.optional "KeyId" (fun v -> Smaws_Lib.Jmespath.String v) x.key_id;
+        Smaws_Lib.Waiter.Convert.optional "EncryptionType"
+          (fun v -> jmespath_of_encryption_type v)
+          x.encryption_type;
+        Smaws_Lib.Waiter.Convert.required "EnhancedMonitoring"
+          (jmespath_of_enhanced_monitoring_list x.enhanced_monitoring);
+        Smaws_Lib.Waiter.Convert.required "StreamCreationTimestamp"
+          (Smaws_Lib.Waiter.Convert.of_timestamp x.stream_creation_timestamp);
+        Smaws_Lib.Waiter.Convert.required "RetentionPeriodHours"
+          (Smaws_Lib.Waiter.Convert.of_int x.retention_period_hours);
+        Smaws_Lib.Waiter.Convert.required "HasMoreShards"
+          (Smaws_Lib.Jmespath.Bool x.has_more_shards);
+        Smaws_Lib.Waiter.Convert.required "Shards" (jmespath_of_shard_list x.shards);
+        Smaws_Lib.Waiter.Convert.optional "StreamModeDetails"
+          (fun v -> jmespath_of_stream_mode_details v)
+          x.stream_mode_details;
+        Smaws_Lib.Waiter.Convert.required "StreamStatus" (jmespath_of_stream_status x.stream_status);
+        Smaws_Lib.Waiter.Convert.required "StreamARN" (Smaws_Lib.Jmespath.String x.stream_ar_n);
+        Smaws_Lib.Waiter.Convert.required "StreamName" (Smaws_Lib.Jmespath.String x.stream_name);
       ]
 
   and jmespath_of_encryption_type (x : encryption_type) =
@@ -1690,12 +1694,11 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_enhanced_metrics v) x)
 
   and jmespath_of_enhanced_metrics (x : enhanced_metrics) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "ShardLevelMetrics",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_metrics_name_list v)
-            x.shard_level_metrics );
+        Smaws_Lib.Waiter.Convert.optional "ShardLevelMetrics"
+          (fun v -> jmespath_of_metrics_name_list v)
+          x.shard_level_metrics;
       ]
 
   and jmespath_of_metrics_name_list (x : metrics_name_list) =
@@ -1718,40 +1721,43 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_shard v) x)
 
   and jmespath_of_shard (x : shard) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("SequenceNumberRange", jmespath_of_sequence_number_range x.sequence_number_range);
-        ("HashKeyRange", jmespath_of_hash_key_range x.hash_key_range);
-        ( "AdjacentParentShardId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.adjacent_parent_shard_id );
-        ( "ParentShardId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.parent_shard_id );
-        ("ShardId", Smaws_Lib.Jmespath.String x.shard_id);
+        Smaws_Lib.Waiter.Convert.required "SequenceNumberRange"
+          (jmespath_of_sequence_number_range x.sequence_number_range);
+        Smaws_Lib.Waiter.Convert.required "HashKeyRange"
+          (jmespath_of_hash_key_range x.hash_key_range);
+        Smaws_Lib.Waiter.Convert.optional "AdjacentParentShardId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.adjacent_parent_shard_id;
+        Smaws_Lib.Waiter.Convert.optional "ParentShardId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.parent_shard_id;
+        Smaws_Lib.Waiter.Convert.required "ShardId" (Smaws_Lib.Jmespath.String x.shard_id);
       ]
 
   and jmespath_of_sequence_number_range (x : sequence_number_range) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "EndingSequenceNumber",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.ending_sequence_number );
-        ("StartingSequenceNumber", Smaws_Lib.Jmespath.String x.starting_sequence_number);
+        Smaws_Lib.Waiter.Convert.optional "EndingSequenceNumber"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.ending_sequence_number;
+        Smaws_Lib.Waiter.Convert.required "StartingSequenceNumber"
+          (Smaws_Lib.Jmespath.String x.starting_sequence_number);
       ]
 
   and jmespath_of_hash_key_range (x : hash_key_range) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("EndingHashKey", Smaws_Lib.Jmespath.String x.ending_hash_key);
-        ("StartingHashKey", Smaws_Lib.Jmespath.String x.starting_hash_key);
+        Smaws_Lib.Waiter.Convert.required "EndingHashKey"
+          (Smaws_Lib.Jmespath.String x.ending_hash_key);
+        Smaws_Lib.Waiter.Convert.required "StartingHashKey"
+          (Smaws_Lib.Jmespath.String x.starting_hash_key);
       ]
 
   and jmespath_of_stream_mode_details (x : stream_mode_details) =
-    Smaws_Lib.Jmespath.Object [ ("StreamMode", jmespath_of_stream_mode x.stream_mode) ]
+    Smaws_Lib.Waiter.Convert.object_
+      [ Smaws_Lib.Waiter.Convert.required "StreamMode" (jmespath_of_stream_mode x.stream_mode) ]
 
   and jmespath_of_stream_mode (x : stream_mode) =
     Smaws_Lib.Jmespath.String

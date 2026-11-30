@@ -67,6 +67,96 @@ let throttling_exception_of_yojson tree path =
   ({ message = option_of_yojson (value_for_key string__of_yojson "Message") _list path }
     : throttling_exception)
 
+let internal_server_exception_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ message = option_of_yojson (value_for_key string__of_yojson "Message") _list path }
+    : internal_server_exception)
+
+let access_denied_exception_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ message = option_of_yojson (value_for_key string__of_yojson "Message") _list path }
+    : access_denied_exception)
+
+let arn_of_yojson = string_of_yojson
+let domain_name_of_yojson = string_of_yojson
+let description_of_yojson = string_of_yojson
+
+let domain_status_of_yojson (tree : t) path =
+  ((match tree with
+    | `String "ACTIVE" -> ACTIVE
+    | `String "PENDING" -> PENDING
+    | `String "SUSPENDED" -> SUSPENDED
+    | `String value -> Unknown_value value
+    | _ -> raise (deserialize_wrong_type_error path "DomainStatus")
+     : domain_status)
+    : domain_status)
+
+let kms_key_id_of_yojson = string_of_yojson
+
+let server_side_encryption_configuration_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ kms_key_id = value_for_key_or ~default:"" kms_key_id_of_yojson "KmsKeyId" _list path }
+    : server_side_encryption_configuration)
+
+let server_side_encryption_update_status_of_yojson (tree : t) path =
+  ((match tree with
+    | `String "IN_PROGRESS" -> IN_PROGRESS
+    | `String "COMPLETED" -> COMPLETED
+    | `String "FAILED" -> FAILED
+    | `String value -> Unknown_value value
+    | _ -> raise (deserialize_wrong_type_error path "ServerSideEncryptionUpdateStatus")
+     : server_side_encryption_update_status)
+    : server_side_encryption_update_status)
+
+let server_side_encryption_update_details_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     message = option_of_yojson (value_for_key string__of_yojson "Message") _list path;
+     update_status =
+       option_of_yojson
+         (value_for_key server_side_encryption_update_status_of_yojson "UpdateStatus")
+         _list path;
+     old_kms_key_id = option_of_yojson (value_for_key kms_key_id_of_yojson "OldKmsKeyId") _list path;
+   }
+    : server_side_encryption_update_details)
+
+let domain_summary_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     watchlist_details =
+       option_of_yojson (value_for_key watchlist_details_of_yojson "WatchlistDetails") _list path;
+     server_side_encryption_update_details =
+       option_of_yojson
+         (value_for_key server_side_encryption_update_details_of_yojson
+            "ServerSideEncryptionUpdateDetails")
+         _list path;
+     updated_at = option_of_yojson (value_for_key timestamp_of_yojson "UpdatedAt") _list path;
+     created_at = option_of_yojson (value_for_key timestamp_of_yojson "CreatedAt") _list path;
+     server_side_encryption_configuration =
+       option_of_yojson
+         (value_for_key server_side_encryption_configuration_of_yojson
+            "ServerSideEncryptionConfiguration")
+         _list path;
+     domain_status =
+       option_of_yojson (value_for_key domain_status_of_yojson "DomainStatus") _list path;
+     description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
+     name = option_of_yojson (value_for_key domain_name_of_yojson "Name") _list path;
+     arn = option_of_yojson (value_for_key arn_of_yojson "Arn") _list path;
+     domain_id = option_of_yojson (value_for_key domain_id_of_yojson "DomainId") _list path;
+   }
+    : domain_summary)
+
+let domain_summaries_of_yojson tree path = list_of_yojson domain_summary_of_yojson tree path
+
+let list_domains_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
+     domain_summaries =
+       option_of_yojson (value_for_key domain_summaries_of_yojson "DomainSummaries") _list path;
+   }
+    : list_domains_response)
+
 let resource_type_of_yojson (tree : t) path =
   ((match tree with
     | `String "BATCH_JOB" -> BATCH_JOB
@@ -89,11 +179,6 @@ let resource_not_found_exception_of_yojson tree path =
      message = option_of_yojson (value_for_key string__of_yojson "Message") _list path;
    }
     : resource_not_found_exception)
-
-let internal_server_exception_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ message = option_of_yojson (value_for_key string__of_yojson "Message") _list path }
-    : internal_server_exception)
 
 let conflict_type_of_yojson (tree : t) path =
   ((match tree with
@@ -122,26 +207,53 @@ let conflict_exception_of_yojson tree path =
    }
     : conflict_exception)
 
-let access_denied_exception_of_yojson tree path =
+let domain_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({
+     watchlist_details =
+       option_of_yojson (value_for_key watchlist_details_of_yojson "WatchlistDetails") _list path;
+     server_side_encryption_update_details =
+       option_of_yojson
+         (value_for_key server_side_encryption_update_details_of_yojson
+            "ServerSideEncryptionUpdateDetails")
+         _list path;
+     updated_at = option_of_yojson (value_for_key timestamp_of_yojson "UpdatedAt") _list path;
+     created_at = option_of_yojson (value_for_key timestamp_of_yojson "CreatedAt") _list path;
+     server_side_encryption_configuration =
+       option_of_yojson
+         (value_for_key server_side_encryption_configuration_of_yojson
+            "ServerSideEncryptionConfiguration")
+         _list path;
+     domain_status =
+       option_of_yojson (value_for_key domain_status_of_yojson "DomainStatus") _list path;
+     description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
+     name = option_of_yojson (value_for_key domain_name_of_yojson "Name") _list path;
+     arn = option_of_yojson (value_for_key arn_of_yojson "Arn") _list path;
+     domain_id = option_of_yojson (value_for_key domain_id_of_yojson "DomainId") _list path;
+   }
+    : domain)
+
+let update_domain_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ domain = option_of_yojson (value_for_key domain_of_yojson "Domain") _list path }
+    : update_domain_response)
+
+let describe_domain_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  ({ domain = option_of_yojson (value_for_key domain_of_yojson "Domain") _list path }
+    : describe_domain_response)
+
+let service_quota_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ message = option_of_yojson (value_for_key string__of_yojson "Message") _list path }
-    : access_denied_exception)
+    : service_quota_exceeded_exception)
 
-let update_watchlist_response_of_yojson tree path =
+let create_domain_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ watchlist = option_of_yojson (value_for_key watchlist_of_yojson "Watchlist") _list path }
-    : update_watchlist_response)
-
-let untag_resource_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
+  ({ domain = option_of_yojson (value_for_key domain_of_yojson "Domain") _list path }
+    : create_domain_response)
 
 let tag_key_of_yojson = string_of_yojson
-
-let tag_resource_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  (() : unit)
-
 let tag_value_of_yojson = string_of_yojson
 
 let tag_of_yojson tree path =
@@ -154,10 +266,18 @@ let tag_of_yojson tree path =
 
 let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 
-let service_quota_exceeded_exception_of_yojson tree path =
+let update_watchlist_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ message = option_of_yojson (value_for_key string__of_yojson "Message") _list path }
-    : service_quota_exceeded_exception)
+  ({ watchlist = option_of_yojson (value_for_key watchlist_of_yojson "Watchlist") _list path }
+    : update_watchlist_response)
+
+let untag_resource_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
+
+let tag_resource_response_of_yojson tree path =
+  let _list = assoc_of_yojson tree path in
+  (() : unit)
 
 let job_name_of_yojson = string_of_yojson
 let job_id_of_yojson = string_of_yojson
@@ -232,8 +352,6 @@ let input_data_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ s3_uri = value_for_key_or ~default:"" s3_uri_of_yojson "S3Uri" _list path }
     : input_data_config)
-
-let kms_key_id_of_yojson = string_of_yojson
 
 let output_data_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -756,122 +874,3 @@ let associate_fraudster_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({ fraudster = option_of_yojson (value_for_key fraudster_of_yojson "Fraudster") _list path }
     : associate_fraudster_response)
-
-let arn_of_yojson = string_of_yojson
-let domain_name_of_yojson = string_of_yojson
-let description_of_yojson = string_of_yojson
-
-let domain_status_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "ACTIVE" -> ACTIVE
-    | `String "PENDING" -> PENDING
-    | `String "SUSPENDED" -> SUSPENDED
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "DomainStatus")
-     : domain_status)
-    : domain_status)
-
-let server_side_encryption_configuration_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ kms_key_id = value_for_key_or ~default:"" kms_key_id_of_yojson "KmsKeyId" _list path }
-    : server_side_encryption_configuration)
-
-let server_side_encryption_update_status_of_yojson (tree : t) path =
-  ((match tree with
-    | `String "IN_PROGRESS" -> IN_PROGRESS
-    | `String "COMPLETED" -> COMPLETED
-    | `String "FAILED" -> FAILED
-    | `String value -> Unknown_value value
-    | _ -> raise (deserialize_wrong_type_error path "ServerSideEncryptionUpdateStatus")
-     : server_side_encryption_update_status)
-    : server_side_encryption_update_status)
-
-let server_side_encryption_update_details_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     message = option_of_yojson (value_for_key string__of_yojson "Message") _list path;
-     update_status =
-       option_of_yojson
-         (value_for_key server_side_encryption_update_status_of_yojson "UpdateStatus")
-         _list path;
-     old_kms_key_id = option_of_yojson (value_for_key kms_key_id_of_yojson "OldKmsKeyId") _list path;
-   }
-    : server_side_encryption_update_details)
-
-let domain_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     watchlist_details =
-       option_of_yojson (value_for_key watchlist_details_of_yojson "WatchlistDetails") _list path;
-     server_side_encryption_update_details =
-       option_of_yojson
-         (value_for_key server_side_encryption_update_details_of_yojson
-            "ServerSideEncryptionUpdateDetails")
-         _list path;
-     updated_at = option_of_yojson (value_for_key timestamp_of_yojson "UpdatedAt") _list path;
-     created_at = option_of_yojson (value_for_key timestamp_of_yojson "CreatedAt") _list path;
-     server_side_encryption_configuration =
-       option_of_yojson
-         (value_for_key server_side_encryption_configuration_of_yojson
-            "ServerSideEncryptionConfiguration")
-         _list path;
-     domain_status =
-       option_of_yojson (value_for_key domain_status_of_yojson "DomainStatus") _list path;
-     description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     name = option_of_yojson (value_for_key domain_name_of_yojson "Name") _list path;
-     arn = option_of_yojson (value_for_key arn_of_yojson "Arn") _list path;
-     domain_id = option_of_yojson (value_for_key domain_id_of_yojson "DomainId") _list path;
-   }
-    : domain)
-
-let update_domain_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ domain = option_of_yojson (value_for_key domain_of_yojson "Domain") _list path }
-    : update_domain_response)
-
-let domain_summary_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     watchlist_details =
-       option_of_yojson (value_for_key watchlist_details_of_yojson "WatchlistDetails") _list path;
-     server_side_encryption_update_details =
-       option_of_yojson
-         (value_for_key server_side_encryption_update_details_of_yojson
-            "ServerSideEncryptionUpdateDetails")
-         _list path;
-     updated_at = option_of_yojson (value_for_key timestamp_of_yojson "UpdatedAt") _list path;
-     created_at = option_of_yojson (value_for_key timestamp_of_yojson "CreatedAt") _list path;
-     server_side_encryption_configuration =
-       option_of_yojson
-         (value_for_key server_side_encryption_configuration_of_yojson
-            "ServerSideEncryptionConfiguration")
-         _list path;
-     domain_status =
-       option_of_yojson (value_for_key domain_status_of_yojson "DomainStatus") _list path;
-     description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     name = option_of_yojson (value_for_key domain_name_of_yojson "Name") _list path;
-     arn = option_of_yojson (value_for_key arn_of_yojson "Arn") _list path;
-     domain_id = option_of_yojson (value_for_key domain_id_of_yojson "DomainId") _list path;
-   }
-    : domain_summary)
-
-let domain_summaries_of_yojson tree path = list_of_yojson domain_summary_of_yojson tree path
-
-let list_domains_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({
-     next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     domain_summaries =
-       option_of_yojson (value_for_key domain_summaries_of_yojson "DomainSummaries") _list path;
-   }
-    : list_domains_response)
-
-let describe_domain_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ domain = option_of_yojson (value_for_key domain_of_yojson "Domain") _list path }
-    : describe_domain_response)
-
-let create_domain_response_of_yojson tree path =
-  let _list = assoc_of_yojson tree path in
-  ({ domain = option_of_yojson (value_for_key domain_of_yojson "Domain") _list path }
-    : create_domain_response)

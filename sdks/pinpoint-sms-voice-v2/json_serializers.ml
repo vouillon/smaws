@@ -948,7 +948,7 @@ let request_sender_id_request_to_yojson (x : request_sender_id_request) =
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Tags", option_to_yojson tag_list_to_yojson x.tags);
       ( "DeletionProtectionEnabled",
         option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
@@ -964,7 +964,7 @@ let request_phone_number_request_to_yojson (x : request_phone_number_request) =
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Tags", option_to_yojson tag_list_to_yojson x.tags);
       ( "DeletionProtectionEnabled",
         option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
@@ -1136,7 +1136,7 @@ let put_protect_configuration_rule_set_number_override_request_to_yojson
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]
 
 let put_opted_out_number_request_to_yojson (x : put_opted_out_number_request) =
@@ -1348,7 +1348,7 @@ let disassociate_origination_identity_request_to_yojson
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("IsoCountryCode", option_to_yojson iso_country_code_to_yojson x.iso_country_code);
       ("OriginationIdentity", Some (phone_or_sender_id_or_arn_to_yojson x.origination_identity));
       ("PoolId", Some (pool_id_or_arn_to_yojson x.pool_id));
@@ -1855,7 +1855,7 @@ let create_verified_destination_number_request_to_yojson
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Tags", option_to_yojson tag_list_to_yojson x.tags);
       ("RcsAgentId", option_to_yojson rcs_agent_id_or_arn_to_yojson x.rcs_agent_id);
       ("DestinationPhoneNumber", Some (phone_number_to_yojson x.destination_phone_number));
@@ -1873,7 +1873,7 @@ let create_registration_attachment_request_to_yojson (x : create_registration_at
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Tags", option_to_yojson tag_list_to_yojson x.tags);
       ("AttachmentUrl", option_to_yojson attachment_url_to_yojson x.attachment_url);
       ("AttachmentBody", option_to_yojson attachment_body_to_yojson x.attachment_body);
@@ -1893,7 +1893,7 @@ let create_registration_request_to_yojson (x : create_registration_request) =
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Tags", option_to_yojson tag_list_to_yojson x.tags);
       ("RegistrationType", Some (registration_type_to_yojson x.registration_type));
     ]
@@ -1904,7 +1904,7 @@ let create_rcs_agent_request_to_yojson (x : create_rcs_agent_request) =
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Tags", option_to_yojson tag_list_to_yojson x.tags);
       ("OptOutListName", option_to_yojson opt_out_list_name_or_arn_to_yojson x.opt_out_list_name);
       ( "DeletionProtectionEnabled",
@@ -1922,7 +1922,7 @@ let create_protect_configuration_request_to_yojson (x : create_protect_configura
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]
 
 let create_pool_request_to_yojson (x : create_pool_request) =
@@ -1931,7 +1931,7 @@ let create_pool_request_to_yojson (x : create_pool_request) =
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Tags", option_to_yojson tag_list_to_yojson x.tags);
       ( "DeletionProtectionEnabled",
         option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
@@ -1947,7 +1947,7 @@ let create_opt_out_list_request_to_yojson (x : create_opt_out_list_request) =
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Tags", option_to_yojson tag_list_to_yojson x.tags);
       ("OptOutListName", Some (opt_out_list_name_to_yojson x.opt_out_list_name));
     ]
@@ -1959,7 +1959,7 @@ let create_notify_configuration_request_to_yojson (x : create_notify_configurati
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ( "DeletionProtectionEnabled",
         option_to_yojson Smaws_Lib.Smithy_api.Json_serializers.boolean__to_yojson
           x.deletion_protection_enabled );
@@ -1977,7 +1977,7 @@ let create_event_destination_request_to_yojson (x : create_event_destination_req
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("SnsDestination", option_to_yojson sns_destination_to_yojson x.sns_destination);
       ( "KinesisFirehoseDestination",
         option_to_yojson kinesis_firehose_destination_to_yojson x.kinesis_firehose_destination );
@@ -1995,7 +1995,7 @@ let create_configuration_set_request_to_yojson (x : create_configuration_set_req
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("Tags", option_to_yojson tag_list_to_yojson x.tags);
       ("ConfigurationSetName", Some (configuration_set_name_to_yojson x.configuration_set_name));
     ]
@@ -2022,7 +2022,7 @@ let associate_origination_identity_request_to_yojson (x : associate_origination_
       ( "ClientToken",
         Some
           (client_token_to_yojson
-             (Option.value x.client_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.client_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
       ("IsoCountryCode", option_to_yojson iso_country_code_to_yojson x.iso_country_code);
       ("OriginationIdentity", Some (phone_or_sender_id_or_arn_to_yojson x.origination_identity));
       ("PoolId", Some (pool_id_or_arn_to_yojson x.pool_id));

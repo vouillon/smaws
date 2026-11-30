@@ -1013,46 +1013,6 @@ end
 
 [@@@ocaml.text "{2:resource-environmentaccountconnection EnvironmentAccountConnection}"]
 
-module AcceptEnvironmentAccountConnection : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( accept_environment_account_connection_input,
-      accept_environment_account_connection_output,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    accept_environment_account_connection_input ->
-    (accept_environment_account_connection_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    accept_environment_account_connection_input ->
-    ( accept_environment_account_connection_output Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "In a management account, an environment account connection request is accepted. When the \
-   environment account connection request is accepted, Proton can use the associated IAM role to \
-   provision environment infrastructure resources in the associated environment account.\n\n\
-  \ For more information, see {{: \
-   https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html \
-   }Environment account connections} in the {i Proton User guide}."]
-
 module CreateEnvironmentAccountConnection : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1134,6 +1094,46 @@ end
    a new environment account connection is accepted for the environment account and associated \
    environment. You're responsible for cleaning up provisioned resources that remain without an \
    environment connection.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html \
+   }Environment account connections} in the {i Proton User guide}."]
+
+module AcceptEnvironmentAccountConnection : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( accept_environment_account_connection_input,
+      accept_environment_account_connection_output,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    accept_environment_account_connection_input ->
+    (accept_environment_account_connection_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    accept_environment_account_connection_input ->
+    ( accept_environment_account_connection_output Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "In a management account, an environment account connection request is accepted. When the \
+   environment account connection request is accepted, Proton can use the associated IAM role to \
+   provision environment infrastructure resources in the associated environment account.\n\n\
   \ For more information, see {{: \
    https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html \
    }Environment account connections} in the {i Proton User guide}."]
@@ -2095,6 +2095,33 @@ end
    https://docs.aws.amazon.com/proton/latest/userguide/ag-template-sync-configs.html }Template \
    sync configurations} in the {i Proton User Guide}."]
 
+module GetRepository : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (get_repository_input, get_repository_output, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_repository_input ->
+    (get_repository_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_repository_input ->
+    (get_repository_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc "Get detail data for a linked repository."]
+
 module DeleteRepository : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2125,33 +2152,6 @@ module DeleteRepository : sig
     result
 end
 [@@ocaml.doc "De-register and unlink your repository."]
-
-module GetRepository : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation : (get_repository_input, get_repository_output, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_repository_input ->
-    (get_repository_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_repository_input ->
-    (get_repository_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc "Get detail data for a linked repository."]
 
 module ListRepositories : sig
   type errors =
@@ -2660,6 +2660,31 @@ end
    https://docs.aws.amazon.com/proton/latest/userguide/ag-services.html }Services} in the {i \
    Proton User Guide}."]
 
+module GetService : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation : (get_service_input, get_service_output, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t -> get_service_input -> (get_service_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_service_input ->
+    (get_service_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
+end
+[@@ocaml.doc "Get detailed data for a service."]
+
 module DeleteService : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2693,31 +2718,6 @@ end
   \ For more information about components, see {{: \
    https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html }Proton components} in \
    the {i Proton User Guide}."]
-
-module GetService : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation : (get_service_input, get_service_output, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t -> get_service_input -> (get_service_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_service_input ->
-    (get_service_output Smaws_Lib.Response.t, [> errors ] * Smaws_Lib.Response.metadata) result
-end
-[@@ocaml.doc "Get detailed data for a service."]
 
 module ListServices : sig
   type errors =
@@ -2904,6 +2904,39 @@ module CreateServiceSyncConfig : sig
 end
 [@@ocaml.doc "Create the Proton Ops configuration file."]
 
+module GetServiceSyncConfig : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( get_service_sync_config_input,
+      get_service_sync_config_output,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_service_sync_config_input ->
+    (get_service_sync_config_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_service_sync_config_input ->
+    ( get_service_sync_config_output Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Get detailed information for the service sync configuration."]
+
 module DeleteServiceSyncConfig : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2937,39 +2970,6 @@ module DeleteServiceSyncConfig : sig
     result
 end
 [@@ocaml.doc "Delete the Proton Ops file."]
-
-module GetServiceSyncConfig : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( get_service_sync_config_input,
-      get_service_sync_config_output,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_service_sync_config_input ->
-    (get_service_sync_config_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_service_sync_config_input ->
-    ( get_service_sync_config_output Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Get detailed information for the service sync configuration."]
 
 module UpdateServiceSyncConfig : sig
   type errors =
@@ -3048,6 +3048,36 @@ end
    https://docs.aws.amazon.com/proton/latest/userguide/ag-templates.html }Proton templates} in the \
    {i Proton User Guide}."]
 
+module GetServiceTemplate : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    (get_service_template_input, get_service_template_output, [> errors ]) Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_service_template_input ->
+    (get_service_template_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_service_template_input ->
+    ( get_service_template_output Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Get detailed data for a service template."]
+
 module DeleteServiceTemplate : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -3082,36 +3112,6 @@ module DeleteServiceTemplate : sig
 end
 [@@ocaml.doc
   "If no other major or minor versions of the service template exist, delete the service template."]
-
-module GetServiceTemplate : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    (get_service_template_input, get_service_template_output, [> errors ]) Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_service_template_input ->
-    (get_service_template_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_service_template_input ->
-    ( get_service_template_output Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Get detailed data for a service template."]
 
 module ListServiceTemplates : sig
   type errors =
@@ -3232,6 +3232,39 @@ end
    template is a version that {i isn't} backward compatible. A minor version of a service template \
    is a version that's backward compatible within its major version."]
 
+module GetServiceTemplateVersion : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( get_service_template_version_input,
+      get_service_template_version_output,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_service_template_version_input ->
+    (get_service_template_version_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_service_template_version_input ->
+    ( get_service_template_version_output Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Get detailed data for a major or minor version of a service template."]
+
 module DeleteServiceTemplateVersion : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -3272,39 +3305,6 @@ end
   \ Delete a minor version of a service template if it's not the [Recommended] version. Delete a \
    [Recommended] minor version of the service template if no other minor versions of the service \
    template exist. A minor version of a service template is a version that's backwards compatible."]
-
-module GetServiceTemplateVersion : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( get_service_template_version_input,
-      get_service_template_version_output,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_service_template_version_input ->
-    (get_service_template_version_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_service_template_version_input ->
-    ( get_service_template_version_output Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Get detailed data for a major or minor version of a service template."]
 
 module ListServiceTemplateVersions : sig
   type errors =
@@ -3437,6 +3437,39 @@ end
    https://docs.aws.amazon.com/proton/latest/userguide/ag-template-sync-configs.html }Template \
    sync configurations} in the {i Proton User Guide}."]
 
+module GetTemplateSyncConfig : sig
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+  [@@ocaml.doc " The protocol's errors and those the operation declares "]
+
+  val error_to_string : errors -> string
+
+  val operation :
+    ( get_template_sync_config_input,
+      get_template_sync_config_output,
+      [> errors ] )
+    Smaws_Lib.Operation.t
+  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_template_sync_config_input ->
+    (get_template_sync_config_output, [> errors ]) result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_template_sync_config_input ->
+    ( get_template_sync_config_output Smaws_Lib.Response.t,
+      [> errors ] * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Get detail data for a template sync configuration."]
+
 module DeleteTemplateSyncConfig : sig
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -3470,39 +3503,6 @@ module DeleteTemplateSyncConfig : sig
     result
 end
 [@@ocaml.doc "Delete a template sync configuration."]
-
-module GetTemplateSyncConfig : sig
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-  [@@ocaml.doc " The protocol's errors and those the operation declares "]
-
-  val error_to_string : errors -> string
-
-  val operation :
-    ( get_template_sync_config_input,
-      get_template_sync_config_output,
-      [> errors ] )
-    Smaws_Lib.Operation.t
-  [@@ocaml.doc " The operation as data, runnable by any [Smaws_Lib.Runner] backend "]
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_template_sync_config_input ->
-    (get_template_sync_config_output, [> errors ]) result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_template_sync_config_input ->
-    ( get_template_sync_config_output Smaws_Lib.Response.t,
-      [> errors ] * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Get detail data for a template sync configuration."]
 
 module UpdateTemplateSyncConfig : sig
   type errors =
@@ -3618,6 +3618,27 @@ module Waiters : sig
      The [EnvironmentTemplateVersionRegistered] waiter: polls \
      {!module-GetEnvironmentTemplateVersion}, waiting between 2 s and 300 s in between."]
 
+  val service_instance_deployed :
+    ( get_service_instance_input,
+      get_service_instance_output,
+      [> GetServiceInstance.errors ] )
+    Smaws_Lib.Waiter.t
+
+  val wait_until_service_instance_deployed :
+    'http_type Smaws_Lib.Context.t ->
+    max_wait:float ->
+    get_service_instance_input ->
+    ( ( get_service_instance_output Smaws_Lib.Response.t,
+        ([> GetServiceInstance.errors ] as 'error) * Smaws_Lib.Response.metadata )
+      result,
+      (get_service_instance_output, 'error) Smaws_Lib.Waiter.failure )
+    result
+  [@@ocaml.doc
+    "Wait until a ServiceInstance is deployed. Use this after invoking CreateService or \
+     UpdateServiceInstance\n\n\
+     The [ServiceInstanceDeployed] waiter: polls {!module-GetServiceInstance}, waiting between 5 s \
+     and 4999 s in between."]
+
   val service_created :
     (get_service_input, get_service_output, [> GetService.errors ]) Smaws_Lib.Waiter.t
 
@@ -3689,27 +3710,6 @@ module Waiters : sig
      UpdateServicePipeline\n\n\
      The [ServicePipelineDeployed] waiter: polls {!module-GetService}, waiting between 10 s and \
      3600 s in between."]
-
-  val service_instance_deployed :
-    ( get_service_instance_input,
-      get_service_instance_output,
-      [> GetServiceInstance.errors ] )
-    Smaws_Lib.Waiter.t
-
-  val wait_until_service_instance_deployed :
-    'http_type Smaws_Lib.Context.t ->
-    max_wait:float ->
-    get_service_instance_input ->
-    ( ( get_service_instance_output Smaws_Lib.Response.t,
-        ([> GetServiceInstance.errors ] as 'error) * Smaws_Lib.Response.metadata )
-      result,
-      (get_service_instance_output, 'error) Smaws_Lib.Waiter.failure )
-    result
-  [@@ocaml.doc
-    "Wait until a ServiceInstance is deployed. Use this after invoking CreateService or \
-     UpdateServiceInstance\n\n\
-     The [ServiceInstanceDeployed] waiter: polls {!module-GetServiceInstance}, waiting between 5 s \
-     and 4999 s in between."]
 
   val service_template_version_registered :
     ( get_service_template_version_input,

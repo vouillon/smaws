@@ -647,6 +647,43 @@ let make_untag_resource_input ~tag_keys:(tag_keys_ : tag_key_list)
 let make_s3_object_source ~key:(key_ : s3_key) ~bucket:(bucket_ : s3_bucket) () =
   ({ key = key_; bucket = bucket_ } : s3_object_source)
 
+let make_delete_template_sync_config_output
+    ?template_sync_config:(template_sync_config_ : template_sync_config option) () =
+  ({ template_sync_config = template_sync_config_ } : delete_template_sync_config_output)
+
+let make_delete_template_sync_config_input ~template_type:(template_type_ : template_type)
+    ~template_name:(template_name_ : resource_name) () =
+  ({ template_type = template_type_; template_name = template_name_ }
+    : delete_template_sync_config_input)
+
+let make_get_template_sync_config_output
+    ?template_sync_config:(template_sync_config_ : template_sync_config option) () =
+  ({ template_sync_config = template_sync_config_ } : get_template_sync_config_output)
+
+let make_get_template_sync_config_input ~template_type:(template_type_ : template_type)
+    ~template_name:(template_name_ : resource_name) () =
+  ({ template_type = template_type_; template_name = template_name_ }
+    : get_template_sync_config_input)
+
+let make_create_template_sync_config_output
+    ?template_sync_config:(template_sync_config_ : template_sync_config option) () =
+  ({ template_sync_config = template_sync_config_ } : create_template_sync_config_output)
+
+let make_create_template_sync_config_input ?subdirectory:(subdirectory_ : subdirectory option)
+    ~branch:(branch_ : git_branch_name) ~repository_name:(repository_name_ : repository_name)
+    ~repository_provider:(repository_provider_ : repository_provider)
+    ~template_type:(template_type_ : template_type) ~template_name:(template_name_ : resource_name)
+    () =
+  ({
+     subdirectory = subdirectory_;
+     branch = branch_;
+     repository_name = repository_name_;
+     repository_provider = repository_provider_;
+     template_type = template_type_;
+     template_name = template_name_;
+   }
+    : create_template_sync_config_input)
+
 let make_tag_resource_output () = (() : unit)
 
 let make_tag ~value:(value_ : tag_value) ~key:(key_ : tag_key) () =
@@ -678,6 +715,81 @@ let make_service_template_version_summary ?description:(description_ : descripti
    }
     : service_template_version_summary)
 
+let make_list_service_template_versions_output ?next_token:(next_token_ : next_token option)
+    ~template_versions:(template_versions_ : service_template_version_summary_list) () =
+  ({ template_versions = template_versions_; next_token = next_token_ }
+    : list_service_template_versions_output)
+
+let make_list_service_template_versions_input
+    ?major_version:(major_version_ : template_version_part option)
+    ?max_results:(max_results_ : max_page_results option)
+    ?next_token:(next_token_ : next_token option) ~template_name:(template_name_ : resource_name) ()
+    =
+  ({
+     major_version = major_version_;
+     template_name = template_name_;
+     max_results = max_results_;
+     next_token = next_token_;
+   }
+    : list_service_template_versions_input)
+
+let make_delete_service_template_version_output
+    ?service_template_version:(service_template_version_ : service_template_version option) () =
+  ({ service_template_version = service_template_version_ }
+    : delete_service_template_version_output)
+
+let make_delete_service_template_version_input
+    ~minor_version:(minor_version_ : template_version_part)
+    ~major_version:(major_version_ : template_version_part)
+    ~template_name:(template_name_ : resource_name) () =
+  ({
+     minor_version = minor_version_;
+     major_version = major_version_;
+     template_name = template_name_;
+   }
+    : delete_service_template_version_input)
+
+let make_get_service_template_version_output
+    ~service_template_version:(service_template_version_ : service_template_version) () =
+  ({ service_template_version = service_template_version_ } : get_service_template_version_output)
+
+let make_get_service_template_version_input ~minor_version:(minor_version_ : template_version_part)
+    ~major_version:(major_version_ : template_version_part)
+    ~template_name:(template_name_ : resource_name) () =
+  ({
+     minor_version = minor_version_;
+     major_version = major_version_;
+     template_name = template_name_;
+   }
+    : get_service_template_version_input)
+
+let make_create_service_template_version_output
+    ~service_template_version:(service_template_version_ : service_template_version) () =
+  ({ service_template_version = service_template_version_ }
+    : create_service_template_version_output)
+
+let make_create_service_template_version_input
+    ?supported_component_sources:
+      (supported_component_sources_ : service_template_supported_component_source_input_list option)
+    ?tags:(tags_ : tag_list option) ?major_version:(major_version_ : template_version_part option)
+    ?description:(description_ : description option)
+    ?client_token:(client_token_ : client_token option)
+    ~compatible_environment_templates:
+      (compatible_environment_templates_ : compatible_environment_template_input_list)
+    ~source:(source_ : template_version_source_input)
+    ~template_name:(template_name_ : resource_name) () =
+  ({
+     supported_component_sources = supported_component_sources_;
+     tags = tags_;
+     compatible_environment_templates = compatible_environment_templates_;
+     source = source_;
+     major_version = major_version_;
+     description = description_;
+     template_name = template_name_;
+     client_token = client_token_;
+   }
+    : create_service_template_version_input)
+
 let make_service_template_summary
     ?pipeline_provisioning:(pipeline_provisioning_ : provisioning option)
     ?recommended_version:(recommended_version_ : full_template_version_number option)
@@ -698,6 +810,76 @@ let make_service_template_summary
    }
     : service_template_summary)
 
+let make_list_service_templates_output ?next_token:(next_token_ : next_token option)
+    ~templates:(templates_ : service_template_summary_list) () =
+  ({ templates = templates_; next_token = next_token_ } : list_service_templates_output)
+
+let make_list_service_templates_input ?max_results:(max_results_ : max_page_results option)
+    ?next_token:(next_token_ : next_token option) () =
+  ({ max_results = max_results_; next_token = next_token_ } : list_service_templates_input)
+
+let make_delete_service_template_output
+    ?service_template:(service_template_ : service_template option) () =
+  ({ service_template = service_template_ } : delete_service_template_output)
+
+let make_delete_service_template_input ~name:(name_ : resource_name) () =
+  ({ name = name_ } : delete_service_template_input)
+
+let make_get_service_template_output ~service_template:(service_template_ : service_template) () =
+  ({ service_template = service_template_ } : get_service_template_output)
+
+let make_get_service_template_input ~name:(name_ : resource_name) () =
+  ({ name = name_ } : get_service_template_input)
+
+let make_create_service_template_output ~service_template:(service_template_ : service_template) ()
+    =
+  ({ service_template = service_template_ } : create_service_template_output)
+
+let make_create_service_template_input ?tags:(tags_ : tag_list option)
+    ?pipeline_provisioning:(pipeline_provisioning_ : provisioning option)
+    ?encryption_key:(encryption_key_ : arn option) ?description:(description_ : description option)
+    ?display_name:(display_name_ : display_name option) ~name:(name_ : resource_name) () =
+  ({
+     tags = tags_;
+     pipeline_provisioning = pipeline_provisioning_;
+     encryption_key = encryption_key_;
+     description = description_;
+     display_name = display_name_;
+     name = name_;
+   }
+    : create_service_template_input)
+
+let make_delete_service_sync_config_output
+    ?service_sync_config:(service_sync_config_ : service_sync_config option) () =
+  ({ service_sync_config = service_sync_config_ } : delete_service_sync_config_output)
+
+let make_delete_service_sync_config_input ~service_name:(service_name_ : resource_name) () =
+  ({ service_name = service_name_ } : delete_service_sync_config_input)
+
+let make_get_service_sync_config_output
+    ?service_sync_config:(service_sync_config_ : service_sync_config option) () =
+  ({ service_sync_config = service_sync_config_ } : get_service_sync_config_output)
+
+let make_get_service_sync_config_input ~service_name:(service_name_ : resource_name) () =
+  ({ service_name = service_name_ } : get_service_sync_config_input)
+
+let make_create_service_sync_config_output
+    ?service_sync_config:(service_sync_config_ : service_sync_config option) () =
+  ({ service_sync_config = service_sync_config_ } : create_service_sync_config_output)
+
+let make_create_service_sync_config_input ~file_path:(file_path_ : ops_file_path)
+    ~branch:(branch_ : git_branch_name) ~repository_name:(repository_name_ : repository_name)
+    ~repository_provider:(repository_provider_ : repository_provider)
+    ~service_name:(service_name_ : resource_name) () =
+  ({
+     file_path = file_path_;
+     branch = branch_;
+     repository_name = repository_name_;
+     repository_provider = repository_provider_;
+     service_name = service_name_;
+   }
+    : create_service_sync_config_input)
+
 let make_service_sync_blocker_summary
     ?latest_blockers:(latest_blockers_ : latest_sync_blockers option)
     ?service_instance_name:(service_instance_name_ : Smaws_Lib.Smithy_api.Types.string_ option)
@@ -708,6 +890,18 @@ let make_service_sync_blocker_summary
      service_name = service_name_;
    }
     : service_sync_blocker_summary)
+
+let make_get_service_sync_blocker_summary_output
+    ?service_sync_blocker_summary:
+      (service_sync_blocker_summary_ : service_sync_blocker_summary option) () =
+  ({ service_sync_blocker_summary = service_sync_blocker_summary_ }
+    : get_service_sync_blocker_summary_output)
+
+let make_get_service_sync_blocker_summary_input
+    ?service_instance_name:(service_instance_name_ : resource_name option)
+    ~service_name:(service_name_ : resource_name) () =
+  ({ service_instance_name = service_instance_name_; service_name = service_name_ }
+    : get_service_sync_blocker_summary_input)
 
 let make_service_summary ?status_message:(status_message_ : status_message option)
     ?description:(description_ : description option) ~status:(status_ : service_status)
@@ -727,6 +921,50 @@ let make_service_summary ?status_message:(status_message_ : status_message optio
    }
     : service_summary)
 
+let make_list_services_output ?next_token:(next_token_ : next_token option)
+    ~services:(services_ : service_summary_list) () =
+  ({ services = services_; next_token = next_token_ } : list_services_output)
+
+let make_list_services_input ?max_results:(max_results_ : max_page_results option)
+    ?next_token:(next_token_ : next_token option) () =
+  ({ max_results = max_results_; next_token = next_token_ } : list_services_input)
+
+let make_delete_service_output ?service:(service_ : service option) () =
+  ({ service = service_ } : delete_service_output)
+
+let make_delete_service_input ~name:(name_ : resource_name) () =
+  ({ name = name_ } : delete_service_input)
+
+let make_get_service_output ?service:(service_ : service option) () =
+  ({ service = service_ } : get_service_output)
+
+let make_get_service_input ~name:(name_ : resource_name) () = ({ name = name_ } : get_service_input)
+
+let make_create_service_output ~service:(service_ : service) () =
+  ({ service = service_ } : create_service_output)
+
+let make_create_service_input ?tags:(tags_ : tag_list option)
+    ?branch_name:(branch_name_ : git_branch_name option)
+    ?repository_id:(repository_id_ : repository_id option)
+    ?repository_connection_arn:(repository_connection_arn_ : arn option)
+    ?template_minor_version:(template_minor_version_ : template_version_part option)
+    ?description:(description_ : description option) ~spec:(spec_ : spec_contents)
+    ~template_major_version:(template_major_version_ : template_version_part)
+    ~template_name:(template_name_ : resource_name) ~name:(name_ : resource_name) () =
+  ({
+     tags = tags_;
+     branch_name = branch_name_;
+     repository_id = repository_id_;
+     repository_connection_arn = repository_connection_arn_;
+     spec = spec_;
+     template_minor_version = template_minor_version_;
+     template_major_version = template_major_version_;
+     template_name = template_name_;
+     description = description_;
+     name = name_;
+   }
+    : create_service_input)
+
 let make_service_pipeline_state ?spec:(spec_ : spec_contents option)
     ~template_minor_version:(template_minor_version_ : template_version_part)
     ~template_major_version:(template_major_version_ : template_version_part)
@@ -738,6 +976,39 @@ let make_service_pipeline_state ?spec:(spec_ : spec_contents option)
      spec = spec_;
    }
     : service_pipeline_state)
+
+let make_provisioned_resource
+    ?provisioning_engine:(provisioning_engine_ : provisioned_resource_engine option)
+    ?identifier:(identifier_ : provisioned_resource_identifier option)
+    ?name:(name_ : provisioned_resource_name option) () =
+  ({ provisioning_engine = provisioning_engine_; identifier = identifier_; name = name_ }
+    : provisioned_resource)
+
+let make_list_service_pipeline_provisioned_resources_output
+    ?next_token:(next_token_ : empty_next_token option)
+    ~provisioned_resources:(provisioned_resources_ : provisioned_resource_list) () =
+  ({ provisioned_resources = provisioned_resources_; next_token = next_token_ }
+    : list_service_pipeline_provisioned_resources_output)
+
+let make_list_service_pipeline_provisioned_resources_input
+    ?next_token:(next_token_ : empty_next_token option)
+    ~service_name:(service_name_ : resource_name) () =
+  ({ next_token = next_token_; service_name = service_name_ }
+    : list_service_pipeline_provisioned_resources_input)
+
+let make_output ?value_string:(value_string_ : output_value_string option)
+    ?key:(key_ : output_key option) () =
+  ({ value_string = value_string_; key = key_ } : output)
+
+let make_list_service_pipeline_outputs_output ?next_token:(next_token_ : empty_next_token option)
+    ~outputs:(outputs_ : outputs_list) () =
+  ({ outputs = outputs_; next_token = next_token_ } : list_service_pipeline_outputs_output)
+
+let make_list_service_pipeline_outputs_input ?deployment_id:(deployment_id_ : deployment_id option)
+    ?next_token:(next_token_ : empty_next_token option)
+    ~service_name:(service_name_ : resource_name) () =
+  ({ deployment_id = deployment_id_; next_token = next_token_; service_name = service_name_ }
+    : list_service_pipeline_outputs_input)
 
 let make_service_instance_summary
     ?last_succeeded_deployment_id:(last_succeeded_deployment_id_ : deployment_id option)
@@ -794,6 +1065,92 @@ let make_service_instance_state
      spec = spec_;
    }
     : service_instance_state)
+
+let make_list_service_instances_output ?next_token:(next_token_ : next_token option)
+    ~service_instances:(service_instances_ : service_instance_summary_list) () =
+  ({ service_instances = service_instances_; next_token = next_token_ }
+    : list_service_instances_output)
+
+let make_list_service_instances_filter ?value:(value_ : list_service_instances_filter_value option)
+    ?key:(key_ : list_service_instances_filter_by option) () =
+  ({ value = value_; key = key_ } : list_service_instances_filter)
+
+let make_list_service_instances_input ?sort_order:(sort_order_ : sort_order option)
+    ?sort_by:(sort_by_ : list_service_instances_sort_by option)
+    ?filters:(filters_ : list_service_instances_filter_list option)
+    ?max_results:(max_results_ : max_page_results option)
+    ?next_token:(next_token_ : next_token option)
+    ?service_name:(service_name_ : resource_name option) () =
+  ({
+     sort_order = sort_order_;
+     sort_by = sort_by_;
+     filters = filters_;
+     max_results = max_results_;
+     next_token = next_token_;
+     service_name = service_name_;
+   }
+    : list_service_instances_input)
+
+let make_get_service_instance_output ~service_instance:(service_instance_ : service_instance) () =
+  ({ service_instance = service_instance_ } : get_service_instance_output)
+
+let make_get_service_instance_input ~service_name:(service_name_ : resource_name)
+    ~name:(name_ : resource_name) () =
+  ({ service_name = service_name_; name = name_ } : get_service_instance_input)
+
+let make_create_service_instance_output ~service_instance:(service_instance_ : service_instance) ()
+    =
+  ({ service_instance = service_instance_ } : create_service_instance_output)
+
+let make_create_service_instance_input ?client_token:(client_token_ : client_token option)
+    ?tags:(tags_ : tag_list option)
+    ?template_minor_version:(template_minor_version_ : template_version_part option)
+    ?template_major_version:(template_major_version_ : template_version_part option)
+    ~spec:(spec_ : spec_contents) ~service_name:(service_name_ : resource_name)
+    ~name:(name_ : resource_name) () =
+  ({
+     client_token = client_token_;
+     tags = tags_;
+     template_minor_version = template_minor_version_;
+     template_major_version = template_major_version_;
+     spec = spec_;
+     service_name = service_name_;
+     name = name_;
+   }
+    : create_service_instance_input)
+
+let make_list_service_instance_provisioned_resources_output
+    ?next_token:(next_token_ : empty_next_token option)
+    ~provisioned_resources:(provisioned_resources_ : provisioned_resource_list) () =
+  ({ provisioned_resources = provisioned_resources_; next_token = next_token_ }
+    : list_service_instance_provisioned_resources_output)
+
+let make_list_service_instance_provisioned_resources_input
+    ?next_token:(next_token_ : empty_next_token option)
+    ~service_instance_name:(service_instance_name_ : resource_name)
+    ~service_name:(service_name_ : resource_name) () =
+  ({
+     next_token = next_token_;
+     service_instance_name = service_instance_name_;
+     service_name = service_name_;
+   }
+    : list_service_instance_provisioned_resources_input)
+
+let make_list_service_instance_outputs_output ?next_token:(next_token_ : empty_next_token option)
+    ~outputs:(outputs_ : outputs_list) () =
+  ({ outputs = outputs_; next_token = next_token_ } : list_service_instance_outputs_output)
+
+let make_list_service_instance_outputs_input ?deployment_id:(deployment_id_ : deployment_id option)
+    ?next_token:(next_token_ : empty_next_token option)
+    ~service_name:(service_name_ : resource_name)
+    ~service_instance_name:(service_instance_name_ : resource_name) () =
+  ({
+     deployment_id = deployment_id_;
+     next_token = next_token_;
+     service_name = service_name_;
+     service_instance_name = service_instance_name_;
+   }
+    : list_service_instance_outputs_input)
 
 let make_revision ~branch:(branch_ : git_branch_name)
     ~directory:(directory_ : Smaws_Lib.Smithy_api.Types.string_) ~sha:(sha_ : sh_a)
@@ -870,6 +1227,14 @@ let make_repository_summary ~connection_arn:(connection_arn_ : arn) ~name:(name_
   ({ connection_arn = connection_arn_; name = name_; provider = provider_; arn = arn_ }
     : repository_summary)
 
+let make_list_repositories_output ?next_token:(next_token_ : next_token option)
+    ~repositories:(repositories_ : repository_summary_list) () =
+  ({ repositories = repositories_; next_token = next_token_ } : list_repositories_output)
+
+let make_list_repositories_input ?max_results:(max_results_ : max_page_results option)
+    ?next_token:(next_token_ : next_token option) () =
+  ({ max_results = max_results_; next_token = next_token_ } : list_repositories_input)
+
 let make_repository ?encryption_key:(encryption_key_ : arn option)
     ~connection_arn:(connection_arn_ : arn) ~name:(name_ : repository_name)
     ~provider:(provider_ : repository_provider) ~arn:(arn_ : repository_arn) () =
@@ -882,6 +1247,35 @@ let make_repository ?encryption_key:(encryption_key_ : arn option)
    }
     : repository)
 
+let make_delete_repository_output ?repository:(repository_ : repository option) () =
+  ({ repository = repository_ } : delete_repository_output)
+
+let make_delete_repository_input ~name:(name_ : repository_name)
+    ~provider:(provider_ : repository_provider) () =
+  ({ name = name_; provider = provider_ } : delete_repository_input)
+
+let make_get_repository_output ~repository:(repository_ : repository) () =
+  ({ repository = repository_ } : get_repository_output)
+
+let make_get_repository_input ~name:(name_ : repository_name)
+    ~provider:(provider_ : repository_provider) () =
+  ({ name = name_; provider = provider_ } : get_repository_input)
+
+let make_create_repository_output ~repository:(repository_ : repository) () =
+  ({ repository = repository_ } : create_repository_output)
+
+let make_create_repository_input ?tags:(tags_ : tag_list option)
+    ?encryption_key:(encryption_key_ : arn option) ~connection_arn:(connection_arn_ : arn)
+    ~name:(name_ : repository_name) ~provider:(provider_ : repository_provider) () =
+  ({
+     tags = tags_;
+     encryption_key = encryption_key_;
+     connection_arn = connection_arn_;
+     name = name_;
+     provider = provider_;
+   }
+    : create_repository_input)
+
 let make_reject_environment_account_connection_output
     ~environment_account_connection:
       (environment_account_connection_ : environment_account_connection) () =
@@ -891,17 +1285,6 @@ let make_reject_environment_account_connection_output
 let make_reject_environment_account_connection_input ~id:(id_ : environment_account_connection_id)
     () =
   ({ id = id_ } : reject_environment_account_connection_input)
-
-let make_provisioned_resource
-    ?provisioning_engine:(provisioning_engine_ : provisioned_resource_engine option)
-    ?identifier:(identifier_ : provisioned_resource_identifier option)
-    ?name:(name_ : provisioned_resource_name option) () =
-  ({ provisioning_engine = provisioning_engine_; identifier = identifier_; name = name_ }
-    : provisioned_resource)
-
-let make_output ?value_string:(value_string_ : output_value_string option)
-    ?key:(key_ : output_key option) () =
-  ({ value_string = value_string_; key = key_ } : output)
 
 let make_notify_resource_deployment_status_change_output () = (() : unit)
 
@@ -929,120 +1312,6 @@ let make_list_tags_for_resource_input ?max_results:(max_results_ : max_page_resu
   ({ max_results = max_results_; next_token = next_token_; resource_arn = resource_arn_ }
     : list_tags_for_resource_input)
 
-let make_list_services_output ?next_token:(next_token_ : next_token option)
-    ~services:(services_ : service_summary_list) () =
-  ({ services = services_; next_token = next_token_ } : list_services_output)
-
-let make_list_services_input ?max_results:(max_results_ : max_page_results option)
-    ?next_token:(next_token_ : next_token option) () =
-  ({ max_results = max_results_; next_token = next_token_ } : list_services_input)
-
-let make_list_service_templates_output ?next_token:(next_token_ : next_token option)
-    ~templates:(templates_ : service_template_summary_list) () =
-  ({ templates = templates_; next_token = next_token_ } : list_service_templates_output)
-
-let make_list_service_templates_input ?max_results:(max_results_ : max_page_results option)
-    ?next_token:(next_token_ : next_token option) () =
-  ({ max_results = max_results_; next_token = next_token_ } : list_service_templates_input)
-
-let make_list_service_template_versions_output ?next_token:(next_token_ : next_token option)
-    ~template_versions:(template_versions_ : service_template_version_summary_list) () =
-  ({ template_versions = template_versions_; next_token = next_token_ }
-    : list_service_template_versions_output)
-
-let make_list_service_template_versions_input
-    ?major_version:(major_version_ : template_version_part option)
-    ?max_results:(max_results_ : max_page_results option)
-    ?next_token:(next_token_ : next_token option) ~template_name:(template_name_ : resource_name) ()
-    =
-  ({
-     major_version = major_version_;
-     template_name = template_name_;
-     max_results = max_results_;
-     next_token = next_token_;
-   }
-    : list_service_template_versions_input)
-
-let make_list_service_pipeline_provisioned_resources_output
-    ?next_token:(next_token_ : empty_next_token option)
-    ~provisioned_resources:(provisioned_resources_ : provisioned_resource_list) () =
-  ({ provisioned_resources = provisioned_resources_; next_token = next_token_ }
-    : list_service_pipeline_provisioned_resources_output)
-
-let make_list_service_pipeline_provisioned_resources_input
-    ?next_token:(next_token_ : empty_next_token option)
-    ~service_name:(service_name_ : resource_name) () =
-  ({ next_token = next_token_; service_name = service_name_ }
-    : list_service_pipeline_provisioned_resources_input)
-
-let make_list_service_pipeline_outputs_output ?next_token:(next_token_ : empty_next_token option)
-    ~outputs:(outputs_ : outputs_list) () =
-  ({ outputs = outputs_; next_token = next_token_ } : list_service_pipeline_outputs_output)
-
-let make_list_service_pipeline_outputs_input ?deployment_id:(deployment_id_ : deployment_id option)
-    ?next_token:(next_token_ : empty_next_token option)
-    ~service_name:(service_name_ : resource_name) () =
-  ({ deployment_id = deployment_id_; next_token = next_token_; service_name = service_name_ }
-    : list_service_pipeline_outputs_input)
-
-let make_list_service_instances_output ?next_token:(next_token_ : next_token option)
-    ~service_instances:(service_instances_ : service_instance_summary_list) () =
-  ({ service_instances = service_instances_; next_token = next_token_ }
-    : list_service_instances_output)
-
-let make_list_service_instances_filter ?value:(value_ : list_service_instances_filter_value option)
-    ?key:(key_ : list_service_instances_filter_by option) () =
-  ({ value = value_; key = key_ } : list_service_instances_filter)
-
-let make_list_service_instances_input ?sort_order:(sort_order_ : sort_order option)
-    ?sort_by:(sort_by_ : list_service_instances_sort_by option)
-    ?filters:(filters_ : list_service_instances_filter_list option)
-    ?max_results:(max_results_ : max_page_results option)
-    ?next_token:(next_token_ : next_token option)
-    ?service_name:(service_name_ : resource_name option) () =
-  ({
-     sort_order = sort_order_;
-     sort_by = sort_by_;
-     filters = filters_;
-     max_results = max_results_;
-     next_token = next_token_;
-     service_name = service_name_;
-   }
-    : list_service_instances_input)
-
-let make_list_service_instance_provisioned_resources_output
-    ?next_token:(next_token_ : empty_next_token option)
-    ~provisioned_resources:(provisioned_resources_ : provisioned_resource_list) () =
-  ({ provisioned_resources = provisioned_resources_; next_token = next_token_ }
-    : list_service_instance_provisioned_resources_output)
-
-let make_list_service_instance_provisioned_resources_input
-    ?next_token:(next_token_ : empty_next_token option)
-    ~service_instance_name:(service_instance_name_ : resource_name)
-    ~service_name:(service_name_ : resource_name) () =
-  ({
-     next_token = next_token_;
-     service_instance_name = service_instance_name_;
-     service_name = service_name_;
-   }
-    : list_service_instance_provisioned_resources_input)
-
-let make_list_service_instance_outputs_output ?next_token:(next_token_ : empty_next_token option)
-    ~outputs:(outputs_ : outputs_list) () =
-  ({ outputs = outputs_; next_token = next_token_ } : list_service_instance_outputs_output)
-
-let make_list_service_instance_outputs_input ?deployment_id:(deployment_id_ : deployment_id option)
-    ?next_token:(next_token_ : empty_next_token option)
-    ~service_name:(service_name_ : resource_name)
-    ~service_instance_name:(service_instance_name_ : resource_name) () =
-  ({
-     deployment_id = deployment_id_;
-     next_token = next_token_;
-     service_name = service_name_;
-     service_instance_name = service_instance_name_;
-   }
-    : list_service_instance_outputs_input)
-
 let make_list_repository_sync_definitions_output ?next_token:(next_token_ : empty_next_token option)
     ~sync_definitions:(sync_definitions_ : repository_sync_definition_list) () =
   ({ sync_definitions = sync_definitions_; next_token = next_token_ }
@@ -1059,14 +1328,6 @@ let make_list_repository_sync_definitions_input ?next_token:(next_token_ : empty
      repository_name = repository_name_;
    }
     : list_repository_sync_definitions_input)
-
-let make_list_repositories_output ?next_token:(next_token_ : next_token option)
-    ~repositories:(repositories_ : repository_summary_list) () =
-  ({ repositories = repositories_; next_token = next_token_ } : list_repositories_output)
-
-let make_list_repositories_input ?max_results:(max_results_ : max_page_results option)
-    ?next_token:(next_token_ : next_token option) () =
-  ({ max_results = max_results_; next_token = next_token_ } : list_repositories_input)
 
 let make_environment_summary
     ?last_succeeded_deployment_id:(last_succeeded_deployment_id_ : deployment_id option)
@@ -1415,57 +1676,6 @@ let make_get_template_sync_status_input
    }
     : get_template_sync_status_input)
 
-let make_get_template_sync_config_output
-    ?template_sync_config:(template_sync_config_ : template_sync_config option) () =
-  ({ template_sync_config = template_sync_config_ } : get_template_sync_config_output)
-
-let make_get_template_sync_config_input ~template_type:(template_type_ : template_type)
-    ~template_name:(template_name_ : resource_name) () =
-  ({ template_type = template_type_; template_name = template_name_ }
-    : get_template_sync_config_input)
-
-let make_get_service_template_version_output
-    ~service_template_version:(service_template_version_ : service_template_version) () =
-  ({ service_template_version = service_template_version_ } : get_service_template_version_output)
-
-let make_get_service_template_version_input ~minor_version:(minor_version_ : template_version_part)
-    ~major_version:(major_version_ : template_version_part)
-    ~template_name:(template_name_ : resource_name) () =
-  ({
-     minor_version = minor_version_;
-     major_version = major_version_;
-     template_name = template_name_;
-   }
-    : get_service_template_version_input)
-
-let make_get_service_template_output ~service_template:(service_template_ : service_template) () =
-  ({ service_template = service_template_ } : get_service_template_output)
-
-let make_get_service_template_input ~name:(name_ : resource_name) () =
-  ({ name = name_ } : get_service_template_input)
-
-let make_get_service_sync_config_output
-    ?service_sync_config:(service_sync_config_ : service_sync_config option) () =
-  ({ service_sync_config = service_sync_config_ } : get_service_sync_config_output)
-
-let make_get_service_sync_config_input ~service_name:(service_name_ : resource_name) () =
-  ({ service_name = service_name_ } : get_service_sync_config_input)
-
-let make_get_service_sync_blocker_summary_output
-    ?service_sync_blocker_summary:
-      (service_sync_blocker_summary_ : service_sync_blocker_summary option) () =
-  ({ service_sync_blocker_summary = service_sync_blocker_summary_ }
-    : get_service_sync_blocker_summary_output)
-
-let make_get_service_sync_blocker_summary_input
-    ?service_instance_name:(service_instance_name_ : resource_name option)
-    ~service_name:(service_name_ : resource_name) () =
-  ({ service_instance_name = service_instance_name_; service_name = service_name_ }
-    : get_service_sync_blocker_summary_input)
-
-let make_get_service_output ?service:(service_ : service option) () =
-  ({ service = service_ } : get_service_output)
-
 let make_get_service_instance_sync_status_output ?desired_state:(desired_state_ : revision option)
     ?latest_successful_sync:(latest_successful_sync_ : resource_sync_attempt option)
     ?latest_sync:(latest_sync_ : resource_sync_attempt option) () =
@@ -1481,15 +1691,6 @@ let make_get_service_instance_sync_status_input
     ~service_name:(service_name_ : resource_name) () =
   ({ service_instance_name = service_instance_name_; service_name = service_name_ }
     : get_service_instance_sync_status_input)
-
-let make_get_service_instance_output ~service_instance:(service_instance_ : service_instance) () =
-  ({ service_instance = service_instance_ } : get_service_instance_output)
-
-let make_get_service_instance_input ~service_name:(service_name_ : resource_name)
-    ~name:(name_ : resource_name) () =
-  ({ service_name = service_name_; name = name_ } : get_service_instance_input)
-
-let make_get_service_input ~name:(name_ : resource_name) () = ({ name = name_ } : get_service_input)
 
 let make_counts_summary ?pipelines:(pipelines_ : resource_counts_summary option)
     ?service_templates:(service_templates_ : resource_counts_summary option)
@@ -1529,13 +1730,6 @@ let make_get_repository_sync_status_input ~sync_type:(sync_type_ : sync_type)
      repository_name = repository_name_;
    }
     : get_repository_sync_status_input)
-
-let make_get_repository_output ~repository:(repository_ : repository) () =
-  ({ repository = repository_ } : get_repository_output)
-
-let make_get_repository_input ~name:(name_ : repository_name)
-    ~provider:(provider_ : repository_provider) () =
-  ({ name = name_; provider = provider_ } : get_repository_input)
 
 let make_get_environment_template_version_output
     ~environment_template_version:(environment_template_version_ : environment_template_version) ()
@@ -1666,58 +1860,6 @@ let make_get_account_settings_output ?account_settings:(account_settings_ : acco
 
 let make_get_account_settings_input () = (() : unit)
 
-let make_delete_template_sync_config_output
-    ?template_sync_config:(template_sync_config_ : template_sync_config option) () =
-  ({ template_sync_config = template_sync_config_ } : delete_template_sync_config_output)
-
-let make_delete_template_sync_config_input ~template_type:(template_type_ : template_type)
-    ~template_name:(template_name_ : resource_name) () =
-  ({ template_type = template_type_; template_name = template_name_ }
-    : delete_template_sync_config_input)
-
-let make_delete_service_template_version_output
-    ?service_template_version:(service_template_version_ : service_template_version option) () =
-  ({ service_template_version = service_template_version_ }
-    : delete_service_template_version_output)
-
-let make_delete_service_template_version_input
-    ~minor_version:(minor_version_ : template_version_part)
-    ~major_version:(major_version_ : template_version_part)
-    ~template_name:(template_name_ : resource_name) () =
-  ({
-     minor_version = minor_version_;
-     major_version = major_version_;
-     template_name = template_name_;
-   }
-    : delete_service_template_version_input)
-
-let make_delete_service_template_output
-    ?service_template:(service_template_ : service_template option) () =
-  ({ service_template = service_template_ } : delete_service_template_output)
-
-let make_delete_service_template_input ~name:(name_ : resource_name) () =
-  ({ name = name_ } : delete_service_template_input)
-
-let make_delete_service_sync_config_output
-    ?service_sync_config:(service_sync_config_ : service_sync_config option) () =
-  ({ service_sync_config = service_sync_config_ } : delete_service_sync_config_output)
-
-let make_delete_service_sync_config_input ~service_name:(service_name_ : resource_name) () =
-  ({ service_name = service_name_ } : delete_service_sync_config_input)
-
-let make_delete_service_output ?service:(service_ : service option) () =
-  ({ service = service_ } : delete_service_output)
-
-let make_delete_service_input ~name:(name_ : resource_name) () =
-  ({ name = name_ } : delete_service_input)
-
-let make_delete_repository_output ?repository:(repository_ : repository option) () =
-  ({ repository = repository_ } : delete_repository_output)
-
-let make_delete_repository_input ~name:(name_ : repository_name)
-    ~provider:(provider_ : repository_provider) () =
-  ({ name = name_; provider = provider_ } : delete_repository_input)
-
 let make_delete_environment_template_version_output
     ?environment_template_version:
       (environment_template_version_ : environment_template_version option) () =
@@ -1734,183 +1876,6 @@ let make_delete_environment_template_version_input
      template_name = template_name_;
    }
     : delete_environment_template_version_input)
-
-let make_delete_environment_template_output
-    ?environment_template:(environment_template_ : environment_template option) () =
-  ({ environment_template = environment_template_ } : delete_environment_template_output)
-
-let make_delete_environment_template_input ~name:(name_ : resource_name) () =
-  ({ name = name_ } : delete_environment_template_input)
-
-let make_delete_environment_output ?environment:(environment_ : environment option) () =
-  ({ environment = environment_ } : delete_environment_output)
-
-let make_delete_environment_input ~name:(name_ : resource_name) () =
-  ({ name = name_ } : delete_environment_input)
-
-let make_delete_environment_account_connection_output
-    ?environment_account_connection:
-      (environment_account_connection_ : environment_account_connection option) () =
-  ({ environment_account_connection = environment_account_connection_ }
-    : delete_environment_account_connection_output)
-
-let make_delete_environment_account_connection_input ~id:(id_ : environment_account_connection_id)
-    () =
-  ({ id = id_ } : delete_environment_account_connection_input)
-
-let make_delete_deployment_output ?deployment:(deployment_ : deployment option) () =
-  ({ deployment = deployment_ } : delete_deployment_output)
-
-let make_delete_deployment_input ~id:(id_ : deployment_id) () =
-  ({ id = id_ } : delete_deployment_input)
-
-let make_delete_component_output ?component:(component_ : component option) () =
-  ({ component = component_ } : delete_component_output)
-
-let make_delete_component_input ~name:(name_ : resource_name) () =
-  ({ name = name_ } : delete_component_input)
-
-let make_create_template_sync_config_output
-    ?template_sync_config:(template_sync_config_ : template_sync_config option) () =
-  ({ template_sync_config = template_sync_config_ } : create_template_sync_config_output)
-
-let make_create_template_sync_config_input ?subdirectory:(subdirectory_ : subdirectory option)
-    ~branch:(branch_ : git_branch_name) ~repository_name:(repository_name_ : repository_name)
-    ~repository_provider:(repository_provider_ : repository_provider)
-    ~template_type:(template_type_ : template_type) ~template_name:(template_name_ : resource_name)
-    () =
-  ({
-     subdirectory = subdirectory_;
-     branch = branch_;
-     repository_name = repository_name_;
-     repository_provider = repository_provider_;
-     template_type = template_type_;
-     template_name = template_name_;
-   }
-    : create_template_sync_config_input)
-
-let make_create_service_template_version_output
-    ~service_template_version:(service_template_version_ : service_template_version) () =
-  ({ service_template_version = service_template_version_ }
-    : create_service_template_version_output)
-
-let make_create_service_template_version_input
-    ?supported_component_sources:
-      (supported_component_sources_ : service_template_supported_component_source_input_list option)
-    ?tags:(tags_ : tag_list option) ?major_version:(major_version_ : template_version_part option)
-    ?description:(description_ : description option)
-    ?client_token:(client_token_ : client_token option)
-    ~compatible_environment_templates:
-      (compatible_environment_templates_ : compatible_environment_template_input_list)
-    ~source:(source_ : template_version_source_input)
-    ~template_name:(template_name_ : resource_name) () =
-  ({
-     supported_component_sources = supported_component_sources_;
-     tags = tags_;
-     compatible_environment_templates = compatible_environment_templates_;
-     source = source_;
-     major_version = major_version_;
-     description = description_;
-     template_name = template_name_;
-     client_token = client_token_;
-   }
-    : create_service_template_version_input)
-
-let make_create_service_template_output ~service_template:(service_template_ : service_template) ()
-    =
-  ({ service_template = service_template_ } : create_service_template_output)
-
-let make_create_service_template_input ?tags:(tags_ : tag_list option)
-    ?pipeline_provisioning:(pipeline_provisioning_ : provisioning option)
-    ?encryption_key:(encryption_key_ : arn option) ?description:(description_ : description option)
-    ?display_name:(display_name_ : display_name option) ~name:(name_ : resource_name) () =
-  ({
-     tags = tags_;
-     pipeline_provisioning = pipeline_provisioning_;
-     encryption_key = encryption_key_;
-     description = description_;
-     display_name = display_name_;
-     name = name_;
-   }
-    : create_service_template_input)
-
-let make_create_service_sync_config_output
-    ?service_sync_config:(service_sync_config_ : service_sync_config option) () =
-  ({ service_sync_config = service_sync_config_ } : create_service_sync_config_output)
-
-let make_create_service_sync_config_input ~file_path:(file_path_ : ops_file_path)
-    ~branch:(branch_ : git_branch_name) ~repository_name:(repository_name_ : repository_name)
-    ~repository_provider:(repository_provider_ : repository_provider)
-    ~service_name:(service_name_ : resource_name) () =
-  ({
-     file_path = file_path_;
-     branch = branch_;
-     repository_name = repository_name_;
-     repository_provider = repository_provider_;
-     service_name = service_name_;
-   }
-    : create_service_sync_config_input)
-
-let make_create_service_output ~service:(service_ : service) () =
-  ({ service = service_ } : create_service_output)
-
-let make_create_service_instance_output ~service_instance:(service_instance_ : service_instance) ()
-    =
-  ({ service_instance = service_instance_ } : create_service_instance_output)
-
-let make_create_service_instance_input ?client_token:(client_token_ : client_token option)
-    ?tags:(tags_ : tag_list option)
-    ?template_minor_version:(template_minor_version_ : template_version_part option)
-    ?template_major_version:(template_major_version_ : template_version_part option)
-    ~spec:(spec_ : spec_contents) ~service_name:(service_name_ : resource_name)
-    ~name:(name_ : resource_name) () =
-  ({
-     client_token = client_token_;
-     tags = tags_;
-     template_minor_version = template_minor_version_;
-     template_major_version = template_major_version_;
-     spec = spec_;
-     service_name = service_name_;
-     name = name_;
-   }
-    : create_service_instance_input)
-
-let make_create_service_input ?tags:(tags_ : tag_list option)
-    ?branch_name:(branch_name_ : git_branch_name option)
-    ?repository_id:(repository_id_ : repository_id option)
-    ?repository_connection_arn:(repository_connection_arn_ : arn option)
-    ?template_minor_version:(template_minor_version_ : template_version_part option)
-    ?description:(description_ : description option) ~spec:(spec_ : spec_contents)
-    ~template_major_version:(template_major_version_ : template_version_part)
-    ~template_name:(template_name_ : resource_name) ~name:(name_ : resource_name) () =
-  ({
-     tags = tags_;
-     branch_name = branch_name_;
-     repository_id = repository_id_;
-     repository_connection_arn = repository_connection_arn_;
-     spec = spec_;
-     template_minor_version = template_minor_version_;
-     template_major_version = template_major_version_;
-     template_name = template_name_;
-     description = description_;
-     name = name_;
-   }
-    : create_service_input)
-
-let make_create_repository_output ~repository:(repository_ : repository) () =
-  ({ repository = repository_ } : create_repository_output)
-
-let make_create_repository_input ?tags:(tags_ : tag_list option)
-    ?encryption_key:(encryption_key_ : arn option) ~connection_arn:(connection_arn_ : arn)
-    ~name:(name_ : repository_name) ~provider:(provider_ : repository_provider) () =
-  ({
-     tags = tags_;
-     encryption_key = encryption_key_;
-     connection_arn = connection_arn_;
-     name = name_;
-     provider = provider_;
-   }
-    : create_repository_input)
 
 let make_create_environment_template_version_output
     ~environment_template_version:(environment_template_version_ : environment_template_version) ()
@@ -1934,6 +1899,13 @@ let make_create_environment_template_version_input ?tags:(tags_ : tag_list optio
    }
     : create_environment_template_version_input)
 
+let make_delete_environment_template_output
+    ?environment_template:(environment_template_ : environment_template option) () =
+  ({ environment_template = environment_template_ } : delete_environment_template_output)
+
+let make_delete_environment_template_input ~name:(name_ : resource_name) () =
+  ({ name = name_ } : delete_environment_template_input)
+
 let make_create_environment_template_output
     ~environment_template:(environment_template_ : environment_template) () =
   ({ environment_template = environment_template_ } : create_environment_template_output)
@@ -1951,6 +1923,12 @@ let make_create_environment_template_input ?tags:(tags_ : tag_list option)
      name = name_;
    }
     : create_environment_template_input)
+
+let make_delete_environment_output ?environment:(environment_ : environment option) () =
+  ({ environment = environment_ } : delete_environment_output)
+
+let make_delete_environment_input ~name:(name_ : resource_name) () =
+  ({ name = name_ } : delete_environment_input)
 
 let make_create_environment_output ~environment:(environment_ : environment) () =
   ({ environment = environment_ } : create_environment_output)
@@ -1983,6 +1961,26 @@ let make_create_environment_input ?codebuild_role_arn:(codebuild_role_arn_ : rol
    }
     : create_environment_input)
 
+let make_accept_environment_account_connection_output
+    ~environment_account_connection:
+      (environment_account_connection_ : environment_account_connection) () =
+  ({ environment_account_connection = environment_account_connection_ }
+    : accept_environment_account_connection_output)
+
+let make_accept_environment_account_connection_input ~id:(id_ : environment_account_connection_id)
+    () =
+  ({ id = id_ } : accept_environment_account_connection_input)
+
+let make_delete_environment_account_connection_output
+    ?environment_account_connection:
+      (environment_account_connection_ : environment_account_connection option) () =
+  ({ environment_account_connection = environment_account_connection_ }
+    : delete_environment_account_connection_output)
+
+let make_delete_environment_account_connection_input ~id:(id_ : environment_account_connection_id)
+    () =
+  ({ id = id_ } : delete_environment_account_connection_input)
+
 let make_create_environment_account_connection_output
     ~environment_account_connection:
       (environment_account_connection_ : environment_account_connection) () =
@@ -2005,6 +2003,18 @@ let make_create_environment_account_connection_input
      client_token = client_token_;
    }
     : create_environment_account_connection_input)
+
+let make_delete_deployment_output ?deployment:(deployment_ : deployment option) () =
+  ({ deployment = deployment_ } : delete_deployment_output)
+
+let make_delete_deployment_input ~id:(id_ : deployment_id) () =
+  ({ id = id_ } : delete_deployment_input)
+
+let make_delete_component_output ?component:(component_ : component option) () =
+  ({ component = component_ } : delete_component_output)
+
+let make_delete_component_input ~name:(name_ : resource_name) () =
+  ({ name = name_ } : delete_component_input)
 
 let make_create_component_output ~component:(component_ : component) () =
   ({ component = component_ } : create_component_output)
@@ -2058,13 +2068,3 @@ let make_cancel_component_deployment_output ~component:(component_ : component) 
 
 let make_cancel_component_deployment_input ~component_name:(component_name_ : resource_name) () =
   ({ component_name = component_name_ } : cancel_component_deployment_input)
-
-let make_accept_environment_account_connection_output
-    ~environment_account_connection:
-      (environment_account_connection_ : environment_account_connection) () =
-  ({ environment_account_connection = environment_account_connection_ }
-    : accept_environment_account_connection_output)
-
-let make_accept_environment_account_connection_input ~id:(id_ : environment_account_connection_id)
-    () =
-  ({ id = id_ } : accept_environment_account_connection_input)

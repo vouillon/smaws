@@ -65,6 +65,91 @@ type nonrec workflow_version_summary = {
 
 type nonrec workflow_version_summaries = workflow_version_summary list [@@ocaml.doc ""]
 
+type nonrec error_message = string [@@ocaml.doc ""]
+
+type nonrec validation_exception_reason =
+  | OTHER [@ocaml.doc ""]
+  | FIELD_VALIDATION_FAILED [@ocaml.doc ""]
+  | CANNOT_PARSE [@ocaml.doc ""]
+  | UNKNOWN_OPERATION [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec validation_exception_field = {
+  message : error_message; [@ocaml.doc "A message that describes why the field failed validation."]
+  name : Smaws_Lib.Smithy_api.Types.string_;
+      [@ocaml.doc "The name of the field that failed validation."]
+}
+[@@ocaml.doc
+  "Contains information about a field that failed validation, including the field name and a \
+   descriptive error message."]
+
+type nonrec validation_exception_fields = validation_exception_field list [@@ocaml.doc ""]
+
+type nonrec validation_exception = {
+  field_list : validation_exception_fields option; [@ocaml.doc "The fields that failed validation."]
+  reason : validation_exception_reason; [@ocaml.doc "The reason the request failed validation."]
+  message : error_message; [@ocaml.doc ""]
+}
+[@@ocaml.doc
+  "The specified request parameters are invalid, missing, or inconsistent with Amazon Managed \
+   Workflows for Apache Airflow Serverless service requirements. This can occur when workflow \
+   definitions contain unsupported operators, when required IAM permissions are missing, when S3 \
+   locations are inaccessible, or when network configurations are invalid. The service validates \
+   workflow definitions, execution roles, and resource configurations to ensure compatibility with \
+   the managed Airflow environment and security requirements."]
+
+type nonrec throttling_exception = {
+  retry_after_seconds : Smaws_Lib.Smithy_api.Types.integer option;
+      [@ocaml.doc "The number of seconds to wait before retrying the operation."]
+  quota_code : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc "The code of the quota."]
+  service_code : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc "The code for the service."]
+  message : error_message; [@ocaml.doc ""]
+}
+[@@ocaml.doc
+  "The request was denied because too many requests were made in a short period, exceeding the \
+   service rate limits. Amazon Managed Workflows for Apache Airflow Serverless implements \
+   throttling controls to ensure fair resource allocation across all customers in the multi-tenant \
+   environment. This helps maintain service stability and performance. If you encounter \
+   throttling, implement exponential backoff and retry logic in your applications, or consider \
+   distributing your API calls over a longer time period."]
+
+type nonrec operation_timeout_exception = { message : error_message option [@ocaml.doc ""] }
+[@@ocaml.doc "The operation timed out."]
+
+type nonrec internal_server_exception = {
+  retry_after_seconds : Smaws_Lib.Smithy_api.Types.integer option;
+      [@ocaml.doc "The number of seconds to wait before retrying the operation."]
+  message : error_message; [@ocaml.doc ""]
+}
+[@@ocaml.doc "An unexpected server-side error occurred during request processing."]
+
+type nonrec access_denied_exception = { message : error_message [@ocaml.doc ""] }
+[@@ocaml.doc "You do not have sufficient permission to perform this action."]
+
+type nonrec list_workflow_versions_response = {
+  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc
+        "The pagination token you need to use to retrieve the next set of results. This value is \
+         null if there are no more results."]
+  workflow_versions : workflow_version_summaries option;
+      [@ocaml.doc "A list of workflow version summaries for the specified workflow."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_workflow_versions_request = {
+  workflow_arn : workflow_arn;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the workflow for which you want to list versions."]
+  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc
+        "The pagination token you need to use to retrieve the next set of results. This value is \
+         returned from a previous call to [ListWorkflowVersions]."]
+  max_results : Smaws_Lib.Smithy_api.Types.integer option;
+      [@ocaml.doc "The maximum number of workflow versions to return in a single response."]
+}
+[@@ocaml.doc ""]
+
 type nonrec workflow_version_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
 
 type nonrec workflow_version_arn = string [@@ocaml.doc ""]
@@ -149,7 +234,66 @@ type nonrec workflow_run_summary = {
 
 type nonrec workflow_run_summaries = workflow_run_summary list [@@ocaml.doc ""]
 
-type nonrec workflow_run_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+type nonrec list_workflow_runs_response = {
+  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc
+        "The pagination token you need to use to retrieve the next set of results. This value is \
+         null if there are no more results."]
+  workflow_runs : workflow_run_summaries option;
+      [@ocaml.doc "A list of workflow run summaries for the specified workflow."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_workflow_runs_request = {
+  workflow_version : version_id option;
+      [@ocaml.doc
+        "Optional. The specific version of the workflow for which you want a list of runs. If not \
+         specified, runs for all versions are returned."]
+  workflow_arn : workflow_arn;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the workflow for which you want a list of runs."]
+  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc
+        "The pagination token you need to use to retrieve the next set of results. This value is \
+         returned from a previous call to [ListWorkflowRuns]."]
+  max_results : Smaws_Lib.Smithy_api.Types.integer option;
+      [@ocaml.doc "The maximum number of workflow runs to return in a single response."]
+}
+[@@ocaml.doc ""]
+
+type nonrec resource_not_found_exception = {
+  resource_type : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc "The type of the resource."]
+  resource_id : Smaws_Lib.Smithy_api.Types.string_;
+      [@ocaml.doc "The unique identifier of the resource."]
+  message : error_message; [@ocaml.doc ""]
+}
+[@@ocaml.doc
+  "The specified resource was not found. You can only access or modify a resource that already \
+   exists."]
+
+type nonrec stop_workflow_run_response = {
+  status : workflow_run_status option;
+      [@ocaml.doc
+        "The status of the workflow run after the stop operation. This is typically [STOPPING] or \
+         [STOPPED]."]
+  run_id : id_string option; [@ocaml.doc "The unique identifier of the stopped workflow run."]
+  workflow_version : version_id option; [@ocaml.doc "The version of the workflow that was stopped."]
+  workflow_arn : workflow_arn option;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the workflow that contains the stopped run."]
+}
+[@@ocaml.doc ""]
+
+type nonrec stop_workflow_run_request = {
+  run_id : id_string; [@ocaml.doc "The unique identifier of the workflow run to stop."]
+  workflow_arn : workflow_arn;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the workflow that contains the run you want to stop."]
+}
+[@@ocaml.doc ""]
+
+type nonrec object_map =
+  (Smaws_Lib.Smithy_api.Types.string_ * Smaws_Lib.Smithy_api.Types.document) list
+[@@ocaml.doc ""]
 
 type nonrec task_instance_ids = id_string list [@@ocaml.doc ""]
 
@@ -194,43 +338,132 @@ type nonrec workflow_run_detail = {
    relationships to support effective monitoring and troubleshooting of complex workflow \
    executions."]
 
-type nonrec workflow_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec warning_messages = Smaws_Lib.Smithy_api.Types.string_ list [@@ocaml.doc ""]
-
-type nonrec validation_exception_reason =
-  | OTHER [@ocaml.doc ""]
-  | FIELD_VALIDATION_FAILED [@ocaml.doc ""]
-  | CANNOT_PARSE [@ocaml.doc ""]
-  | UNKNOWN_OPERATION [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+type nonrec get_workflow_run_response = {
+  run_detail : workflow_run_detail option;
+      [@ocaml.doc
+        "Detailed information about the workflow run execution, including timing, status, and task \
+         instances."]
+  override_parameters : object_map option;
+      [@ocaml.doc "Parameters that were overridden for this specific workflow run."]
+  run_type : run_type option;
+      [@ocaml.doc
+        "The type of workflow run. Values are [ON_DEMAND] (manually triggered) or [SCHEDULED] \
+         (automatically triggered by schedule)."]
+  run_id : id_string option; [@ocaml.doc "The unique identifier of this workflow run."]
+  workflow_version : version_id option;
+      [@ocaml.doc "The version of the workflow that is used for this run."]
+  workflow_arn : workflow_arn option;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the workflow that contains this run."]
+}
 [@@ocaml.doc ""]
 
-type nonrec error_message = string [@@ocaml.doc ""]
-
-type nonrec validation_exception_field = {
-  message : error_message; [@ocaml.doc "A message that describes why the field failed validation."]
-  name : Smaws_Lib.Smithy_api.Types.string_;
-      [@ocaml.doc "The name of the field that failed validation."]
+type nonrec get_workflow_run_request = {
+  run_id : id_string; [@ocaml.doc "The unique identifier of the workflow run to retrieve."]
+  workflow_arn : workflow_arn;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the workflow that contains the run."]
 }
-[@@ocaml.doc
-  "Contains information about a field that failed validation, including the field name and a \
-   descriptive error message."]
+[@@ocaml.doc ""]
 
-type nonrec validation_exception_fields = validation_exception_field list [@@ocaml.doc ""]
-
-type nonrec validation_exception = {
-  field_list : validation_exception_fields option; [@ocaml.doc "The fields that failed validation."]
-  reason : validation_exception_reason; [@ocaml.doc "The reason the request failed validation."]
+type nonrec service_quota_exceeded_exception = {
+  quota_code : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc "The code of the quota."]
+  service_code : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc "The code for the service."]
+  resource_type : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc "The type of resource affected."]
+  resource_id : Smaws_Lib.Smithy_api.Types.string_;
+      [@ocaml.doc "The unique identifier of the resource."]
   message : error_message; [@ocaml.doc ""]
 }
 [@@ocaml.doc
-  "The specified request parameters are invalid, missing, or inconsistent with Amazon Managed \
-   Workflows for Apache Airflow Serverless service requirements. This can occur when workflow \
-   definitions contain unsupported operators, when required IAM permissions are missing, when S3 \
-   locations are inaccessible, or when network configurations are invalid. The service validates \
-   workflow definitions, execution roles, and resource configurations to ensure compatibility with \
-   the managed Airflow environment and security requirements."]
+  "The request exceeds the service quota for Amazon Managed Workflows for Apache Airflow \
+   Serverless resources. This can occur when you attempt to create more workflows than allowed, \
+   exceed concurrent workflow run limits, or surpass task execution limits. Amazon Managed \
+   Workflows for Apache Airflow Serverless implements admission control using DynamoDB-based \
+   counters to manage resource utilization across the multi-tenant environment. Contact Amazon Web \
+   Services Support to request quota increases if you need higher limits for your use case."]
+
+type nonrec conflict_exception = {
+  resource_type : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc "The type of the resource."]
+  resource_id : Smaws_Lib.Smithy_api.Types.string_;
+      [@ocaml.doc "The unique identifier of the resource."]
+  message : error_message; [@ocaml.doc ""]
+}
+[@@ocaml.doc
+  "You cannot create a resource that already exists, or the resource is in a state that prevents \
+   the requested operation."]
+
+type nonrec start_workflow_run_response = {
+  started_at : timestamp_value option;
+      [@ocaml.doc "The timestamp when the workflow run was started, in ISO 8601 date-time format."]
+  status : workflow_run_status option;
+      [@ocaml.doc
+        "The initial status of the workflow run. This is typically [STARTING] when you first \
+         create the run."]
+  run_id : id_string option; [@ocaml.doc "The unique identifier of the newly started workflow run."]
+}
+[@@ocaml.doc ""]
+
+type nonrec idempotency_token_string = string [@@ocaml.doc ""]
+
+type nonrec start_workflow_run_request = {
+  workflow_version : version_id option;
+      [@ocaml.doc
+        "Optional. The specific version of the workflow to execute. If not specified, the latest \
+         version is used."]
+  override_parameters : object_map option;
+      [@ocaml.doc
+        "Optional parameters to override default workflow parameters for this specific run. These \
+         parameters are passed to the workflow during execution and can be used to customize \
+         behavior without modifying the workflow definition. Parameters are made available as \
+         environment variables to tasks and you can reference them within the YAML workflow \
+         definition using standard parameter substitution syntax."]
+  client_token : idempotency_token_string option;
+      [@ocaml.doc
+        "A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
+         request. This token prevents duplicate workflow run requests."]
+  workflow_arn : workflow_arn;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the workflow you want to run."]
+}
+[@@ocaml.doc ""]
+
+type nonrec workflow_run_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec list_workflows_response = {
+  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc
+        "The pagination token you need to use to retrieve the next set of results. This value is \
+         null if there are no more results."]
+  workflows : workflow_summaries;
+      [@ocaml.doc "A list of workflow summaries for all workflows in your account."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_workflows_request = {
+  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc
+        "The pagination token you need to use to retrieve the next set of results. This value is \
+         returned from a previous call to [ListWorkflows]."]
+  max_results : Smaws_Lib.Smithy_api.Types.integer option;
+      [@ocaml.doc "The maximum number of workflows you want to return in a single response."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_workflow_response = {
+  workflow_version : workflow_version option;
+      [@ocaml.doc "The version of the workflow that was deleted."]
+  workflow_arn : workflow_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the deleted workflow."]
+}
+[@@ocaml.doc ""]
+
+type nonrec delete_workflow_request = {
+  workflow_version : workflow_version option;
+      [@ocaml.doc
+        "Optional. The specific version of the workflow to delete. If not specified, all versions \
+         of the workflow are deleted."]
+  workflow_arn : workflow_arn;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the workflow you want to delete."]
+}
+[@@ocaml.doc ""]
+
+type nonrec warning_messages = Smaws_Lib.Smithy_api.Types.string_ list [@@ocaml.doc ""]
 
 type nonrec update_workflow_response = {
   warnings : warning_messages option;
@@ -309,338 +542,6 @@ type nonrec update_workflow_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec throttling_exception = {
-  retry_after_seconds : Smaws_Lib.Smithy_api.Types.integer option;
-      [@ocaml.doc "The number of seconds to wait before retrying the operation."]
-  quota_code : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc "The code of the quota."]
-  service_code : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc "The code for the service."]
-  message : error_message; [@ocaml.doc ""]
-}
-[@@ocaml.doc
-  "The request was denied because too many requests were made in a short period, exceeding the \
-   service rate limits. Amazon Managed Workflows for Apache Airflow Serverless implements \
-   throttling controls to ensure fair resource allocation across all customers in the multi-tenant \
-   environment. This helps maintain service stability and performance. If you encounter \
-   throttling, implement exponential backoff and retry logic in your applications, or consider \
-   distributing your API calls over a longer time period."]
-
-type nonrec service_quota_exceeded_exception = {
-  quota_code : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc "The code of the quota."]
-  service_code : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc "The code for the service."]
-  resource_type : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc "The type of resource affected."]
-  resource_id : Smaws_Lib.Smithy_api.Types.string_;
-      [@ocaml.doc "The unique identifier of the resource."]
-  message : error_message; [@ocaml.doc ""]
-}
-[@@ocaml.doc
-  "The request exceeds the service quota for Amazon Managed Workflows for Apache Airflow \
-   Serverless resources. This can occur when you attempt to create more workflows than allowed, \
-   exceed concurrent workflow run limits, or surpass task execution limits. Amazon Managed \
-   Workflows for Apache Airflow Serverless implements admission control using DynamoDB-based \
-   counters to manage resource utilization across the multi-tenant environment. Contact Amazon Web \
-   Services Support to request quota increases if you need higher limits for your use case."]
-
-type nonrec resource_not_found_exception = {
-  resource_type : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc "The type of the resource."]
-  resource_id : Smaws_Lib.Smithy_api.Types.string_;
-      [@ocaml.doc "The unique identifier of the resource."]
-  message : error_message; [@ocaml.doc ""]
-}
-[@@ocaml.doc
-  "The specified resource was not found. You can only access or modify a resource that already \
-   exists."]
-
-type nonrec operation_timeout_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The operation timed out."]
-
-type nonrec internal_server_exception = {
-  retry_after_seconds : Smaws_Lib.Smithy_api.Types.integer option;
-      [@ocaml.doc "The number of seconds to wait before retrying the operation."]
-  message : error_message; [@ocaml.doc ""]
-}
-[@@ocaml.doc "An unexpected server-side error occurred during request processing."]
-
-type nonrec conflict_exception = {
-  resource_type : Smaws_Lib.Smithy_api.Types.string_; [@ocaml.doc "The type of the resource."]
-  resource_id : Smaws_Lib.Smithy_api.Types.string_;
-      [@ocaml.doc "The unique identifier of the resource."]
-  message : error_message; [@ocaml.doc ""]
-}
-[@@ocaml.doc
-  "You cannot create a resource that already exists, or the resource is in a state that prevents \
-   the requested operation."]
-
-type nonrec access_denied_exception = { message : error_message [@ocaml.doc ""] }
-[@@ocaml.doc "You do not have sufficient permission to perform this action."]
-
-type nonrec untag_resource_response = unit [@@ocaml.doc ""]
-
-type nonrec taggable_resource_arn = string [@@ocaml.doc ""]
-
-type nonrec tag_key = string [@@ocaml.doc ""]
-
-type nonrec tag_keys = tag_key list [@@ocaml.doc ""]
-
-type nonrec untag_resource_request = {
-  tag_keys : tag_keys;
-      [@ocaml.doc
-        "A list of tag keys to remove from the resource. Only the keys are required; the values \
-         are ignored."]
-  resource_arn : taggable_resource_arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the resource from which to remove tags."]
-}
-[@@ocaml.doc ""]
-
-type nonrec task_instance_status =
-  | TIMEOUT [@ocaml.doc ""]
-  | CANCELLED [@ocaml.doc ""]
-  | NONE [@ocaml.doc ""]
-  | DEFERRED [@ocaml.doc ""]
-  | RESTARTING [@ocaml.doc ""]
-  | REMOVED [@ocaml.doc ""]
-  | UPSTREAM_FAILED [@ocaml.doc ""]
-  | UP_FOR_RETRY [@ocaml.doc ""]
-  | UP_FOR_RESCHEDULE [@ocaml.doc ""]
-  | SUCCESS [@ocaml.doc ""]
-  | RUNNING [@ocaml.doc ""]
-  | SCHEDULED [@ocaml.doc ""]
-  | FAILED [@ocaml.doc ""]
-  | QUEUED [@ocaml.doc ""]
-  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
-[@@ocaml.doc ""]
-
-type nonrec task_instance_summary = {
-  operator_name : generic_string option;
-      [@ocaml.doc "The name of the Apache Airflow operator used for this task instance."]
-  duration_in_seconds : Smaws_Lib.Smithy_api.Types.integer option;
-      [@ocaml.doc
-        "The duration of the task instance execution in seconds. This value is null if the task is \
-         not complete."]
-  status : task_instance_status option; [@ocaml.doc "The current status of the task instance."]
-  task_instance_id : id_string option; [@ocaml.doc "The unique identifier of this task instance."]
-  run_id : id_string option;
-      [@ocaml.doc "The unique identifier of the workflow run that contains this task instance."]
-  workflow_version : version_id option;
-      [@ocaml.doc "The version of the workflow that contains this task instance."]
-  workflow_arn : workflow_arn option;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the workflow that contains this task instance."]
-}
-[@@ocaml.doc
-  "Summary information about a task instance within a workflow run, including its status and \
-   execution details."]
-
-type nonrec task_instance_summaries = task_instance_summary list [@@ocaml.doc ""]
-
-type nonrec task_instance_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
-
-type nonrec tag_value = string [@@ocaml.doc ""]
-
-type nonrec tags = (tag_key * tag_value) list [@@ocaml.doc ""]
-
-type nonrec tag_resource_response = unit [@@ocaml.doc ""]
-
-type nonrec tag_resource_request = {
-  tags : tags;
-      [@ocaml.doc "A map of tags to add to the resource. Each tag consists of a key-value pair."]
-  resource_arn : taggable_resource_arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the resource to which to add tags."]
-}
-[@@ocaml.doc ""]
-
-type nonrec stop_workflow_run_response = {
-  status : workflow_run_status option;
-      [@ocaml.doc
-        "The status of the workflow run after the stop operation. This is typically [STOPPING] or \
-         [STOPPED]."]
-  run_id : id_string option; [@ocaml.doc "The unique identifier of the stopped workflow run."]
-  workflow_version : version_id option; [@ocaml.doc "The version of the workflow that was stopped."]
-  workflow_arn : workflow_arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the workflow that contains the stopped run."]
-}
-[@@ocaml.doc ""]
-
-type nonrec stop_workflow_run_request = {
-  run_id : id_string; [@ocaml.doc "The unique identifier of the workflow run to stop."]
-  workflow_arn : workflow_arn;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the workflow that contains the run you want to stop."]
-}
-[@@ocaml.doc ""]
-
-type nonrec start_workflow_run_response = {
-  started_at : timestamp_value option;
-      [@ocaml.doc "The timestamp when the workflow run was started, in ISO 8601 date-time format."]
-  status : workflow_run_status option;
-      [@ocaml.doc
-        "The initial status of the workflow run. This is typically [STARTING] when you first \
-         create the run."]
-  run_id : id_string option; [@ocaml.doc "The unique identifier of the newly started workflow run."]
-}
-[@@ocaml.doc ""]
-
-type nonrec idempotency_token_string = string [@@ocaml.doc ""]
-
-type nonrec object_map =
-  (Smaws_Lib.Smithy_api.Types.string_ * Smaws_Lib.Smithy_api.Types.document) list
-[@@ocaml.doc ""]
-
-type nonrec start_workflow_run_request = {
-  workflow_version : version_id option;
-      [@ocaml.doc
-        "Optional. The specific version of the workflow to execute. If not specified, the latest \
-         version is used."]
-  override_parameters : object_map option;
-      [@ocaml.doc
-        "Optional parameters to override default workflow parameters for this specific run. These \
-         parameters are passed to the workflow during execution and can be used to customize \
-         behavior without modifying the workflow definition. Parameters are made available as \
-         environment variables to tasks and you can reference them within the YAML workflow \
-         definition using standard parameter substitution syntax."]
-  client_token : idempotency_token_string option;
-      [@ocaml.doc
-        "A unique, case-sensitive identifier that you provide to ensure the idempotency of the \
-         request. This token prevents duplicate workflow run requests."]
-  workflow_arn : workflow_arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the workflow you want to run."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_workflows_response = {
-  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc
-        "The pagination token you need to use to retrieve the next set of results. This value is \
-         null if there are no more results."]
-  workflows : workflow_summaries;
-      [@ocaml.doc "A list of workflow summaries for all workflows in your account."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_workflows_request = {
-  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc
-        "The pagination token you need to use to retrieve the next set of results. This value is \
-         returned from a previous call to [ListWorkflows]."]
-  max_results : Smaws_Lib.Smithy_api.Types.integer option;
-      [@ocaml.doc "The maximum number of workflows you want to return in a single response."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_workflow_versions_response = {
-  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc
-        "The pagination token you need to use to retrieve the next set of results. This value is \
-         null if there are no more results."]
-  workflow_versions : workflow_version_summaries option;
-      [@ocaml.doc "A list of workflow version summaries for the specified workflow."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_workflow_versions_request = {
-  workflow_arn : workflow_arn;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the workflow for which you want to list versions."]
-  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc
-        "The pagination token you need to use to retrieve the next set of results. This value is \
-         returned from a previous call to [ListWorkflowVersions]."]
-  max_results : Smaws_Lib.Smithy_api.Types.integer option;
-      [@ocaml.doc "The maximum number of workflow versions to return in a single response."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_workflow_runs_response = {
-  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc
-        "The pagination token you need to use to retrieve the next set of results. This value is \
-         null if there are no more results."]
-  workflow_runs : workflow_run_summaries option;
-      [@ocaml.doc "A list of workflow run summaries for the specified workflow."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_workflow_runs_request = {
-  workflow_version : version_id option;
-      [@ocaml.doc
-        "Optional. The specific version of the workflow for which you want a list of runs. If not \
-         specified, runs for all versions are returned."]
-  workflow_arn : workflow_arn;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the workflow for which you want a list of runs."]
-  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc
-        "The pagination token you need to use to retrieve the next set of results. This value is \
-         returned from a previous call to [ListWorkflowRuns]."]
-  max_results : Smaws_Lib.Smithy_api.Types.integer option;
-      [@ocaml.doc "The maximum number of workflow runs to return in a single response."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_task_instances_response = {
-  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc
-        "The pagination token you need to use to retrieve the next set of results. This value is \
-         null if there are no more results."]
-  task_instances : task_instance_summaries option;
-      [@ocaml.doc "A list of task instance summaries for the specified workflow run."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_task_instances_request = {
-  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc
-        "The pagination token you need to use to retrieve the next set of results. This value is \
-         returned from a previous call to [ListTaskInstances]."]
-  max_results : Smaws_Lib.Smithy_api.Types.integer option;
-      [@ocaml.doc "The maximum number of task instances to return in a single response."]
-  run_id : id_string;
-      [@ocaml.doc
-        "The unique identifier of the workflow run for which you want a list of task instances."]
-  workflow_arn : workflow_arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the workflow that contains the run."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_tags_for_resource_response = {
-  tags : tags option;
-      [@ocaml.doc
-        "A map of tags that are associated with the resource, where each tag consists of a \
-         key-value pair."]
-}
-[@@ocaml.doc ""]
-
-type nonrec list_tags_for_resource_request = {
-  resource_arn : taggable_resource_arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the resource for which to list tags."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_workflow_run_response = {
-  run_detail : workflow_run_detail option;
-      [@ocaml.doc
-        "Detailed information about the workflow run execution, including timing, status, and task \
-         instances."]
-  override_parameters : object_map option;
-      [@ocaml.doc "Parameters that were overridden for this specific workflow run."]
-  run_type : run_type option;
-      [@ocaml.doc
-        "The type of workflow run. Values are [ON_DEMAND] (manually triggered) or [SCHEDULED] \
-         (automatically triggered by schedule)."]
-  run_id : id_string option; [@ocaml.doc "The unique identifier of this workflow run."]
-  workflow_version : version_id option;
-      [@ocaml.doc "The version of the workflow that is used for this run."]
-  workflow_arn : workflow_arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the workflow that contains this run."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_workflow_run_request = {
-  run_id : id_string; [@ocaml.doc "The unique identifier of the workflow run to retrieve."]
-  workflow_arn : workflow_arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the workflow that contains the run."]
-}
-[@@ocaml.doc ""]
-
 type nonrec encryption_type =
   | CUSTOMER_MANAGED_KEY [@ocaml.doc ""]
   | AWS_MANAGED_KEY [@ocaml.doc ""]
@@ -713,77 +614,6 @@ type nonrec get_workflow_request = {
 }
 [@@ocaml.doc ""]
 
-type nonrec generic_map = (generic_string * generic_string) list [@@ocaml.doc ""]
-
-type nonrec get_task_instance_response = {
-  xcom : generic_map option;
-      [@ocaml.doc "Cross-communication data exchanged between tasks in the workflow execution."]
-  log_stream : id_string option;
-      [@ocaml.doc "The CloudWatch log stream name for this task instance execution."]
-  task_id : id_string option;
-      [@ocaml.doc "The unique identifier of the task definition within the workflow."]
-  error_message : generic_string option;
-      [@ocaml.doc
-        "The error message if the task instance failed. This value is null if the task completed \
-         successfully."]
-  attempt_number : Smaws_Lib.Smithy_api.Types.integer option;
-      [@ocaml.doc "The attempt number for this task instance."]
-  started_at : timestamp_value option;
-      [@ocaml.doc
-        "The timestamp when the task instance started execution, in ISO 8601 date-time format. \
-         This value is null if the task has not started."]
-  ended_at : timestamp_value option;
-      [@ocaml.doc
-        "The timestamp when the task instance completed execution, in ISO 8601 date-time format. \
-         This value is null if the task is not complete."]
-  modified_at : timestamp_value option;
-      [@ocaml.doc
-        "The timestamp when the task instance was last modified, in ISO 8601 date-time format."]
-  operator_name : generic_string option;
-      [@ocaml.doc "The name of the Apache Airflow operator used for this task instance."]
-  duration_in_seconds : Smaws_Lib.Smithy_api.Types.integer option;
-      [@ocaml.doc
-        "The duration of the task instance execution in seconds. This value is null if the task is \
-         not complete."]
-  status : task_instance_status option; [@ocaml.doc "The current status of the task instance."]
-  workflow_version : version_id option;
-      [@ocaml.doc "The version of the workflow that contains this task instance."]
-  task_instance_id : id_string; [@ocaml.doc "The unique identifier of this task instance."]
-  run_id : id_string;
-      [@ocaml.doc "The unique identifier of the workflow run that contains this task instance."]
-  workflow_arn : workflow_arn;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the workflow that contains this task instance."]
-}
-[@@ocaml.doc ""]
-
-type nonrec get_task_instance_request = {
-  run_id : id_string;
-      [@ocaml.doc "The unique identifier of the workflow run that contains the task instance."]
-  task_instance_id : id_string;
-      [@ocaml.doc "The unique identifier of the task instance to retrieve."]
-  workflow_arn : workflow_arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the workflow that contains the task instance."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_workflow_response = {
-  workflow_version : workflow_version option;
-      [@ocaml.doc "The version of the workflow that was deleted."]
-  workflow_arn : workflow_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the deleted workflow."]
-}
-[@@ocaml.doc ""]
-
-type nonrec delete_workflow_request = {
-  workflow_version : workflow_version option;
-      [@ocaml.doc
-        "Optional. The specific version of the workflow to delete. If not specified, all versions \
-         of the workflow are deleted."]
-  workflow_arn : workflow_arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the workflow you want to delete."]
-}
-[@@ocaml.doc ""]
-
 type nonrec create_workflow_response = {
   warnings : warning_messages option;
       [@ocaml.doc "Warning messages generated during workflow creation."]
@@ -817,6 +647,12 @@ type nonrec create_workflow_response = {
          identifies the workflow resource."]
 }
 [@@ocaml.doc ""]
+
+type nonrec tag_value = string [@@ocaml.doc ""]
+
+type nonrec tag_key = string [@@ocaml.doc ""]
+
+type nonrec tags = (tag_key * tag_value) list [@@ocaml.doc ""]
 
 type nonrec create_workflow_request = {
   trigger_mode : generic_string option; [@ocaml.doc "The trigger mode for the workflow execution."]
@@ -884,5 +720,169 @@ type nonrec create_workflow_request = {
         "The name of the workflow. You must use unique workflow names within your Amazon Web \
          Services account. The service generates a unique identifier that is appended to ensure \
          temporal uniqueness across the account lifecycle."]
+}
+[@@ocaml.doc ""]
+
+type nonrec workflow_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec untag_resource_response = unit [@@ocaml.doc ""]
+
+type nonrec taggable_resource_arn = string [@@ocaml.doc ""]
+
+type nonrec tag_keys = tag_key list [@@ocaml.doc ""]
+
+type nonrec untag_resource_request = {
+  tag_keys : tag_keys;
+      [@ocaml.doc
+        "A list of tag keys to remove from the resource. Only the keys are required; the values \
+         are ignored."]
+  resource_arn : taggable_resource_arn;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the resource from which to remove tags."]
+}
+[@@ocaml.doc ""]
+
+type nonrec task_instance_status =
+  | TIMEOUT [@ocaml.doc ""]
+  | CANCELLED [@ocaml.doc ""]
+  | NONE [@ocaml.doc ""]
+  | DEFERRED [@ocaml.doc ""]
+  | RESTARTING [@ocaml.doc ""]
+  | REMOVED [@ocaml.doc ""]
+  | UPSTREAM_FAILED [@ocaml.doc ""]
+  | UP_FOR_RETRY [@ocaml.doc ""]
+  | UP_FOR_RESCHEDULE [@ocaml.doc ""]
+  | SUCCESS [@ocaml.doc ""]
+  | RUNNING [@ocaml.doc ""]
+  | SCHEDULED [@ocaml.doc ""]
+  | FAILED [@ocaml.doc ""]
+  | QUEUED [@ocaml.doc ""]
+  | Unknown_value of string [@ocaml.doc "A value this version of the SDK doesn't know."]
+[@@ocaml.doc ""]
+
+type nonrec task_instance_summary = {
+  operator_name : generic_string option;
+      [@ocaml.doc "The name of the Apache Airflow operator used for this task instance."]
+  duration_in_seconds : Smaws_Lib.Smithy_api.Types.integer option;
+      [@ocaml.doc
+        "The duration of the task instance execution in seconds. This value is null if the task is \
+         not complete."]
+  status : task_instance_status option; [@ocaml.doc "The current status of the task instance."]
+  task_instance_id : id_string option; [@ocaml.doc "The unique identifier of this task instance."]
+  run_id : id_string option;
+      [@ocaml.doc "The unique identifier of the workflow run that contains this task instance."]
+  workflow_version : version_id option;
+      [@ocaml.doc "The version of the workflow that contains this task instance."]
+  workflow_arn : workflow_arn option;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the workflow that contains this task instance."]
+}
+[@@ocaml.doc
+  "Summary information about a task instance within a workflow run, including its status and \
+   execution details."]
+
+type nonrec task_instance_summaries = task_instance_summary list [@@ocaml.doc ""]
+
+type nonrec list_task_instances_response = {
+  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc
+        "The pagination token you need to use to retrieve the next set of results. This value is \
+         null if there are no more results."]
+  task_instances : task_instance_summaries option;
+      [@ocaml.doc "A list of task instance summaries for the specified workflow run."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_task_instances_request = {
+  next_token : Smaws_Lib.Smithy_api.Types.string_ option;
+      [@ocaml.doc
+        "The pagination token you need to use to retrieve the next set of results. This value is \
+         returned from a previous call to [ListTaskInstances]."]
+  max_results : Smaws_Lib.Smithy_api.Types.integer option;
+      [@ocaml.doc "The maximum number of task instances to return in a single response."]
+  run_id : id_string;
+      [@ocaml.doc
+        "The unique identifier of the workflow run for which you want a list of task instances."]
+  workflow_arn : workflow_arn;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the workflow that contains the run."]
+}
+[@@ocaml.doc ""]
+
+type nonrec generic_map = (generic_string * generic_string) list [@@ocaml.doc ""]
+
+type nonrec get_task_instance_response = {
+  xcom : generic_map option;
+      [@ocaml.doc "Cross-communication data exchanged between tasks in the workflow execution."]
+  log_stream : id_string option;
+      [@ocaml.doc "The CloudWatch log stream name for this task instance execution."]
+  task_id : id_string option;
+      [@ocaml.doc "The unique identifier of the task definition within the workflow."]
+  error_message : generic_string option;
+      [@ocaml.doc
+        "The error message if the task instance failed. This value is null if the task completed \
+         successfully."]
+  attempt_number : Smaws_Lib.Smithy_api.Types.integer option;
+      [@ocaml.doc "The attempt number for this task instance."]
+  started_at : timestamp_value option;
+      [@ocaml.doc
+        "The timestamp when the task instance started execution, in ISO 8601 date-time format. \
+         This value is null if the task has not started."]
+  ended_at : timestamp_value option;
+      [@ocaml.doc
+        "The timestamp when the task instance completed execution, in ISO 8601 date-time format. \
+         This value is null if the task is not complete."]
+  modified_at : timestamp_value option;
+      [@ocaml.doc
+        "The timestamp when the task instance was last modified, in ISO 8601 date-time format."]
+  operator_name : generic_string option;
+      [@ocaml.doc "The name of the Apache Airflow operator used for this task instance."]
+  duration_in_seconds : Smaws_Lib.Smithy_api.Types.integer option;
+      [@ocaml.doc
+        "The duration of the task instance execution in seconds. This value is null if the task is \
+         not complete."]
+  status : task_instance_status option; [@ocaml.doc "The current status of the task instance."]
+  workflow_version : version_id option;
+      [@ocaml.doc "The version of the workflow that contains this task instance."]
+  task_instance_id : id_string; [@ocaml.doc "The unique identifier of this task instance."]
+  run_id : id_string;
+      [@ocaml.doc "The unique identifier of the workflow run that contains this task instance."]
+  workflow_arn : workflow_arn;
+      [@ocaml.doc
+        "The Amazon Resource Name (ARN) of the workflow that contains this task instance."]
+}
+[@@ocaml.doc ""]
+
+type nonrec get_task_instance_request = {
+  run_id : id_string;
+      [@ocaml.doc "The unique identifier of the workflow run that contains the task instance."]
+  task_instance_id : id_string;
+      [@ocaml.doc "The unique identifier of the task instance to retrieve."]
+  workflow_arn : workflow_arn;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the workflow that contains the task instance."]
+}
+[@@ocaml.doc ""]
+
+type nonrec task_instance_resource = Smaws_Lib.CoreTypes.Resource.t [@@ocaml.doc ""]
+
+type nonrec tag_resource_response = unit [@@ocaml.doc ""]
+
+type nonrec tag_resource_request = {
+  tags : tags;
+      [@ocaml.doc "A map of tags to add to the resource. Each tag consists of a key-value pair."]
+  resource_arn : taggable_resource_arn;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the resource to which to add tags."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_tags_for_resource_response = {
+  tags : tags option;
+      [@ocaml.doc
+        "A map of tags that are associated with the resource, where each tag consists of a \
+         key-value pair."]
+}
+[@@ocaml.doc ""]
+
+type nonrec list_tags_for_resource_request = {
+  resource_arn : taggable_resource_arn;
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the resource for which to list tags."]
 }
 [@@ocaml.doc ""]

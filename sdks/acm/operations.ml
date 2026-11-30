@@ -1616,62 +1616,52 @@ end
 module Waiters = struct
   let rec jmespath_of_describe_acme_domain_validation_response
       (x : describe_acme_domain_validation_response) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "AcmeDomainValidation",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_acme_domain_validation v)
-            x.acme_domain_validation );
+        Smaws_Lib.Waiter.Convert.optional "AcmeDomainValidation"
+          (fun v -> jmespath_of_acme_domain_validation v)
+          x.acme_domain_validation;
       ]
 
   and jmespath_of_acme_domain_validation (x : acme_domain_validation) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "UpdatedAt",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.updated_at );
-        ( "CreatedAt",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.created_at );
-        ( "FailureDetails",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_failure_details v)
-            x.failure_details );
-        ( "Status",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_acme_domain_validation_status v)
-            x.status );
-        ( "PrevalidationDetails",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_prevalidation_details v)
-            x.prevalidation_details );
-        ( "PrevalidationType",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_prevalidation_type v)
-            x.prevalidation_type );
-        ( "DomainName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.domain_name );
-        ( "AcmeEndpointArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.acme_endpoint_arn );
-        ( "AcmeDomainValidationArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.acme_domain_validation_arn );
+        Smaws_Lib.Waiter.Convert.optional "UpdatedAt"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.updated_at;
+        Smaws_Lib.Waiter.Convert.optional "CreatedAt"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.created_at;
+        Smaws_Lib.Waiter.Convert.optional "FailureDetails"
+          (fun v -> jmespath_of_failure_details v)
+          x.failure_details;
+        Smaws_Lib.Waiter.Convert.optional "Status"
+          (fun v -> jmespath_of_acme_domain_validation_status v)
+          x.status;
+        Smaws_Lib.Waiter.Convert.optional "PrevalidationDetails"
+          (fun v -> jmespath_of_prevalidation_details v)
+          x.prevalidation_details;
+        Smaws_Lib.Waiter.Convert.optional "PrevalidationType"
+          (fun v -> jmespath_of_prevalidation_type v)
+          x.prevalidation_type;
+        Smaws_Lib.Waiter.Convert.optional "DomainName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.domain_name;
+        Smaws_Lib.Waiter.Convert.optional "AcmeEndpointArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.acme_endpoint_arn;
+        Smaws_Lib.Waiter.Convert.optional "AcmeDomainValidationArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.acme_domain_validation_arn;
       ]
 
   and jmespath_of_failure_details (x : failure_details) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Message",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.message );
-        ( "Reason",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_acme_domain_validation_failure_reason v)
-            x.reason );
+        Smaws_Lib.Waiter.Convert.optional "Message" (fun v -> Smaws_Lib.Jmespath.String v) x.message;
+        Smaws_Lib.Waiter.Convert.optional "Reason"
+          (fun v -> jmespath_of_acme_domain_validation_failure_reason v)
+          x.reason;
       ]
 
   and jmespath_of_acme_domain_validation_failure_reason (x : acme_domain_validation_failure_reason)
@@ -1705,45 +1695,42 @@ module Waiters = struct
     | Unknown_value _ -> Smaws_Lib.Jmespath.Object []
 
   and jmespath_of_dns_prevalidation_details (x : dns_prevalidation_details) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "ResourceRecord",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_resource_record v)
-            x.resource_record );
-        ( "HostedZoneId",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.hosted_zone_id
-        );
-        ( "DomainScope",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_domain_scope v) x.domain_scope );
+        Smaws_Lib.Waiter.Convert.optional "ResourceRecord"
+          (fun v -> jmespath_of_resource_record v)
+          x.resource_record;
+        Smaws_Lib.Waiter.Convert.optional "HostedZoneId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.hosted_zone_id;
+        Smaws_Lib.Waiter.Convert.optional "DomainScope"
+          (fun v -> jmespath_of_domain_scope v)
+          x.domain_scope;
       ]
 
   and jmespath_of_resource_record (x : resource_record) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("Value", Smaws_Lib.Jmespath.String x.value);
-        ("Type", jmespath_of_record_type x.type_);
-        ("Name", Smaws_Lib.Jmespath.String x.name);
+        Smaws_Lib.Waiter.Convert.required "Value" (Smaws_Lib.Jmespath.String x.value);
+        Smaws_Lib.Waiter.Convert.required "Type" (jmespath_of_record_type x.type_);
+        Smaws_Lib.Waiter.Convert.required "Name" (Smaws_Lib.Jmespath.String x.name);
       ]
 
   and jmespath_of_record_type (x : record_type) =
     Smaws_Lib.Jmespath.String (match x with CNAME -> "CNAME" | Unknown_value v -> v)
 
   and jmespath_of_domain_scope (x : domain_scope) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Wildcards",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_domain_scope_option v)
-            x.wildcards );
-        ( "Subdomains",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_domain_scope_option v)
-            x.subdomains );
-        ( "ExactDomain",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_domain_scope_option v)
-            x.exact_domain );
+        Smaws_Lib.Waiter.Convert.optional "Wildcards"
+          (fun v -> jmespath_of_domain_scope_option v)
+          x.wildcards;
+        Smaws_Lib.Waiter.Convert.optional "Subdomains"
+          (fun v -> jmespath_of_domain_scope_option v)
+          x.subdomains;
+        Smaws_Lib.Waiter.Convert.optional "ExactDomain"
+          (fun v -> jmespath_of_domain_scope_option v)
+          x.exact_domain;
       ]
 
   and jmespath_of_domain_scope_option (x : domain_scope_option) =
@@ -1755,59 +1742,54 @@ module Waiters = struct
       (match x with DNS_PREVALIDATION -> "DNS_PREVALIDATION" | Unknown_value v -> v)
 
   and jmespath_of_describe_acme_endpoint_response (x : describe_acme_endpoint_response) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "AcmeEndpoint",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_acme_endpoint v) x.acme_endpoint
-        );
+        Smaws_Lib.Waiter.Convert.optional "AcmeEndpoint"
+          (fun v -> jmespath_of_acme_endpoint v)
+          x.acme_endpoint;
       ]
 
   and jmespath_of_acme_endpoint (x : acme_endpoint) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "UpdatedAt",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.updated_at );
-        ( "CreatedAt",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.created_at );
-        ( "CertificateTags",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_tag_list v) x.certificate_tags );
-        ( "CertificateAuthority",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_certificate_authority v)
-            x.certificate_authority );
-        ( "Contact",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_acme_contact v) x.contact );
-        ( "AuthorizationBehavior",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_acme_authorization_behavior v)
-            x.authorization_behavior );
-        ( "FailureReason",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.failure_reason
-        );
-        ( "Status",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_acme_endpoint_status v) x.status
-        );
-        ( "EndpointUrl",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.endpoint_url
-        );
-        ( "AcmeEndpointArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.acme_endpoint_arn );
+        Smaws_Lib.Waiter.Convert.optional "UpdatedAt"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.updated_at;
+        Smaws_Lib.Waiter.Convert.optional "CreatedAt"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.created_at;
+        Smaws_Lib.Waiter.Convert.optional "CertificateTags"
+          (fun v -> jmespath_of_tag_list v)
+          x.certificate_tags;
+        Smaws_Lib.Waiter.Convert.optional "CertificateAuthority"
+          (fun v -> jmespath_of_certificate_authority v)
+          x.certificate_authority;
+        Smaws_Lib.Waiter.Convert.optional "Contact" (fun v -> jmespath_of_acme_contact v) x.contact;
+        Smaws_Lib.Waiter.Convert.optional "AuthorizationBehavior"
+          (fun v -> jmespath_of_acme_authorization_behavior v)
+          x.authorization_behavior;
+        Smaws_Lib.Waiter.Convert.optional "FailureReason"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.failure_reason;
+        Smaws_Lib.Waiter.Convert.optional "Status"
+          (fun v -> jmespath_of_acme_endpoint_status v)
+          x.status;
+        Smaws_Lib.Waiter.Convert.optional "EndpointUrl"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.endpoint_url;
+        Smaws_Lib.Waiter.Convert.optional "AcmeEndpointArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.acme_endpoint_arn;
       ]
 
   and jmespath_of_tag_list (x : tag_list) =
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_tag v) x)
 
   and jmespath_of_tag (x : tag) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("Value", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.value);
-        ("Key", Smaws_Lib.Jmespath.String x.key);
+        Smaws_Lib.Waiter.Convert.optional "Value" (fun v -> Smaws_Lib.Jmespath.String v) x.value;
+        Smaws_Lib.Waiter.Convert.required "Key" (Smaws_Lib.Jmespath.String x.key);
       ]
 
   and jmespath_of_certificate_authority (x : certificate_authority) =
@@ -1818,12 +1800,11 @@ module Waiters = struct
     | Unknown_value _ -> Smaws_Lib.Jmespath.Object []
 
   and jmespath_of_public_certificate_authority (x : public_certificate_authority) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "AllowedKeyAlgorithms",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_public_key_algorithm_list v)
-            x.allowed_key_algorithms );
+        Smaws_Lib.Waiter.Convert.optional "AllowedKeyAlgorithms"
+          (fun v -> jmespath_of_public_key_algorithm_list v)
+          x.allowed_key_algorithms;
       ]
 
   and jmespath_of_public_key_algorithm_list (x : public_key_algorithm_list) =
@@ -1857,119 +1838,96 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_describe_certificate_response (x : describe_certificate_response) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Certificate",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_certificate_detail v)
-            x.certificate );
+        Smaws_Lib.Waiter.Convert.optional "Certificate"
+          (fun v -> jmespath_of_certificate_detail v)
+          x.certificate;
       ]
 
   and jmespath_of_certificate_detail (x : certificate_detail) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "AcmeAccountId",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.acme_account_id );
-        ( "AcmeEndpointArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.acme_endpoint_arn );
-        ( "CertificateKeyPairOrigin",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_certificate_key_pair_origin v)
-            x.certificate_key_pair_origin );
-        ( "Options",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_certificate_options v) x.options
-        );
-        ( "RenewalEligibility",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_renewal_eligibility v)
-            x.renewal_eligibility );
-        ( "CertificateAuthorityArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.certificate_authority_arn );
-        ( "ExtendedKeyUsages",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_extended_key_usage_list v)
-            x.extended_key_usages );
-        ( "KeyUsages",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_key_usage_list v) x.key_usages );
-        ( "RenewalSummary",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_renewal_summary v)
-            x.renewal_summary );
-        ( "Type",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_certificate_type v) x.type_ );
-        ( "FailureReason",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_failure_reason v)
-            x.failure_reason );
-        ( "InUseBy",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_in_use_list v) x.in_use_by );
-        ( "SignatureAlgorithm",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.signature_algorithm );
-        ( "KeyAlgorithm",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_key_algorithm v) x.key_algorithm
-        );
-        ( "NotAfter",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.not_after );
-        ( "NotBefore",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.not_before );
-        ( "RevocationReason",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_revocation_reason v)
-            x.revocation_reason );
-        ( "RevokedAt",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.revoked_at );
-        ( "Status",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_certificate_status v) x.status );
-        ( "ImportedAt",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.imported_at );
-        ( "IssuedAt",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.issued_at );
-        ( "CreatedAt",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
-            x.created_at );
-        ( "Issuer",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.issuer );
-        ( "Subject",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.subject );
-        ( "Serial",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.serial );
-        ( "DomainValidationOptions",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_domain_validation_list v)
-            x.domain_validation_options );
-        ( "ManagedBy",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_certificate_managed_by v)
-            x.managed_by );
-        ( "SubjectAlternativeNames",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_domain_list v)
-            x.subject_alternative_names );
-        ( "DomainName",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.domain_name );
-        ( "CertificateArn",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.certificate_arn );
+        Smaws_Lib.Waiter.Convert.optional "AcmeAccountId"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.acme_account_id;
+        Smaws_Lib.Waiter.Convert.optional "AcmeEndpointArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.acme_endpoint_arn;
+        Smaws_Lib.Waiter.Convert.optional "CertificateKeyPairOrigin"
+          (fun v -> jmespath_of_certificate_key_pair_origin v)
+          x.certificate_key_pair_origin;
+        Smaws_Lib.Waiter.Convert.optional "Options"
+          (fun v -> jmespath_of_certificate_options v)
+          x.options;
+        Smaws_Lib.Waiter.Convert.optional "RenewalEligibility"
+          (fun v -> jmespath_of_renewal_eligibility v)
+          x.renewal_eligibility;
+        Smaws_Lib.Waiter.Convert.optional "CertificateAuthorityArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.certificate_authority_arn;
+        Smaws_Lib.Waiter.Convert.optional "ExtendedKeyUsages"
+          (fun v -> jmespath_of_extended_key_usage_list v)
+          x.extended_key_usages;
+        Smaws_Lib.Waiter.Convert.optional "KeyUsages"
+          (fun v -> jmespath_of_key_usage_list v)
+          x.key_usages;
+        Smaws_Lib.Waiter.Convert.optional "RenewalSummary"
+          (fun v -> jmespath_of_renewal_summary v)
+          x.renewal_summary;
+        Smaws_Lib.Waiter.Convert.optional "Type" (fun v -> jmespath_of_certificate_type v) x.type_;
+        Smaws_Lib.Waiter.Convert.optional "FailureReason"
+          (fun v -> jmespath_of_failure_reason v)
+          x.failure_reason;
+        Smaws_Lib.Waiter.Convert.optional "InUseBy" (fun v -> jmespath_of_in_use_list v) x.in_use_by;
+        Smaws_Lib.Waiter.Convert.optional "SignatureAlgorithm"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.signature_algorithm;
+        Smaws_Lib.Waiter.Convert.optional "KeyAlgorithm"
+          (fun v -> jmespath_of_key_algorithm v)
+          x.key_algorithm;
+        Smaws_Lib.Waiter.Convert.optional "NotAfter"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.not_after;
+        Smaws_Lib.Waiter.Convert.optional "NotBefore"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.not_before;
+        Smaws_Lib.Waiter.Convert.optional "RevocationReason"
+          (fun v -> jmespath_of_revocation_reason v)
+          x.revocation_reason;
+        Smaws_Lib.Waiter.Convert.optional "RevokedAt"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.revoked_at;
+        Smaws_Lib.Waiter.Convert.optional "Status"
+          (fun v -> jmespath_of_certificate_status v)
+          x.status;
+        Smaws_Lib.Waiter.Convert.optional "ImportedAt"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.imported_at;
+        Smaws_Lib.Waiter.Convert.optional "IssuedAt"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.issued_at;
+        Smaws_Lib.Waiter.Convert.optional "CreatedAt"
+          (fun v -> Smaws_Lib.Waiter.Convert.of_timestamp v)
+          x.created_at;
+        Smaws_Lib.Waiter.Convert.optional "Issuer" (fun v -> Smaws_Lib.Jmespath.String v) x.issuer;
+        Smaws_Lib.Waiter.Convert.optional "Subject" (fun v -> Smaws_Lib.Jmespath.String v) x.subject;
+        Smaws_Lib.Waiter.Convert.optional "Serial" (fun v -> Smaws_Lib.Jmespath.String v) x.serial;
+        Smaws_Lib.Waiter.Convert.optional "DomainValidationOptions"
+          (fun v -> jmespath_of_domain_validation_list v)
+          x.domain_validation_options;
+        Smaws_Lib.Waiter.Convert.optional "ManagedBy"
+          (fun v -> jmespath_of_certificate_managed_by v)
+          x.managed_by;
+        Smaws_Lib.Waiter.Convert.optional "SubjectAlternativeNames"
+          (fun v -> jmespath_of_domain_list v)
+          x.subject_alternative_names;
+        Smaws_Lib.Waiter.Convert.optional "DomainName"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.domain_name;
+        Smaws_Lib.Waiter.Convert.optional "CertificateArn"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.certificate_arn;
       ]
 
   and jmespath_of_certificate_key_pair_origin (x : certificate_key_pair_origin) =
@@ -1981,15 +1939,14 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_certificate_options (x : certificate_options) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "Export",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_certificate_export v) x.export_
-        );
-        ( "CertificateTransparencyLoggingPreference",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_certificate_transparency_logging_preference v)
-            x.certificate_transparency_logging_preference );
+        Smaws_Lib.Waiter.Convert.optional "Export"
+          (fun v -> jmespath_of_certificate_export v)
+          x.export_;
+        Smaws_Lib.Waiter.Convert.optional "CertificateTransparencyLoggingPreference"
+          (fun v -> jmespath_of_certificate_transparency_logging_preference v)
+          x.certificate_transparency_logging_preference;
       ]
 
   and jmespath_of_certificate_export (x : certificate_export) =
@@ -2009,12 +1966,12 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_extended_key_usage v) x)
 
   and jmespath_of_extended_key_usage (x : extended_key_usage) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("OID", Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.oi_d);
-        ( "Name",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_extended_key_usage_name v) x.name
-        );
+        Smaws_Lib.Waiter.Convert.optional "OID" (fun v -> Smaws_Lib.Jmespath.String v) x.oi_d;
+        Smaws_Lib.Waiter.Convert.optional "Name"
+          (fun v -> jmespath_of_extended_key_usage_name v)
+          x.name;
       ]
 
   and jmespath_of_extended_key_usage_name (x : extended_key_usage_name) =
@@ -2038,10 +1995,8 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_key_usage v) x)
 
   and jmespath_of_key_usage (x : key_usage) =
-    Smaws_Lib.Jmespath.Object
-      [
-        ("Name", Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_key_usage_name v) x.name);
-      ]
+    Smaws_Lib.Waiter.Convert.object_
+      [ Smaws_Lib.Waiter.Convert.optional "Name" (fun v -> jmespath_of_key_usage_name v) x.name ]
 
   and jmespath_of_key_usage_name (x : key_usage_name) =
     Smaws_Lib.Jmespath.String
@@ -2060,15 +2015,17 @@ module Waiters = struct
       | Unknown_value v -> v)
 
   and jmespath_of_renewal_summary (x : renewal_summary) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ("UpdatedAt", Smaws_Lib.Waiter.Convert.of_timestamp x.updated_at);
-        ( "RenewalStatusReason",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_failure_reason v)
-            x.renewal_status_reason );
-        ("DomainValidationOptions", jmespath_of_domain_validation_list x.domain_validation_options);
-        ("RenewalStatus", jmespath_of_renewal_status x.renewal_status);
+        Smaws_Lib.Waiter.Convert.required "UpdatedAt"
+          (Smaws_Lib.Waiter.Convert.of_timestamp x.updated_at);
+        Smaws_Lib.Waiter.Convert.optional "RenewalStatusReason"
+          (fun v -> jmespath_of_failure_reason v)
+          x.renewal_status_reason;
+        Smaws_Lib.Waiter.Convert.required "DomainValidationOptions"
+          (jmespath_of_domain_validation_list x.domain_validation_options);
+        Smaws_Lib.Waiter.Convert.required "RenewalStatus"
+          (jmespath_of_renewal_status x.renewal_status);
       ]
 
   and jmespath_of_failure_reason (x : failure_reason) =
@@ -2097,32 +2054,27 @@ module Waiters = struct
     Smaws_Lib.Jmespath.List (List.map (fun v -> jmespath_of_domain_validation v) x)
 
   and jmespath_of_domain_validation (x : domain_validation) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "ValidationMethod",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_validation_method v)
-            x.validation_method );
-        ( "HttpRedirect",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> jmespath_of_http_redirect v) x.http_redirect
-        );
-        ( "ResourceRecord",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_resource_record v)
-            x.resource_record );
-        ( "ValidationStatus",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_domain_status v)
-            x.validation_status );
-        ( "ValidationDomain",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> Smaws_Lib.Jmespath.String v)
-            x.validation_domain );
-        ( "ValidationEmails",
-          Smaws_Lib.Waiter.Convert.of_option
-            (fun v -> jmespath_of_validation_email_list v)
-            x.validation_emails );
-        ("DomainName", Smaws_Lib.Jmespath.String x.domain_name);
+        Smaws_Lib.Waiter.Convert.optional "ValidationMethod"
+          (fun v -> jmespath_of_validation_method v)
+          x.validation_method;
+        Smaws_Lib.Waiter.Convert.optional "HttpRedirect"
+          (fun v -> jmespath_of_http_redirect v)
+          x.http_redirect;
+        Smaws_Lib.Waiter.Convert.optional "ResourceRecord"
+          (fun v -> jmespath_of_resource_record v)
+          x.resource_record;
+        Smaws_Lib.Waiter.Convert.optional "ValidationStatus"
+          (fun v -> jmespath_of_domain_status v)
+          x.validation_status;
+        Smaws_Lib.Waiter.Convert.optional "ValidationDomain"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.validation_domain;
+        Smaws_Lib.Waiter.Convert.optional "ValidationEmails"
+          (fun v -> jmespath_of_validation_email_list v)
+          x.validation_emails;
+        Smaws_Lib.Waiter.Convert.required "DomainName" (Smaws_Lib.Jmespath.String x.domain_name);
       ]
 
   and jmespath_of_validation_method (x : validation_method) =
@@ -2130,13 +2082,14 @@ module Waiters = struct
       (match x with HTTP -> "HTTP" | DNS -> "DNS" | EMAIL -> "EMAIL" | Unknown_value v -> v)
 
   and jmespath_of_http_redirect (x : http_redirect) =
-    Smaws_Lib.Jmespath.Object
+    Smaws_Lib.Waiter.Convert.object_
       [
-        ( "RedirectTo",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.redirect_to );
-        ( "RedirectFrom",
-          Smaws_Lib.Waiter.Convert.of_option (fun v -> Smaws_Lib.Jmespath.String v) x.redirect_from
-        );
+        Smaws_Lib.Waiter.Convert.optional "RedirectTo"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.redirect_to;
+        Smaws_Lib.Waiter.Convert.optional "RedirectFrom"
+          (fun v -> Smaws_Lib.Jmespath.String v)
+          x.redirect_from;
       ]
 
   and jmespath_of_domain_status (x : domain_status) =

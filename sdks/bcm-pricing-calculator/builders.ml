@@ -70,6 +70,131 @@ let make_workload_estimate_usage_item
    }
     : workload_estimate_usage_item)
 
+let make_batch_update_workload_estimate_usage_error
+    ?error_code:(error_code_ : workload_estimate_update_usage_error_code option)
+    ?error_message:(error_message_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?id:(id_ : resource_id option) () =
+  ({ error_code = error_code_; error_message = error_message_; id = id_ }
+    : batch_update_workload_estimate_usage_error)
+
+let make_batch_update_workload_estimate_usage_response
+    ?errors:(errors_ : batch_update_workload_estimate_usage_errors option)
+    ?items:(items_ : workload_estimate_usage_items option) () =
+  ({ errors = errors_; items = items_ } : batch_update_workload_estimate_usage_response)
+
+let make_batch_update_workload_estimate_usage_entry
+    ?amount:(amount_ : Smaws_Lib.Smithy_api.Types.double option)
+    ?group:(group_ : usage_group option) ~id:(id_ : resource_id) () =
+  ({ amount = amount_; group = group_; id = id_ } : batch_update_workload_estimate_usage_entry)
+
+let make_batch_update_workload_estimate_usage_request
+    ~usage:(usage_ : batch_update_workload_estimate_usage_entries)
+    ~workload_estimate_id:(workload_estimate_id_ : resource_id) () =
+  ({ usage = usage_; workload_estimate_id = workload_estimate_id_ }
+    : batch_update_workload_estimate_usage_request)
+
+let make_batch_delete_workload_estimate_usage_error
+    ?error_code:(error_code_ : workload_estimate_update_usage_error_code option)
+    ?error_message:(error_message_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?id:(id_ : resource_id option) () =
+  ({ error_code = error_code_; error_message = error_message_; id = id_ }
+    : batch_delete_workload_estimate_usage_error)
+
+let make_batch_delete_workload_estimate_usage_response
+    ?errors:(errors_ : batch_delete_workload_estimate_usage_errors option) () =
+  ({ errors = errors_ } : batch_delete_workload_estimate_usage_response)
+
+let make_batch_delete_workload_estimate_usage_request
+    ~ids:(ids_ : batch_delete_workload_estimate_usage_entries)
+    ~workload_estimate_id:(workload_estimate_id_ : resource_id) () =
+  ({ ids = ids_; workload_estimate_id = workload_estimate_id_ }
+    : batch_delete_workload_estimate_usage_request)
+
+let make_batch_create_workload_estimate_usage_item ?key:(key_ : key option)
+    ?historical_usage:(historical_usage_ : historical_usage_entity option)
+    ?status:(status_ : workload_estimate_cost_status option)
+    ?currency:(currency_ : currency_code option)
+    ?cost:(cost_ : Smaws_Lib.Smithy_api.Types.double option)
+    ?quantity:(quantity_ : workload_estimate_usage_quantity option)
+    ?group:(group_ : usage_group option) ?usage_account_id:(usage_account_id_ : account_id option)
+    ?id:(id_ : resource_id option) ?location:(location_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ~operation:(operation_ : operation) ~usage_type:(usage_type_ : usage_type)
+    ~service_code:(service_code_ : service_code) () =
+  ({
+     key = key_;
+     historical_usage = historical_usage_;
+     status = status_;
+     currency = currency_;
+     cost = cost_;
+     quantity = quantity_;
+     group = group_;
+     usage_account_id = usage_account_id_;
+     id = id_;
+     location = location_;
+     operation = operation_;
+     usage_type = usage_type_;
+     service_code = service_code_;
+   }
+    : batch_create_workload_estimate_usage_item)
+
+let make_batch_create_workload_estimate_usage_error
+    ?error_message:(error_message_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?error_code:(error_code_ : batch_create_workload_estimate_usage_code option)
+    ?key:(key_ : key option) () =
+  ({ error_message = error_message_; error_code = error_code_; key = key_ }
+    : batch_create_workload_estimate_usage_error)
+
+let make_batch_create_workload_estimate_usage_response
+    ?errors:(errors_ : batch_create_workload_estimate_usage_errors option)
+    ?items:(items_ : batch_create_workload_estimate_usage_items option) () =
+  ({ errors = errors_; items = items_ } : batch_create_workload_estimate_usage_response)
+
+let make_batch_create_workload_estimate_usage_entry
+    ?historical_usage:(historical_usage_ : historical_usage_entity option)
+    ?group:(group_ : usage_group option) ~amount:(amount_ : Smaws_Lib.Smithy_api.Types.double)
+    ~usage_account_id:(usage_account_id_ : account_id) ~key:(key_ : key)
+    ~operation:(operation_ : operation) ~usage_type:(usage_type_ : usage_type)
+    ~service_code:(service_code_ : service_code) () =
+  ({
+     historical_usage = historical_usage_;
+     amount = amount_;
+     usage_account_id = usage_account_id_;
+     group = group_;
+     key = key_;
+     operation = operation_;
+     usage_type = usage_type_;
+     service_code = service_code_;
+   }
+    : batch_create_workload_estimate_usage_entry)
+
+let make_batch_create_workload_estimate_usage_request
+    ?client_token:(client_token_ : client_token option)
+    ~usage:(usage_ : batch_create_workload_estimate_usage_entries)
+    ~workload_estimate_id:(workload_estimate_id_ : resource_id) () =
+  ({ client_token = client_token_; usage = usage_; workload_estimate_id = workload_estimate_id_ }
+    : batch_create_workload_estimate_usage_request)
+
+let make_list_workload_estimate_usage_response ?next_token:(next_token_ : next_page_token option)
+    ?items:(items_ : workload_estimate_usage_items option) () =
+  ({ next_token = next_token_; items = items_ } : list_workload_estimate_usage_response)
+
+let make_list_usage_filter ?match_option:(match_option_ : match_option option)
+    ~values:(values_ : list_usage_filter_values) ~name:(name_ : list_usage_filter_name) () =
+  ({ match_option = match_option_; values = values_; name = name_ } : list_usage_filter)
+
+let make_list_workload_estimate_usage_request
+    ?max_results:(max_results_ : workload_estimate_usage_max_results option)
+    ?next_token:(next_token_ : next_page_token option)
+    ?filters:(filters_ : list_usage_filters option)
+    ~workload_estimate_id:(workload_estimate_id_ : resource_id) () =
+  ({
+     max_results = max_results_;
+     next_token = next_token_;
+     filters = filters_;
+     workload_estimate_id = workload_estimate_id_;
+   }
+    : list_workload_estimate_usage_request)
+
 let make_workload_estimate_summary
     ?failure_message:(failure_message_ : Smaws_Lib.Smithy_api.Types.string_ option)
     ?cost_currency:(cost_currency_ : currency_code option)
@@ -94,18 +219,39 @@ let make_workload_estimate_summary
    }
     : workload_estimate_summary)
 
-let make_validation_exception_field ~message:(message_ : Smaws_Lib.Smithy_api.Types.string_)
-    ~name:(name_ : Smaws_Lib.Smithy_api.Types.string_) () =
-  ({ message = message_; name = name_ } : validation_exception_field)
+let make_list_workload_estimates_response ?next_token:(next_token_ : next_page_token option)
+    ?items:(items_ : workload_estimate_summaries option) () =
+  ({ next_token = next_token_; items = items_ } : list_workload_estimates_response)
 
-let make_usage_quantity ?amount:(amount_ : Smaws_Lib.Smithy_api.Types.double option)
-    ?unit_:(unit__ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?start_hour:(start_hour_ : Smaws_Lib.Smithy_api.Types.timestamp option) () =
-  ({ amount = amount_; unit_ = unit__; start_hour = start_hour_ } : usage_quantity)
+let make_filter_timestamp
+    ?before_timestamp:(before_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?after_timestamp:(after_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option) () =
+  ({ before_timestamp = before_timestamp_; after_timestamp = after_timestamp_ } : filter_timestamp)
 
-let make_usage_amount ~amount:(amount_ : Smaws_Lib.Smithy_api.Types.double)
-    ~start_hour:(start_hour_ : Smaws_Lib.Smithy_api.Types.timestamp) () =
-  ({ amount = amount_; start_hour = start_hour_ } : usage_amount)
+let make_list_workload_estimates_filter ?match_option:(match_option_ : match_option option)
+    ~values:(values_ : list_workload_estimates_filter_values)
+    ~name:(name_ : list_workload_estimates_filter_name) () =
+  ({ match_option = match_option_; values = values_; name = name_ }
+    : list_workload_estimates_filter)
+
+let make_list_workload_estimates_request ?max_results:(max_results_ : max_results option)
+    ?next_token:(next_token_ : next_page_token option)
+    ?filters:(filters_ : list_workload_estimates_filters option)
+    ?expires_at_filter:(expires_at_filter_ : filter_timestamp option)
+    ?created_at_filter:(created_at_filter_ : filter_timestamp option) () =
+  ({
+     max_results = max_results_;
+     next_token = next_token_;
+     filters = filters_;
+     expires_at_filter = expires_at_filter_;
+     created_at_filter = created_at_filter_;
+   }
+    : list_workload_estimates_request)
+
+let make_delete_workload_estimate_response () = (() : unit)
+
+let make_delete_workload_estimate_request ~identifier:(identifier_ : resource_id) () =
+  ({ identifier = identifier_ } : delete_workload_estimate_request)
 
 let make_update_workload_estimate_response
     ?failure_message:(failure_message_ : Smaws_Lib.Smithy_api.Types.string_ option)
@@ -136,6 +282,76 @@ let make_update_workload_estimate_request
     ?name:(name_ : workload_estimate_name option) ~identifier:(identifier_ : resource_id) () =
   ({ expires_at = expires_at_; name = name_; identifier = identifier_ }
     : update_workload_estimate_request)
+
+let make_get_workload_estimate_response
+    ?failure_message:(failure_message_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?cost_currency:(cost_currency_ : currency_code option)
+    ?total_cost:(total_cost_ : Smaws_Lib.Smithy_api.Types.double option)
+    ?status:(status_ : workload_estimate_status option)
+    ?rate_timestamp:(rate_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?rate_type:(rate_type_ : workload_estimate_rate_type option)
+    ?expires_at:(expires_at_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?created_at:(created_at_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?name:(name_ : workload_estimate_name option) ~id:(id_ : resource_id) () =
+  ({
+     failure_message = failure_message_;
+     cost_currency = cost_currency_;
+     total_cost = total_cost_;
+     status = status_;
+     rate_timestamp = rate_timestamp_;
+     rate_type = rate_type_;
+     expires_at = expires_at_;
+     created_at = created_at_;
+     name = name_;
+     id = id_;
+   }
+    : get_workload_estimate_response)
+
+let make_get_workload_estimate_request ~identifier:(identifier_ : resource_id) () =
+  ({ identifier = identifier_ } : get_workload_estimate_request)
+
+let make_create_workload_estimate_response
+    ?failure_message:(failure_message_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?cost_currency:(cost_currency_ : currency_code option)
+    ?total_cost:(total_cost_ : Smaws_Lib.Smithy_api.Types.double option)
+    ?status:(status_ : workload_estimate_status option)
+    ?rate_timestamp:(rate_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?rate_type:(rate_type_ : workload_estimate_rate_type option)
+    ?expires_at:(expires_at_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?created_at:(created_at_ : Smaws_Lib.Smithy_api.Types.timestamp option)
+    ?name:(name_ : workload_estimate_name option) ~id:(id_ : resource_id) () =
+  ({
+     failure_message = failure_message_;
+     cost_currency = cost_currency_;
+     total_cost = total_cost_;
+     status = status_;
+     rate_timestamp = rate_timestamp_;
+     rate_type = rate_type_;
+     expires_at = expires_at_;
+     created_at = created_at_;
+     name = name_;
+     id = id_;
+   }
+    : create_workload_estimate_response)
+
+let make_create_workload_estimate_request ?tags:(tags_ : tags option)
+    ?rate_type:(rate_type_ : workload_estimate_rate_type option)
+    ?client_token:(client_token_ : client_token option) ~name:(name_ : workload_estimate_name) () =
+  ({ tags = tags_; rate_type = rate_type_; client_token = client_token_; name = name_ }
+    : create_workload_estimate_request)
+
+let make_validation_exception_field ~message:(message_ : Smaws_Lib.Smithy_api.Types.string_)
+    ~name:(name_ : Smaws_Lib.Smithy_api.Types.string_) () =
+  ({ message = message_; name = name_ } : validation_exception_field)
+
+let make_usage_quantity ?amount:(amount_ : Smaws_Lib.Smithy_api.Types.double option)
+    ?unit_:(unit__ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?start_hour:(start_hour_ : Smaws_Lib.Smithy_api.Types.timestamp option) () =
+  ({ amount = amount_; unit_ = unit__; start_hour = start_hour_ } : usage_quantity)
+
+let make_usage_amount ~amount:(amount_ : Smaws_Lib.Smithy_api.Types.double)
+    ~start_hour:(start_hour_ : Smaws_Lib.Smithy_api.Types.timestamp) () =
+  ({ amount = amount_; start_hour = start_hour_ } : usage_amount)
 
 let make_update_preferences_response
     ?standalone_account_rate_type_selections:
@@ -270,56 +486,6 @@ let make_negate_savings_plan_action ?savings_plan_id:(savings_plan_id_ : uuid op
 let make_negate_reserved_instance_action
     ?reserved_instances_id:(reserved_instances_id_ : uuid option) () =
   ({ reserved_instances_id = reserved_instances_id_ } : negate_reserved_instance_action)
-
-let make_list_workload_estimates_response ?next_token:(next_token_ : next_page_token option)
-    ?items:(items_ : workload_estimate_summaries option) () =
-  ({ next_token = next_token_; items = items_ } : list_workload_estimates_response)
-
-let make_filter_timestamp
-    ?before_timestamp:(before_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?after_timestamp:(after_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option) () =
-  ({ before_timestamp = before_timestamp_; after_timestamp = after_timestamp_ } : filter_timestamp)
-
-let make_list_workload_estimates_filter ?match_option:(match_option_ : match_option option)
-    ~values:(values_ : list_workload_estimates_filter_values)
-    ~name:(name_ : list_workload_estimates_filter_name) () =
-  ({ match_option = match_option_; values = values_; name = name_ }
-    : list_workload_estimates_filter)
-
-let make_list_workload_estimates_request ?max_results:(max_results_ : max_results option)
-    ?next_token:(next_token_ : next_page_token option)
-    ?filters:(filters_ : list_workload_estimates_filters option)
-    ?expires_at_filter:(expires_at_filter_ : filter_timestamp option)
-    ?created_at_filter:(created_at_filter_ : filter_timestamp option) () =
-  ({
-     max_results = max_results_;
-     next_token = next_token_;
-     filters = filters_;
-     expires_at_filter = expires_at_filter_;
-     created_at_filter = created_at_filter_;
-   }
-    : list_workload_estimates_request)
-
-let make_list_workload_estimate_usage_response ?next_token:(next_token_ : next_page_token option)
-    ?items:(items_ : workload_estimate_usage_items option) () =
-  ({ next_token = next_token_; items = items_ } : list_workload_estimate_usage_response)
-
-let make_list_usage_filter ?match_option:(match_option_ : match_option option)
-    ~values:(values_ : list_usage_filter_values) ~name:(name_ : list_usage_filter_name) () =
-  ({ match_option = match_option_; values = values_; name = name_ } : list_usage_filter)
-
-let make_list_workload_estimate_usage_request
-    ?max_results:(max_results_ : workload_estimate_usage_max_results option)
-    ?next_token:(next_token_ : next_page_token option)
-    ?filters:(filters_ : list_usage_filters option)
-    ~workload_estimate_id:(workload_estimate_id_ : resource_id) () =
-  ({
-     max_results = max_results_;
-     next_token = next_token_;
-     filters = filters_;
-     workload_estimate_id = workload_estimate_id_;
-   }
-    : list_workload_estimate_usage_request)
 
 let make_list_tags_for_resource_response ?tags:(tags_ : tags option) () =
   ({ tags = tags_ } : list_tags_for_resource_response)
@@ -647,33 +813,6 @@ let make_list_bill_estimate_commitments_request ?max_results:(max_results_ : max
   ({ max_results = max_results_; next_token = next_token_; bill_estimate_id = bill_estimate_id_ }
     : list_bill_estimate_commitments_request)
 
-let make_get_workload_estimate_response
-    ?failure_message:(failure_message_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?cost_currency:(cost_currency_ : currency_code option)
-    ?total_cost:(total_cost_ : Smaws_Lib.Smithy_api.Types.double option)
-    ?status:(status_ : workload_estimate_status option)
-    ?rate_timestamp:(rate_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?rate_type:(rate_type_ : workload_estimate_rate_type option)
-    ?expires_at:(expires_at_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?created_at:(created_at_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?name:(name_ : workload_estimate_name option) ~id:(id_ : resource_id) () =
-  ({
-     failure_message = failure_message_;
-     cost_currency = cost_currency_;
-     total_cost = total_cost_;
-     status = status_;
-     rate_timestamp = rate_timestamp_;
-     rate_type = rate_type_;
-     expires_at = expires_at_;
-     created_at = created_at_;
-     name = name_;
-     id = id_;
-   }
-    : get_workload_estimate_response)
-
-let make_get_workload_estimate_request ~identifier:(identifier_ : resource_id) () =
-  ({ identifier = identifier_ } : get_workload_estimate_request)
-
 let make_get_preferences_response
     ?standalone_account_rate_type_selections:
       (standalone_account_rate_type_selections_ : rate_types option)
@@ -748,11 +887,6 @@ let make_get_bill_estimate_response
 let make_get_bill_estimate_request ~identifier:(identifier_ : resource_id) () =
   ({ identifier = identifier_ } : get_bill_estimate_request)
 
-let make_delete_workload_estimate_response () = (() : unit)
-
-let make_delete_workload_estimate_request ~identifier:(identifier_ : resource_id) () =
-  ({ identifier = identifier_ } : delete_workload_estimate_request)
-
 let make_delete_bill_scenario_response () = (() : unit)
 
 let make_delete_bill_scenario_request ~identifier:(identifier_ : resource_id) () =
@@ -762,36 +896,6 @@ let make_delete_bill_estimate_response () = (() : unit)
 
 let make_delete_bill_estimate_request ~identifier:(identifier_ : resource_id) () =
   ({ identifier = identifier_ } : delete_bill_estimate_request)
-
-let make_create_workload_estimate_response
-    ?failure_message:(failure_message_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?cost_currency:(cost_currency_ : currency_code option)
-    ?total_cost:(total_cost_ : Smaws_Lib.Smithy_api.Types.double option)
-    ?status:(status_ : workload_estimate_status option)
-    ?rate_timestamp:(rate_timestamp_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?rate_type:(rate_type_ : workload_estimate_rate_type option)
-    ?expires_at:(expires_at_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?created_at:(created_at_ : Smaws_Lib.Smithy_api.Types.timestamp option)
-    ?name:(name_ : workload_estimate_name option) ~id:(id_ : resource_id) () =
-  ({
-     failure_message = failure_message_;
-     cost_currency = cost_currency_;
-     total_cost = total_cost_;
-     status = status_;
-     rate_timestamp = rate_timestamp_;
-     rate_type = rate_type_;
-     expires_at = expires_at_;
-     created_at = created_at_;
-     name = name_;
-     id = id_;
-   }
-    : create_workload_estimate_response)
-
-let make_create_workload_estimate_request ?tags:(tags_ : tags option)
-    ?rate_type:(rate_type_ : workload_estimate_rate_type option)
-    ?client_token:(client_token_ : client_token option) ~name:(name_ : workload_estimate_name) () =
-  ({ tags = tags_; rate_type = rate_type_; client_token = client_token_; name = name_ }
-    : create_workload_estimate_request)
 
 let make_create_bill_scenario_response
     ?cost_category_group_sharing_preference_arn:
@@ -872,29 +976,6 @@ let make_create_bill_estimate_request ?tags:(tags_ : tags option)
    }
     : create_bill_estimate_request)
 
-let make_batch_update_workload_estimate_usage_error
-    ?error_code:(error_code_ : workload_estimate_update_usage_error_code option)
-    ?error_message:(error_message_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?id:(id_ : resource_id option) () =
-  ({ error_code = error_code_; error_message = error_message_; id = id_ }
-    : batch_update_workload_estimate_usage_error)
-
-let make_batch_update_workload_estimate_usage_response
-    ?errors:(errors_ : batch_update_workload_estimate_usage_errors option)
-    ?items:(items_ : workload_estimate_usage_items option) () =
-  ({ errors = errors_; items = items_ } : batch_update_workload_estimate_usage_response)
-
-let make_batch_update_workload_estimate_usage_entry
-    ?amount:(amount_ : Smaws_Lib.Smithy_api.Types.double option)
-    ?group:(group_ : usage_group option) ~id:(id_ : resource_id) () =
-  ({ amount = amount_; group = group_; id = id_ } : batch_update_workload_estimate_usage_entry)
-
-let make_batch_update_workload_estimate_usage_request
-    ~usage:(usage_ : batch_update_workload_estimate_usage_entries)
-    ~workload_estimate_id:(workload_estimate_id_ : resource_id) () =
-  ({ usage = usage_; workload_estimate_id = workload_estimate_id_ }
-    : batch_update_workload_estimate_usage_request)
-
 let make_batch_update_bill_scenario_usage_modification_error
     ?error_code:(error_code_ : batch_update_bill_scenario_usage_modification_error_code option)
     ?error_message:(error_message_ : Smaws_Lib.Smithy_api.Types.string_ option)
@@ -920,47 +1001,6 @@ let make_batch_update_bill_scenario_usage_modification_request
   ({ usage_modifications = usage_modifications_; bill_scenario_id = bill_scenario_id_ }
     : batch_update_bill_scenario_usage_modification_request)
 
-let make_batch_update_bill_scenario_commitment_modification_error
-    ?error_message:(error_message_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?error_code:(error_code_ : batch_update_bill_scenario_commitment_modification_error_code option)
-    ?id:(id_ : resource_id option) () =
-  ({ error_message = error_message_; error_code = error_code_; id = id_ }
-    : batch_update_bill_scenario_commitment_modification_error)
-
-let make_batch_update_bill_scenario_commitment_modification_response
-    ?errors:(errors_ : batch_update_bill_scenario_commitment_modification_errors option)
-    ?items:(items_ : bill_scenario_commitment_modification_items option) () =
-  ({ errors = errors_; items = items_ }
-    : batch_update_bill_scenario_commitment_modification_response)
-
-let make_batch_update_bill_scenario_commitment_modification_entry
-    ?group:(group_ : usage_group option) ~id:(id_ : resource_id) () =
-  ({ group = group_; id = id_ } : batch_update_bill_scenario_commitment_modification_entry)
-
-let make_batch_update_bill_scenario_commitment_modification_request
-    ~commitment_modifications:
-      (commitment_modifications_ : batch_update_bill_scenario_commitment_modification_entries)
-    ~bill_scenario_id:(bill_scenario_id_ : resource_id) () =
-  ({ commitment_modifications = commitment_modifications_; bill_scenario_id = bill_scenario_id_ }
-    : batch_update_bill_scenario_commitment_modification_request)
-
-let make_batch_delete_workload_estimate_usage_error
-    ?error_code:(error_code_ : workload_estimate_update_usage_error_code option)
-    ?error_message:(error_message_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?id:(id_ : resource_id option) () =
-  ({ error_code = error_code_; error_message = error_message_; id = id_ }
-    : batch_delete_workload_estimate_usage_error)
-
-let make_batch_delete_workload_estimate_usage_response
-    ?errors:(errors_ : batch_delete_workload_estimate_usage_errors option) () =
-  ({ errors = errors_ } : batch_delete_workload_estimate_usage_response)
-
-let make_batch_delete_workload_estimate_usage_request
-    ~ids:(ids_ : batch_delete_workload_estimate_usage_entries)
-    ~workload_estimate_id:(workload_estimate_id_ : resource_id) () =
-  ({ ids = ids_; workload_estimate_id = workload_estimate_id_ }
-    : batch_delete_workload_estimate_usage_request)
-
 let make_batch_delete_bill_scenario_usage_modification_error
     ?error_code:(error_code_ : batch_delete_bill_scenario_usage_modification_error_code option)
     ?error_message:(error_message_ : Smaws_Lib.Smithy_api.Types.string_ option)
@@ -977,87 +1017,6 @@ let make_batch_delete_bill_scenario_usage_modification_request
     ~bill_scenario_id:(bill_scenario_id_ : resource_id) () =
   ({ ids = ids_; bill_scenario_id = bill_scenario_id_ }
     : batch_delete_bill_scenario_usage_modification_request)
-
-let make_batch_delete_bill_scenario_commitment_modification_error
-    ?error_message:(error_message_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?error_code:(error_code_ : batch_delete_bill_scenario_commitment_modification_error_code option)
-    ?id:(id_ : resource_id option) () =
-  ({ error_message = error_message_; error_code = error_code_; id = id_ }
-    : batch_delete_bill_scenario_commitment_modification_error)
-
-let make_batch_delete_bill_scenario_commitment_modification_response
-    ?errors:(errors_ : batch_delete_bill_scenario_commitment_modification_errors option) () =
-  ({ errors = errors_ } : batch_delete_bill_scenario_commitment_modification_response)
-
-let make_batch_delete_bill_scenario_commitment_modification_request
-    ~ids:(ids_ : batch_delete_bill_scenario_commitment_modification_entries)
-    ~bill_scenario_id:(bill_scenario_id_ : resource_id) () =
-  ({ ids = ids_; bill_scenario_id = bill_scenario_id_ }
-    : batch_delete_bill_scenario_commitment_modification_request)
-
-let make_batch_create_workload_estimate_usage_item ?key:(key_ : key option)
-    ?historical_usage:(historical_usage_ : historical_usage_entity option)
-    ?status:(status_ : workload_estimate_cost_status option)
-    ?currency:(currency_ : currency_code option)
-    ?cost:(cost_ : Smaws_Lib.Smithy_api.Types.double option)
-    ?quantity:(quantity_ : workload_estimate_usage_quantity option)
-    ?group:(group_ : usage_group option) ?usage_account_id:(usage_account_id_ : account_id option)
-    ?id:(id_ : resource_id option) ?location:(location_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ~operation:(operation_ : operation) ~usage_type:(usage_type_ : usage_type)
-    ~service_code:(service_code_ : service_code) () =
-  ({
-     key = key_;
-     historical_usage = historical_usage_;
-     status = status_;
-     currency = currency_;
-     cost = cost_;
-     quantity = quantity_;
-     group = group_;
-     usage_account_id = usage_account_id_;
-     id = id_;
-     location = location_;
-     operation = operation_;
-     usage_type = usage_type_;
-     service_code = service_code_;
-   }
-    : batch_create_workload_estimate_usage_item)
-
-let make_batch_create_workload_estimate_usage_error
-    ?error_message:(error_message_ : Smaws_Lib.Smithy_api.Types.string_ option)
-    ?error_code:(error_code_ : batch_create_workload_estimate_usage_code option)
-    ?key:(key_ : key option) () =
-  ({ error_message = error_message_; error_code = error_code_; key = key_ }
-    : batch_create_workload_estimate_usage_error)
-
-let make_batch_create_workload_estimate_usage_response
-    ?errors:(errors_ : batch_create_workload_estimate_usage_errors option)
-    ?items:(items_ : batch_create_workload_estimate_usage_items option) () =
-  ({ errors = errors_; items = items_ } : batch_create_workload_estimate_usage_response)
-
-let make_batch_create_workload_estimate_usage_entry
-    ?historical_usage:(historical_usage_ : historical_usage_entity option)
-    ?group:(group_ : usage_group option) ~amount:(amount_ : Smaws_Lib.Smithy_api.Types.double)
-    ~usage_account_id:(usage_account_id_ : account_id) ~key:(key_ : key)
-    ~operation:(operation_ : operation) ~usage_type:(usage_type_ : usage_type)
-    ~service_code:(service_code_ : service_code) () =
-  ({
-     historical_usage = historical_usage_;
-     amount = amount_;
-     usage_account_id = usage_account_id_;
-     group = group_;
-     key = key_;
-     operation = operation_;
-     usage_type = usage_type_;
-     service_code = service_code_;
-   }
-    : batch_create_workload_estimate_usage_entry)
-
-let make_batch_create_workload_estimate_usage_request
-    ?client_token:(client_token_ : client_token option)
-    ~usage:(usage_ : batch_create_workload_estimate_usage_entries)
-    ~workload_estimate_id:(workload_estimate_id_ : resource_id) () =
-  ({ client_token = client_token_; usage = usage_; workload_estimate_id = workload_estimate_id_ }
-    : batch_create_workload_estimate_usage_request)
 
 let make_batch_create_bill_scenario_usage_modification_item ?key:(key_ : key option)
     ?historical_usage:(historical_usage_ : historical_usage_entity option)
@@ -1126,6 +1085,47 @@ let make_batch_create_bill_scenario_usage_modification_request
      bill_scenario_id = bill_scenario_id_;
    }
     : batch_create_bill_scenario_usage_modification_request)
+
+let make_batch_update_bill_scenario_commitment_modification_error
+    ?error_message:(error_message_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?error_code:(error_code_ : batch_update_bill_scenario_commitment_modification_error_code option)
+    ?id:(id_ : resource_id option) () =
+  ({ error_message = error_message_; error_code = error_code_; id = id_ }
+    : batch_update_bill_scenario_commitment_modification_error)
+
+let make_batch_update_bill_scenario_commitment_modification_response
+    ?errors:(errors_ : batch_update_bill_scenario_commitment_modification_errors option)
+    ?items:(items_ : bill_scenario_commitment_modification_items option) () =
+  ({ errors = errors_; items = items_ }
+    : batch_update_bill_scenario_commitment_modification_response)
+
+let make_batch_update_bill_scenario_commitment_modification_entry
+    ?group:(group_ : usage_group option) ~id:(id_ : resource_id) () =
+  ({ group = group_; id = id_ } : batch_update_bill_scenario_commitment_modification_entry)
+
+let make_batch_update_bill_scenario_commitment_modification_request
+    ~commitment_modifications:
+      (commitment_modifications_ : batch_update_bill_scenario_commitment_modification_entries)
+    ~bill_scenario_id:(bill_scenario_id_ : resource_id) () =
+  ({ commitment_modifications = commitment_modifications_; bill_scenario_id = bill_scenario_id_ }
+    : batch_update_bill_scenario_commitment_modification_request)
+
+let make_batch_delete_bill_scenario_commitment_modification_error
+    ?error_message:(error_message_ : Smaws_Lib.Smithy_api.Types.string_ option)
+    ?error_code:(error_code_ : batch_delete_bill_scenario_commitment_modification_error_code option)
+    ?id:(id_ : resource_id option) () =
+  ({ error_message = error_message_; error_code = error_code_; id = id_ }
+    : batch_delete_bill_scenario_commitment_modification_error)
+
+let make_batch_delete_bill_scenario_commitment_modification_response
+    ?errors:(errors_ : batch_delete_bill_scenario_commitment_modification_errors option) () =
+  ({ errors = errors_ } : batch_delete_bill_scenario_commitment_modification_response)
+
+let make_batch_delete_bill_scenario_commitment_modification_request
+    ~ids:(ids_ : batch_delete_bill_scenario_commitment_modification_entries)
+    ~bill_scenario_id:(bill_scenario_id_ : resource_id) () =
+  ({ ids = ids_; bill_scenario_id = bill_scenario_id_ }
+    : batch_delete_bill_scenario_commitment_modification_request)
 
 let make_batch_create_bill_scenario_commitment_modification_item
     ?commitment_action:(commitment_action_ : bill_scenario_commitment_modification_action option)

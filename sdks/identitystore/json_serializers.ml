@@ -90,49 +90,10 @@ let extension_name_to_yojson = string_to_yojson
 let extensions_to_yojson tree =
   map_to_yojson extension_name_to_yojson attribute_value_to_yojson tree
 
-let attribute_path_to_yojson = string_to_yojson
-
-let attribute_operation_to_yojson (x : attribute_operation) =
-  assoc_to_yojson
-    [
-      ("AttributeValue", option_to_yojson attribute_value_to_yojson x.attribute_value);
-      ("AttributePath", Some (attribute_path_to_yojson x.attribute_path));
-    ]
-
-let attribute_operations_to_yojson tree = list_to_yojson attribute_operation_to_yojson tree
-
-let update_user_request_to_yojson (x : update_user_request) =
-  assoc_to_yojson
-    [
-      ("Operations", Some (attribute_operations_to_yojson x.operations));
-      ("UserId", Some (resource_id_to_yojson x.user_id));
-      ("IdentityStoreId", Some (identity_store_id_to_yojson x.identity_store_id));
-    ]
-
-let update_group_request_to_yojson (x : update_group_request) =
-  assoc_to_yojson
-    [
-      ("Operations", Some (attribute_operations_to_yojson x.operations));
-      ("GroupId", Some (resource_id_to_yojson x.group_id));
-      ("IdentityStoreId", Some (identity_store_id_to_yojson x.identity_store_id));
-    ]
-
-let unique_attribute_to_yojson (x : unique_attribute) =
-  assoc_to_yojson
-    [
-      ("AttributeValue", Some (attribute_value_to_yojson x.attribute_value));
-      ("AttributePath", Some (attribute_path_to_yojson x.attribute_path));
-    ]
-
 let next_token_to_yojson = string_to_yojson
-
-let member_id_to_yojson (x : member_id) =
-  match x with
-  | UserId arg -> assoc_to_yojson [ ("UserId", Some (resource_id_to_yojson arg)) ]
-  | Unknown_value _ -> Stdlib.invalid_arg "member_id: Unknown_value has no value to serialise"
-
-let max_results_to_yojson = int_to_yojson
 let extension_names_to_yojson tree = list_to_yojson extension_name_to_yojson tree
+let max_results_to_yojson = int_to_yojson
+let attribute_path_to_yojson = string_to_yojson
 
 let filter_to_yojson (x : filter) =
   assoc_to_yojson
@@ -152,6 +113,82 @@ let list_users_request_to_yojson (x : list_users_request) =
       ("Extensions", option_to_yojson extension_names_to_yojson x.extensions);
       ("IdentityStoreId", Some (identity_store_id_to_yojson x.identity_store_id));
     ]
+
+let delete_user_request_to_yojson (x : delete_user_request) =
+  assoc_to_yojson
+    [
+      ("UserId", Some (resource_id_to_yojson x.user_id));
+      ("IdentityStoreId", Some (identity_store_id_to_yojson x.identity_store_id));
+    ]
+
+let attribute_operation_to_yojson (x : attribute_operation) =
+  assoc_to_yojson
+    [
+      ("AttributeValue", option_to_yojson attribute_value_to_yojson x.attribute_value);
+      ("AttributePath", Some (attribute_path_to_yojson x.attribute_path));
+    ]
+
+let attribute_operations_to_yojson tree = list_to_yojson attribute_operation_to_yojson tree
+
+let update_user_request_to_yojson (x : update_user_request) =
+  assoc_to_yojson
+    [
+      ("Operations", Some (attribute_operations_to_yojson x.operations));
+      ("UserId", Some (resource_id_to_yojson x.user_id));
+      ("IdentityStoreId", Some (identity_store_id_to_yojson x.identity_store_id));
+    ]
+
+let describe_user_request_to_yojson (x : describe_user_request) =
+  assoc_to_yojson
+    [
+      ("Extensions", option_to_yojson extension_names_to_yojson x.extensions);
+      ("UserId", Some (resource_id_to_yojson x.user_id));
+      ("IdentityStoreId", Some (identity_store_id_to_yojson x.identity_store_id));
+    ]
+
+let create_user_request_to_yojson (x : create_user_request) =
+  assoc_to_yojson
+    [
+      ("Extensions", option_to_yojson extensions_to_yojson x.extensions);
+      ("Roles", option_to_yojson roles_to_yojson x.roles);
+      ("Birthdate", option_to_yojson sensitive_string_type_to_yojson x.birthdate);
+      ("Website", option_to_yojson sensitive_string_type_to_yojson x.website);
+      ("Photos", option_to_yojson photos_to_yojson x.photos);
+      ("Timezone", option_to_yojson sensitive_string_type_to_yojson x.timezone);
+      ("Locale", option_to_yojson sensitive_string_type_to_yojson x.locale);
+      ("PreferredLanguage", option_to_yojson sensitive_string_type_to_yojson x.preferred_language);
+      ("Title", option_to_yojson sensitive_string_type_to_yojson x.title);
+      ("UserType", option_to_yojson sensitive_string_type_to_yojson x.user_type);
+      ("PhoneNumbers", option_to_yojson phone_numbers_to_yojson x.phone_numbers);
+      ("Addresses", option_to_yojson addresses_to_yojson x.addresses);
+      ("Emails", option_to_yojson emails_to_yojson x.emails);
+      ("ProfileUrl", option_to_yojson sensitive_string_type_to_yojson x.profile_url);
+      ("NickName", option_to_yojson sensitive_string_type_to_yojson x.nick_name);
+      ("DisplayName", option_to_yojson sensitive_string_type_to_yojson x.display_name);
+      ("Name", option_to_yojson name_to_yojson x.name);
+      ("UserName", option_to_yojson user_name_to_yojson x.user_name);
+      ("IdentityStoreId", Some (identity_store_id_to_yojson x.identity_store_id));
+    ]
+
+let update_group_request_to_yojson (x : update_group_request) =
+  assoc_to_yojson
+    [
+      ("Operations", Some (attribute_operations_to_yojson x.operations));
+      ("GroupId", Some (resource_id_to_yojson x.group_id));
+      ("IdentityStoreId", Some (identity_store_id_to_yojson x.identity_store_id));
+    ]
+
+let unique_attribute_to_yojson (x : unique_attribute) =
+  assoc_to_yojson
+    [
+      ("AttributeValue", Some (attribute_value_to_yojson x.attribute_value));
+      ("AttributePath", Some (attribute_path_to_yojson x.attribute_path));
+    ]
+
+let member_id_to_yojson (x : member_id) =
+  match x with
+  | UserId arg -> assoc_to_yojson [ ("UserId", Some (resource_id_to_yojson arg)) ]
+  | Unknown_value _ -> Stdlib.invalid_arg "member_id: Unknown_value has no value to serialise"
 
 let group_display_name_to_yojson = string_to_yojson
 
@@ -193,6 +230,50 @@ let is_member_in_groups_request_to_yojson (x : is_member_in_groups_request) =
       ("IdentityStoreId", Some (identity_store_id_to_yojson x.identity_store_id));
     ]
 
+let delete_group_request_to_yojson (x : delete_group_request) =
+  assoc_to_yojson
+    [
+      ("GroupId", Some (resource_id_to_yojson x.group_id));
+      ("IdentityStoreId", Some (identity_store_id_to_yojson x.identity_store_id));
+    ]
+
+let describe_group_request_to_yojson (x : describe_group_request) =
+  assoc_to_yojson
+    [
+      ("GroupId", Some (resource_id_to_yojson x.group_id));
+      ("IdentityStoreId", Some (identity_store_id_to_yojson x.identity_store_id));
+    ]
+
+let create_group_request_to_yojson (x : create_group_request) =
+  assoc_to_yojson
+    [
+      ("Description", option_to_yojson sensitive_string_type_to_yojson x.description);
+      ("DisplayName", option_to_yojson group_display_name_to_yojson x.display_name);
+      ("IdentityStoreId", Some (identity_store_id_to_yojson x.identity_store_id));
+    ]
+
+let delete_group_membership_request_to_yojson (x : delete_group_membership_request) =
+  assoc_to_yojson
+    [
+      ("MembershipId", Some (resource_id_to_yojson x.membership_id));
+      ("IdentityStoreId", Some (identity_store_id_to_yojson x.identity_store_id));
+    ]
+
+let describe_group_membership_request_to_yojson (x : describe_group_membership_request) =
+  assoc_to_yojson
+    [
+      ("MembershipId", Some (resource_id_to_yojson x.membership_id));
+      ("IdentityStoreId", Some (identity_store_id_to_yojson x.identity_store_id));
+    ]
+
+let create_group_membership_request_to_yojson (x : create_group_membership_request) =
+  assoc_to_yojson
+    [
+      ("MemberId", Some (member_id_to_yojson x.member_id));
+      ("GroupId", Some (resource_id_to_yojson x.group_id));
+      ("IdentityStoreId", Some (identity_store_id_to_yojson x.identity_store_id));
+    ]
+
 let alternate_identifier_to_yojson (x : alternate_identifier) =
   match x with
   | UniqueAttribute arg ->
@@ -220,88 +301,5 @@ let get_group_id_request_to_yojson (x : get_group_id_request) =
   assoc_to_yojson
     [
       ("AlternateIdentifier", Some (alternate_identifier_to_yojson x.alternate_identifier));
-      ("IdentityStoreId", Some (identity_store_id_to_yojson x.identity_store_id));
-    ]
-
-let describe_user_request_to_yojson (x : describe_user_request) =
-  assoc_to_yojson
-    [
-      ("Extensions", option_to_yojson extension_names_to_yojson x.extensions);
-      ("UserId", Some (resource_id_to_yojson x.user_id));
-      ("IdentityStoreId", Some (identity_store_id_to_yojson x.identity_store_id));
-    ]
-
-let describe_group_request_to_yojson (x : describe_group_request) =
-  assoc_to_yojson
-    [
-      ("GroupId", Some (resource_id_to_yojson x.group_id));
-      ("IdentityStoreId", Some (identity_store_id_to_yojson x.identity_store_id));
-    ]
-
-let describe_group_membership_request_to_yojson (x : describe_group_membership_request) =
-  assoc_to_yojson
-    [
-      ("MembershipId", Some (resource_id_to_yojson x.membership_id));
-      ("IdentityStoreId", Some (identity_store_id_to_yojson x.identity_store_id));
-    ]
-
-let delete_user_request_to_yojson (x : delete_user_request) =
-  assoc_to_yojson
-    [
-      ("UserId", Some (resource_id_to_yojson x.user_id));
-      ("IdentityStoreId", Some (identity_store_id_to_yojson x.identity_store_id));
-    ]
-
-let delete_group_request_to_yojson (x : delete_group_request) =
-  assoc_to_yojson
-    [
-      ("GroupId", Some (resource_id_to_yojson x.group_id));
-      ("IdentityStoreId", Some (identity_store_id_to_yojson x.identity_store_id));
-    ]
-
-let delete_group_membership_request_to_yojson (x : delete_group_membership_request) =
-  assoc_to_yojson
-    [
-      ("MembershipId", Some (resource_id_to_yojson x.membership_id));
-      ("IdentityStoreId", Some (identity_store_id_to_yojson x.identity_store_id));
-    ]
-
-let create_user_request_to_yojson (x : create_user_request) =
-  assoc_to_yojson
-    [
-      ("Extensions", option_to_yojson extensions_to_yojson x.extensions);
-      ("Roles", option_to_yojson roles_to_yojson x.roles);
-      ("Birthdate", option_to_yojson sensitive_string_type_to_yojson x.birthdate);
-      ("Website", option_to_yojson sensitive_string_type_to_yojson x.website);
-      ("Photos", option_to_yojson photos_to_yojson x.photos);
-      ("Timezone", option_to_yojson sensitive_string_type_to_yojson x.timezone);
-      ("Locale", option_to_yojson sensitive_string_type_to_yojson x.locale);
-      ("PreferredLanguage", option_to_yojson sensitive_string_type_to_yojson x.preferred_language);
-      ("Title", option_to_yojson sensitive_string_type_to_yojson x.title);
-      ("UserType", option_to_yojson sensitive_string_type_to_yojson x.user_type);
-      ("PhoneNumbers", option_to_yojson phone_numbers_to_yojson x.phone_numbers);
-      ("Addresses", option_to_yojson addresses_to_yojson x.addresses);
-      ("Emails", option_to_yojson emails_to_yojson x.emails);
-      ("ProfileUrl", option_to_yojson sensitive_string_type_to_yojson x.profile_url);
-      ("NickName", option_to_yojson sensitive_string_type_to_yojson x.nick_name);
-      ("DisplayName", option_to_yojson sensitive_string_type_to_yojson x.display_name);
-      ("Name", option_to_yojson name_to_yojson x.name);
-      ("UserName", option_to_yojson user_name_to_yojson x.user_name);
-      ("IdentityStoreId", Some (identity_store_id_to_yojson x.identity_store_id));
-    ]
-
-let create_group_request_to_yojson (x : create_group_request) =
-  assoc_to_yojson
-    [
-      ("Description", option_to_yojson sensitive_string_type_to_yojson x.description);
-      ("DisplayName", option_to_yojson group_display_name_to_yojson x.display_name);
-      ("IdentityStoreId", Some (identity_store_id_to_yojson x.identity_store_id));
-    ]
-
-let create_group_membership_request_to_yojson (x : create_group_membership_request) =
-  assoc_to_yojson
-    [
-      ("MemberId", Some (member_id_to_yojson x.member_id));
-      ("GroupId", Some (resource_id_to_yojson x.group_id));
       ("IdentityStoreId", Some (identity_store_id_to_yojson x.identity_store_id));
     ]

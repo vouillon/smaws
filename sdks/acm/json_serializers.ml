@@ -688,7 +688,7 @@ let create_acme_external_account_binding_request_to_yojson
       ( "IdempotencyToken",
         Some
           (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
-             (Option.value x.idempotency_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.idempotency_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]
 
 let create_acme_endpoint_request_to_yojson (x : create_acme_endpoint_request) =
@@ -703,7 +703,7 @@ let create_acme_endpoint_request_to_yojson (x : create_acme_endpoint_request) =
       ( "IdempotencyToken",
         Some
           (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
-             (Option.value x.idempotency_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.idempotency_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]
 
 let create_acme_domain_validation_request_to_yojson (x : create_acme_domain_validation_request) =
@@ -716,7 +716,7 @@ let create_acme_domain_validation_request_to_yojson (x : create_acme_domain_vali
       ( "IdempotencyToken",
         Some
           (Smaws_Lib.Smithy_api.Json_serializers.string__to_yojson
-             (Option.value x.idempotency_token ~default:(Smaws_Lib.Uuid.generate ()))) );
+             (match x.idempotency_token with Some v -> v | None -> Smaws_Lib.Uuid.generate ())) );
     ]
 
 let add_tags_to_certificate_request_to_yojson (x : add_tags_to_certificate_request) =

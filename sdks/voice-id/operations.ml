@@ -47,186 +47,6 @@ module Errors = struct
       error_deserializer (handler Smaws_Lib.Protocols.AwsJson.Errors.default_handler) tree path)
 end
 
-module CreateDomain = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-  let error_deserializer tree path = Errors.error_deserializer tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : create_domain_request) -> [])
-      ~input_serializer:(fun (request : create_domain_request) ->
-        Json_serializers.create_domain_request_to_yojson request)
-      ~shape_name:"VoiceID.CreateDomain" ~service
-      ~output_deserializer:Json_deserializers.create_domain_response_of_yojson ~error_deserializer
-
-  let request context (request : create_domain_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : create_domain_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DeleteDomain = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : delete_domain_request) -> [])
-      ~input_serializer:(fun (request : delete_domain_request) ->
-        Json_serializers.delete_domain_request_to_yojson request)
-      ~shape_name:"VoiceID.DeleteDomain" ~service
-      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
-      ~error_deserializer
-
-  let request context (request : delete_domain_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : delete_domain_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module DescribeDomain = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : describe_domain_request) -> [])
-      ~input_serializer:(fun (request : describe_domain_request) ->
-        Json_serializers.describe_domain_request_to_yojson request)
-      ~shape_name:"VoiceID.DescribeDomain" ~service
-      ~output_deserializer:Json_deserializers.describe_domain_response_of_yojson ~error_deserializer
-
-  let request context (request : describe_domain_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : describe_domain_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
-module ListDomains = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : list_domains_request) -> [])
-      ~input_serializer:(fun (request : list_domains_request) ->
-        Json_serializers.list_domains_request_to_yojson request)
-      ~shape_name:"VoiceID.ListDomains" ~service
-      ~output_deserializer:Json_deserializers.list_domains_response_of_yojson ~error_deserializer
-
-  let request context (request : list_domains_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : list_domains_request) =
-    Smaws_Lib.Direct.call context operation request
-
-  let paginator =
-    {
-      Smaws_Lib.Paginator.operation;
-      next =
-        (fun (input : list_domains_request) (output : list_domains_response) ->
-          match output.next_token with
-          | None -> None
-          | Some token when token = "" -> None
-          | Some token when input.next_token = Some token -> None
-          | Some token -> Some { input with next_token = Some token });
-    }
-
-  let pages context (input : list_domains_request) = Smaws_Lib.Direct.pages context paginator input
-
-  let items (output : list_domains_response) =
-    match output.domain_summaries with Some items -> items | None -> []
-end
-
-module UpdateDomain = struct
-  type errors =
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ]
-
-  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
-
-  let error_deserializer tree path =
-    match (Errors.error_deserializer tree path : Errors.t) with
-    | #errors as e -> (e :> [> errors ])
-    | _ ->
-        let open Smaws_Lib.Protocols.AwsJson in
-        error_deserializer Errors.default_handler tree path
-
-  let operation =
-    Smaws_Lib.Protocols.AwsJson.operation
-      ~endpoint_params:(fun (_ : update_domain_request) -> [])
-      ~input_serializer:(fun (request : update_domain_request) ->
-        Json_serializers.update_domain_request_to_yojson request)
-      ~shape_name:"VoiceID.UpdateDomain" ~service
-      ~output_deserializer:Json_deserializers.update_domain_response_of_yojson ~error_deserializer
-
-  let request context (request : update_domain_request) =
-    Smaws_Lib.Direct.request context operation request
-
-  let request_with_metadata context (request : update_domain_request) =
-    Smaws_Lib.Direct.call context operation request
-end
-
 module AssociateFraudster = struct
   type errors =
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1116,4 +936,184 @@ module UpdateWatchlist = struct
 
   let request_with_metadata context (request : update_watchlist_request) =
     Smaws_Lib.Direct.call context operation request
+end
+
+module CreateDomain = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+  let error_deserializer tree path = Errors.error_deserializer tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : create_domain_request) -> [])
+      ~input_serializer:(fun (request : create_domain_request) ->
+        Json_serializers.create_domain_request_to_yojson request)
+      ~shape_name:"VoiceID.CreateDomain" ~service
+      ~output_deserializer:Json_deserializers.create_domain_response_of_yojson ~error_deserializer
+
+  let request context (request : create_domain_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : create_domain_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DescribeDomain = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : describe_domain_request) -> [])
+      ~input_serializer:(fun (request : describe_domain_request) ->
+        Json_serializers.describe_domain_request_to_yojson request)
+      ~shape_name:"VoiceID.DescribeDomain" ~service
+      ~output_deserializer:Json_deserializers.describe_domain_response_of_yojson ~error_deserializer
+
+  let request context (request : describe_domain_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : describe_domain_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module UpdateDomain = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : update_domain_request) -> [])
+      ~input_serializer:(fun (request : update_domain_request) ->
+        Json_serializers.update_domain_request_to_yojson request)
+      ~shape_name:"VoiceID.UpdateDomain" ~service
+      ~output_deserializer:Json_deserializers.update_domain_response_of_yojson ~error_deserializer
+
+  let request context (request : update_domain_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : update_domain_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module DeleteDomain = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : delete_domain_request) -> [])
+      ~input_serializer:(fun (request : delete_domain_request) ->
+        Json_serializers.delete_domain_request_to_yojson request)
+      ~shape_name:"VoiceID.DeleteDomain" ~service
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+      ~error_deserializer
+
+  let request context (request : delete_domain_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : delete_domain_request) =
+    Smaws_Lib.Direct.call context operation request
+end
+
+module ListDomains = struct
+  type errors =
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ]
+
+  let error_to_string (e : errors) = Errors.error_to_string (e :> Errors.t)
+
+  let error_deserializer tree path =
+    match (Errors.error_deserializer tree path : Errors.t) with
+    | #errors as e -> (e :> [> errors ])
+    | _ ->
+        let open Smaws_Lib.Protocols.AwsJson in
+        error_deserializer Errors.default_handler tree path
+
+  let operation =
+    Smaws_Lib.Protocols.AwsJson.operation
+      ~endpoint_params:(fun (_ : list_domains_request) -> [])
+      ~input_serializer:(fun (request : list_domains_request) ->
+        Json_serializers.list_domains_request_to_yojson request)
+      ~shape_name:"VoiceID.ListDomains" ~service
+      ~output_deserializer:Json_deserializers.list_domains_response_of_yojson ~error_deserializer
+
+  let request context (request : list_domains_request) =
+    Smaws_Lib.Direct.request context operation request
+
+  let request_with_metadata context (request : list_domains_request) =
+    Smaws_Lib.Direct.call context operation request
+
+  let paginator =
+    {
+      Smaws_Lib.Paginator.operation;
+      next =
+        (fun (input : list_domains_request) (output : list_domains_response) ->
+          match output.next_token with
+          | None -> None
+          | Some token when token = "" -> None
+          | Some token when input.next_token = Some token -> None
+          | Some token -> Some { input with next_token = Some token });
+    }
+
+  let pages context (input : list_domains_request) = Smaws_Lib.Direct.pages context paginator input
+
+  let items (output : list_domains_response) =
+    match output.domain_summaries with Some items -> items | None -> []
 end
