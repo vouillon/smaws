@@ -156,6 +156,30 @@ let empty_list_is_not_all () =
     "allStringEquals on []" false
     (Waiter.compare All_string_equals ~expected:"x" (Jmespath.List []))
 
+let jmespath_eval_error_does_not_crash () =
+  (* e.g. EC2's PasswordDataAvailable: length(PasswordData) > `0` when optional field is absent
+     (Null). A JMESPath evaluation error must be treated as non-matching, not crash the waiter. *)
+  let w =
+    custom
+      [
+        {
+          state = Success;
+          matcher =
+            Output
+              { path = "length(Missing) > `0`"; expected = "true"; comparator = Boolean_equals };
+        };
+        {
+          state = Success;
+          matcher =
+            Output { path = "Statuses"; expected = "ACTIVE"; comparator = All_string_equals };
+        };
+      ]
+  in
+  Alcotest.(check string)
+    "missing field eval error treated as non-match" "success"
+    (outcome (wait w [ status "CREATING"; status "ACTIVE" ]));
+  Alcotest.(check int) "polled twice" 2 !polls
+
 let () =
   Alcotest.run "Waiters"
     [
@@ -172,5 +196,6 @@ let () =
           Alcotest.test_case "failure state" `Quick failure_state;
           Alcotest.test_case "comparators" `Quick comparators;
           Alcotest.test_case "empty list" `Quick empty_list_is_not_all;
+          Alcotest.test_case "jmespath eval error" `Quick jmespath_eval_error_does_not_crash;
         ] );
     ]

@@ -122,7 +122,13 @@ let errors () =
       match Jmespath.parse expression with
       | _ -> Alcotest.failf "expected a parse error for %S" expression
       | exception Jmespath.Error _ -> ())
-    [ "a."; "a[?b"; "a = b"; "[1"; "a b"; "`[1`" ];
+    [ "a."; "a[?b"; "a = b"; "[1"; "a b"; "`[1`"; "a[99999999999999999999999999]" ];
+  Alcotest.(check bool)
+    "UTF-8 reverse" true
+    (Jmespath.equal
+       (Jmespath.search (Jmespath.parse "reverse(@)")
+          (Jmespath.String "h\xc3\xa9llo \xf0\x9f\x8c\x8d"))
+       (Jmespath.String "\xf0\x9f\x8c\x8d oll\xc3\xa9h"));
   match Jmespath.validate "frobnicate(a)" with
   | Ok _ -> Alcotest.fail "unknown functions must be rejected"
   | Error _ -> ()

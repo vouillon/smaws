@@ -237,7 +237,10 @@ let tokenize s =
           while !j < n && is_digit s.[!j] do
             incr j
           done;
-          emit (T_number (int_of_string (String.sub s i (!j - i))));
+          let raw = String.sub s i (!j - i) in
+          (match int_of_string_opt raw with
+          | Some k -> emit (T_number k)
+          | None -> error "invalid integer %S in %S" raw s);
           go !j
       | c when is_ident_start c ->
           let j = ref (i + 1) in
@@ -644,7 +647,20 @@ and call name arguments data =
       | "join", [ String sep; List l ] -> String (String.concat sep (strings l))
       | "reverse", [ List l ] -> List (List.rev l)
       | "reverse", [ String s ] ->
-          String (String.init (String.length s) (fun i -> s.[String.length s - 1 - i]))
+          (* Reverse UTF-8 code points (preserving multi-byte sequences intact). *)
+          let n = String.length s in
+          let buf = Buffer.create n in
+          let rec go i =
+            if i > 0 then (
+              let rec start j =
+                if j > 0 && Char.code s.[j] land 0xC0 = 0x80 then start (j - 1) else j
+              in
+              let k = start (i - 1) in
+              Buffer.add_substring buf s k (i - k);
+              go k)
+          in
+          go n;
+          String (Buffer.contents buf)
       | "sort", [ List l ] -> List (List.stable_sort compare_values l)
       | ( ( "length" | "contains" | "starts_with" | "ends_with" | "abs" | "ceil" | "floor" | "sum"
           | "avg" | "max" | "min" | "keys" | "values" | "type" | "to_string" | "to_number"

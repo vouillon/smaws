@@ -115,8 +115,9 @@ let compare comparator ~expected (value : Jmespath.value) =
 let matches waiter (result : (_ Response.t, _ * Response.metadata) result) = function
   | Output { path; expected; comparator } -> (
       match result with
-      | Ok response ->
-          compare comparator ~expected (search path (waiter.to_jmespath response.response))
+      | Ok response -> (
+          try compare comparator ~expected (search path (waiter.to_jmespath response.response))
+          with Jmespath.Error _ -> false)
       | Error _ -> false)
   | Succeeded expected -> Result.is_ok result = expected
   | Error_type id -> (
