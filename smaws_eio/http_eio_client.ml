@@ -98,22 +98,24 @@ module Make (Connection : Http_eio_connection.S) : S = struct
         let response_promise, response_resolver = Eio.Promise.create ~label:"HTTP Response" () in
         Eio.Fiber.fork ~sw (fun () ->
             try
-              Connection_pool.run_in_connection ~pool ~info env (fun connection ->
-                  let ready_promise, ready_resolver =
-                    Eio.Promise.create ~label:"Connection finished" ()
-                  in
-                  let on_ready () = ignore (Eio.Promise.try_resolve ready_resolver ()) in
-                  let result =
-                    Connection.request ~sw
-                      ~connection:(Connection_pool.client connection)
-                      ~method_ ~headers ~body ~timeout:remaining_timeout ~on_ready host path
-                  in
-                  if not (Eio.Promise.try_resolve response_resolver result) then (
-                    (* Caller already timed out or was cancelled: abort and release the slot. *)
-                    match result with
-                    | Ok (_, body) -> Body.drain body
-                    | Error _ -> on_ready ());
-                  Eio.Promise.await ready_promise)
+              if not (Eio.Promise.is_resolved response_promise) then
+                Connection_pool.run_in_connection ~pool ~info env (fun connection ->
+                    if not (Eio.Promise.is_resolved response_promise) then (
+                      let ready_promise, ready_resolver =
+                        Eio.Promise.create ~label:"Connection finished" ()
+                      in
+                      let on_ready () = ignore (Eio.Promise.try_resolve ready_resolver ()) in
+                      let result =
+                        Connection.request ~sw
+                          ~connection:(Connection_pool.client connection)
+                          ~method_ ~headers ~body ~timeout:remaining_timeout ~on_ready host path
+                      in
+                      if not (Eio.Promise.try_resolve response_resolver result) then (
+                        (* Caller already timed out or was cancelled: abort and release the slot. *)
+                        match result with
+                        | Ok (_, body) -> Body.drain body
+                        | Error _ -> on_ready ());
+                      Eio.Promise.await ready_promise))
             with
             | Eio.Cancel.Cancelled _ as cancelled -> raise cancelled
             | failure ->

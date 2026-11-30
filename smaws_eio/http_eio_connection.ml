@@ -97,6 +97,19 @@ module M : S = struct
         let bt = Printexc.get_raw_backtrace () in
         Eio.Exn.reraise_with_context ex bt "connecting to %S:%s" host service
 
+  let is_ip_literal host =
+    if String.contains host ':' then true
+    else (
+      match String.split_on_char '.' host with
+      | [ _; _; _; _ ] as octets ->
+          List.for_all
+            (fun octet ->
+              octet <> ""
+              && String.for_all (function '0' .. '9' -> true | _ -> false) octet
+              && match int_of_string_opt octet with Some n -> n <= 255 | None -> false)
+            octets
+      | _ -> false)
+
   let connect ?(timeout = default_timeout) ~info:{ host; port; scheme } ~sw env =
     let network = Eio.Stdenv.net env in
     let mono_clock = Eio.Stdenv.mono_clock env in
@@ -119,9 +132,13 @@ module M : S = struct
         Log.debug (fun m -> m "Establishing SSL Connection to %s:%d" host port);
         let ssl_context = Eio_ssl.Context.create ~ctx socket in
         let ssl_socket = Eio_ssl.Context.ssl_socket ssl_context in
-        Ssl.set_client_SNI_hostname ssl_socket host;
-        Ssl.set_hostflags ssl_socket [ Ssl.No_partial_wildcards ];
-        Ssl.set_host ssl_socket host;
+        if is_ip_literal host then
+          (* RFC 6066 forbids IP literals in SNI; verify against IP SANs instead. *)
+          Ssl.set_ip ssl_socket host
+        else (
+          Ssl.set_client_SNI_hostname ssl_socket host;
+          Ssl.set_hostflags ssl_socket [ Ssl.No_partial_wildcards ];
+          Ssl.set_host ssl_socket host);
         let ssl_socket =
           try Eio.Time.Timeout.run_exn (remaining ()) (fun () -> Eio_ssl.connect ssl_context)
           with Eio.Time.Timeout -> raise (ConnectionFailure Http_types.Timeout)
@@ -142,7 +159,14 @@ module M : S = struct
 
   let request ~connection ~body ~method_ ~headers ~sw:_ ~timeout ~on_ready host path =
     let module ProtocolImpl = (val connection.http_client : Protocol_intf.HttpClientImpl) in
-    match ProtocolImpl.request ~timeout ~body ~method_ ~headers host path with
+    match
+      try ProtocolImpl.request ~timeout ~body ~method_ ~headers host path
+      with exn ->
+        let bt = Printexc.get_raw_backtrace () in
+        connection.last_error := Some (HttpException exn);
+        on_ready ();
+        Printexc.raise_with_backtrace exn bt
+    with
     | Ok (response, body_reader) ->
         let body =
           Body.

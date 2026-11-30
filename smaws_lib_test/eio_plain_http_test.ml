@@ -334,6 +334,122 @@ let rejects_non_http_scheme () =
   | Error e -> Alcotest.failf "expected InvalidUri, got %a" Smaws_Lib.Http.pp_http_failure e
   | Ok _ -> Alcotest.fail "expected InvalidUri for ftp scheme"
 
+(* H1: a transient AuthError inside the Eio credential mutex must not poison the mutex. *)
+let credential_mutex_recovers_after_error () =
+  Eio_main.run @@ fun env ->
+  Eio.Switch.run @@ fun sw ->
+  let listening =
+    Eio.Net.listen ~sw ~backlog:4 ~reuse_addr:true (Eio.Stdenv.net env)
+      (`Tcp (Eio.Net.Ipaddr.V4.loopback, 0))
+  in
+  let port =
+    match Eio.Net.listening_addr listening with `Tcp (_, port) -> port | _ -> assert false
+  in
+  let calls = ref 0 in
+  let creds_json =
+    {|{"AccessKeyId":"AKIAOK","SecretAccessKey":"secret","Token":"tok","Expiration":"2035-01-01T00:00:00Z"}|}
+  in
+  Eio.Fiber.fork_daemon ~sw (fun () ->
+      Eio.Switch.run @@ fun server ->
+      let rec serve () =
+        Eio.Net.accept_fork ~sw:server listening ~on_error:ignore (fun flow _ ->
+            ignore (read_request flow);
+            incr calls;
+            if !calls = 1 then
+              Eio.Flow.copy_string
+                "HTTP/1.1 500 Internal Server Error\r\n\
+                 Content-Length: 4\r\n\
+                 Connection: close\r\n\
+                 \r\n\
+                 fail"
+                flow
+            else
+              Eio.Flow.copy_string
+                (Printf.sprintf
+                   "HTTP/1.1 200 OK\r\nContent-Length: %d\r\nConnection: close\r\n\r\n%s"
+                   (String.length creds_json) creds_json)
+                flow);
+        serve ()
+      in
+      serve ());
+  let overrides =
+    [
+      ("AWS_ACCESS_KEY_ID", "");
+      ("AWS_SECRET_ACCESS_KEY", "");
+      ("AWS_CONFIG_FILE", "/nonexistent/config");
+      ("AWS_SHARED_CREDENTIALS_FILE", "/nonexistent/credentials");
+      ("HOME", "/nonexistent");
+      ("AWS_EC2_METADATA_DISABLED", "true");
+      ("AWS_CONTAINER_CREDENTIALS_FULL_URI", Printf.sprintf "http://127.0.0.1:%d/creds" port);
+    ]
+  in
+  let saved = List.map (fun (k, _) -> (k, Sys.getenv_opt k)) overrides in
+  List.iter (fun (k, v) -> Unix.putenv k v) overrides;
+  Fun.protect
+    ~finally:(fun () ->
+      List.iter (fun (k, prev) -> Unix.putenv k (Option.value prev ~default:"")) saved)
+    (fun () ->
+      let ctx = Smaws_eio.context ~sw env in
+      (match Smaws_Lib.Context.credentials ctx () with
+      | _ -> Alcotest.fail "expected AuthError on first credential fetch"
+      | exception Smaws_Lib.Auth.AuthError _ -> ());
+      let auth = Smaws_Lib.Context.credentials ctx () in
+      Alcotest.(check string) "recovered after AuthError" "AKIAOK" auth.access_key_id)
+
+(* H3: a caller cancelled while waiting for a pool slot must not send a zombie request once a
+   slot frees up. *)
+let no_zombie_request_after_cancel () =
+  Eio_main.run @@ fun env ->
+  Eio.Switch.run @@ fun sw ->
+  let listening =
+    Eio.Net.listen ~sw ~backlog:64 ~reuse_addr:true (Eio.Stdenv.net env)
+      (`Tcp (Eio.Net.Ipaddr.V4.loopback, 0))
+  in
+  let port =
+    match Eio.Net.listening_addr listening with `Tcp (_, port) -> port | _ -> assert false
+  in
+  let received = ref 0 in
+  let release, resolve_release = Eio.Promise.create () in
+  let all_busy, resolve_all_busy = Eio.Promise.create () in
+  Eio.Fiber.fork_daemon ~sw (fun () ->
+      Eio.Switch.run @@ fun server ->
+      let rec serve () =
+        Eio.Net.accept_fork ~sw:server listening ~on_error:ignore (fun flow _ ->
+            let rec loop () =
+              ignore (read_request flow);
+              incr received;
+              if !received = 50 then ignore (Eio.Promise.try_resolve resolve_all_busy ());
+              Eio.Promise.await release;
+              Eio.Flow.copy_string "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok" flow;
+              loop ()
+            in
+            loop ());
+        serve ()
+      in
+      serve ());
+  let http = Smaws_Lib.Context.http (Smaws_eio.context ~timeout:5. ~sw env) in
+  let uri = Uri.of_string (Printf.sprintf "http://127.0.0.1:%d/" port) in
+  Eio.Fiber.all
+    (List.init 50 (fun _ () ->
+         match Smaws_eio.Client.request ~method_:`GET ~uri http with
+         | Ok (_, body) -> ignore (Smaws_eio.Client.Body.to_string body)
+         | Error e -> Alcotest.failf "occupant failed: %a" Smaws_Lib.Http.pp_http_failure e)
+    @ [
+        (fun () ->
+          Eio.Promise.await all_busy;
+          (* 51st request waits for a pool slot, then is cancelled before the slot opens. *)
+          (match
+             Eio.Time.with_timeout (Eio.Stdenv.clock env) 0.05 (fun () ->
+                 ignore (Smaws_eio.Client.request ~method_:`GET ~uri http);
+                 Ok ())
+           with
+          | Error `Timeout -> ()
+          | Ok () -> Alcotest.fail "expected 51st request to time out waiting for pool");
+          Eio.Promise.resolve resolve_release ());
+      ]);
+  Eio.Time.sleep (Eio.Stdenv.clock env) 0.05;
+  Alcotest.(check int) "no zombie 51st request sent" 50 !received
+
 let () =
   Alcotest.run "Eio HTTP client"
     [
@@ -348,6 +464,9 @@ let () =
           Alcotest.test_case "pool survives many errors" `Quick pool_survives_many_errors;
           Alcotest.test_case "pool survives stalled headers" `Quick pool_survives_stalled_headers;
           Alcotest.test_case "keep-alive closed by server" `Quick keep_alive_closed_by_server;
+          Alcotest.test_case "credential mutex recovers after error" `Quick
+            credential_mutex_recovers_after_error;
+          Alcotest.test_case "no zombie request after cancel" `Quick no_zombie_request_after_cancel;
           Alcotest.test_case "exit with keep-alive connections" `Quick
             (switch_finishes ~answer:true);
           Alcotest.test_case "exit after a timed-out request" `Quick (switch_finishes ~answer:false);

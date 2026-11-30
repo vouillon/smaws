@@ -26,9 +26,10 @@ let context ?config ?credentials ?timeout ~sw env =
       in
       let resolve = Smaws_Lib.Direct.default_credentials ~metadata context in
       (* Serialise credential checks/refreshes across fibers so concurrent callers share a single
-         refresh rather than hitting STS/IMDS/SSO in parallel. *)
+         refresh rather than hitting STS/IMDS/SSO in parallel. Use [use_ro] (which is still
+         mutually exclusive) so a transient [Auth.AuthError] unlocks without poisoning the mutex. *)
       let mutex = Eio.Mutex.create () in
-      let credentials () = Eio.Mutex.use_rw ~protect:true mutex resolve in
+      let credentials () = Eio.Mutex.use_ro mutex resolve in
       Smaws_Lib.Context.with_credentials context credentials
 
 module Profile = Profile
