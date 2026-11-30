@@ -134,6 +134,43 @@ let error_response_reordered_and_without_type () =
   Alcotest.(check (option string)) "message" (Some "slow down") error.message;
   Alcotest.(check (option string)) "leading request_id" (Some "req-first") request_id
 
+let empty_element_read_data () =
+  let open Xml.Parse in
+  let parse body =
+    run (fun () ->
+        let i = source_with_encoding ~src:body ~encoding:None in
+        Read.dtd i;
+        Read.sequence i "Root" (fun i _ -> Read.sequence i "Val" (fun i _ -> Read.data i) ()) ())
+    |> Result.get_ok
+  in
+  Alcotest.(check string) "self-closing element" "" (parse "<Root><Val/></Root>");
+  Alcotest.(check string) "empty element" "" (parse "<Root><Val></Val></Root>")
+
+let header_request_id_fallback () =
+  let service : Smaws_Lib.Service.descriptor =
+    {
+      namespace = "example";
+      endpointPrefix = "example";
+      version = "2024-01-01";
+      protocol = AwsQuery;
+      endpoint_resolver = None;
+      query_compatible = false;
+    }
+  in
+  let op =
+    AwsQuery.operation
+      ~endpoint_params:(fun () -> [])
+      ~input_serializer:(fun () -> [])
+      ~action:"Ping" ~xmlNamespace:"https://example.com/" ~service
+      ~output_deserializer:(fun _ -> ())
+      ~error_deserializer:(fun e ~body:_ -> AwsQuery.Errors.default_handler e)
+  in
+  match op.parse { status = 502; headers = [ ("x-amzn-RequestId", "hdr-502") ]; body = "<bad" } with
+  | Error (`XmlParseError _, metadata) ->
+      Alcotest.(check (option string))
+        "x-amzn-requestid preserved on XmlParseError" (Some "hdr-502") metadata.request_id
+  | _ -> Alcotest.fail "expected XmlParseError"
+
 let () =
   Alcotest.run "AwsQuery response parsing"
     [
@@ -143,6 +180,7 @@ let () =
           ( "extra siblings inside <ResponseMetadata>",
             `Quick,
             ok_response_with_extra_metadata_siblings );
+          ("empty element via Read.data", `Quick, empty_element_read_data);
         ] );
       ( "error_response",
         [
@@ -155,5 +193,6 @@ let () =
           ( "reordered <RequestId> and absent <Type>",
             `Quick,
             error_response_reordered_and_without_type );
+          ("x-amzn-requestid fallback on XmlParseError", `Quick, header_request_id_fallback);
         ] );
     ]

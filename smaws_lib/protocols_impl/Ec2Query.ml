@@ -61,29 +61,30 @@ module Response = struct
           ())
 
   (* Runs [reader] positioned inside the first <Error> of the envelope, then returns its result
-     with the trailing <RequestID>. *)
+     with the <RequestID> sibling (in either order). *)
   let parse_error_envelope ~(body : string) reader =
     run (fun () ->
         let i = source_with_encoding ~src:body ~encoding:None in
         Read.dtd i;
         Read.sequence i "Response"
           (fun _ _ ->
-            let result =
-              Read.sequence i "Errors"
-                (fun _ _ ->
-                  let result = Read.sequence i "Error" (fun i _ -> reader i) () in
-                  Read.skip_to_end i;
-                  result)
-                ()
-            in
-            let request_id =
-              match Xmlm.peek i with
-              | `El_start el when tag_equal "RequestID" None el ->
-                  Some (Read.element i "RequestID" ())
-              | _ -> None
-            in
-            Read.skip_to_end i;
-            (result, request_id))
+            let result = ref None in
+            let request_id = ref None in
+            Structure.scanSequence i [ "Errors"; "RequestID" ] (fun tag _ ->
+                match tag with
+                | "Errors" ->
+                    let r =
+                      Read.sequence i "Errors"
+                        (fun _ _ ->
+                          let r = Read.sequence i "Error" (fun i _ -> reader i) () in
+                          Read.skip_to_end i;
+                          r)
+                        ()
+                    in
+                    result := Some r
+                | "RequestID" -> request_id := Some (Read.element i "RequestID" ())
+                | _ -> Read.skip_element i);
+            (required "Errors" !result i, !request_id))
           ())
 
   let parse_xml_error_response ~body =

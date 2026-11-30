@@ -166,8 +166,10 @@ let operation ~(endpoint_params : 'input -> Endpoints.params)
 let error_deserializer handler tree path =
   let _obj = Json.DeserializeHelpers.assoc_of_yojson tree path in
   let _type =
-    Json.DeserializeHelpers.value_for_key Json.DeserializeHelpers.string_of_yojson "__type" _obj
-      path
+    Json.DeserializeHelpers.option_of_yojson
+      (Json.DeserializeHelpers.value_for_key Json.DeserializeHelpers.string_of_yojson "__type")
+      _obj path
+    |> Option.value ~default:""
   in
   let typepair =
     match String.split_on_char '#' _type with

@@ -73,7 +73,16 @@ module BigDecimal = struct
       | Some idx -> (
           let mant = String.sub body 0 idx in
           let exp_str = String.sub body (idx + 1) (String.length body - idx - 1) in
-          match int_of_string_opt exp_str with
+          let exp_digits =
+            let n = String.length exp_str in
+            if n > 0 && (exp_str.[0] = '+' || exp_str.[0] = '-') then String.sub exp_str 1 (n - 1)
+            else exp_str
+          in
+          let valid_exp =
+            String.length exp_digits > 0
+            && String.for_all (function '0' .. '9' -> true | _ -> false) exp_digits
+          in
+          match if valid_exp then int_of_string_opt exp_str else None with
           | Some e -> (mant, e)
           | None -> invalid_arg ("BigDecimal.of_string: invalid exponent in " ^ s))
     in

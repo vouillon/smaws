@@ -149,7 +149,12 @@ module Parse = struct
       in
       loop ()
 
-    let data i = Accept.data i ~expected:(XmlElementData ("", None))
+    let data i =
+      (* Xmlm emits no `Data signal for empty/self-closing elements (<x/>), so
+         accept an immediate `El_end as an empty string value. *)
+      match Xmlm.peek i with
+      | `El_end -> ""
+      | _ -> Accept.data i ~expected:(XmlElementData ("", None))
   end
 
   module Structure = struct

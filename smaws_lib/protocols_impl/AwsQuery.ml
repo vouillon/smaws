@@ -339,6 +339,12 @@ let form_request ~action ~(service : Service.descriptor) fields : Operation.unsi
     body = `String body;
   }
 
+let header_request_id headers =
+  List.find_map
+    (fun (name, value) ->
+      if String.lowercase_ascii name = "x-amzn-requestid" then Some value else None)
+    headers
+
 (** The operation as pure data (see {!Operation}); [request_with_metadata] runs it directly. *)
 let operation ~(endpoint_params : 'input -> Endpoints.params)
     ~(input_serializer : 'input -> (string * string list) list) ~(action : string)
@@ -346,24 +352,30 @@ let operation ~(endpoint_params : 'input -> Endpoints.params)
     ~(output_deserializer : Xmlm.input -> 'out)
     ~(error_deserializer : Error.t -> body:string -> 'err) =
   let serialize input = form_request ~action ~service (input_serializer input) in
-  let parse ({ status; body; _ } : Operation.response) =
+  let parse ({ status; headers; body } : Operation.response) =
+    let request_id body_id =
+      match body_id with Some _ -> body_id | None -> header_request_id headers
+    in
     if status >= 200 && status < 300 then
       Response.parse_xml_ok_response ~action ~xmlNamespace ~body ~resultParser:output_deserializer
-      |> Result.map (fun (result, request_id) ->
-          { Response_record.response = result; metadata = Response_record.make_metadata request_id })
+      |> Result.map (fun (result, body_id) ->
+          {
+            Response_record.response = result;
+            metadata = Response_record.make_metadata (request_id body_id);
+          })
       |> Result.map_error (fun (Xml.Parse.XmlParseError msg) ->
-          (`XmlParseError msg, Response_record.make_metadata None))
+          (`XmlParseError msg, Response_record.make_metadata (request_id None)))
     else (
       match Response.parse_xml_error_response ~body with
-      | Ok (error, request_id) ->
+      | Ok (error, body_id) ->
           let error_type =
             match error.errorType with Error.Sender -> "Sender" | Error.Receiver -> "Receiver"
           in
           let metadata =
-            Response_record.make_metadata ~error_code:error.code ~error_type request_id
+            Response_record.make_metadata ~error_code:error.code ~error_type (request_id body_id)
           in
           Error (error_deserializer error ~body, metadata)
       | Error (Xml.Parse.XmlParseError msg) ->
-          Error (`XmlParseError msg, Response_record.make_metadata None))
+          Error (`XmlParseError msg, Response_record.make_metadata (request_id None)))
   in
   Operation.{ service; signed = true; retryable_errors = []; endpoint_params; serialize; parse }

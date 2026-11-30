@@ -134,6 +134,20 @@ let instance_running () =
   | Error (Smaws_Lib.Waiter.Failure_state _) -> ()
   | _ -> Alcotest.fail "a terminated instance is a failure"
 
+let error_response_reordered () =
+  let body =
+    {|<?xml version="1.0" encoding="UTF-8"?>
+<Response><RequestID>req-before-errors</RequestID><Errors><Error><Code>InvalidInstanceID.NotFound</Code><Message>missing</Message></Error></Errors></Response>|}
+  in
+  match EC2.DescribeInstances.operation.parse { status = 400; headers = []; body } with
+  | Error (`AWSServiceError { _type; message }, metadata) ->
+      Alcotest.(check string) "code" "InvalidInstanceID.NotFound" _type.name;
+      Alcotest.(check (option string)) "message" (Some "missing") message;
+      Alcotest.(check (option string))
+        "request id before Errors" (Some "req-before-errors") metadata.request_id
+  | Error (error, _) -> Alcotest.fail (EC2.DescribeInstances.error_to_string error)
+  | Ok _ -> Alcotest.fail "expected an error"
+
 let () =
   Alcotest.run "ec2Query"
     [
@@ -143,6 +157,7 @@ let () =
           ("DescribeRegions", `Quick, describe_regions_response);
           ("request id from x-amzn-requestid", `Quick, request_id_from_header);
           ("error envelope", `Quick, error_response);
+          ("error envelope with leading RequestID", `Quick, error_response_reordered);
         ] );
       ("waiters", [ ("InstanceRunning", `Quick, instance_running) ]);
     ]

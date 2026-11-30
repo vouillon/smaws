@@ -96,6 +96,23 @@ let run env =
       (match deserialize_res big_decimal_of_yojson (`String "1e99999999") with
       | Error (WrongTypeError (_, "bigdecimal")) -> ()
       | _ -> Alcotest.fail "expected WrongTypeError for huge BigDecimal exponent");
+      List.iter
+        (fun bad ->
+          match CoreTypes.BigDecimal.of_string bad with
+          | _ -> Alcotest.failf "expected Invalid_argument for BigDecimal %S" bad
+          | exception Invalid_argument _ -> ())
+        [ "1e1_0"; "1e0x10"; "1e"; "1e+" ];
+      (match
+         GreetingWithErrors.operation.parse
+           { status = 500; headers = []; body = {|{"message": "untyped server failure"}|} }
+       with
+      | Error (`AWSServiceError { message; _type = { name = ""; _ } }, _) ->
+          Alcotest.(check (option string))
+            "untyped error preserves message" (Some "untyped server failure") message
+      | Error (e, _) ->
+          Alcotest.failf "expected AWSServiceError for untyped JSON error, got %s"
+            (GreetingWithErrors.error_to_string e)
+      | Ok _ -> Alcotest.fail "expected error");
       let err =
         Protocols.AwsJson.Errors.default_deserializer
           (`Assoc [ ("Message", `String "uppercase msg") ])
