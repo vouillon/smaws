@@ -2655,13 +2655,22 @@ let get_metric_stream_output_of_xml i =
 let datapoint_value_map_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
     (fun i _ ->
-      let k =
-        Smaws_Lib.Xml.Parse.Read.sequence i "key" (fun i _ -> extended_statistic_of_xml i) ()
-      in
-      let v =
-        Smaws_Lib.Xml.Parse.Read.sequence i "value" (fun i _ -> datapoint_value_of_xml i) ()
-      in
-      (k, v))
+      let r_k = ref None and r_v = ref None in
+      Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+          if String.equal tag "key" then
+            r_k :=
+              Some
+                (Smaws_Lib.Xml.Parse.Read.sequence i "key"
+                   (fun i _ -> extended_statistic_of_xml i)
+                   ())
+          else if String.equal tag "value" then
+            r_v :=
+              Some
+                (Smaws_Lib.Xml.Parse.Read.sequence i "value"
+                   (fun i _ -> datapoint_value_of_xml i)
+                   ())
+          else Smaws_Lib.Xml.Parse.Read.skip_element i);
+      (Smaws_Lib.Xml.Parse.required "key" !r_k i, Smaws_Lib.Xml.Parse.required "value" !r_v i))
     ()
 
 let datapoint_of_xml i =
@@ -2692,17 +2701,23 @@ let datapoint_of_xml i =
                  (fun i _ ->
                    Smaws_Lib.Xml.Parse.Read.sequences i "entry"
                      (fun i _ ->
-                       let k =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "key"
-                           (fun i _ -> extended_statistic_of_xml i)
-                           ()
-                       in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "value"
-                           (fun i _ -> datapoint_value_of_xml i)
-                           ()
-                       in
-                       (k, v))
+                       let r_k = ref None and r_v = ref None in
+                       Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+                           if String.equal tag "key" then
+                             r_k :=
+                               Some
+                                 (Smaws_Lib.Xml.Parse.Read.sequence i "key"
+                                    (fun i _ -> extended_statistic_of_xml i)
+                                    ())
+                           else if String.equal tag "value" then
+                             r_v :=
+                               Some
+                                 (Smaws_Lib.Xml.Parse.Read.sequence i "value"
+                                    (fun i _ -> datapoint_value_of_xml i)
+                                    ())
+                           else Smaws_Lib.Xml.Parse.Read.skip_element i);
+                       ( Smaws_Lib.Xml.Parse.required "key" !r_k i,
+                         Smaws_Lib.Xml.Parse.required "value" !r_v i ))
                      ())
                  ())
       | "Unit" ->
@@ -3496,11 +3511,20 @@ let attribute_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let contributor_attributes_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
     (fun i _ ->
-      let k = Smaws_Lib.Xml.Parse.Read.sequence i "key" (fun i _ -> attribute_name_of_xml i) () in
-      let v =
-        Smaws_Lib.Xml.Parse.Read.sequence i "value" (fun i _ -> attribute_value_of_xml i) ()
-      in
-      (k, v))
+      let r_k = ref None and r_v = ref None in
+      Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+          if String.equal tag "key" then
+            r_k :=
+              Some
+                (Smaws_Lib.Xml.Parse.Read.sequence i "key" (fun i _ -> attribute_name_of_xml i) ())
+          else if String.equal tag "value" then
+            r_v :=
+              Some
+                (Smaws_Lib.Xml.Parse.Read.sequence i "value"
+                   (fun i _ -> attribute_value_of_xml i)
+                   ())
+          else Smaws_Lib.Xml.Parse.Read.skip_element i);
+      (Smaws_Lib.Xml.Parse.required "key" !r_k i, Smaws_Lib.Xml.Parse.required "value" !r_v i))
     ()
 
 let alarm_history_item_of_xml i =
@@ -3531,17 +3555,23 @@ let alarm_history_item_of_xml i =
                  (fun i _ ->
                    Smaws_Lib.Xml.Parse.Read.sequences i "entry"
                      (fun i _ ->
-                       let k =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "key"
-                           (fun i _ -> attribute_name_of_xml i)
-                           ()
-                       in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "value"
-                           (fun i _ -> attribute_value_of_xml i)
-                           ()
-                       in
-                       (k, v))
+                       let r_k = ref None and r_v = ref None in
+                       Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+                           if String.equal tag "key" then
+                             r_k :=
+                               Some
+                                 (Smaws_Lib.Xml.Parse.Read.sequence i "key"
+                                    (fun i _ -> attribute_name_of_xml i)
+                                    ())
+                           else if String.equal tag "value" then
+                             r_v :=
+                               Some
+                                 (Smaws_Lib.Xml.Parse.Read.sequence i "value"
+                                    (fun i _ -> attribute_value_of_xml i)
+                                    ())
+                           else Smaws_Lib.Xml.Parse.Read.skip_element i);
+                       ( Smaws_Lib.Xml.Parse.required "key" !r_k i,
+                         Smaws_Lib.Xml.Parse.required "value" !r_v i ))
                      ())
                  ())
       | "HistoryData" ->
@@ -3646,17 +3676,23 @@ let alarm_contributor_of_xml i =
                  (fun i _ ->
                    Smaws_Lib.Xml.Parse.Read.sequences i "entry"
                      (fun i _ ->
-                       let k =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "key"
-                           (fun i _ -> attribute_name_of_xml i)
-                           ()
-                       in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "value"
-                           (fun i _ -> attribute_value_of_xml i)
-                           ()
-                       in
-                       (k, v))
+                       let r_k = ref None and r_v = ref None in
+                       Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+                           if String.equal tag "key" then
+                             r_k :=
+                               Some
+                                 (Smaws_Lib.Xml.Parse.Read.sequence i "key"
+                                    (fun i _ -> attribute_name_of_xml i)
+                                    ())
+                           else if String.equal tag "value" then
+                             r_v :=
+                               Some
+                                 (Smaws_Lib.Xml.Parse.Read.sequence i "value"
+                                    (fun i _ -> attribute_value_of_xml i)
+                                    ())
+                           else Smaws_Lib.Xml.Parse.Read.skip_element i);
+                       ( Smaws_Lib.Xml.Parse.required "key" !r_k i,
+                         Smaws_Lib.Xml.Parse.required "value" !r_v i ))
                      ())
                  ())
       | "ContributorId" ->

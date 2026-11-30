@@ -1794,17 +1794,22 @@ let authenticate_oidc_action_authentication_request_param_name_of_xml i =
 let authenticate_oidc_action_authentication_request_extra_params_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
     (fun i _ ->
-      let k =
-        Smaws_Lib.Xml.Parse.Read.sequence i "key"
-          (fun i _ -> authenticate_oidc_action_authentication_request_param_name_of_xml i)
-          ()
-      in
-      let v =
-        Smaws_Lib.Xml.Parse.Read.sequence i "value"
-          (fun i _ -> authenticate_oidc_action_authentication_request_param_value_of_xml i)
-          ()
-      in
-      (k, v))
+      let r_k = ref None and r_v = ref None in
+      Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+          if String.equal tag "key" then
+            r_k :=
+              Some
+                (Smaws_Lib.Xml.Parse.Read.sequence i "key"
+                   (fun i _ -> authenticate_oidc_action_authentication_request_param_name_of_xml i)
+                   ())
+          else if String.equal tag "value" then
+            r_v :=
+              Some
+                (Smaws_Lib.Xml.Parse.Read.sequence i "value"
+                   (fun i _ -> authenticate_oidc_action_authentication_request_param_value_of_xml i)
+                   ())
+          else Smaws_Lib.Xml.Parse.Read.skip_element i);
+      (Smaws_Lib.Xml.Parse.required "key" !r_k i, Smaws_Lib.Xml.Parse.required "value" !r_v i))
     ()
 
 let authenticate_oidc_action_conditional_behavior_enum_of_xml i =
@@ -1867,19 +1872,27 @@ let authenticate_oidc_action_config_of_xml i =
                  (fun i _ ->
                    Smaws_Lib.Xml.Parse.Read.sequences i "entry"
                      (fun i _ ->
-                       let k =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "key"
-                           (fun i _ ->
-                             authenticate_oidc_action_authentication_request_param_name_of_xml i)
-                           ()
-                       in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "value"
-                           (fun i _ ->
-                             authenticate_oidc_action_authentication_request_param_value_of_xml i)
-                           ()
-                       in
-                       (k, v))
+                       let r_k = ref None and r_v = ref None in
+                       Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+                           if String.equal tag "key" then
+                             r_k :=
+                               Some
+                                 (Smaws_Lib.Xml.Parse.Read.sequence i "key"
+                                    (fun i _ ->
+                                      authenticate_oidc_action_authentication_request_param_name_of_xml
+                                        i)
+                                    ())
+                           else if String.equal tag "value" then
+                             r_v :=
+                               Some
+                                 (Smaws_Lib.Xml.Parse.Read.sequence i "value"
+                                    (fun i _ ->
+                                      authenticate_oidc_action_authentication_request_param_value_of_xml
+                                        i)
+                                    ())
+                           else Smaws_Lib.Xml.Parse.Read.skip_element i);
+                       ( Smaws_Lib.Xml.Parse.required "key" !r_k i,
+                         Smaws_Lib.Xml.Parse.required "value" !r_v i ))
                      ())
                  ())
       | "SessionTimeout" ->
@@ -1971,17 +1984,24 @@ let authenticate_cognito_action_authentication_request_param_name_of_xml i =
 let authenticate_cognito_action_authentication_request_extra_params_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
     (fun i _ ->
-      let k =
-        Smaws_Lib.Xml.Parse.Read.sequence i "key"
-          (fun i _ -> authenticate_cognito_action_authentication_request_param_name_of_xml i)
-          ()
-      in
-      let v =
-        Smaws_Lib.Xml.Parse.Read.sequence i "value"
-          (fun i _ -> authenticate_cognito_action_authentication_request_param_value_of_xml i)
-          ()
-      in
-      (k, v))
+      let r_k = ref None and r_v = ref None in
+      Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+          if String.equal tag "key" then
+            r_k :=
+              Some
+                (Smaws_Lib.Xml.Parse.Read.sequence i "key"
+                   (fun i _ ->
+                     authenticate_cognito_action_authentication_request_param_name_of_xml i)
+                   ())
+          else if String.equal tag "value" then
+            r_v :=
+              Some
+                (Smaws_Lib.Xml.Parse.Read.sequence i "value"
+                   (fun i _ ->
+                     authenticate_cognito_action_authentication_request_param_value_of_xml i)
+                   ())
+          else Smaws_Lib.Xml.Parse.Read.skip_element i);
+      (Smaws_Lib.Xml.Parse.required "key" !r_k i, Smaws_Lib.Xml.Parse.required "value" !r_v i))
     ()
 
 let authenticate_cognito_action_conditional_behavior_enum_of_xml i =
@@ -2027,19 +2047,27 @@ let authenticate_cognito_action_config_of_xml i =
                  (fun i _ ->
                    Smaws_Lib.Xml.Parse.Read.sequences i "entry"
                      (fun i _ ->
-                       let k =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "key"
-                           (fun i _ ->
-                             authenticate_cognito_action_authentication_request_param_name_of_xml i)
-                           ()
-                       in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "value"
-                           (fun i _ ->
-                             authenticate_cognito_action_authentication_request_param_value_of_xml i)
-                           ()
-                       in
-                       (k, v))
+                       let r_k = ref None and r_v = ref None in
+                       Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+                           if String.equal tag "key" then
+                             r_k :=
+                               Some
+                                 (Smaws_Lib.Xml.Parse.Read.sequence i "key"
+                                    (fun i _ ->
+                                      authenticate_cognito_action_authentication_request_param_name_of_xml
+                                        i)
+                                    ())
+                           else if String.equal tag "value" then
+                             r_v :=
+                               Some
+                                 (Smaws_Lib.Xml.Parse.Read.sequence i "value"
+                                    (fun i _ ->
+                                      authenticate_cognito_action_authentication_request_param_value_of_xml
+                                        i)
+                                    ())
+                           else Smaws_Lib.Xml.Parse.Read.skip_element i);
+                       ( Smaws_Lib.Xml.Parse.required "key" !r_k i,
+                         Smaws_Lib.Xml.Parse.required "value" !r_v i ))
                      ())
                  ())
       | "SessionTimeout" ->

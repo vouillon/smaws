@@ -108,13 +108,19 @@ let identity_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let verification_attributes_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
     (fun i _ ->
-      let k = Smaws_Lib.Xml.Parse.Read.sequence i "key" (fun i _ -> identity_of_xml i) () in
-      let v =
-        Smaws_Lib.Xml.Parse.Read.sequence i "value"
-          (fun i _ -> identity_verification_attributes_of_xml i)
-          ()
-      in
-      (k, v))
+      let r_k = ref None and r_v = ref None in
+      Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+          if String.equal tag "key" then
+            r_k :=
+              Some (Smaws_Lib.Xml.Parse.Read.sequence i "key" (fun i _ -> identity_of_xml i) ())
+          else if String.equal tag "value" then
+            r_v :=
+              Some
+                (Smaws_Lib.Xml.Parse.Read.sequence i "value"
+                   (fun i _ -> identity_verification_attributes_of_xml i)
+                   ())
+          else Smaws_Lib.Xml.Parse.Read.skip_element i);
+      (Smaws_Lib.Xml.Parse.required "key" !r_k i, Smaws_Lib.Xml.Parse.required "value" !r_v i))
     ()
 
 let update_template_response_of_xml i = ()
@@ -1932,15 +1938,23 @@ let get_identity_verification_attributes_response_of_xml i =
                  (fun i _ ->
                    Smaws_Lib.Xml.Parse.Read.sequences i "entry"
                      (fun i _ ->
-                       let k =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "key" (fun i _ -> identity_of_xml i) ()
-                       in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "value"
-                           (fun i _ -> identity_verification_attributes_of_xml i)
-                           ()
-                       in
-                       (k, v))
+                       let r_k = ref None and r_v = ref None in
+                       Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+                           if String.equal tag "key" then
+                             r_k :=
+                               Some
+                                 (Smaws_Lib.Xml.Parse.Read.sequence i "key"
+                                    (fun i _ -> identity_of_xml i)
+                                    ())
+                           else if String.equal tag "value" then
+                             r_v :=
+                               Some
+                                 (Smaws_Lib.Xml.Parse.Read.sequence i "value"
+                                    (fun i _ -> identity_verification_attributes_of_xml i)
+                                    ())
+                           else Smaws_Lib.Xml.Parse.Read.skip_element i);
+                       ( Smaws_Lib.Xml.Parse.required "key" !r_k i,
+                         Smaws_Lib.Xml.Parse.required "value" !r_v i ))
                      ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
@@ -1950,9 +1964,16 @@ let get_identity_verification_attributes_response_of_xml i =
 let policy_map_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
     (fun i _ ->
-      let k = Smaws_Lib.Xml.Parse.Read.sequence i "key" (fun i _ -> policy_name_of_xml i) () in
-      let v = Smaws_Lib.Xml.Parse.Read.sequence i "value" (fun i _ -> policy_of_xml i) () in
-      (k, v))
+      let r_k = ref None and r_v = ref None in
+      Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+          if String.equal tag "key" then
+            r_k :=
+              Some (Smaws_Lib.Xml.Parse.Read.sequence i "key" (fun i _ -> policy_name_of_xml i) ())
+          else if String.equal tag "value" then
+            r_v :=
+              Some (Smaws_Lib.Xml.Parse.Read.sequence i "value" (fun i _ -> policy_of_xml i) ())
+          else Smaws_Lib.Xml.Parse.Read.skip_element i);
+      (Smaws_Lib.Xml.Parse.required "key" !r_k i, Smaws_Lib.Xml.Parse.required "value" !r_v i))
     ()
 
 let get_identity_policies_response_of_xml i =
@@ -1966,15 +1987,23 @@ let get_identity_policies_response_of_xml i =
                  (fun i _ ->
                    Smaws_Lib.Xml.Parse.Read.sequences i "entry"
                      (fun i _ ->
-                       let k =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "key"
-                           (fun i _ -> policy_name_of_xml i)
-                           ()
-                       in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "value" (fun i _ -> policy_of_xml i) ()
-                       in
-                       (k, v))
+                       let r_k = ref None and r_v = ref None in
+                       Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+                           if String.equal tag "key" then
+                             r_k :=
+                               Some
+                                 (Smaws_Lib.Xml.Parse.Read.sequence i "key"
+                                    (fun i _ -> policy_name_of_xml i)
+                                    ())
+                           else if String.equal tag "value" then
+                             r_v :=
+                               Some
+                                 (Smaws_Lib.Xml.Parse.Read.sequence i "value"
+                                    (fun i _ -> policy_of_xml i)
+                                    ())
+                           else Smaws_Lib.Xml.Parse.Read.skip_element i);
+                       ( Smaws_Lib.Xml.Parse.required "key" !r_k i,
+                         Smaws_Lib.Xml.Parse.required "value" !r_v i ))
                      ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
@@ -2061,13 +2090,19 @@ let identity_notification_attributes_of_xml i =
 let notification_attributes_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
     (fun i _ ->
-      let k = Smaws_Lib.Xml.Parse.Read.sequence i "key" (fun i _ -> identity_of_xml i) () in
-      let v =
-        Smaws_Lib.Xml.Parse.Read.sequence i "value"
-          (fun i _ -> identity_notification_attributes_of_xml i)
-          ()
-      in
-      (k, v))
+      let r_k = ref None and r_v = ref None in
+      Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+          if String.equal tag "key" then
+            r_k :=
+              Some (Smaws_Lib.Xml.Parse.Read.sequence i "key" (fun i _ -> identity_of_xml i) ())
+          else if String.equal tag "value" then
+            r_v :=
+              Some
+                (Smaws_Lib.Xml.Parse.Read.sequence i "value"
+                   (fun i _ -> identity_notification_attributes_of_xml i)
+                   ())
+          else Smaws_Lib.Xml.Parse.Read.skip_element i);
+      (Smaws_Lib.Xml.Parse.required "key" !r_k i, Smaws_Lib.Xml.Parse.required "value" !r_v i))
     ()
 
 let get_identity_notification_attributes_response_of_xml i =
@@ -2081,15 +2116,23 @@ let get_identity_notification_attributes_response_of_xml i =
                  (fun i _ ->
                    Smaws_Lib.Xml.Parse.Read.sequences i "entry"
                      (fun i _ ->
-                       let k =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "key" (fun i _ -> identity_of_xml i) ()
-                       in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "value"
-                           (fun i _ -> identity_notification_attributes_of_xml i)
-                           ()
-                       in
-                       (k, v))
+                       let r_k = ref None and r_v = ref None in
+                       Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+                           if String.equal tag "key" then
+                             r_k :=
+                               Some
+                                 (Smaws_Lib.Xml.Parse.Read.sequence i "key"
+                                    (fun i _ -> identity_of_xml i)
+                                    ())
+                           else if String.equal tag "value" then
+                             r_v :=
+                               Some
+                                 (Smaws_Lib.Xml.Parse.Read.sequence i "value"
+                                    (fun i _ -> identity_notification_attributes_of_xml i)
+                                    ())
+                           else Smaws_Lib.Xml.Parse.Read.skip_element i);
+                       ( Smaws_Lib.Xml.Parse.required "key" !r_k i,
+                         Smaws_Lib.Xml.Parse.required "value" !r_v i ))
                      ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
@@ -2146,13 +2189,19 @@ let identity_mail_from_domain_attributes_of_xml i =
 let mail_from_domain_attributes_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
     (fun i _ ->
-      let k = Smaws_Lib.Xml.Parse.Read.sequence i "key" (fun i _ -> identity_of_xml i) () in
-      let v =
-        Smaws_Lib.Xml.Parse.Read.sequence i "value"
-          (fun i _ -> identity_mail_from_domain_attributes_of_xml i)
-          ()
-      in
-      (k, v))
+      let r_k = ref None and r_v = ref None in
+      Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+          if String.equal tag "key" then
+            r_k :=
+              Some (Smaws_Lib.Xml.Parse.Read.sequence i "key" (fun i _ -> identity_of_xml i) ())
+          else if String.equal tag "value" then
+            r_v :=
+              Some
+                (Smaws_Lib.Xml.Parse.Read.sequence i "value"
+                   (fun i _ -> identity_mail_from_domain_attributes_of_xml i)
+                   ())
+          else Smaws_Lib.Xml.Parse.Read.skip_element i);
+      (Smaws_Lib.Xml.Parse.required "key" !r_k i, Smaws_Lib.Xml.Parse.required "value" !r_v i))
     ()
 
 let get_identity_mail_from_domain_attributes_response_of_xml i =
@@ -2166,15 +2215,23 @@ let get_identity_mail_from_domain_attributes_response_of_xml i =
                  (fun i _ ->
                    Smaws_Lib.Xml.Parse.Read.sequences i "entry"
                      (fun i _ ->
-                       let k =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "key" (fun i _ -> identity_of_xml i) ()
-                       in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "value"
-                           (fun i _ -> identity_mail_from_domain_attributes_of_xml i)
-                           ()
-                       in
-                       (k, v))
+                       let r_k = ref None and r_v = ref None in
+                       Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+                           if String.equal tag "key" then
+                             r_k :=
+                               Some
+                                 (Smaws_Lib.Xml.Parse.Read.sequence i "key"
+                                    (fun i _ -> identity_of_xml i)
+                                    ())
+                           else if String.equal tag "value" then
+                             r_v :=
+                               Some
+                                 (Smaws_Lib.Xml.Parse.Read.sequence i "value"
+                                    (fun i _ -> identity_mail_from_domain_attributes_of_xml i)
+                                    ())
+                           else Smaws_Lib.Xml.Parse.Read.skip_element i);
+                       ( Smaws_Lib.Xml.Parse.required "key" !r_k i,
+                         Smaws_Lib.Xml.Parse.required "value" !r_v i ))
                      ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
@@ -2224,13 +2281,19 @@ let identity_dkim_attributes_of_xml i =
 let dkim_attributes_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
     (fun i _ ->
-      let k = Smaws_Lib.Xml.Parse.Read.sequence i "key" (fun i _ -> identity_of_xml i) () in
-      let v =
-        Smaws_Lib.Xml.Parse.Read.sequence i "value"
-          (fun i _ -> identity_dkim_attributes_of_xml i)
-          ()
-      in
-      (k, v))
+      let r_k = ref None and r_v = ref None in
+      Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+          if String.equal tag "key" then
+            r_k :=
+              Some (Smaws_Lib.Xml.Parse.Read.sequence i "key" (fun i _ -> identity_of_xml i) ())
+          else if String.equal tag "value" then
+            r_v :=
+              Some
+                (Smaws_Lib.Xml.Parse.Read.sequence i "value"
+                   (fun i _ -> identity_dkim_attributes_of_xml i)
+                   ())
+          else Smaws_Lib.Xml.Parse.Read.skip_element i);
+      (Smaws_Lib.Xml.Parse.required "key" !r_k i, Smaws_Lib.Xml.Parse.required "value" !r_v i))
     ()
 
 let get_identity_dkim_attributes_response_of_xml i =
@@ -2244,15 +2307,23 @@ let get_identity_dkim_attributes_response_of_xml i =
                  (fun i _ ->
                    Smaws_Lib.Xml.Parse.Read.sequences i "entry"
                      (fun i _ ->
-                       let k =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "key" (fun i _ -> identity_of_xml i) ()
-                       in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "value"
-                           (fun i _ -> identity_dkim_attributes_of_xml i)
-                           ()
-                       in
-                       (k, v))
+                       let r_k = ref None and r_v = ref None in
+                       Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+                           if String.equal tag "key" then
+                             r_k :=
+                               Some
+                                 (Smaws_Lib.Xml.Parse.Read.sequence i "key"
+                                    (fun i _ -> identity_of_xml i)
+                                    ())
+                           else if String.equal tag "value" then
+                             r_v :=
+                               Some
+                                 (Smaws_Lib.Xml.Parse.Read.sequence i "value"
+                                    (fun i _ -> identity_dkim_attributes_of_xml i)
+                                    ())
+                           else Smaws_Lib.Xml.Parse.Read.skip_element i);
+                       ( Smaws_Lib.Xml.Parse.required "key" !r_k i,
+                         Smaws_Lib.Xml.Parse.required "value" !r_v i ))
                      ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);

@@ -104,13 +104,19 @@ let xml_namespaces_output_of_xml i =
 let xml_maps_xml_name_output_map_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
     (fun i _ ->
-      let k = Smaws_Lib.Xml.Parse.Read.element i "Attribute" () in
-      let v =
-        Smaws_Lib.Xml.Parse.Read.sequence i "Setting"
-          (fun i _ -> Shared.Query_deserializers.greeting_struct_of_xml i)
-          ()
-      in
-      (k, v))
+      let r_k = ref None and r_v = ref None in
+      Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Attribute"; "Setting" ] (fun tag _ ->
+          if String.equal tag "Attribute" then
+            r_k := Some (Smaws_Lib.Xml.Parse.Read.element i "Attribute" ())
+          else if String.equal tag "Setting" then
+            r_v :=
+              Some
+                (Smaws_Lib.Xml.Parse.Read.sequence i "Setting"
+                   (fun i _ -> Shared.Query_deserializers.greeting_struct_of_xml i)
+                   ())
+          else Smaws_Lib.Xml.Parse.Read.skip_element i);
+      ( Smaws_Lib.Xml.Parse.required "Attribute" !r_k i,
+        Smaws_Lib.Xml.Parse.required "Setting" !r_v i ))
     ()
 
 let xml_maps_xml_name_output_of_xml i =
@@ -124,13 +130,20 @@ let xml_maps_xml_name_output_of_xml i =
                  (fun i _ ->
                    Smaws_Lib.Xml.Parse.Read.sequences i "entry"
                      (fun i _ ->
-                       let k = Smaws_Lib.Xml.Parse.Read.element i "Attribute" () in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "Setting"
-                           (fun i _ -> Shared.Query_deserializers.greeting_struct_of_xml i)
-                           ()
-                       in
-                       (k, v))
+                       let r_k = ref None and r_v = ref None in
+                       Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "Attribute"; "Setting" ]
+                         (fun tag _ ->
+                           if String.equal tag "Attribute" then
+                             r_k := Some (Smaws_Lib.Xml.Parse.Read.element i "Attribute" ())
+                           else if String.equal tag "Setting" then
+                             r_v :=
+                               Some
+                                 (Smaws_Lib.Xml.Parse.Read.sequence i "Setting"
+                                    (fun i _ -> Shared.Query_deserializers.greeting_struct_of_xml i)
+                                    ())
+                           else Smaws_Lib.Xml.Parse.Read.skip_element i);
+                       ( Smaws_Lib.Xml.Parse.required "Attribute" !r_k i,
+                         Smaws_Lib.Xml.Parse.required "Setting" !r_v i ))
                      ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
@@ -139,13 +152,17 @@ let xml_maps_xml_name_output_of_xml i =
 let xml_maps_output_map_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
     (fun i _ ->
-      let k = Smaws_Lib.Xml.Parse.Read.element i "key" () in
-      let v =
-        Smaws_Lib.Xml.Parse.Read.sequence i "value"
-          (fun i _ -> Shared.Query_deserializers.greeting_struct_of_xml i)
-          ()
-      in
-      (k, v))
+      let r_k = ref None and r_v = ref None in
+      Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+          if String.equal tag "key" then r_k := Some (Smaws_Lib.Xml.Parse.Read.element i "key" ())
+          else if String.equal tag "value" then
+            r_v :=
+              Some
+                (Smaws_Lib.Xml.Parse.Read.sequence i "value"
+                   (fun i _ -> Shared.Query_deserializers.greeting_struct_of_xml i)
+                   ())
+          else Smaws_Lib.Xml.Parse.Read.skip_element i);
+      (Smaws_Lib.Xml.Parse.required "key" !r_k i, Smaws_Lib.Xml.Parse.required "value" !r_v i))
     ()
 
 let xml_maps_output_of_xml i =
@@ -159,13 +176,19 @@ let xml_maps_output_of_xml i =
                  (fun i _ ->
                    Smaws_Lib.Xml.Parse.Read.sequences i "entry"
                      (fun i _ ->
-                       let k = Smaws_Lib.Xml.Parse.Read.element i "key" () in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "value"
-                           (fun i _ -> Shared.Query_deserializers.greeting_struct_of_xml i)
-                           ()
-                       in
-                       (k, v))
+                       let r_k = ref None and r_v = ref None in
+                       Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+                           if String.equal tag "key" then
+                             r_k := Some (Smaws_Lib.Xml.Parse.Read.element i "key" ())
+                           else if String.equal tag "value" then
+                             r_v :=
+                               Some
+                                 (Smaws_Lib.Xml.Parse.Read.sequence i "value"
+                                    (fun i _ -> Shared.Query_deserializers.greeting_struct_of_xml i)
+                                    ())
+                           else Smaws_Lib.Xml.Parse.Read.skip_element i);
+                       ( Smaws_Lib.Xml.Parse.required "key" !r_k i,
+                         Smaws_Lib.Xml.Parse.required "value" !r_v i ))
                      ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
@@ -350,13 +373,19 @@ let xml_int_enums_output_of_xml i =
                  (fun i _ ->
                    Smaws_Lib.Xml.Parse.Read.sequences i "entry"
                      (fun i _ ->
-                       let k = Smaws_Lib.Xml.Parse.Read.element i "key" () in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "value"
-                           (fun i _ -> Shared.Query_deserializers.integer_enum_of_xml i)
-                           ()
-                       in
-                       (k, v))
+                       let r_k = ref None and r_v = ref None in
+                       Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+                           if String.equal tag "key" then
+                             r_k := Some (Smaws_Lib.Xml.Parse.Read.element i "key" ())
+                           else if String.equal tag "value" then
+                             r_v :=
+                               Some
+                                 (Smaws_Lib.Xml.Parse.Read.sequence i "value"
+                                    (fun i _ -> Shared.Query_deserializers.integer_enum_of_xml i)
+                                    ())
+                           else Smaws_Lib.Xml.Parse.Read.skip_element i);
+                       ( Smaws_Lib.Xml.Parse.required "key" !r_k i,
+                         Smaws_Lib.Xml.Parse.required "value" !r_v i ))
                      ())
                  ())
       | "intEnumSet" ->
@@ -423,13 +452,19 @@ let xml_enums_output_of_xml i =
                  (fun i _ ->
                    Smaws_Lib.Xml.Parse.Read.sequences i "entry"
                      (fun i _ ->
-                       let k = Smaws_Lib.Xml.Parse.Read.element i "key" () in
-                       let v =
-                         Smaws_Lib.Xml.Parse.Read.sequence i "value"
-                           (fun i _ -> Shared.Query_deserializers.foo_enum_of_xml i)
-                           ()
-                       in
-                       (k, v))
+                       let r_k = ref None and r_v = ref None in
+                       Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+                           if String.equal tag "key" then
+                             r_k := Some (Smaws_Lib.Xml.Parse.Read.element i "key" ())
+                           else if String.equal tag "value" then
+                             r_v :=
+                               Some
+                                 (Smaws_Lib.Xml.Parse.Read.sequence i "value"
+                                    (fun i _ -> Shared.Query_deserializers.foo_enum_of_xml i)
+                                    ())
+                           else Smaws_Lib.Xml.Parse.Read.skip_element i);
+                       ( Smaws_Lib.Xml.Parse.required "key" !r_k i,
+                         Smaws_Lib.Xml.Parse.required "value" !r_v i ))
                      ())
                  ())
       | "fooEnumSet" ->
@@ -675,9 +710,12 @@ let fractional_seconds_output_of_xml i =
 let flattened_xml_map_with_xml_namespace_output_map_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
     (fun i _ ->
-      let k = Smaws_Lib.Xml.Parse.Read.element i "K" () in
-      let v = Smaws_Lib.Xml.Parse.Read.element i "V" () in
-      (k, v))
+      let r_k = ref None and r_v = ref None in
+      Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "K"; "V" ] (fun tag _ ->
+          if String.equal tag "K" then r_k := Some (Smaws_Lib.Xml.Parse.Read.element i "K" ())
+          else if String.equal tag "V" then r_v := Some (Smaws_Lib.Xml.Parse.Read.element i "V" ())
+          else Smaws_Lib.Xml.Parse.Read.skip_element i);
+      (Smaws_Lib.Xml.Parse.required "K" !r_k i, Smaws_Lib.Xml.Parse.required "V" !r_v i))
     ()
 
 let flattened_xml_map_with_xml_namespace_output_of_xml i =
@@ -689,9 +727,14 @@ let flattened_xml_map_with_xml_namespace_output_of_xml i =
             Some
               (Smaws_Lib.Xml.Parse.Read.sequences i "KVP"
                  (fun i _ ->
-                   let k = Smaws_Lib.Xml.Parse.Read.element i "K" () in
-                   let v = Smaws_Lib.Xml.Parse.Read.element i "V" () in
-                   (k, v))
+                   let r_k = ref None and r_v = ref None in
+                   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "K"; "V" ] (fun tag _ ->
+                       if String.equal tag "K" then
+                         r_k := Some (Smaws_Lib.Xml.Parse.Read.element i "K" ())
+                       else if String.equal tag "V" then
+                         r_v := Some (Smaws_Lib.Xml.Parse.Read.element i "V" ())
+                       else Smaws_Lib.Xml.Parse.Read.skip_element i);
+                   (Smaws_Lib.Xml.Parse.required "K" !r_k i, Smaws_Lib.Xml.Parse.required "V" !r_v i))
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ my_map = ( ! ) r_my_map } : flattened_xml_map_with_xml_namespace_output)
@@ -699,9 +742,12 @@ let flattened_xml_map_with_xml_namespace_output_of_xml i =
 let flattened_xml_map_with_xml_name_output_map_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
     (fun i _ ->
-      let k = Smaws_Lib.Xml.Parse.Read.element i "K" () in
-      let v = Smaws_Lib.Xml.Parse.Read.element i "V" () in
-      (k, v))
+      let r_k = ref None and r_v = ref None in
+      Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "K"; "V" ] (fun tag _ ->
+          if String.equal tag "K" then r_k := Some (Smaws_Lib.Xml.Parse.Read.element i "K" ())
+          else if String.equal tag "V" then r_v := Some (Smaws_Lib.Xml.Parse.Read.element i "V" ())
+          else Smaws_Lib.Xml.Parse.Read.skip_element i);
+      (Smaws_Lib.Xml.Parse.required "K" !r_k i, Smaws_Lib.Xml.Parse.required "V" !r_v i))
     ()
 
 let flattened_xml_map_with_xml_name_output_of_xml i =
@@ -713,9 +759,14 @@ let flattened_xml_map_with_xml_name_output_of_xml i =
             Some
               (Smaws_Lib.Xml.Parse.Read.sequences i "KVP"
                  (fun i _ ->
-                   let k = Smaws_Lib.Xml.Parse.Read.element i "K" () in
-                   let v = Smaws_Lib.Xml.Parse.Read.element i "V" () in
-                   (k, v))
+                   let r_k = ref None and r_v = ref None in
+                   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "K"; "V" ] (fun tag _ ->
+                       if String.equal tag "K" then
+                         r_k := Some (Smaws_Lib.Xml.Parse.Read.element i "K" ())
+                       else if String.equal tag "V" then
+                         r_v := Some (Smaws_Lib.Xml.Parse.Read.element i "V" ())
+                       else Smaws_Lib.Xml.Parse.Read.skip_element i);
+                   (Smaws_Lib.Xml.Parse.required "K" !r_k i, Smaws_Lib.Xml.Parse.required "V" !r_v i))
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ my_map = ( ! ) r_my_map } : flattened_xml_map_with_xml_name_output)
@@ -729,13 +780,19 @@ let flattened_xml_map_output_of_xml i =
             Some
               (Smaws_Lib.Xml.Parse.Read.sequences i "myMap"
                  (fun i _ ->
-                   let k = Smaws_Lib.Xml.Parse.Read.element i "key" () in
-                   let v =
-                     Smaws_Lib.Xml.Parse.Read.sequence i "value"
-                       (fun i _ -> Shared.Query_deserializers.foo_enum_of_xml i)
-                       ()
-                   in
-                   (k, v))
+                   let r_k = ref None and r_v = ref None in
+                   Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+                       if String.equal tag "key" then
+                         r_k := Some (Smaws_Lib.Xml.Parse.Read.element i "key" ())
+                       else if String.equal tag "value" then
+                         r_v :=
+                           Some
+                             (Smaws_Lib.Xml.Parse.Read.sequence i "value"
+                                (fun i _ -> Shared.Query_deserializers.foo_enum_of_xml i)
+                                ())
+                       else Smaws_Lib.Xml.Parse.Read.skip_element i);
+                   ( Smaws_Lib.Xml.Parse.required "key" !r_k i,
+                     Smaws_Lib.Xml.Parse.required "value" !r_v i ))
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({ my_map = ( ! ) r_my_map } : flattened_xml_map_output)

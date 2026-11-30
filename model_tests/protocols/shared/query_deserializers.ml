@@ -61,9 +61,13 @@ let string_set_of_xml i = Smaws_Lib.Xml.Parse.Read.elements i "member" ()
 let string_map_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
     (fun i _ ->
-      let k = Smaws_Lib.Xml.Parse.Read.element i "key" () in
-      let v = Smaws_Lib.Xml.Parse.Read.element i "value" () in
-      (k, v))
+      let r_k = ref None and r_v = ref None in
+      Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+          if String.equal tag "key" then r_k := Some (Smaws_Lib.Xml.Parse.Read.element i "key" ())
+          else if String.equal tag "value" then
+            r_v := Some (Smaws_Lib.Xml.Parse.Read.element i "value" ())
+          else Smaws_Lib.Xml.Parse.Read.skip_element i);
+      (Smaws_Lib.Xml.Parse.required "key" !r_k i, Smaws_Lib.Xml.Parse.required "value" !r_v i))
     ()
 
 let string_list_of_xml i = Smaws_Lib.Xml.Parse.Read.elements i "member" ()
@@ -71,17 +75,27 @@ let string_list_of_xml i = Smaws_Lib.Xml.Parse.Read.elements i "member" ()
 let string_list_map_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
     (fun i _ ->
-      let k = Smaws_Lib.Xml.Parse.Read.element i "key" () in
-      let v = Smaws_Lib.Xml.Parse.Read.sequence i "value" (fun i _ -> string_list_of_xml i) () in
-      (k, v))
+      let r_k = ref None and r_v = ref None in
+      Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+          if String.equal tag "key" then r_k := Some (Smaws_Lib.Xml.Parse.Read.element i "key" ())
+          else if String.equal tag "value" then
+            r_v :=
+              Some
+                (Smaws_Lib.Xml.Parse.Read.sequence i "value" (fun i _ -> string_list_of_xml i) ())
+          else Smaws_Lib.Xml.Parse.Read.skip_element i);
+      (Smaws_Lib.Xml.Parse.required "key" !r_k i, Smaws_Lib.Xml.Parse.required "value" !r_v i))
     ()
 
 let sparse_string_map_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
     (fun i _ ->
-      let k = Smaws_Lib.Xml.Parse.Read.element i "key" () in
-      let v = Smaws_Lib.Xml.Parse.Read.element i "value" () in
-      (k, v))
+      let r_k = ref None and r_v = ref None in
+      Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+          if String.equal tag "key" then r_k := Some (Smaws_Lib.Xml.Parse.Read.element i "key" ())
+          else if String.equal tag "value" then
+            r_v := Some (Smaws_Lib.Xml.Parse.Read.element i "value" ())
+          else Smaws_Lib.Xml.Parse.Read.skip_element i);
+      (Smaws_Lib.Xml.Parse.required "key" !r_k i, Smaws_Lib.Xml.Parse.required "value" !r_v i))
     ()
 
 let sparse_string_list_of_xml i = Smaws_Lib.Xml.Parse.Read.elements i "member" ()
@@ -131,9 +145,15 @@ let integer_enum_set_of_xml i =
 let integer_enum_map_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
     (fun i _ ->
-      let k = Smaws_Lib.Xml.Parse.Read.element i "key" () in
-      let v = Smaws_Lib.Xml.Parse.Read.sequence i "value" (fun i _ -> integer_enum_of_xml i) () in
-      (k, v))
+      let r_k = ref None and r_v = ref None in
+      Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+          if String.equal tag "key" then r_k := Some (Smaws_Lib.Xml.Parse.Read.element i "key" ())
+          else if String.equal tag "value" then
+            r_v :=
+              Some
+                (Smaws_Lib.Xml.Parse.Read.sequence i "value" (fun i _ -> integer_enum_of_xml i) ())
+          else Smaws_Lib.Xml.Parse.Read.skip_element i);
+      (Smaws_Lib.Xml.Parse.required "key" !r_k i, Smaws_Lib.Xml.Parse.required "value" !r_v i))
     ()
 
 let integer_enum_list_of_xml i =
@@ -166,9 +186,14 @@ let foo_enum_set_of_xml i =
 let foo_enum_map_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
     (fun i _ ->
-      let k = Smaws_Lib.Xml.Parse.Read.element i "key" () in
-      let v = Smaws_Lib.Xml.Parse.Read.sequence i "value" (fun i _ -> foo_enum_of_xml i) () in
-      (k, v))
+      let r_k = ref None and r_v = ref None in
+      Smaws_Lib.Xml.Parse.Structure.scanSequence i [ "key"; "value" ] (fun tag _ ->
+          if String.equal tag "key" then r_k := Some (Smaws_Lib.Xml.Parse.Read.element i "key" ())
+          else if String.equal tag "value" then
+            r_v :=
+              Some (Smaws_Lib.Xml.Parse.Read.sequence i "value" (fun i _ -> foo_enum_of_xml i) ())
+          else Smaws_Lib.Xml.Parse.Read.skip_element i);
+      (Smaws_Lib.Xml.Parse.required "key" !r_k i, Smaws_Lib.Xml.Parse.required "value" !r_v i))
     ()
 
 let foo_enum_list_of_xml i =
