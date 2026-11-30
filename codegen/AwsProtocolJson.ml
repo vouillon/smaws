@@ -40,16 +40,30 @@ let resolve_timestamp_format ?(member_traits : Trait.t list option = None)
 (*         true *)
 (*     | ResourceShape _ | OperationShape _ | ServiceShape _ -> false) *)
 
+let has_timestamp_format (traits : Trait.t list option) =
+  Option.exists traits
+    ~f:(List.exists ~f:(function Trait.TimestampFormatTrait _ -> true | _ -> false))
+
+let is_timestamp_target ?shape_resolver name =
+  String.equal name "smithy.api#Timestamp"
+  || Option.exists shape_resolver ~f:(fun sr ->
+      match Shape_resolver.find_shape_by_name ~name sr with
+      | Some (Shape.TimestampShape _) -> true
+      | _ -> false)
+
 module Serialiser = struct
   let serialiser_func_str name = (name |> SafeNames.safeFunctionName) ^ "_to_yojson"
 
   let func_name ?(is_exception_type = false) ?(member_traits : Trait.t list option = None)
-      ?(shape_traits : Trait.t list option = None)
+      ?(shape_traits : Trait.t list option = None) ?shape_resolver
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) name =
-    (* Special handling for TimestampShape with member-level traits *)
+    let override_timestamp =
+      String.equal name "smithy.api#Timestamp"
+      || (has_timestamp_format member_traits && is_timestamp_target ?shape_resolver name)
+    in
+    let resolve_name = if override_timestamp then "smithy.api#Timestamp" else name in
     let symbol_transformer ~local x =
-      (* Check if this is a timestamp shape reference *)
-      if String.equal name "smithy.api#Timestamp" then (
+      if override_timestamp then (
         let format = resolve_timestamp_format ~member_traits ~shape_traits () in
         let func_suffix =
           match format with
@@ -63,16 +77,20 @@ module Serialiser = struct
     in
     let resolved_name =
       Namespace_resolver.Namespace_resolver.resolve_reference ~symbol_transformer namespace_resolver
-        name
+        resolve_name
     in
     Longident.unflatten resolved_name |> Option.value_exn
 
   let external_func_name ?(is_exception_type = false) ?(member_traits : Trait.t list option = None)
-      ?(shape_traits : Trait.t list option = None)
+      ?(shape_traits : Trait.t list option = None) ?shape_resolver
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) name =
+    let override_timestamp =
+      String.equal name "smithy.api#Timestamp"
+      || (has_timestamp_format member_traits && is_timestamp_target ?shape_resolver name)
+    in
+    let resolve_name = if override_timestamp then "smithy.api#Timestamp" else name in
     let symbol_transformer ~local x =
-      (* Check if this is a timestamp shape reference *)
-      if String.equal name "smithy.api#Timestamp" then (
+      if override_timestamp then (
         let format = resolve_timestamp_format ~member_traits ~shape_traits () in
         let func_suffix =
           match format with
@@ -85,7 +103,7 @@ module Serialiser = struct
     in
     let resolved_name =
       Namespace_resolver.Namespace_resolver.resolve_reference ~symbol_transformer namespace_resolver
-        name
+        resolve_name
     in
     Longident.unflatten resolved_name |> Option.value_exn
 
@@ -111,7 +129,7 @@ module Serialiser = struct
     exp_fun "x" (SafeNames.safeTypeName name)
       (B.pexp_match (exp_ident "x") (cases @ [ unknown_case ]))
 
-  let union_func_body name (s : Shape.structureShapeDetails)
+  let union_func_body name (s : Shape.structureShapeDetails) ?shape_resolver
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
     let unknown_case =
       B.case ~lhs:(Types.unknown_pattern ()) ~guard:None
@@ -140,7 +158,7 @@ module Serialiser = struct
                                      (B.pexp_ident
                                         (Location.mknoloc
                                            (func_name ~member_traits:m.traits ~shape_traits:s.traits
-                                              ~namespace_resolver m.target)))
+                                              ?shape_resolver ~namespace_resolver m.target)))
                                      [ (Nolabel, exp_ident "arg") ]));
                            ];
                        ] );
@@ -152,7 +170,7 @@ module Serialiser = struct
 
     exp_fun "x" (SafeNames.safeTypeName name) match_exp
 
-  let structure_func_body name (descriptor : Shape.structureShapeDetails)
+  let structure_func_body name (descriptor : Shape.structureShapeDetails) ?shape_resolver
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
     let open Trait in
     let is_exception_type = hasTrait descriptor.traits isErrorTrait in
@@ -167,7 +185,7 @@ module Serialiser = struct
           let basic_value_exp =
             B.pexp_ident
               (Location.mknoloc
-                 (func_name ~member_traits:mem.traits ~namespace_resolver mem.target))
+                 (func_name ~member_traits:mem.traits ?shape_resolver ~namespace_resolver mem.target))
           in
           let is_idempotency_token = Trait.hasTrait mem.traits Trait.isIdempotencyTokenTrait in
           let value =
@@ -176,20 +194,27 @@ module Serialiser = struct
                 B.pexp_construct (lident_noloc "Some")
                   (Some (B.pexp_apply basic_value_exp [ (Nolabel, field_lookup) ]))
             | false, true ->
-                (* Auto-fill idempotency tokens when the caller does not supply one. *)
+                (* Auto-fill idempotency tokens lazily when the caller does not supply one. *)
                 let filled =
-                  B.pexp_apply
-                    (B.pexp_ident (Location.mknoloc (make_lident ~names:[ "Option"; "value" ])))
+                  B.pexp_match field_lookup
                     [
-                      (Nolabel, field_lookup);
-                      ( Labelled "default",
-                        B.pexp_apply
-                          (B.pexp_ident
-                             (Location.mknoloc
-                                (make_lident ~names:[ "Smaws_Lib"; "Uuid"; "generate" ])))
-                          [
-                            (Nolabel, B.pexp_construct (Location.mknoloc Ppxlib.(Lident "()")) None);
-                          ] );
+                      B.case
+                        ~lhs:
+                          (B.ppat_construct (lident_noloc "Some")
+                             (Some (B.ppat_var (Location.mknoloc "v"))))
+                        ~guard:None ~rhs:(exp_ident "v");
+                      B.case
+                        ~lhs:(B.ppat_construct (lident_noloc "None") None)
+                        ~guard:None
+                        ~rhs:
+                          (B.pexp_apply
+                             (B.pexp_ident
+                                (Location.mknoloc
+                                   (make_lident ~names:[ "Smaws_Lib"; "Uuid"; "generate" ])))
+                             [
+                               ( Nolabel,
+                                 B.pexp_construct (Location.mknoloc Ppxlib.(Lident "()")) None );
+                             ]);
                     ]
                 in
                 B.pexp_construct (lident_noloc "Some")
@@ -206,12 +231,13 @@ module Serialiser = struct
       (Types.type_name ~is_exception_type name)
       (B.pexp_apply (exp_ident "assoc_to_yojson") [ (Nolabel, B.elist members_list_exp) ])
 
-  let generate_func_body (shapeWithTarget : Dependencies.shapeWithTarget)
+  let generate_func_body (shapeWithTarget : Dependencies.shapeWithTarget) ?shape_resolver
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
     let exp_func name = Some (exp_ident name) in
     match shapeWithTarget.descriptor with
     | StructureShape { members = []; _ } -> exp_func "unit_to_yojson"
-    | StructureShape x -> Some (structure_func_body shapeWithTarget.name x ~namespace_resolver ())
+    | StructureShape x ->
+        Some (structure_func_body shapeWithTarget.name x ?shape_resolver ~namespace_resolver ())
     | StringShape x -> exp_func "string_to_yojson"
     | IntegerShape x -> exp_func "int_to_yojson"
     | ByteShape x -> exp_func "byte_to_yojson"
@@ -242,7 +268,7 @@ module Serialiser = struct
         let item_transformer =
           B.pexp_ident
             (Location.mknoloc
-               (func_name ~member_traits:x.mapValue.traits ~shape_traits:x.traits
+               (func_name ~member_traits:x.mapValue.traits ~shape_traits:x.traits ?shape_resolver
                   ~namespace_resolver x.mapValue.target))
         in
         Some
@@ -260,23 +286,26 @@ module Serialiser = struct
                   (Nolabel, exp_ident "tree");
                 ]))
     | EnumShape s -> Some (enum_func_body shapeWithTarget.name s)
-    | UnionShape x -> Some (union_func_body shapeWithTarget.name x ~namespace_resolver ())
+    | UnionShape x ->
+        Some (union_func_body shapeWithTarget.name x ?shape_resolver ~namespace_resolver ())
     | SetShape x ->
         Some
           (exp_fun_untyped "tree"
-             (B.pexp_apply (exp_ident "set_to_yojson")
+             (B.pexp_apply (exp_ident "list_to_yojson")
                 [
                   ( Nolabel,
                     B.pexp_ident
                       (Location.mknoloc
-                         (func_name ~shape_traits:x.traits ~namespace_resolver x.target)) );
+                         (func_name ~shape_traits:x.traits ?shape_resolver ~namespace_resolver
+                            x.target)) );
                   (Nolabel, exp_ident "tree");
                 ]))
     | ListShape x ->
         let is_sparse = Trait.hasTrait x.traits Trait.isSparseTrait in
         let item_transformer =
           B.pexp_ident
-            (Location.mknoloc (func_name ~shape_traits:x.traits ~namespace_resolver x.target))
+            (Location.mknoloc
+               (func_name ~shape_traits:x.traits ?shape_resolver ~namespace_resolver x.target))
         in
         let transformer =
           B.pexp_apply (exp_ident "list_to_yojson")
@@ -292,7 +321,7 @@ module Serialiser = struct
     | OperationShape x -> None
     | ResourceShape _ -> None
 
-  let generate ~(structure_shapes : Ast.Dependencies.shapeWithTarget list)
+  let generate ~(structure_shapes : Ast.Dependencies.shapeWithTarget list) ?shape_resolver
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
     let open Trait in
     structure_shapes
@@ -305,7 +334,7 @@ module Serialiser = struct
           in
           serialiser_func_str shapeWithTarget.name
         in
-        let func_body = generate_func_body shapeWithTarget ~namespace_resolver () in
+        let func_body = generate_func_body shapeWithTarget ?shape_resolver ~namespace_resolver () in
         let shape =
           Option.value_map func_body ~default:[] ~f:(fun func_body ->
               [
@@ -326,7 +355,9 @@ module Serialiser = struct
                       in
                       serialiser_func_str shapeWithTarget.name
                     in
-                    let func_body = generate_func_body shapeWithTarget ~namespace_resolver () in
+                    let func_body =
+                      generate_func_body shapeWithTarget ?shape_resolver ~namespace_resolver ()
+                    in
                     match func_body with
                     | Some body ->
                         Some
@@ -354,12 +385,15 @@ module Deserialiser = struct
   let deserialiser_func_str name = (name |> SafeNames.safeFunctionName) ^ "_of_yojson"
 
   let func_name ?(is_exception_type = false) ?(member_traits : Trait.t list option = None)
-      ?(shape_traits : Trait.t list option = None)
+      ?(shape_traits : Trait.t list option = None) ?shape_resolver
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) name =
-    (* Special handling for TimestampShape with member-level traits *)
+    let override_timestamp =
+      String.equal name "smithy.api#Timestamp"
+      || (has_timestamp_format member_traits && is_timestamp_target ?shape_resolver name)
+    in
+    let resolve_name = if override_timestamp then "smithy.api#Timestamp" else name in
     let symbol_transformer ~local x =
-      (* Check if this is a timestamp shape reference *)
-      if String.equal name "smithy.api#Timestamp" then (
+      if override_timestamp then (
         let format = resolve_timestamp_format ~member_traits ~shape_traits () in
         let func_suffix =
           match format with
@@ -373,17 +407,21 @@ module Deserialiser = struct
     in
     let resolved_name =
       Namespace_resolver.Namespace_resolver.resolve_reference ~symbol_transformer namespace_resolver
-        name
+        resolve_name
       |> Longident.unflatten |> Option.value_exn
     in
     resolved_name
 
   let external_func_name ?(is_exception_type = false) ?(member_traits : Trait.t list option = None)
-      ?(shape_traits : Trait.t list option = None)
+      ?(shape_traits : Trait.t list option = None) ?shape_resolver
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) name =
+    let override_timestamp =
+      String.equal name "smithy.api#Timestamp"
+      || (has_timestamp_format member_traits && is_timestamp_target ?shape_resolver name)
+    in
+    let resolve_name = if override_timestamp then "smithy.api#Timestamp" else name in
     let symbol_transformer ~local x =
-      (* Check if this is a timestamp shape reference *)
-      if String.equal name "smithy.api#Timestamp" then (
+      if override_timestamp then (
         let format = resolve_timestamp_format ~member_traits ~shape_traits () in
         let func_suffix =
           match format with
@@ -396,12 +434,12 @@ module Deserialiser = struct
     in
     let resolved_name =
       Namespace_resolver.Namespace_resolver.resolve_reference ~symbol_transformer namespace_resolver
-        name
+        resolve_name
       |> Longident.unflatten |> Option.value_exn
     in
     resolved_name
 
-  let union_func_body name (s : Shape.structureShapeDetails)
+  let union_func_body name (s : Shape.structureShapeDetails) ~shape_resolver
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
     let cases =
       s.members
@@ -411,8 +449,8 @@ module Deserialiser = struct
             B.pexp_apply
               (B.pexp_ident
                  (Location.mknoloc
-                    (func_name ~member_traits:m.traits ~shape_traits:s.traits ~namespace_resolver
-                       m.target)))
+                    (func_name ~member_traits:m.traits ~shape_traits:s.traits ~shape_resolver
+                       ~namespace_resolver m.target)))
               [ (Nolabel, exp_ident "value_"); (Nolabel, exp_ident "path") ]
           in
           let expression =
@@ -489,7 +527,7 @@ module Deserialiser = struct
                let is_required = Trait.hasTrait mem.traits Trait.isRequiredTrait in
                let converter_name =
                  func_name ~is_exception_type:false ~member_traits:mem.traits
-                   ~shape_traits:descriptor.traits ~namespace_resolver mem.target
+                   ~shape_traits:descriptor.traits ~shape_resolver ~namespace_resolver mem.target
                in
                let key_name = SafeNames.safeMemberName mem.name in
                let key = lident_noloc key_name in
@@ -569,7 +607,7 @@ module Deserialiser = struct
         let item_type =
           B.pexp_ident
             (Location.mknoloc
-               (func_name ~member_traits:x.mapValue.traits ~namespace_resolver
+               (func_name ~member_traits:x.mapValue.traits ~shape_resolver ~namespace_resolver
                   ~shape_traits:x.traits x.mapValue.target))
         in
         Some
@@ -594,7 +632,8 @@ module Deserialiser = struct
                      (Nolabel, exp_ident "path");
                    ])))
     | EnumShape s -> Some (enum_func_body shapeWithTarget.name s)
-    | UnionShape x -> Some (union_func_body shapeWithTarget.name x ~namespace_resolver ())
+    | UnionShape x ->
+        Some (union_func_body shapeWithTarget.name x ~shape_resolver ~namespace_resolver ())
     | SetShape x ->
         Some
           (exp_fun_untyped "tree"
@@ -710,7 +749,7 @@ module Operations = struct
           let error_cases =
             errors
             |> List.map ~f:(fun error ->
-                let name = Util.symbolName error in
+                let name = SafeNames.safeConstructorName error in
                 B.case
                   ~lhs:(B.ppat_variant name (Some B.ppat_any))
                   ~guard:None ~rhs:(const_str error))

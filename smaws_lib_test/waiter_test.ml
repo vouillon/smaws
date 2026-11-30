@@ -180,6 +180,13 @@ let jmespath_eval_error_does_not_crash () =
     (outcome (wait w [ status "CREATING"; status "ACTIVE" ]));
   Alcotest.(check int) "polled twice" 2 !polls
 
+let optional_none_omitted_from_object () =
+  let v = DynamoDB.Waiters.table_exists.to_jmespath (DynamoDB.make_describe_table_output ()) in
+  Alcotest.(check bool) "empty optional struct has no keys" true (Jmespath.equal v (Object []));
+  Alcotest.(check bool)
+    "empty optional struct is falsy" true
+    (Jmespath.equal (Jmespath.search (Jmespath.parse "!@") v) (Bool true))
+
 let () =
   Alcotest.run "Waiters"
     [
@@ -190,6 +197,7 @@ let () =
           Alcotest.test_case "unexpected error" `Quick unexpected_error;
           Alcotest.test_case "max wait" `Quick max_wait;
           Alcotest.test_case "jitter" `Quick jitter;
+          Alcotest.test_case "optional None omitted" `Quick optional_none_omitted_from_object;
         ] );
       ( "acceptors",
         [

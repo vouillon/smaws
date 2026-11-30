@@ -15,6 +15,9 @@ module Convert = struct
   open Jmespath
 
   let of_option f = function None -> Null | Some v -> f v
+  let object_ fields = Object (List.filter_map Fun.id fields)
+  let required name value = Some (name, value)
+  let optional name f = function None -> None | Some v -> Some (name, f v)
   let of_int i = Number (Float.of_int i)
   let of_int64 i = Number (Int64.to_float i)
   let of_big_int z = Number (Z.to_float z)

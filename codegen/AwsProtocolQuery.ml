@@ -25,6 +25,10 @@ let is_flattened (traits : Trait.t list option) =
   | Some ts -> List.exists ts ~f:(function Trait.XmlFlattenedTrait -> true | _ -> false)
 
 (* AwsQuery default timestamp format is date-time *)
+let has_timestamp_format (traits : Trait.t list option) =
+  Option.exists traits
+    ~f:(List.exists ~f:(function Trait.TimestampFormatTrait _ -> true | _ -> false))
+
 let resolve_timestamp_format ?(member_traits : Trait.t list option = None)
     ?(shape_traits : Trait.t list option = None) () =
   let find_fmt traits =
@@ -123,7 +127,7 @@ module Make_serialiser (F : Flavour) = struct
   let primitive_serialize_helper ?(member_traits : Trait.t list option = None)
       ?(shape_traits : Trait.t list option = None) target_name =
     match target_name with
-    | "smithy.api#String" | "smithy.api#Unit" -> Some "string_field"
+    | "smithy.api#String" -> Some "string_field"
     | "smithy.api#Integer" | "smithy.api#Byte" | "smithy.api#Short" -> Some "int_field"
     | "smithy.api#Long" -> Some "long_field"
     | "smithy.api#BigInteger" -> Some "big_int_field"
@@ -152,17 +156,20 @@ module Make_serialiser (F : Flavour) = struct
   (* Generate an element serializer expression: fun path v -> serialize v at path *)
   let item_serializer_expr ~namespace_resolver ?(member_traits = None) ?(shape_traits = None)
       target_name =
-    match primitive_serialize_helper ~member_traits ~shape_traits target_name with
-    | Some helper ->
-        (* fun p v -> Serialize.helper p v *)
-        B.pexp_fun Nolabel None
-          (B.ppat_var (Location.mknoloc "p"))
-          (B.pexp_fun Nolabel None
-             (B.ppat_var (Location.mknoloc "v"))
-             (serialize_call helper [ (Nolabel, exp_ident "p"); (Nolabel, exp_ident "v") ]))
-    | None ->
-        (* Reference to the complex type's _to_query function *)
-        B.pexp_ident (Location.mknoloc (func_longident ~namespace_resolver target_name))
+    if String.equal target_name "smithy.api#Unit" then
+      exp_fun_untyped "_p" (exp_fun_untyped "_v" (B.elist []))
+    else (
+      match primitive_serialize_helper ~member_traits ~shape_traits target_name with
+      | Some helper ->
+          (* fun p v -> Serialize.helper p v *)
+          B.pexp_fun Nolabel None
+            (B.ppat_var (Location.mknoloc "p"))
+            (B.pexp_fun Nolabel None
+               (B.ppat_var (Location.mknoloc "v"))
+               (serialize_call helper [ (Nolabel, exp_ident "p"); (Nolabel, exp_ident "v") ]))
+      | None ->
+          (* Reference to the complex type's _to_query function *)
+          B.pexp_ident (Location.mknoloc (func_longident ~namespace_resolver target_name)))
 
   (* Generate value expression for a member at a given path.
      Returns: expr that produces (string * string list) list *)
@@ -174,9 +181,21 @@ module Make_serialiser (F : Flavour) = struct
     with
     | Some helper -> serialize_call helper [ (Nolabel, path_expr); (Nolabel, value_expr) ]
     | None -> (
-        (* Look up the shape to handle flattened lists/maps specially *)
+        (* Look up the shape to handle flattened lists/maps, Unit, and member @timestampFormat *)
         let shape = Shape_resolver.find_shape_by_name ~name:target_name shape_resolver in
         match shape with
+        | Some Shape.UnitShape -> B.elist []
+        | Some (Shape.TimestampShape { traits }) when has_timestamp_format (Some member_traits) ->
+            let fmt =
+              resolve_timestamp_format ~member_traits:(Some member_traits) ~shape_traits:traits ()
+            in
+            let helper =
+              match fmt with
+              | Trait.TimestampFormatDateTime -> "timestamp_iso_field"
+              | Trait.TimestampFormatEpochSeconds -> "timestamp_epoch_field"
+              | Trait.TimestampFormatHttpDate -> "timestamp_httpdate_field"
+            in
+            serialize_call helper [ (Nolabel, path_expr); (Nolabel, value_expr) ]
         | Some (Shape.ListShape ls) when is_flattened (Some member_traits) ->
             (* flattened list: call flattened_list_to_query with element serializer *)
             let member_tag = xml_name ls.memberTraits "member" in
@@ -671,56 +690,58 @@ module Deserialiser = struct
         ]
     in
     let raw_str_expr = read_element xml_tag in
-    match target_name with
-    | "smithy.api#Timestamp" ->
-        (* The @timestampFormat trait lives on the member for direct smithy.api#Timestamp
-           targets; named timestamp shapes are handled via their dedicated _of_xml function
-           in the generic branch below. Mirrors the serialiser's member-trait handling. *)
-        let fmt = resolve_timestamp_format ~member_traits ~shape_traits:None () in
-        let helper =
-          match fmt with
-          | Trait.TimestampFormatDateTime -> "timestamp_iso_of_string"
-          | Trait.TimestampFormatEpochSeconds -> "timestamp_epoch_of_string"
-          | Trait.TimestampFormatHttpDate -> "timestamp_httpdate_of_string"
-        in
-        let deser_mod = [ "Smaws_Lib"; "Protocols"; "AwsQuery"; "Deserialize" ] in
-        assign
-          (B.pexp_apply
-             (B.pexp_ident (Location.mknoloc (make_lident ~names:(deser_mod @ [ helper ]))))
-             [ (Nolabel, raw_str_expr) ])
-    | _ -> (
-        match parse_primitive_from_string target_name raw_str_expr with
-        | Some parsed_expr -> assign parsed_expr
-        | None -> (
-            (* Complex type - look up to determine if list/map/struct *)
-            let shape = Shape_resolver.find_shape_by_name ~name:target_name shape_resolver in
-            match shape with
-            | Some (Shape.ListShape ls) when is_flattened member_traits ->
-                (* Flattened list: repeated <xml_tag> elements, each holding a member value
-               directly (no member wrapper, no container). *)
-                assign (list_items_body ~namespace_resolver ls.target xml_tag)
-            | Some (Shape.ListShape ls) ->
-                let member_tag = xml_name ls.memberTraits "member" in
-                assign
-                  (read_sequence xml_tag (list_items_body ~namespace_resolver ls.target member_tag))
-            | Some (Shape.SetShape ss) ->
-                let set_body = read_elements "member" in
-                assign (read_sequence xml_tag set_body)
-            | Some (Shape.MapShape ms) when is_flattened member_traits ->
-                (* Flattened map: repeated <xml_tag> elements, each an entry with <key>/<value>
-               directly (no <entry> wrapper, no container). *)
-                assign (read_sequences xml_tag (map_entry_body ~namespace_resolver ms))
-            | Some (Shape.MapShape ms) ->
-                assign
-                  (read_sequence xml_tag
-                     (read_sequences "entry" (map_entry_body ~namespace_resolver ms)))
-            | _ ->
-                (* Generic structure/enum *)
-                let item_func =
-                  B.pexp_ident (Location.mknoloc (func_longident ~namespace_resolver target_name))
-                in
-                assign (read_sequence xml_tag (B.pexp_apply item_func [ (Nolabel, exp_ident "i") ]))
-            ))
+    let shape = Shape_resolver.find_shape_by_name ~name:target_name shape_resolver in
+    let override_timestamp =
+      String.equal target_name "smithy.api#Timestamp"
+      || has_timestamp_format member_traits
+         && match shape with Some (Shape.TimestampShape _) -> true | _ -> false
+    in
+    if override_timestamp then (
+      let fmt = resolve_timestamp_format ~member_traits ~shape_traits:None () in
+      let helper =
+        match fmt with
+        | Trait.TimestampFormatDateTime -> "timestamp_iso_of_string"
+        | Trait.TimestampFormatEpochSeconds -> "timestamp_epoch_of_string"
+        | Trait.TimestampFormatHttpDate -> "timestamp_httpdate_of_string"
+      in
+      let deser_mod = [ "Smaws_Lib"; "Protocols"; "AwsQuery"; "Deserialize" ] in
+      assign
+        (B.pexp_apply
+           (B.pexp_ident (Location.mknoloc (make_lident ~names:(deser_mod @ [ helper ]))))
+           [ (Nolabel, raw_str_expr) ]))
+    else (
+      match parse_primitive_from_string target_name raw_str_expr with
+      | Some parsed_expr -> assign parsed_expr
+      | None -> (
+          (* Complex type - look up to determine if list/map/struct *)
+          match shape with
+          | Some (Shape.ListShape ls) when is_flattened member_traits ->
+              (* Flattened list: repeated <xml_tag> elements, each holding a member value
+                 directly (no member wrapper, no container). *)
+              assign (list_items_body ~namespace_resolver ls.target xml_tag)
+          | Some (Shape.ListShape ls) ->
+              let member_tag = xml_name ls.memberTraits "member" in
+              assign
+                (read_sequence xml_tag (list_items_body ~namespace_resolver ls.target member_tag))
+          | Some (Shape.SetShape ss) when is_flattened member_traits ->
+              assign (list_items_body ~namespace_resolver ss.target xml_tag)
+          | Some (Shape.SetShape ss) ->
+              assign
+                (read_sequence xml_tag (list_items_body ~namespace_resolver ss.target "member"))
+          | Some (Shape.MapShape ms) when is_flattened member_traits ->
+              (* Flattened map: repeated <xml_tag> elements, each an entry with <key>/<value>
+                 directly (no <entry> wrapper, no container). *)
+              assign (read_sequences xml_tag (map_entry_body ~namespace_resolver ms))
+          | Some (Shape.MapShape ms) ->
+              assign
+                (read_sequence xml_tag
+                   (read_sequences "entry" (map_entry_body ~namespace_resolver ms)))
+          | _ ->
+              (* Generic structure/enum *)
+              let item_func =
+                B.pexp_ident (Location.mknoloc (func_longident ~namespace_resolver target_name))
+              in
+              assign (read_sequence xml_tag (B.pexp_apply item_func [ (Nolabel, exp_ident "i") ]))))
 
   (* Each member gets a "r_<name>" ref, populated while scanning and read back once
      when building the record. *)
@@ -869,9 +890,8 @@ module Deserialiser = struct
     let member_tag = xml_name x.memberTraits "member" in
     exp_fun_untyped "i" (list_items_body ~namespace_resolver x.target member_tag)
 
-  let set_func_body (x : Shape.setShapeDetails) ~namespace_resolver ~shape_resolver () =
-    let body = read_elements "member" in
-    exp_fun_untyped "i" body
+  let set_func_body (x : Shape.setShapeDetails) ~namespace_resolver ~shape_resolver:_ () =
+    exp_fun_untyped "i" (list_items_body ~namespace_resolver x.target "member")
 
   let map_func_body (x : Shape.mapShapeDetails) ~namespace_resolver () =
     exp_fun_untyped "i" (read_sequences "entry" (map_entry_body ~namespace_resolver x))

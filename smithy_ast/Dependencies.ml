@@ -86,6 +86,48 @@ let smithyImplicitShapes =
       targets = [];
       recursWith = None;
     };
+    {
+      name = "smithy.api#PrimitiveByte";
+      descriptor = ByteShape { traits = None };
+      targets = [];
+      recursWith = None;
+    };
+    {
+      name = "smithy.api#PrimitiveShort";
+      descriptor = ShortShape { traits = None };
+      targets = [];
+      recursWith = None;
+    };
+    {
+      name = "smithy.api#PrimitiveInteger";
+      descriptor = IntegerShape { traits = None };
+      targets = [];
+      recursWith = None;
+    };
+    {
+      name = "smithy.api#PrimitiveFloat";
+      descriptor = FloatShape { traits = None };
+      targets = [];
+      recursWith = None;
+    };
+    {
+      name = "smithy.api#PrimitiveDouble";
+      descriptor = DoubleShape { traits = None };
+      targets = [];
+      recursWith = None;
+    };
+    {
+      name = "smithy.api#BigInteger";
+      descriptor = BigIntegerShape { traits = None };
+      targets = [];
+      recursWith = None;
+    };
+    {
+      name = "smithy.api#BigDecimal";
+      descriptor = BigDecimalShape { traits = None };
+      targets = [];
+      recursWith = None;
+    };
   ]
 
 (** is a shape recursive with itself as a target (shapes with mutually dependent targets are
@@ -110,11 +152,13 @@ let getTargets descriptor =
           Option.value (Option.map details.errors ~f:(fun extracted -> extracted)) ~default:[];
         ]
   | StructureShape { members; _ } -> List.map members ~f:(fun member -> member.target)
-  | ServiceShape { operations; _ } -> Option.value operations ~default:[]
+  | ServiceShape { operations; resources; _ } ->
+      Option.value operations ~default:[] @ Option.value resources ~default:[]
+  | ResourceShape { operations; resources } -> operations @ resources
   | MapShape { mapKey; mapValue; _ } -> [ mapKey.target; mapValue.target ]
-  | BlobShape _ | BooleanShape _ | IntegerShape _ | StringShape _ | ResourceShape _
-  | TimestampShape _ | ByteShape _ | BigIntegerShape _ | BigDecimalShape _ | ShortShape _
-  | FloatShape _ | UnitShape | LongShape _ | DoubleShape _ ->
+  | BlobShape _ | BooleanShape _ | IntegerShape _ | StringShape _ | TimestampShape _ | ByteShape _
+  | BigIntegerShape _ | BigDecimalShape _ | ShortShape _ | FloatShape _ | UnitShape | LongShape _
+  | DoubleShape _ ->
       []
   | UnionShape { members; _ } -> List.map members ~f:(fun member -> member.target)
   | SetShape { target; _ } -> [ target ]

@@ -106,20 +106,20 @@ let converter ~shape_resolver ~alias_context ~namespace_resolver name =
   let body =
     match descriptor ~shape_resolver name with
     | StructureShape { members; _ } ->
-        jmespath "Object"
-          (Some
-             (list_expr
-                (List.map members ~f:(fun (m : Ast.Shape.member) ->
-                     let field =
-                       B.pexp_field [%expr x] (lident_noloc (SafeNames.safeMemberName m.name))
-                     in
-                     let v =
-                       if Ast.Trait.hasTrait m.traits Ast.Trait.isRequiredTrait then
-                         value ~shape_resolver m.target field
-                       else
-                         apply (convert "of_option") [ value_fun ~shape_resolver m.target; field ]
-                     in
-                     B.pexp_tuple [ B.estring m.name; v ]))))
+        apply (convert "object_")
+          [
+            list_expr
+              (List.map members ~f:(fun (m : Ast.Shape.member) ->
+                   let field =
+                     B.pexp_field [%expr x] (lident_noloc (SafeNames.safeMemberName m.name))
+                   in
+                   if Ast.Trait.hasTrait m.traits Ast.Trait.isRequiredTrait then
+                     apply (convert "required")
+                       [ B.estring m.name; value ~shape_resolver m.target field ]
+                   else
+                     apply (convert "optional")
+                       [ B.estring m.name; value_fun ~shape_resolver m.target; field ]));
+          ]
     | UnionShape { members; _ } ->
         B.pexp_match [%expr x]
           (List.map members ~f:(fun (m : Ast.Shape.member) ->
@@ -222,7 +222,7 @@ let acceptor (w : waiter) (a : Ast.Trait.waiterAcceptor) =
     [ (Location.mknoloc (waiter_lib "state"), state); (lident_noloc "matcher", matcher) ]
     None
 
-let waiter_value (w : waiter) =
+let waiter_value ~shape_resolver (w : waiter) =
   let operation =
     B.pexp_ident
       (Location.mknoloc
@@ -230,7 +230,13 @@ let waiter_value (w : waiter) =
   in
   let to_jmespath =
     match w.operation.output with
-    | Some output when uses_output w -> exp_ident (converter_name output)
+    | Some output when uses_output w ->
+        if is_named (descriptor ~shape_resolver output) then exp_ident (converter_name output)
+        else
+          [%expr
+            fun v ->
+              let _ = v in
+              [%e value ~shape_resolver output [%expr v]]]
     | _ -> [%expr fun _ -> Smaws_Lib.Jmespath.Null]
   in
   let delay seconds = B.pexp_constant (Pconst_float (Int.to_string seconds ^ ".", None)) in
@@ -281,7 +287,9 @@ let structure ~shape_resolver ~alias_context ~namespace_resolver operation_shape
         B.pstr_module
           (B.module_binding
              ~name:(Location.mknoloc (Some "Waiters"))
-             ~expr:(B.pmod_structure (converters @ List.concat_map waiters ~f:waiter_value)));
+             ~expr:
+               (B.pmod_structure
+                  (converters @ List.concat_map waiters ~f:(waiter_value ~shape_resolver))));
       ]
 
 let doc_of (w : waiter) =

@@ -32,7 +32,8 @@ let generate ?protocol_override ~(service : Shape.serviceShapeDetails) ~operatio
       in
       try
         let serialisers =
-          Codegen.AwsProtocolJson.Serialiser.generate ~structure_shapes ~namespace_resolver ()
+          Codegen.AwsProtocolJson.Serialiser.generate ~structure_shapes ~shape_resolver
+            ~namespace_resolver ()
         in
         Codegen.Ppx_util.print_structure oc (opens @ serialisers)
       with _ as a ->
