@@ -17,6 +17,7 @@ depends: [
   "cohttp-lwt" {>= "6.0"}
   "cohttp-lwt-unix" {>= "6.0"}
   "uri" {>= "4.2.0"}
+  "smaws-clients" {with-test}
   "alcotest" {with-test}
   "odoc" {with-doc}
 ]

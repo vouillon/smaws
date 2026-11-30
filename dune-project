@@ -38,6 +38,7 @@
    (>= "1.0.3"))
   (uri
    (>= "4.2.0"))
+  re
   (logs
    (>= "0.7.0"))
   ppx_compare
@@ -142,6 +143,7 @@
    (>= "6.0"))
   (uri
    (>= "4.2.0"))
+  (smaws-clients :with-test)
   (alcotest :with-test)
   (odoc :with-doc)))
 
