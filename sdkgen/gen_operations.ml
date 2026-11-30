@@ -184,9 +184,14 @@ let generate ~name ~(service : Shape.serviceShapeDetails) ~operation_shapes ~str
         ]
       in
       try
+        let query_codes =
+          Trait.hasTrait service.traits (function
+            | Trait.AwsProtocolAwsQueryCompatibleTrait -> true
+            | _ -> false)
+        in
         let structure =
-          Codegen.AwsProtocolJson.Operations.generate ~name ~operation_shapes ~alias_context
-            ~namespace_resolver ~shape_resolver ()
+          Codegen.AwsProtocolJson.Operations.generate ~query_codes ~name ~operation_shapes
+            ~alias_context ~namespace_resolver ~shape_resolver ()
           |> with_paginators ~service ~operation_shapes ~shape_resolver ~alias_context
                ~namespace_resolver
           |> with_waiters ~operation_shapes ~shape_resolver ~alias_context ~namespace_resolver

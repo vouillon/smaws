@@ -790,7 +790,7 @@ module Operations = struct
     in
     [%stri let error_deserializer tree path = [%e handler_body]]
 
-  let generate_request_handler ~name ~operation_name
+  let generate_request_handler ?(query_codes = false) ~name ~operation_name
       ~(operation_shape : Ast.Shape.operationShapeDetails) ~alias_context
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) ~shape_resolver () =
     let endpoint_params =
@@ -802,7 +802,7 @@ module Operations = struct
     in
     let input =
       operation_shape.input
-      |> Option.value_map ~default:[%expr `Assoc ()] ~f:(fun input ->
+      |> Option.value_map ~default:[%expr `Assoc []] ~f:(fun input ->
           B.pexp_apply
             (B.pexp_ident
                (Location.mknoloc (Serialiser.external_func_name ~namespace_resolver input)))
@@ -819,7 +819,7 @@ module Operations = struct
         let operation =
           [%e
             Retryable_errors.wrap ~loc
-              (Retryable_errors.of_operation ~shape_resolver operation_shape)
+              (Retryable_errors.of_operation ~query_codes ~shape_resolver operation_shape)
               [%expr
                 Smaws_Lib.Protocols.AwsJson.operation
                   ~endpoint_params:[%e Ppx_util.request_fun ~input_type endpoint_params]
@@ -863,12 +863,12 @@ module Operations = struct
     generate_error_constructor_list alias_ctx errors ~namespace_resolver () |> fun constructors ->
     B.ptyp_variant constructors Closed None
 
-  let generate_operation_module ~operation_shapes ~name ~operation_name ~operation_shape
-      ~dependencies ~alias_context ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t)
-      ~shape_resolver () =
+  let generate_operation_module ?(query_codes = false) ~operation_shapes ~name ~operation_name
+      ~operation_shape ~dependencies ~alias_context
+      ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) ~shape_resolver () =
     let module_name = SafeNames.safeConstructorName operation_name in
     let request_handlers =
-      generate_request_handler ~name ~operation_name ~operation_shape ~alias_context
+      generate_request_handler ~query_codes ~name ~operation_name ~operation_shape ~alias_context
         ~namespace_resolver ~shape_resolver ()
     in
     let error_items =
@@ -938,7 +938,7 @@ module Operations = struct
                     result])))
     |> Docs.attach_doc_to_signature_item ~loc ~doc_string
 
-  let generate ~name ~operation_shapes ~alias_context
+  let generate ?(query_codes = false) ~name ~operation_shapes ~alias_context
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) ~shape_resolver () =
     let all = Service_errors.pseudo_operation operation_shapes in
     Service_errors.structure
@@ -947,8 +947,8 @@ module Operations = struct
       ~error_deserializer:(generate_error_handler ~operation_shape:all ~namespace_resolver ())
     :: (operation_shapes
        |> List.map ~f:(fun (operation_name, operation_shape, dependencies) ->
-           generate_operation_module ~operation_shapes ~name ~operation_name ~operation_shape
-             ~dependencies ~alias_context ~namespace_resolver ~shape_resolver ()))
+           generate_operation_module ~query_codes ~operation_shapes ~name ~operation_name
+             ~operation_shape ~dependencies ~alias_context ~namespace_resolver ~shape_resolver ()))
 
   let generate_mli ?docs ~name ~operation_shapes ~alias_context
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =

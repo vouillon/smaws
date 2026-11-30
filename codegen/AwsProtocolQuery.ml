@@ -593,10 +593,9 @@ module Deserialiser = struct
               (exp_ident "ts") )
     | _ -> None
 
-  (* Body for one map entry: reads <key_tag> then <val_tag> in order, returning (k, v).
+  (* Body for one map entry: scans for <key_tag> and <val_tag> in any order, returning (k, v).
      Primitive sides read their wrapper via Read.element; complex sides read it via
-     Read.sequence so the wrapper is consumed before the struct/enum reader runs.
-     Evaluation is forced left-to-right because OCaml evaluates tuples right-to-left. *)
+     Read.sequence so the wrapper is consumed before the struct/enum reader runs. *)
   let map_entry_body ~namespace_resolver (ms : Shape.mapShapeDetails) =
     let key_tag = xml_name ms.mapKey.traits "key" in
     let val_tag = xml_name ms.mapValue.traits "value" in
@@ -618,11 +617,16 @@ module Deserialiser = struct
           in
           read_sequence val_tag (B.pexp_apply vf [ (Nolabel, exp_ident "i") ])
     in
-    B.pexp_let Nonrecursive
-      [ B.value_binding ~pat:(B.ppat_var (Location.mknoloc "k")) ~expr:key_expr ]
-      (B.pexp_let Nonrecursive
-         [ B.value_binding ~pat:(B.ppat_var (Location.mknoloc "v")) ~expr:val_expr ]
-         (B.pexp_tuple [ exp_ident "k"; exp_ident "v" ]))
+    [%expr
+      let r_k = ref None and r_v = ref None in
+      Smaws_Lib.Xml.Parse.Structure.scanSequence i
+        [ [%e const_str key_tag]; [%e const_str val_tag] ]
+        (fun tag _ ->
+          if String.equal tag [%e const_str key_tag] then r_k := Some [%e key_expr]
+          else if String.equal tag [%e const_str val_tag] then r_v := Some [%e val_expr]
+          else Smaws_Lib.Xml.Parse.Read.skip_element i);
+      ( Smaws_Lib.Xml.Parse.required [%e const_str key_tag] !r_k i,
+        Smaws_Lib.Xml.Parse.required [%e const_str val_tag] !r_v i )]
 
   (* Body that reads a list's items, where [item_tag] is the per-item element name:
      primitives become a (possibly mapped) list of parsed values; complex items are read
