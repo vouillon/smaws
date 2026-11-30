@@ -32,9 +32,7 @@
   (digestif
    (>= "1.1.4"))
   (ppx_deriving
-   (and
-    (>= "5.0")
-    :build))
+   (>= "5.0"))
   ocamlgraph
   (markup
    (>= "1.0.3"))
@@ -87,9 +85,7 @@
   (ptime
    (>= "1.2.0"))
   (ppx_deriving
-   (and
-    (>= "5.0")
-    :build))
+   (>= "5.0"))
   (alcotest :with-test)
   (eio_main :with-dev-setup)
   (odoc :with-doc)))
@@ -138,8 +134,14 @@
   smaws-lib
   (lwt
    (>= "5.6"))
+  (cohttp
+   (>= "6.0"))
+  (cohttp-lwt
+   (>= "6.0"))
   (cohttp-lwt-unix
    (>= "6.0"))
+  (uri
+   (>= "4.2.0"))
   (alcotest :with-test)
   (odoc :with-doc)))
 

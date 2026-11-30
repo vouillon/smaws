@@ -112,9 +112,9 @@ falling back is less secure. Recommendation: no fallback unless users ask.
 **6.2 Remaining `~/.aws/config` settings** (endpoint URLs, `sso_session` settings beyond region and
 start URL, ...): which ones, in what order.
 
-**6.3 Concurrent credential refreshes in direct style (Eio).** Promise-based backends share one
-refresh; with Eio, two fibres may refresh at once. Needs an Eio-specific lock or promise in the
-backend.
+**6.3 Concurrent credential refreshes in direct style (Eio).** Resolved: `Smaws_eio.context`
+serialises default credential checks/refreshes with an `Eio.Mutex` so concurrent fibres share one
+refresh (matching the promise-based Lwt backend).
 
 **6.4 Waiters:**
 - deprecated waiters are generated with a note in their docs; they could also get
