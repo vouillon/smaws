@@ -14,19 +14,19 @@ let create_ssl_context () =
   Ssl.set_client_verify_callback_verbose false;
   ctx
 
-let cached_ctx : Ssl.context option ref = ref None
+let cached_ctx : Ssl.context option Atomic.t = Atomic.make None
 let ctx_mutex = Mutex.create ()
 
 (* Reuse a single SSL_CTX across connections so we don't reload the system CA store on every TCP
-   connect. Guarded by a stdlib Mutex for OCaml 5 domain safety. *)
+   connect. Guarded by an Atomic fast path + Mutex for OCaml 5 domain safety. *)
 let default_ssl_context () =
-  match !cached_ctx with
+  match Atomic.get cached_ctx with
   | Some ctx -> ctx
   | None ->
       Mutex.protect ctx_mutex (fun () ->
-          match !cached_ctx with
+          match Atomic.get cached_ctx with
           | Some ctx -> ctx
           | None ->
               let ctx = create_ssl_context () in
-              cached_ctx := Some ctx;
+              Atomic.set cached_ctx (Some ctx);
               ctx)

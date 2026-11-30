@@ -61,18 +61,20 @@ module Make (Connection : Http_eio_connection.S) : S = struct
             Eio.Promise.resolve set_connections connections;
             Eio.Fiber.await_cancel ()));
     let sw = Eio.Promise.await connections in
-    { pool = Connection_pool.make ~sw; sw; env; timeout }
+    { pool = Connection_pool.make ~timeout ~sw; sw; env; timeout }
+
+  let format_host host = if String.contains host ':' then "[" ^ host ^ "]" else host
 
   let request ~method_ ~uri ?(headers : headers option) ?(body : input_body option) http =
     let { pool; sw; env; timeout } = http in
     let mono_clock = Eio.Stdenv.mono_clock env in
     let headers = headers |> Option.value ~default:[] in
     let body = body |> Option.value ~default:`None in
-    match Uri.host uri with
-    | None -> Error (InvalidUri uri)
-    | Some host -> (
+    match Connection.make_connection_info uri with
+    | exception Connection.ConnectionFailure failure -> Error failure
+    | info -> (
+        let host = Connection.connection_info_host info in
         let path = Uri.path_and_query uri in
-        let info = Connection.make_connection_info uri in
         (* Signed requests already carry Host; unsigned ones (metadata endpoints) need it too. *)
         let headers =
           if List.exists (fun (name, _) -> String.lowercase_ascii name = "host") headers then
@@ -82,7 +84,8 @@ module Make (Connection : Http_eio_connection.S) : S = struct
             let default_port =
               if String.equal (Connection.connection_info_scheme info) "http" then 80 else 443
             in
-            ("Host", if port = default_port then host else host ^ ":" ^ Int.to_string port)
+            let host_fmt = format_host host in
+            ("Host", if port = default_port then host_fmt else host_fmt ^ ":" ^ Int.to_string port)
             :: headers)
         in
         let started = Eio.Time.Mono.now mono_clock in
@@ -103,16 +106,12 @@ module Make (Connection : Http_eio_connection.S) : S = struct
                   let result =
                     Connection.request ~sw
                       ~connection:(Connection_pool.client connection)
-                      ~method_ ~headers ~body ~timeout:remaining_timeout ~on_ready
-                      (Connection.connection_info_host info)
-                      path
+                      ~method_ ~headers ~body ~timeout:remaining_timeout ~on_ready host path
                   in
                   if not (Eio.Promise.try_resolve response_resolver result) then (
-                    (* Caller already timed out before headers arrived: abort and release the slot. *)
+                    (* Caller already timed out or was cancelled: abort and release the slot. *)
                     match result with
-                    | Ok (_, body) ->
-                        body.on_error Timeout;
-                        Body.drain body
+                    | Ok (_, body) -> Body.drain body
                     | Error _ -> on_ready ());
                   Eio.Promise.await ready_promise)
             with
@@ -134,5 +133,8 @@ module Make (Connection : Http_eio_connection.S) : S = struct
         | result -> result
         | exception Eio.Time.Timeout ->
             ignore (Eio.Promise.try_resolve response_resolver (Error Timeout));
-            Error Timeout)
+            Error Timeout
+        | exception (Eio.Cancel.Cancelled _ as cancelled) ->
+            ignore (Eio.Promise.try_resolve response_resolver (Error (HttpException cancelled)));
+            raise cancelled)
 end

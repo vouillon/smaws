@@ -38,9 +38,10 @@ let make_http_1_1_client ~sw ~scheme:_ ssl_socket =
   let config = Httpun.Config.default in
   let client = Httpun_eio.Client.create_connection ~config ~sw ssl_socket in
   let module Http1_1_Client = struct
+    let is_closed () = Httpun_eio.Client.is_closed client
     let shutdown () = Httpun_eio.Client.shutdown client
 
-    let request ~body ~method_ ~headers _host path =
+    let request ~timeout ~body ~method_ ~headers _host path =
       let response_promise, response_resolver = Eio.Promise.create () in
       let body_error, body_error_resolver = Eio.Promise.create () in
       let response_handler = make_http_1_1_response_handler ~body_error response_resolver in
@@ -56,19 +57,26 @@ let make_http_1_1_client ~sw ~scheme:_ ssl_socket =
       let body_length = body_string |> Option.value ~default:"" |> String.length in
       Log.debug (fun m ->
           m "URI: %s %s (body %d bytes)" (Httpun.Method.to_string method_) path body_length);
+      let has_header name =
+        List.exists (fun (k, _) -> String.equal (String.lowercase_ascii k) name) headers
+      in
       let content_length_header =
-        match (body_string, method_) with
-        | Some _, _ | None, (`POST | `PUT) -> [ ("Content-Length", Int.to_string body_length) ]
-        | None, _ -> []
+        if has_header "content-length" then []
+        else (
+          match (body_string, method_) with
+          | Some _, _ | None, (`POST | `PUT) -> [ ("Content-Length", Int.to_string body_length) ]
+          | None, _ -> [])
       in
       let base_headers =
-        [ ("connection", "keep-alive"); ("user-agent", "ocaml/1.0.0-experimental") ]
+        (if has_header "connection" then [] else [ ("connection", "keep-alive") ])
+        @ (if has_header "user-agent" then [] else [ ("user-agent", "ocaml/1.0.0-experimental") ])
         @ content_length_header
       in
       let compression_headers =
         match content_encoding with
-        | Some encoding -> [ ("Content-Encoding", encoding) ]
-        | None -> []
+        | Some encoding when not (has_header "content-encoding") ->
+            [ ("Content-Encoding", encoding) ]
+        | _ -> []
       in
       let headers = List.concat [ base_headers; compression_headers; headers ] in
       let request =
@@ -85,13 +93,18 @@ let make_http_1_1_client ~sw ~scheme:_ ssl_socket =
       Httpun.Body.Writer.close body_writer;
       Log.debug (fun m -> m "Written HTTP body@.");
 
-      match Eio.Promise.await response_promise with
+      match
+        Eio.Time.Timeout.run_exn (timeout ()) (fun () -> Eio.Promise.await response_promise)
+      with
       | Ok (response, body) ->
           Log.debug (fun m ->
               m "Response status=%d headers=%d" (Response.status response)
                 (List.length (Response.headers response)));
           Ok (response, body)
       | Error failure -> Error failure
+      | exception Eio.Time.Timeout ->
+          ignore (Eio.Promise.try_resolve response_resolver (Error Http_types.Timeout));
+          Error Http_types.Timeout
 
     let max_concurrency = 1
   end in

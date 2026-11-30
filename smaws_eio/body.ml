@@ -14,6 +14,9 @@ type t = {
 let drain body =
   Log.debug (fun m -> m "BodyImpl.drain");
   let module BodyReader = (val body.reader : BodyImpl) in
+  (* Closing an unread HTTP/1.1 response body leaves unread bytes on the wire; mark the connection
+     invalid so the pool disposes it instead of reusing a desynchronised stream. *)
+  body.on_error (Http_types.ProtocolError "response body closed before EOF");
   BodyReader.close ();
   body.on_finish ()
 
@@ -46,6 +49,11 @@ let to_string body =
     with
     | result -> result
     | exception Eio.Time.Timeout -> Error Http_types.Timeout
+    | exception (Eio.Cancel.Cancelled _ as cancelled) ->
+        BodyReader.close ();
+        body.on_error (Http_types.HttpException cancelled);
+        body.on_finish ();
+        raise cancelled
   in
   match result with
   | Ok data ->

@@ -12,10 +12,14 @@ let context ?config ?credentials ?timeout ~sw env =
   let clock = Eio.Stdenv.mono_clock env in
   let sleep seconds = Eio.Time.Mono.sleep clock seconds in
   let http_type = (module Http : Smaws_Lib.Http.Client with type t = Client.t) in
-  let context = Smaws_Lib.Context.make ~http_type ?config ~sleep ?credentials () in
   match credentials with
-  | Some _ -> context
+  | Some credentials -> Smaws_Lib.Context.make ~http_type ?config ~sleep ~credentials ()
   | None ->
+      (* Pass a placeholder so [Context.make] doesn't build an unused default chain before we install
+         the one with the short-timeout metadata client and Eio mutex below. *)
+      let context =
+        Smaws_Lib.Context.make ~http_type ?config ~sleep ~credentials:(fun () -> assert false) ()
+      in
       let metadata =
         Smaws_Lib.Direct_run.Client
           (http_type, Client.make_eio_client ~timeout:metadata_timeout ~sw env, sleep)

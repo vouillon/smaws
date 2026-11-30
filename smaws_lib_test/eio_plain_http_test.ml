@@ -253,6 +253,87 @@ let pool_survives_many_errors () =
   | Ok { body; _ } -> Alcotest.(check string) "pool still healthy after 55 errors" "ok" body
   | Error e -> Alcotest.failf "pool deadlocked or broken: %a" Smaws_Lib.Http.pp_http_failure e
 
+(* More than 50 stalled header timeouts must also release pool slots and never deadlock. *)
+let pool_survives_stalled_headers () =
+  Eio_main.run @@ fun env ->
+  Eio.Switch.run @@ fun sw ->
+  let listening =
+    Eio.Net.listen ~sw ~backlog:64 ~reuse_addr:true (Eio.Stdenv.net env)
+      (`Tcp (Eio.Net.Ipaddr.V4.loopback, 0))
+  in
+  let port =
+    match Eio.Net.listening_addr listening with `Tcp (_, port) -> port | _ -> assert false
+  in
+  let count = ref 0 in
+  Eio.Fiber.fork_daemon ~sw (fun () ->
+      Eio.Switch.run @@ fun server ->
+      let rec serve () =
+        Eio.Net.accept_fork ~sw:server listening ~on_error:ignore (fun flow _ ->
+            ignore (read_request flow);
+            incr count;
+            if !count <= 55 then Eio.Fiber.await_cancel ()
+            else Eio.Flow.copy_string "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok" flow);
+        serve ()
+      in
+      serve ());
+  let ctx = Smaws_eio.context ~timeout:0.05 ~sw env in
+  let uri = Uri.of_string (Printf.sprintf "http://127.0.0.1:%d/" port) in
+  let req : Smaws_Lib.Operation.request = { method_ = `GET; uri; headers = []; body = `None } in
+  (* Run stalled requests in small parallel batches so the test completes quickly. *)
+  for _ = 1 to 11 do
+    Eio.Fiber.all
+      (List.init 5 (fun _ () ->
+           match Smaws_Lib.Direct_run.Http_transport.send (Smaws_Lib.Direct.transport ctx) req with
+           | Error Smaws_Lib.Http.Timeout -> ()
+           | Error e -> Alcotest.failf "expected Timeout, got %a" Smaws_Lib.Http.pp_http_failure e
+           | Ok _ -> Alcotest.fail "expected Timeout"))
+  done;
+  match Smaws_Lib.Direct_run.Http_transport.send (Smaws_Lib.Direct.transport ctx) req with
+  | Ok { body; _ } -> Alcotest.(check string) "pool healthy after 55 header timeouts" "ok" body
+  | Error e ->
+      Alcotest.failf "pool deadlocked after header timeouts: %a" Smaws_Lib.Http.pp_http_failure e
+
+(* A server sending Connection: close and closing the socket: pool must detect is_closed and open
+   a fresh connection for the next request. *)
+let keep_alive_closed_by_server () =
+  Eio_main.run @@ fun env ->
+  Eio.Switch.run @@ fun sw ->
+  let listening =
+    Eio.Net.listen ~sw ~backlog:4 ~reuse_addr:true (Eio.Stdenv.net env)
+      (`Tcp (Eio.Net.Ipaddr.V4.loopback, 0))
+  in
+  let port =
+    match Eio.Net.listening_addr listening with `Tcp (_, port) -> port | _ -> assert false
+  in
+  Eio.Fiber.fork_daemon ~sw (fun () ->
+      Eio.Switch.run @@ fun server ->
+      let rec serve () =
+        Eio.Net.accept_fork ~sw:server listening ~on_error:ignore (fun flow _ ->
+            ignore (read_request flow);
+            Eio.Flow.copy_string
+              "HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: 2\r\n\r\nok" flow;
+            Eio.Flow.close flow);
+        serve ()
+      in
+      serve ());
+  let ctx = Smaws_eio.context ~timeout:2. ~sw env in
+  let uri = Uri.of_string (Printf.sprintf "http://127.0.0.1:%d/" port) in
+  let req : Smaws_Lib.Operation.request = { method_ = `GET; uri; headers = []; body = `None } in
+  for i = 1 to 3 do
+    match Smaws_Lib.Direct_run.Http_transport.send (Smaws_Lib.Direct.transport ctx) req with
+    | Ok { body; _ } -> Alcotest.(check string) (Printf.sprintf "request %d" i) "ok" body
+    | Error e -> Alcotest.failf "request %d failed: %a" i Smaws_Lib.Http.pp_http_failure e
+  done
+
+let rejects_non_http_scheme () =
+  Eio_main.run @@ fun env ->
+  Eio.Switch.run @@ fun sw ->
+  let http = Smaws_Lib.Context.http (Smaws_eio.context ~sw env) in
+  match Smaws_eio.Client.request ~method_:`GET ~uri:(Uri.of_string "ftp://127.0.0.1/x") http with
+  | Error (Smaws_Lib.Http.InvalidUri _) -> ()
+  | Error e -> Alcotest.failf "expected InvalidUri, got %a" Smaws_Lib.Http.pp_http_failure e
+  | Ok _ -> Alcotest.fail "expected InvalidUri for ftp scheme"
+
 let () =
   Alcotest.run "Eio HTTP client"
     [
@@ -260,10 +341,13 @@ let () =
         [
           Alcotest.test_case "local endpoint" `Quick plain_http;
           Alcotest.test_case "invalid uri" `Quick invalid_uri;
+          Alcotest.test_case "rejects non-http scheme" `Quick rejects_non_http_scheme;
           Alcotest.test_case "failure is contained" `Quick failure_is_contained;
           Alcotest.test_case "timeout" `Quick (fun () -> try timeout () with Exit -> ());
           Alcotest.test_case "body timeout" `Quick body_timeout;
           Alcotest.test_case "pool survives many errors" `Quick pool_survives_many_errors;
+          Alcotest.test_case "pool survives stalled headers" `Quick pool_survives_stalled_headers;
+          Alcotest.test_case "keep-alive closed by server" `Quick keep_alive_closed_by_server;
           Alcotest.test_case "exit with keep-alive connections" `Quick
             (switch_finishes ~answer:true);
           Alcotest.test_case "exit after a timed-out request" `Quick (switch_finishes ~answer:false);

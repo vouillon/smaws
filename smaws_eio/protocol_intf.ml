@@ -10,6 +10,7 @@ end
 
 module type HttpClientImpl = sig
   val request :
+    timeout:(unit -> Eio.Time.Timeout.t) ->
     body:Http_types.input_body ->
     method_:Http_types.method_ ->
     headers:Http_types.headers ->
@@ -17,5 +18,6 @@ module type HttpClientImpl = sig
     string ->
     (Response.t * (module BodyImpl), Http_types.http_failure) result
 
+  val is_closed : unit -> bool
   val shutdown : unit -> unit Eio.Promise.t
 end
