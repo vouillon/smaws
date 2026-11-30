@@ -167,6 +167,12 @@ let account_of_arn arn =
 (** Run a [credential_process] command (through [/bin/sh], as the AWS SDKs do) and parse its output:
     [{"Version": 1, "AccessKeyId", "SecretAccessKey", "SessionToken", "Expiration"}]. The call
     blocks; such commands are expected to be short-lived. *)
+let rec close_process_in_retry channel =
+  try Ok (Unix.close_process_in channel) with
+  | Unix.Unix_error (Unix.EINTR, _, _) -> close_process_in_retry channel
+  | Unix.Unix_error (error, _, _) -> Error (Unix.error_message error)
+  | Sys_error message -> Error message
+
 let process command =
   match Unix.open_process_in command with
   | exception Unix.Unix_error (error, _, _) -> Error (Unix.error_message error)
@@ -174,18 +180,19 @@ let process command =
       let output =
         try Ok (In_channel.input_all channel) with Sys_error message -> Error message
       in
-      let status = Unix.close_process_in channel in
+      let status = close_process_in_retry channel in
       match (output, status) with
       | Error message, _ -> Error ("credential_process read failed: " ^ message)
-      | Ok output, Unix.WEXITED 0 -> (
+      | _, Error message -> Error ("credential_process close failed: " ^ message)
+      | Ok output, Ok (Unix.WEXITED 0) -> (
           match Yojson.Safe.from_string output with
           | exception Yojson.Json_error message -> Error ("credential_process output: " ^ message)
           | `Assoc fields when List.assoc_opt "Version" fields <> Some (`Int 1) ->
               Error "credential_process output must have \"Version\": 1"
           | _ -> of_json output)
-      | Ok _, Unix.WEXITED code ->
+      | Ok _, Ok (Unix.WEXITED code) ->
           Error (Printf.sprintf "credential_process exited with code %d" code)
-      | Ok _, (Unix.WSIGNALED _ | Unix.WSTOPPED _) -> Error "credential_process was killed")
+      | Ok _, Ok (Unix.WSIGNALED _ | Unix.WSTOPPED _) -> Error "credential_process was killed")
 
 (** The SSO token cache file for an [sso_session] name or a legacy start URL. *)
 let sso_cache_file ?(getenv = Sys.getenv_opt) key =

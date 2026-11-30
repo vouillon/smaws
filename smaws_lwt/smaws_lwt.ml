@@ -45,6 +45,7 @@ module Transport = struct
     Lwt.catch
       (fun () -> Lwt_unix.with_timeout timeout call)
       (function
+        | Lwt.Canceled -> Lwt.fail Lwt.Canceled
         | Lwt_unix.Timeout -> Lwt.return (Error Http.Timeout)
         | exn -> Lwt.return (Error (Http.HttpException exn)))
 
@@ -56,17 +57,71 @@ module Runner_lwt = Runner.Make (IO) (Transport)
 module Run = struct
   type provider = Runner_lwt.provider
 
+  (* Lwt-safe caching: clears [pending] even if a refresh rejects asynchronously or is cancelled,
+     and shields shared refreshes from an individual caller's cancellation via [Lwt.protected]. *)
+  let cached ?(refresh_before = 300.) ?(retry_cooldown = 15.) ?(now = Unix.gettimeofday)
+      (provider : provider) : provider =
+    let current = ref None and pending = ref None and retry_after = ref None in
+    let expires_within margin (credentials : Auth.t) =
+      Option.fold credentials.expiration ~none:false ~some:(fun t -> now () >= t -. margin)
+    in
+    let in_cooldown () = Option.fold !retry_after ~none:false ~some:(fun t -> now () < t) in
+    fun () ->
+      match (!current, !pending) with
+      | Some credentials, _
+        when (not (expires_within refresh_before credentials))
+             || ((not (expires_within 0. credentials)) && in_cooldown ()) ->
+          Lwt.return (Ok credentials)
+      | _, Some refresh -> Lwt.protected refresh
+      | stale, None ->
+          let refresh =
+            Lwt.finalize
+              (fun () ->
+                Lwt.bind (provider ()) (fun result ->
+                    match (result, stale) with
+                    | Ok credentials, _ ->
+                        retry_after := None;
+                        current := Some credentials;
+                        Lwt.return (Ok credentials)
+                    | Error _, Some credentials when not (expires_within 0. credentials) ->
+                        retry_after := Some (now () +. retry_cooldown);
+                        Lwt.return (Ok credentials)
+                    | (Error _ as error), _ -> Lwt.return error))
+              (fun () ->
+                pending := None;
+                Lwt.return_unit)
+          in
+          if Lwt.state refresh = Lwt.Sleep then pending := Some refresh;
+          Lwt.protected refresh
+
   let default ?getenv ?mfa_token ?(config = Config.defaultConfig ()) ?(timeout = 30.) () =
     let mfa_token =
       Option.map
         (fun token serial ->
           Lwt.catch
             (fun () -> token serial)
-            (fun exn -> Lwt.return (Error ("MFA token error: " ^ Printexc.to_string exn))))
+            (function
+              | Lwt.Canceled -> Lwt.fail Lwt.Canceled
+              | exn -> Lwt.return (Error ("MFA token error: " ^ Printexc.to_string exn))))
         mfa_token
     in
-    Runner_lwt.default ?getenv ?mfa_token ~config ~now:Unix.gettimeofday
-      ~metadata:{ Transport.timeout = 1.0 } { Transport.timeout }
+    let transport = { Transport.timeout } in
+    let metadata = { Transport.timeout = 1.0 } in
+    let sts_config = { config with Config.endpoint = None } in
+    cached
+      (Runner_lwt.chain
+         [
+           ("environment", Runner_lwt.of_result (fun () -> Credentials.environment ?getenv ()));
+           ( "web identity",
+             Runner_lwt.web_identity ?getenv ~config:sts_config ~now:Unix.gettimeofday transport );
+           ( "profile",
+             Runner_lwt.profile ?getenv ?mfa_token ~metadata ~config:sts_config
+               ~now:Unix.gettimeofday
+               ~name:(Credentials.profile_name ?getenv ())
+               transport );
+           ("container endpoint", Runner_lwt.container ?getenv metadata);
+           ("instance metadata", Runner_lwt.instance_metadata ?getenv metadata);
+         ])
 end
 
 type t = {

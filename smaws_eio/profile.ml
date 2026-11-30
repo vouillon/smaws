@@ -1,9 +1,13 @@
 open Smaws_Lib.Auth
 
 let load_ini_file_res file_path =
-  try Ok (Ini.load_ini file_path)
-  with Eio.Exn.Io _ as ex ->
-    Error (AuthError (Fmt.str "Unable to load ~/.aws/credentials: %a" Eio.Exn.pp ex))
+  try Ok (Ini.load_ini file_path) with
+  | Eio.Exn.Io _ as ex ->
+      Error
+        (AuthError (Fmt.str "Unable to load %s: %a" (Eio.Path.native_exn file_path) Eio.Exn.pp ex))
+  | Smaws_Lib.Ini.InvalidFormat message ->
+      Error
+        (AuthError (Fmt.str "Invalid INI format in %s: %s" (Eio.Path.native_exn file_path) message))
 
 let shared_file_path env ~variable ~name =
   match Sys.getenv_opt variable |> Option.map String.trim with
@@ -63,9 +67,9 @@ let resolve env ?profile_name () =
       match profile_name with
       | Some profile_name -> profile_name
       | None -> (
-          match Sys.getenv_opt "AWS_PROFILE" with
-          | Some profile_name -> profile_name
-          | None -> "default")
+          match Sys.getenv_opt "AWS_PROFILE" |> Option.map String.trim with
+          | Some profile_name when profile_name <> "" -> profile_name
+          | _ -> "default")
     in
     Logs.debug (fun s -> s "fromProfile: using profile %s" profile_name);
     let credentials_file = load_credentials_profiles env in

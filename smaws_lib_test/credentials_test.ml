@@ -69,6 +69,7 @@ credential_process = /usr/bin/tool --profile=dev --flag=a=b # keep hash in value
 s3 =
   addressing_style = path
   max_concurrent_requests = 20
+region = us-east-1
 region = eu-west-1
 |}
     |> List.to_seq
@@ -86,7 +87,7 @@ region = eu-west-1
     (Some "/usr/bin/tool --profile=dev --flag=a=b # keep hash in value")
     (List.assoc_opt "credential_process" values);
   Alcotest.(check (option string))
-    "region after subsection" (Some "eu-west-1") (List.assoc_opt "region" values)
+    "last duplicate key wins" (Some "eu-west-1") (List.assoc_opt "region" values)
 
 let environment () =
   let getenv = env [ ("AWS_ACCESS_KEY_ID", "AKID"); ("AWS_SECRET_ACCESS_KEY", "s") ] in
@@ -160,7 +161,13 @@ let container_rejects_hosts () =
   reset ();
   let getenv = env [ ("AWS_CONTAINER_CREDENTIALS_FULL_URI", "http://example.com/creds") ] in
   expect_error ~contains:"not an allowed" (Run.container ~getenv () ());
-  Alcotest.(check int) "nothing sent" 0 (List.length !requests)
+  Alcotest.(check int) "nothing sent" 0 (List.length !requests);
+  List.iter
+    (fun bad_rel ->
+      let getenv = env [ ("AWS_CONTAINER_CREDENTIALS_RELATIVE_URI", bad_rel) ] in
+      expect_error ~contains:"not a valid" (Run.container ~getenv () ()))
+    [ "@attacker.com/x"; ".attacker.com/x"; "v2/credentials" ];
+  Alcotest.(check int) "no SSRF sent" 0 (List.length !requests)
 
 let container_host_check () =
   let allowed u = Credentials.allowed_container_host (Uri.of_string u) in
@@ -219,7 +226,12 @@ let instance_metadata () =
         (header "x-aws-ec2-metadata-token" request))
     (List.tl sent);
   expect_error ~contains:"disabled"
-    (Run.instance_metadata ~getenv:(env [ ("AWS_EC2_METADATA_DISABLED", "true") ]) () ())
+    (Run.instance_metadata ~getenv:(env [ ("AWS_EC2_METADATA_DISABLED", "true") ]) () ());
+  expect_error ~contains:"not a valid"
+    (Run.instance_metadata
+       ~getenv:
+         (env [ ("AWS_EC2_METADATA_SERVICE_ENDPOINT", "http://127.9999999999999999999999999.0.1") ])
+       () ())
 
 let chain_order () =
   let source name result calls =

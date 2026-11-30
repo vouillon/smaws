@@ -6,24 +6,80 @@ module AwsQuery = Protocols_impl.AwsQuery
 
 let xml_namespace = "https://sts.amazonaws.com/doc/2011-06-15/"
 
-(* The regional endpoint in the region's partition (sts.<region>.amazonaws.com,
-   sts.cn-north-1.amazonaws.com.cn, ...), or a custom endpoint from the configuration. *)
+let legacy_global_regions =
+  [
+    "ap-northeast-1";
+    "ap-south-1";
+    "ap-southeast-1";
+    "ap-southeast-2";
+    "aws-global";
+    "ca-central-1";
+    "eu-central-1";
+    "eu-north-1";
+    "eu-west-1";
+    "eu-west-2";
+    "eu-west-3";
+    "sa-east-1";
+    "us-east-1";
+    "us-east-2";
+    "us-west-1";
+    "us-west-2";
+  ]
+
+(* The regional (or FIPS/dual-stack/legacy-global) STS endpoint in the region's partition, or an
+   explicit custom endpoint from the configuration. *)
 let resolve_endpoint (params : Endpoints.params) : (Endpoints.t, string) result =
   let string name =
     match List.assoc_opt name params with Some (Endpoints.String s) -> Some s | _ -> None
   in
+  let bool name =
+    match List.assoc_opt name params with Some (Endpoints.Bool b) -> b | _ -> false
+  in
   match (string "SDK::Endpoint", string "AWS::Region") with
   | Some url, _ -> Ok { url; headers = []; properties = [] }
   | None, Some region -> (
+      let use_fips = bool "AWS::UseFIPS" in
+      let use_dual_stack = bool "AWS::UseDualStack" in
+      let use_global = bool "AWS::STS::UseGlobalEndpoint" in
       match Endpoints.Partition.of_region region with
-      | Some partition ->
+      | None -> Error ("no partition for region " ^ region)
+      | Some _
+        when use_global && (not use_fips) && (not use_dual_stack)
+             && List.mem region legacy_global_regions ->
           Ok
             {
-              url = Printf.sprintf "https://sts.%s.%s" region partition.dns_suffix;
+              url = "https://sts.amazonaws.com";
               headers = [];
-              properties = [];
+              properties =
+                [
+                  ( "authSchemes",
+                    `List
+                      [
+                        `Assoc
+                          [
+                            ("name", `String "sigv4");
+                            ("signingName", `String "sts");
+                            ("signingRegion", `String "us-east-1");
+                          ];
+                      ] );
+                ];
             }
-      | None -> Error ("no partition for region " ^ region))
+      | Some partition ->
+          if use_fips && not partition.supports_fips then
+            Error ("FIPS is not supported in partition " ^ partition.name)
+          else if use_dual_stack && not partition.supports_dual_stack then
+            Error ("DualStack is not supported in partition " ^ partition.name)
+          else (
+            let prefix = if use_fips then "sts-fips" else "sts" in
+            let suffix =
+              if use_dual_stack then partition.dual_stack_dns_suffix else partition.dns_suffix
+            in
+            Ok
+              {
+                url = Printf.sprintf "https://%s.%s.%s" prefix region suffix;
+                headers = [];
+                properties = [];
+              }))
   | None, None -> Error "no region configured for STS"
 
 let service : Service.descriptor =

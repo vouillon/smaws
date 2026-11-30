@@ -51,7 +51,8 @@ let parse_lines (lines : string Seq.t) =
             in
             if key = "" then raise (InvalidFormat (Fmt.str "could not parse line %d" line_no));
             in_subsection := value = "";
-            values := (key, value) :: !values
+            (* Later occurrences of a key within the same section override earlier ones. *)
+            values := (key, value) :: List.filter (fun (k, _) -> not (String.equal k key)) !values
         | None -> raise (InvalidFormat (Fmt.str "could not parse line %d" line_no))))
     lines;
   push_section ();

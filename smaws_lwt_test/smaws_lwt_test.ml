@@ -268,6 +268,54 @@ let pages_over_the_wire () =
   Alcotest.(check int) "two requests" 2 !count;
   Lwt.return_unit
 
+(* Cancelling an in-flight Lwt request must propagate Lwt.Canceled rather than swallowing it into
+   Error (HttpException Lwt.Canceled). *)
+let cancel_propagates () =
+  let* port, _ = serve () in
+  let ctx = Smaws_lwt.make ~credentials ~timeout:10. () in
+  let req : Operation.request =
+    {
+      method_ = `GET;
+      uri = Uri.of_string (Printf.sprintf "http://127.0.0.1:%d/" port);
+      headers = [];
+      body = `None;
+    }
+  in
+  let p = Smaws_lwt.send ctx req in
+  let* () = Lwt_unix.sleep 0.05 in
+  Lwt.cancel p;
+  Lwt.catch
+    (fun () ->
+      let* _ = p in
+      Alcotest.fail "expected Lwt.Canceled")
+    (function Lwt.Canceled -> Lwt.return_unit | exn -> Lwt.fail exn)
+
+(* Smaws_lwt.Run.cached must recover after an async rejection instead of getting stuck forever. *)
+let cached_recovers_from_async_rejection () =
+  let attempts = ref 0 in
+  let provider () =
+    incr attempts;
+    let* () = Lwt.pause () in
+    if !attempts = 1 then Lwt.fail_with "transient async crash"
+    else
+      Lwt.return
+        (Ok (Auth.make ~expiration:1_000_000. ~access_key_id:"RECOVERED" ~secret_access_key:"s" ()))
+  in
+  let cached = Smaws_lwt.Run.cached ~now:(fun () -> 0.) provider in
+  let* failed =
+    Lwt.catch
+      (fun () ->
+        let* _ = cached () in
+        Lwt.return false)
+      (function Failure _ -> Lwt.return true | exn -> Lwt.fail exn)
+  in
+  Alcotest.(check bool) "first call rejected" true failed;
+  let* second = cached () in
+  (match second with
+  | Ok c -> Alcotest.(check string) "recovered on next call" "RECOVERED" c.access_key_id
+  | Error m -> Alcotest.fail m);
+  Lwt.return_unit
+
 let () =
   let lwt f () = Lwt_main.run (f ()) in
   Alcotest.run "smaws-lwt"
@@ -281,5 +329,8 @@ let () =
           Alcotest.test_case "concurrent refreshes are shared" `Quick (lwt shared_refresh);
           Alcotest.test_case "retried over the wire" `Quick (lwt retried_over_the_wire);
           Alcotest.test_case "pages over the wire" `Quick (lwt pages_over_the_wire);
+          Alcotest.test_case "cancel propagates Lwt.Canceled" `Quick (lwt cancel_propagates);
+          Alcotest.test_case "cached recovers after async rejection" `Quick
+            (lwt cached_recovers_from_async_rejection);
         ] );
     ]

@@ -17,6 +17,11 @@ type t
 module Run : sig
   type provider = unit -> (Auth.t, string) result Lwt.t
 
+  val cached :
+    ?refresh_before:float -> ?retry_cooldown:float -> ?now:(unit -> float) -> provider -> provider
+  (** Cache [provider]'s credentials with Lwt-safe refresh deduplication: clears the in-flight slot
+      even on async rejection/cancellation and shields shared refreshes via [Lwt.protected]. *)
+
   val default :
     ?getenv:(string -> string option) ->
     ?mfa_token:(string -> (string, string) result Lwt.t) ->

@@ -204,7 +204,19 @@ let default_chain_ignores_service_endpoint_for_sts () =
       let request = List.hd !requests in
       Alcotest.(check string)
         "STS uses regional endpoint, not service custom endpoint"
-        "https://sts.eu-west-1.amazonaws.com/" (Uri.to_string request.uri))
+        "https://sts.eu-west-1.amazonaws.com/" (Uri.to_string request.uri);
+      (* FIPS, dual-stack, and legacy global endpoint flags in Sts.resolve_endpoint. *)
+      let resolve_url params = (Result.get_ok (Sts.resolve_endpoint params)).Endpoints.url in
+      Alcotest.(check string)
+        "STS FIPS" "https://sts-fips.us-east-1.amazonaws.com"
+        (resolve_url [ ("AWS::Region", String "us-east-1"); ("AWS::UseFIPS", Bool true) ]);
+      Alcotest.(check string)
+        "STS dual-stack" "https://sts.us-east-1.api.aws"
+        (resolve_url [ ("AWS::Region", String "us-east-1"); ("AWS::UseDualStack", Bool true) ]);
+      Alcotest.(check string)
+        "STS legacy global" "https://sts.amazonaws.com"
+        (resolve_url
+           [ ("AWS::Region", String "eu-west-1"); ("AWS::STS::UseGlobalEndpoint", Bool true) ]))
 
 let sso_config =
   {|[profile dev]

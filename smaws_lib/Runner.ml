@@ -66,6 +66,8 @@ module Make (IO : IO) (T : Transport with type 'a io := 'a IO.t) = struct
               let* response = T.send transport request in
               let outcome, kind =
                 match response with
+                | Error ((Http.InvalidUri _ | Http.NoSupportedProtocol) as failure) ->
+                    (Error (`HttpError failure, Response.make_metadata None), Retry.Not_retryable)
                 | Error failure ->
                     ( Error (`HttpError failure, Response.make_metadata None),
                       Retry.classify_transport ~timeout:(failure = Http.Timeout) )
@@ -233,7 +235,16 @@ module Make (IO : IO) (T : Transport with type 'a io := 'a IO.t) = struct
       match
         (var "AWS_CONTAINER_CREDENTIALS_RELATIVE_URI", var "AWS_CONTAINER_CREDENTIALS_FULL_URI")
       with
-      | Some relative, _ -> Ok (Some (Uri.of_string ("http://169.254.170.2" ^ relative)))
+      | Some relative, _ ->
+          if not (String.starts_with ~prefix:"/" relative) then
+            Error (relative ^ " is not a valid container credentials relative URI")
+          else (
+            match Uri.of_string ("http://169.254.170.2" ^ relative) with
+            | exception Failure _ ->
+                Error (relative ^ " is not a valid container credentials relative URI")
+            | uri ->
+                if Uri.host uri = Some "169.254.170.2" then Ok (Some uri)
+                else Error (relative ^ " is not a valid container credentials relative URI"))
       | None, Some full -> (
           match Uri.of_string full with
           | exception Failure _ -> Error (full ^ " is not a valid container credentials URI")
@@ -273,26 +284,40 @@ module Make (IO : IO) (T : Transport with type 'a io := 'a IO.t) = struct
         if String.ends_with ~suffix:"/" base then String.sub base 0 (String.length base - 1)
         else base
       in
-      let uri path = Uri.of_string (base ^ path) in
+      let uri path =
+        match Uri.of_string (base ^ path) with
+        | uri -> Ok uri
+        | exception Failure _ -> Error (base ^ " is not a valid EC2 metadata endpoint URI")
+      in
       let* token =
-        get transport ~method_:`PUT
-          ~headers:[ ("x-aws-ec2-metadata-token-ttl-seconds", "21600") ]
-          (uri "/latest/api/token")
+        match uri "/latest/api/token" with
+        | Error _ as err -> IO.return err
+        | Ok token_uri ->
+            get transport ~method_:`PUT
+              ~headers:[ ("x-aws-ec2-metadata-token-ttl-seconds", "21600") ]
+              token_uri
       in
       match token with
       | Error message -> IO.return (Error message)
       | Ok token -> (
           let headers = [ ("x-aws-ec2-metadata-token", String.trim token) ] in
           let roles = "/latest/meta-data/iam/security-credentials/" in
-          let* role = get transport ~headers (uri roles) in
+          let* role =
+            match uri roles with
+            | Error _ as err -> IO.return err
+            | Ok roles_uri -> get transport ~headers roles_uri
+          in
           match
             Result.map (fun body -> String.trim (List.hd (String.split_on_char '\n' body))) role
           with
           | Error message -> IO.return (Error message)
           | Ok "" -> IO.return (Error "the instance has no IAM role")
-          | Ok role ->
-              let* body = get transport ~headers (uri (roles ^ role)) in
-              IO.return (Result.bind body Credentials.of_json)))
+          | Ok role -> (
+              match uri (roles ^ role) with
+              | Error _ as err -> IO.return err
+              | Ok creds_uri ->
+                  let* body = get transport ~headers creds_uri in
+                  IO.return (Result.bind body Credentials.of_json))))
 
   let no_credentials : provider = fun () -> IO.return (Error "unsigned operation")
   let default_session_name now = Printf.sprintf "smaws-%.0f" (now () *. 1000.)
