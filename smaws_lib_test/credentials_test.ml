@@ -180,9 +180,11 @@ let container_host_check () =
       "http://127.1.2.3/creds";
       "http://localhost/creds";
       "http://LOCALHOST/creds";
+      "HTTP://localhost/creds";
       "http://[::1]/creds";
       "http://[fd00:ec2::23]/creds";
       "https://example.com/creds";
+      "HTTPS://example.com/creds";
     ];
   List.iter
     (fun u -> Alcotest.(check bool) u false (allowed u))

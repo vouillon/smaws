@@ -39,7 +39,11 @@ let backoff () =
   let retry value = Retry.create ~random:(fun () -> value) ~mode:Standard ~max_attempts:5 () in
   Alcotest.(check (float 1e-9)) "first retry, up to 1 s" 0.5 (Retry.backoff (retry 0.5) ~retry:1);
   Alcotest.(check (float 1e-9)) "third retry, up to 4 s" 2. (Retry.backoff (retry 0.5) ~retry:3);
-  Alcotest.(check (float 1e-9)) "capped at 20 s" 20. (Retry.backoff (retry 0.99) ~retry:10)
+  Alcotest.(check (float 1e-9)) "capped before jitter" 19.8 (Retry.backoff (retry 0.99) ~retry:10);
+  Alcotest.(check (float 1e-9)) "uniform below cap" 10. (Retry.backoff (retry 0.5) ~retry:10);
+  Alcotest.(check (float 1e-9))
+    "large retry does not produce NaN" 0.
+    (Retry.backoff (retry 0.) ~retry:2000)
 
 let quota () =
   let q = Retry.Quota.create () in

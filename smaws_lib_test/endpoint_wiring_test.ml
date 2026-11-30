@@ -140,6 +140,27 @@ let tests =
         check_sigv4a
           ~signing_name:Smaws_Client_PartnerCentralChannel.Service_metadata.service.namespace
           ~region_set:"*" request);
+    Alcotest.test_case "malformed or hostless resolved endpoint URI returns Error" `Quick (fun () ->
+        let check_bad url =
+          let service : Smaws_Lib.Service.descriptor =
+            {
+              namespace = "example";
+              endpointPrefix = "example";
+              version = "2024-01-01";
+              protocol = AwsJson_1_0;
+              endpoint_resolver = Some (fun _ -> Ok { url; headers = []; properties = [] });
+              query_compatible = false;
+            }
+          in
+          match
+            Smaws_Lib.Service.resolve_with_credentials ~credentials:(credentials ()) ~params:[]
+              ~config:(config "us-east-1") ~service ()
+          with
+          | Error _ -> ()
+          | Ok _ -> Alcotest.failf "expected Error for bad endpoint URL %S" url
+        in
+        check_bad "http://127.9999999999999999999999999.0.1/";
+        check_bad "https:///no-host");
   ]
 
 let () = Alcotest.run "Endpoint wiring" [ ("operations", tests) ]

@@ -44,8 +44,9 @@ let resolve_endpoint (params : Endpoints.params) : (Endpoints.t, string) result 
       match Endpoints.Partition.of_region region with
       | None -> Error ("no partition for region " ^ region)
       | Some _
-        when use_global && (not use_fips) && (not use_dual_stack)
-             && List.mem region legacy_global_regions ->
+        when (not use_fips) && (not use_dual_stack)
+             && (String.equal region "aws-global"
+                || (use_global && List.mem region legacy_global_regions)) ->
           Ok
             {
               url = "https://sts.amazonaws.com";

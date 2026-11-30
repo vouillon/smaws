@@ -111,7 +111,7 @@ module Rate_limiter = struct
       last_timestamp = None;
       enabled = false;
       measured_tx_rate = 0.;
-      last_tx_rate_bucket = Float.of_int (truncate (now *. 2.)) /. 2.;
+      last_tx_rate_bucket = Float.floor (now *. 2.) /. 2.;
       request_count = 0;
       last_max_rate = 0.;
       last_throttle_time = now;
@@ -141,7 +141,7 @@ module Rate_limiter = struct
           delay))
 
   let update_measured_rate t ~now =
-    let bucket = Float.of_int (truncate (now *. 2.)) /. 2. in
+    let bucket = Float.floor (now *. 2.) /. 2. in
     t.request_count <- t.request_count + 1;
     if bucket > t.last_tx_rate_bucket then (
       let current_rate = Float.of_int t.request_count /. (bucket -. t.last_tx_rate_bucket) in
@@ -204,4 +204,9 @@ let create ?(random = default_random) ?(max_backoff = 20.) ?(now = Unix.gettimeo
 
 (** Delay before retry number [retry] (1 for the first retry): exponential with full jitter. *)
 let backoff t ~retry =
-  Float.min (t.random () *. Float.pow 2. (Float.of_int (retry - 1))) t.max_backoff
+  let cap =
+    if retry <= 1 then Float.min 1. t.max_backoff
+    else if retry > 62 then t.max_backoff
+    else Float.min (Float.pow 2. (Float.of_int (retry - 1))) t.max_backoff
+  in
+  t.random () *. cap

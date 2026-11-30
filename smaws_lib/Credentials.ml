@@ -217,7 +217,7 @@ let is_ipv4_loopback host =
 
 (** Hosts the container credentials endpoint may use over plain HTTP, as the AWS SDKs require. *)
 let allowed_container_host uri =
-  match (Uri.scheme uri, Uri.host uri) with
+  match (Option.map String.lowercase_ascii (Uri.scheme uri), Uri.host uri) with
   | Some "https", Some _ -> true
   | Some "http", Some host ->
       let host = String.lowercase_ascii host in

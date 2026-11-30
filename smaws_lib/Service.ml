@@ -70,19 +70,24 @@ let resolve_with_credentials ~(credentials : Auth.t) ~(params : Endpoints.params
     ~(config : Config.t) ~(service : descriptor) () =
   let custom_headers = custom_endpoint_headers config in
   match service.endpoint_resolver with
-  | None ->
-      Ok
-        {
-          uri = makeUri ~config ~service;
-          headers = custom_headers;
-          auth_scheme = default_auth_scheme;
-          credentials;
-        }
+  | None -> (
+      let uri = makeUri ~config ~service in
+      match Uri.host uri with
+      | Some host when host <> "" ->
+          Ok { uri; headers = custom_headers; auth_scheme = default_auth_scheme; credentials }
+      | _ -> Error ("endpoint URI has no host: " ^ Uri.to_string uri))
   | Some resolver ->
       let ( let* ) = Result.bind in
       let* endpoint = resolver (params @ endpoint_built_ins config credentials) in
       let* auth_scheme = Endpoints.auth_scheme endpoint in
-      let uri = Uri.of_string endpoint.url in
+      let* uri =
+        match Uri.of_string endpoint.url with
+        | exception Failure _ -> Error ("invalid endpoint URI: " ^ endpoint.url)
+        | uri -> (
+            match Uri.host uri with
+            | Some host when host <> "" -> Ok uri
+            | _ -> Error ("endpoint URI has no host: " ^ endpoint.url))
+      in
       let uri = if Uri.path uri = "" then Uri.with_path uri "/" else uri in
       Ok
         {

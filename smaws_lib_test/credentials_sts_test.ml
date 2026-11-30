@@ -216,7 +216,10 @@ let default_chain_ignores_service_endpoint_for_sts () =
       Alcotest.(check string)
         "STS legacy global" "https://sts.amazonaws.com"
         (resolve_url
-           [ ("AWS::Region", String "eu-west-1"); ("AWS::STS::UseGlobalEndpoint", Bool true) ]))
+           [ ("AWS::Region", String "eu-west-1"); ("AWS::STS::UseGlobalEndpoint", Bool true) ]);
+      Alcotest.(check string)
+        "STS aws-global without UseGlobalEndpoint" "https://sts.amazonaws.com"
+        (resolve_url [ ("AWS::Region", String "aws-global") ]))
 
 let sso_config =
   {|[profile dev]
