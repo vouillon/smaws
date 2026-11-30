@@ -77,7 +77,13 @@ let rate_limiter () =
   let waits = List.init 20 (fun _ -> Retry.Rate_limiter.acquire limiter ~now:4.1) in
   Alcotest.(check bool)
     "callers wait once the bucket is empty" true
-    (List.exists (fun d -> d > 0.) waits)
+    (List.exists (fun d -> d > 0.) waits);
+  (* Backward wall-clock jump (NTP) must not make capacity wildly negative. *)
+  let before = limiter.current_capacity in
+  ignore (Retry.Rate_limiter.acquire limiter ~now:1.0);
+  Alcotest.(check bool)
+    "no huge negative jump on backward clock" true
+    (limiter.current_capacity >= before -. 1. -. 1e-9)
 
 (* ---- The runner's retry loop, over a scripted transport ---- *)
 
@@ -213,6 +219,12 @@ let adaptive () =
     "the retry waited for the rate limiter" true
     (List.exists (fun d -> d > 0.) !slept)
 
+let permanent_transport_not_retried () =
+  ignore (run [ Error (Http.InvalidUri (Uri.of_string "/bad")); reply 200 "{}" ]);
+  Alcotest.(check int) "InvalidUri is not retried" 1 (attempts ());
+  ignore (run [ Error Http.NoSupportedProtocol; reply 200 "{}" ]);
+  Alcotest.(check int) "NoSupportedProtocol is not retried" 1 (attempts ())
+
 let () =
   Alcotest.run "Retries"
     [
@@ -227,6 +239,7 @@ let () =
         [
           Alcotest.test_case "transient then success" `Quick transient_then_success;
           Alcotest.test_case "client errors" `Quick not_retried;
+          Alcotest.test_case "permanent transport errors" `Quick permanent_transport_not_retried;
           Alcotest.test_case "throttling" `Quick throttling_retried;
           Alcotest.test_case "@retryable" `Quick modelled_retryable;
           Alcotest.test_case "max attempts" `Quick max_attempts;

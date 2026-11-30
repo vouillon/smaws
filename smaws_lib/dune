@@ -22,7 +22,7 @@
 ; partitions.json is vendored verbatim from smithy-lang/smithy, commit
 ; d96aab8f9d329f1e2d41fa6798436772fe719a24 (2025-09-23):
 ; https://github.com/smithy-lang/smithy/blob/d96aab8f9d329f1e2d41fa6798436772fe719a24/smithy-aws-endpoints/src/main/resources/software/amazon/smithy/rulesengine/aws/language/functions/partition/partitions.json
-; It is embedded as a string and parsed on first use by Endpoints.Partition.
+; It is embedded as a string and parsed at module load by Endpoints.Partition.
 
 (rule
  (target partitions_json.ml)

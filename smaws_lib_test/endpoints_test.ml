@@ -70,6 +70,8 @@ let host_label_tests =
         check true "a-b-1" false;
         check true "1abc" false;
         check false "-abc" false;
+        check false "abc-" false;
+        check false "a.b-" true;
         check false "" false;
         check false "a_b" false;
         check true (String.make 63 'a') false;
@@ -122,7 +124,12 @@ let string_tests =
         Alcotest.(check string) "normalizedPath" "/" url.normalized_path;
         Alcotest.(check bool) "isIp" true url.is_ip;
         Alcotest.(check bool) "query" true (Option.is_none (R.parse_url "https://example.com?x=1"));
-        Alcotest.(check bool) "scheme" true (Option.is_none (R.parse_url "ftp://example.com")));
+        Alcotest.(check bool) "scheme" true (Option.is_none (R.parse_url "ftp://example.com"));
+        let upper = R.parse_url "HTTPS://example.com/p" |> Option.get in
+        Alcotest.(check string) "uppercase scheme normalized" "https" upper.scheme;
+        Alcotest.(check bool)
+          "malformed URI returns None" true
+          (Option.is_none (R.parse_url "http://127.9999999999999999999999999.0.1/x")));
   ]
 
 (* A hand-written resolver standing in for a compiled rule set *)

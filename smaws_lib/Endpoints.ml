@@ -99,7 +99,15 @@ module Partition = struct
           true)
         else false
       in
-      let limit = if n > !i && pattern.[n - 1] = '$' then n - 1 else n in
+      let ends_with_unescaped_dollar () =
+        if n > !i && pattern.[n - 1] = '$' then (
+          let rec count_bs k acc =
+            if k >= !i && pattern.[k] = '\\' then count_bs (k - 1) (acc + 1) else acc
+          in
+          count_bs (n - 2) 0 mod 2 = 0)
+        else false
+      in
+      let limit = if ends_with_unescaped_dollar () then n - 1 else n in
       let anchor_end = limit < n in
       let rec parse_branches () =
         let first = parse_seq () in
@@ -149,15 +157,26 @@ module Partition = struct
               else false
             in
             let preds = ref [] in
+            let next_class_char () =
+              if pattern.[!i] = '\\' && !i + 1 < limit then (
+                let c = pattern.[!i + 1] in
+                i := !i + 2;
+                match c with 'w' -> `Pred is_word | 'd' -> `Pred is_digit | c -> `Char c)
+              else (
+                let c = pattern.[!i] in
+                incr i;
+                `Char c)
+            in
             while !i < limit && pattern.[!i] <> ']' do
-              let c = pattern.[!i] in
-              incr i;
-              if !i + 1 < limit && pattern.[!i] = '-' && pattern.[!i + 1] <> ']' then (
-                incr i;
-                let hi = pattern.[!i] in
-                incr i;
-                preds := (fun ch -> ch >= c && ch <= hi) :: !preds)
-              else preds := (fun ch -> ch = c) :: !preds
+              match next_class_char () with
+              | `Pred p -> preds := p :: !preds
+              | `Char c ->
+                  if !i + 1 < limit && pattern.[!i] = '-' && pattern.[!i + 1] <> ']' then (
+                    incr i;
+                    match next_class_char () with
+                    | `Char hi -> preds := (fun ch -> ch >= c && ch <= hi) :: !preds
+                    | `Pred p -> preds := (fun ch -> ch = c || ch = '-') :: p :: !preds)
+                  else preds := (fun ch -> ch = c) :: !preds
             done;
             if !i < limit && pattern.[!i] = ']' then incr i;
             let ps = !preds in
@@ -292,35 +311,37 @@ module Url = struct
     | _ -> false
 
   let parse url =
-    let uri = Uri.of_string url in
-    match (Uri.scheme uri, Uri.host uri) with
-    | Some (("http" | "https") as scheme), Some host
-      when Uri.query uri = [] && not (String.contains url '?') ->
-        let authority =
-          match Uri.port uri with Some port -> Printf.sprintf "%s:%d" host port | None -> host
-        in
-        let authority =
-          if String.contains host ':' then (
-            (* Uri strips the brackets of an IPv6 literal. *)
-            match Uri.port uri with
-            | Some port -> Printf.sprintf "[%s]:%d" host port
-            | None -> "[" ^ host ^ "]")
-          else authority
-        in
-        let path = Uri.path uri in
-        let normalized_path =
-          let with_leading = if String.starts_with ~prefix:"/" path then path else "/" ^ path in
-          if String.ends_with ~suffix:"/" with_leading then with_leading else with_leading ^ "/"
-        in
-        Some
-          {
-            scheme;
-            authority;
-            path;
-            normalized_path;
-            is_ip = is_ipv4 host || String.contains host ':';
-          }
-    | _ -> None
+    match Uri.of_string url with
+    | exception Failure _ -> None
+    | uri -> (
+        match (Option.map String.lowercase_ascii (Uri.scheme uri), Uri.host uri) with
+        | Some (("http" | "https") as scheme), Some host
+          when Uri.query uri = [] && not (String.contains url '?') ->
+            let authority =
+              match Uri.port uri with Some port -> Printf.sprintf "%s:%d" host port | None -> host
+            in
+            let authority =
+              if String.contains host ':' then (
+                (* Uri strips the brackets of an IPv6 literal. *)
+                match Uri.port uri with
+                | Some port -> Printf.sprintf "[%s]:%d" host port
+                | None -> "[" ^ host ^ "]")
+              else authority
+            in
+            let path = Uri.path uri in
+            let normalized_path =
+              let with_leading = if String.starts_with ~prefix:"/" path then path else "/" ^ path in
+              if String.ends_with ~suffix:"/" with_leading then with_leading else with_leading ^ "/"
+            in
+            Some
+              {
+                scheme;
+                authority;
+                path;
+                normalized_path;
+                is_ip = is_ipv4 host || String.contains host ':';
+              }
+        | _ -> None)
 end
 
 (** Functions and combinators used by the generated resolvers. A rule evaluates to [None] when its
@@ -378,6 +399,7 @@ module Rules = struct
       let len = String.length label in
       len >= 1 && len <= 63
       && is_alnum label.[0]
+      && is_alnum label.[len - 1]
       && String.for_all (fun c -> is_alnum c || c = '-') label
     in
     if allow_sub_domains then List.for_all valid_label (String.split_on_char '.' value)

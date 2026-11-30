@@ -81,10 +81,10 @@ let canonical_headers headers =
 let host_header uri =
   let host =
     match Uri.host uri with
-    | Some host -> host
+    | Some host -> if String.contains host ':' then "[" ^ host ^ "]" else host
     | None -> invalid_arg ("Sign.host_header: URI has no host: " ^ Uri.to_string uri)
   in
-  match (Uri.scheme uri, Uri.port uri) with
+  match (Option.map String.lowercase_ascii (Uri.scheme uri), Uri.port uri) with
   | Some "https", Some 443 | Some "http", Some 80 | _, None -> host
   | _, Some port -> host ^ ":" ^ string_of_int port
 
@@ -131,7 +131,10 @@ let signing_headers ~amz_date ~uri ~(credentials : Auth.t) ~extra headers =
       |> Option.map (fun token -> [ ("X-Amz-Security-Token", token) ])
       |> Option.value ~default:[])
   in
-  let managed = List.map (fun (k, _) -> String.lowercase_ascii k) added in
+  let managed =
+    "authorization" :: "x-amz-security-token"
+    :: List.map (fun (k, _) -> String.lowercase_ascii k) added
+  in
   let remaining =
     List.filter (fun (k, _) -> not (List.mem (String.lowercase_ascii k) managed)) headers
   in

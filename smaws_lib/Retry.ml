@@ -59,23 +59,24 @@ module Quota = struct
   let timeout_cost = 10
   let no_retry_increment = 1
 
-  type t = { mutable available : int }
+  type t = { mutable available : int; mutex : Mutex.t }
 
-  let create () = { available = initial }
+  let create () = { available = initial; mutex = Mutex.create () }
 
   (** Take the cost of a retry; [None] when the budget is exhausted. *)
   let acquire t kind =
     let cost = match kind with Transient { timeout = true } -> timeout_cost | _ -> retry_cost in
-    if t.available >= cost then (
-      t.available <- t.available - cost;
-      Some cost)
-    else None
+    Mutex.protect t.mutex (fun () ->
+        if t.available >= cost then (
+          t.available <- t.available - cost;
+          Some cost)
+        else None)
 
   (** After a successful attempt: refund what its retry cost, or a small increment for a first
       attempt. *)
   let release t ~cost =
     let refund = Option.value cost ~default:no_retry_increment in
-    t.available <- min initial (t.available + refund)
+    Mutex.protect t.mutex (fun () -> t.available <- min initial (t.available + refund))
 end
 
 (** The client-side rate limiter of adaptive mode: a token bucket, enabled by the first throttling
@@ -99,6 +100,7 @@ module Rate_limiter = struct
     mutable last_max_rate : float;
     mutable last_throttle_time : float;
     mutable time_window : float;
+    mutex : Mutex.t;
   }
 
   let create ~now =
@@ -114,26 +116,29 @@ module Rate_limiter = struct
       last_max_rate = 0.;
       last_throttle_time = now;
       time_window = 0.;
+      mutex = Mutex.create ();
     }
 
   let refill t ~now =
     match t.last_timestamp with
     | None -> t.last_timestamp <- Some now
     | Some last ->
+        let elapsed = Float.max 0. (now -. last) in
         t.current_capacity <-
-          Float.min t.max_capacity (t.current_capacity +. ((now -. last) *. t.fill_rate));
-        t.last_timestamp <- Some now
+          Float.min t.max_capacity (t.current_capacity +. (elapsed *. t.fill_rate));
+        t.last_timestamp <- Some (Float.max now last)
 
   (** Seconds to wait before sending, and take a token. 0 until the first throttling response. *)
   let acquire t ~now =
-    if not t.enabled then 0.
-    else (
-      refill t ~now;
-      let delay =
-        if t.current_capacity >= 1. then 0. else (1. -. t.current_capacity) /. t.fill_rate
-      in
-      t.current_capacity <- t.current_capacity -. 1.;
-      delay)
+    Mutex.protect t.mutex (fun () ->
+        if not t.enabled then 0.
+        else (
+          refill t ~now;
+          let delay =
+            if t.current_capacity >= 1. then 0. else (1. -. t.current_capacity) /. t.fill_rate
+          in
+          t.current_capacity <- t.current_capacity -. 1.;
+          delay))
 
   let update_measured_rate t ~now =
     let bucket = Float.of_int (truncate (now *. 2.)) /. 2. in
@@ -152,22 +157,23 @@ module Rate_limiter = struct
 
   (** Record a response; [throttled] when it was a throttling error. *)
   let update t ~now ~throttled =
-    update_measured_rate t ~now;
-    let calculated_rate =
-      if throttled then (
-        let rate_to_use =
-          if t.enabled then Float.min t.measured_tx_rate t.fill_rate else t.measured_tx_rate
+    Mutex.protect t.mutex (fun () ->
+        update_measured_rate t ~now;
+        let calculated_rate =
+          if throttled then (
+            let rate_to_use =
+              if t.enabled then Float.min t.measured_tx_rate t.fill_rate else t.measured_tx_rate
+            in
+            t.last_max_rate <- rate_to_use;
+            t.time_window <- Float.pow (t.last_max_rate *. (1. -. beta) /. scale_constant) (1. /. 3.);
+            t.last_throttle_time <- now;
+            t.enabled <- true;
+            rate_to_use *. beta)
+          else (
+            let elapsed = Float.max 0. (now -. t.last_throttle_time) in
+            (scale_constant *. Float.pow (elapsed -. t.time_window) 3.) +. t.last_max_rate)
         in
-        t.last_max_rate <- rate_to_use;
-        t.time_window <- Float.pow (t.last_max_rate *. (1. -. beta) /. scale_constant) (1. /. 3.);
-        t.last_throttle_time <- now;
-        t.enabled <- true;
-        rate_to_use *. beta)
-      else
-        (scale_constant *. Float.pow (now -. t.last_throttle_time -. t.time_window) 3.)
-        +. t.last_max_rate
-    in
-    update_bucket_rate t ~now (Float.min calculated_rate (2. *. t.measured_tx_rate))
+        update_bucket_rate t ~now (Float.min calculated_rate (2. *. t.measured_tx_rate)))
 end
 
 type t = {

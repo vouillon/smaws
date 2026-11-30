@@ -118,7 +118,13 @@ let deduplicates_signing_headers () =
   let signed =
     Sign.sign_request_v4 ~now ~config:(config ()) ~credentials:(credentials ()) ~service ~uri
       ~method_:`GET
-      ~headers:[ ("host", "stale.example.com"); ("X-Amz-Date", "19990101T000000Z") ]
+      ~headers:
+        [
+          ("host", "stale.example.com");
+          ("X-Amz-Date", "19990101T000000Z");
+          ("Authorization", "AWS4-HMAC-SHA256 stale");
+          ("X-Amz-Security-Token", "stale-token");
+        ]
       ~body:"" ()
   in
   let count name =
@@ -126,9 +132,17 @@ let deduplicates_signing_headers () =
   in
   Alcotest.(check int) "single Host header" 1 (count "host");
   Alcotest.(check int) "single X-Amz-Date header" 1 (count "x-amz-date");
+  Alcotest.(check int) "single Authorization header" 1 (count "authorization");
+  Alcotest.(check int) "stale X-Amz-Security-Token stripped" 0 (count "x-amz-security-token");
   Alcotest.(check string)
     "matches vanilla vector" "5fa00fa31553b73ebf1942676e86291e8372ff2a2260956d9b8aae1d763fbf31"
-    (signature signed)
+    (signature signed);
+  Alcotest.(check string)
+    "IPv6 host bracketed with port" "[::1]:8080"
+    (Sign.host_header (Uri.of_string "http://[::1]:8080/"));
+  Alcotest.(check string)
+    "IPv6 host bracketed without port" "[fd00:ec2::23]"
+    (Sign.host_header (Uri.of_string "http://[fd00:ec2::23]/"))
 
 let custom_endpoint_headers () =
   let config =
