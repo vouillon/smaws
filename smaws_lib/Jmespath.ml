@@ -335,16 +335,25 @@ let parse source =
     | T_lparen -> (
         match left with
         | Field name ->
-            let rec arguments acc =
+            let arguments =
               if current () = T_rparen then (
                 advance ();
-                List.rev acc)
+                [])
               else (
-                let argument = expression 0 in
-                if current () = T_comma then advance ();
-                arguments (argument :: acc))
+                let rec loop acc =
+                  let argument = expression 0 in
+                  match current () with
+                  | T_comma ->
+                      advance ();
+                      loop (argument :: acc)
+                  | T_rparen ->
+                      advance ();
+                      List.rev (argument :: acc)
+                  | _ -> fail ()
+                in
+                loop [])
             in
-            Function (name, arguments [])
+            Function (name, arguments)
         | _ -> fail ())
     | T_filter ->
         let condition = expression 0 in
@@ -634,7 +643,7 @@ and call name arguments data =
       | "keys", [ Object o ] -> List (List.map (fun (k, _) -> String k) o)
       | "values", [ Object o ] -> List (List.map snd o)
       | "type", [ v ] -> String (type_name v)
-      | "not_null", values -> (
+      | "not_null", (_ :: _ as values) -> (
           match List.find_opt (fun v -> v <> Null) values with Some v -> v | None -> Null)
       | "to_string", [ String s ] -> String s
       | "to_string", [ v ] -> String (Yojson.Safe.to_string (to_json v))
@@ -663,8 +672,8 @@ and call name arguments data =
           String (Buffer.contents buf)
       | "sort", [ List l ] -> List (List.stable_sort compare_values l)
       | ( ( "length" | "contains" | "starts_with" | "ends_with" | "abs" | "ceil" | "floor" | "sum"
-          | "avg" | "max" | "min" | "keys" | "values" | "type" | "to_string" | "to_number"
-          | "to_array" | "join" | "reverse" | "sort" ),
+          | "avg" | "max" | "min" | "keys" | "values" | "type" | "not_null" | "to_string"
+          | "to_number" | "to_array" | "join" | "reverse" | "sort" ),
           _ ) ->
           invalid ()
       | _ -> error "unknown function %s()" name)
